@@ -1,0 +1,68 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "DivisionAlgebras / Quaternions & Q8",
+      "drop_rejected": true,
+      "module": "MinedFam13Quaternions",
+      "sha256": "4eb4154af0f90d61c4ef82276e223ab42a17699ab44ca6bbdf35f0d539928690"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "NumberFields / Gaussian & Eisenstein",
+      "drop_rejected": true,
+      "module": "MinedFam14GaussianEisenstein",
+      "sha256": "68d7f45fbe4978c2de4b05c8d6ea49d72307feb69ebab31f896a3786b989ed62"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Analysis / Dual Numbers & GCF",
+      "drop_rejected": true,
+      "module": "MinedFam15DualGCF",
+      "sha256": "b18e5468c4b183757ab4da38e265ca2b5e57c969fa40986b6b2f08c97d292a3a"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "DiscreteMath / Series & Dyck Words",
+      "drop_rejected": true,
+      "module": "MinedFam16SeriesDyck",
+      "sha256": "69cf7fae08ab3cddae0713efbb35a3f88ea2671bd5a9f5a59af0b61e5d644e58"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Algorithms / Sorting & BSTs",
+      "drop_rejected": true,
+      "module": "MinedFam17SortingBST",
+      "sha256": "97f32477c45fdacfbc96e1e57364109b9cedadaad9cff7555bf803353e765882"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Logic / Boolean Algebra",
+      "drop_rejected": true,
+      "module": "MinedFam18BooleanAlgebra",
+      "sha256": "97d0418bb34421cc993f3f11cbc31ac0f638ae7fd231f6f67b42153138f34748"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 150,
+  "out_db": "equations_db_v5.jsonl",
+  "out_db_sha256": "49fd621a8aa812c3334107c08619e96420617ffb1fb66100ad65f26f3b456964",
+  "prior_rows": 419,
+  "rng_free": true,
+  "source_db": "equations_db_v4.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.205-ROUND3-6FAM-150",
+  "total_rows": 569
+}

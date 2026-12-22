@@ -1,0 +1,68 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "LinearAlgebra / Matrices & SL2Z",
+      "drop_rejected": true,
+      "module": "MinedFam7LinearAlgebra",
+      "sha256": "d64c076d6171aaa8a43dc34adbdefe1e96925e72f6d65b1484ec743af56ddb39"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "CodingTheory / Parity & Resolution",
+      "drop_rejected": true,
+      "module": "MinedFam8CodingTheory",
+      "sha256": "1da346384b1b591ed4aec5d06a7a2b06834dd3e9e3a56ee3948fa48afe346fcb"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "NumberFields / Cubic Q(cbrt(2))",
+      "drop_rejected": true,
+      "module": "MinedFam9CubicFields",
+      "sha256": "a1f206209682606fcfdb094381d5082a9110c7ef7fe901090afd822e094af402"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "ShadowGrammar / Higher Pascal",
+      "drop_rejected": true,
+      "module": "MinedFam10PascalHigher",
+      "sha256": "6c71d07c7baa39d6fde2e5ada163cf5f123fc7226d441bf42b44446c45d29f34"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "GraphTheory / Spectral & Holonomy",
+      "drop_rejected": true,
+      "module": "MinedFam11GraphHolonomy",
+      "sha256": "60720cf7f6fd177c30a415a09349605f62e01911b5faee0873244536e16bf7ac"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "CrossSeam / All 4 Bridges",
+      "drop_rejected": true,
+      "module": "MinedFam12CrossSeams",
+      "sha256": "cc2deb76d5de9c7b8a5a65a76cef69b3cef98db66a92bdb08dba713f7ad1d124"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 150,
+  "out_db": "equations_db_v4.jsonl",
+  "out_db_sha256": "10697123f7c3c1771cbc8bff8867e79e79ee306a8fce1ff9b618eb47e561ecf3",
+  "prior_rows": 269,
+  "rng_free": true,
+  "source_db": "equations_db_v3.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.204-ROUND2-6FAM-150",
+  "total_rows": 419
+}

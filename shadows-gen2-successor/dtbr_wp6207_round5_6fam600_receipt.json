@@ -1,0 +1,69 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Combinatorics / Simplicial Numbers",
+      "drop_rejected": true,
+      "module": "MinedFam25SimplicialNums",
+      "sha256": "a75a0e7c28c0999e8f8d5ac6b8d6799750c2bb2a5cf994b092ef75a662c74858"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Coprime Grid",
+      "drop_rejected": true,
+      "module": "MinedFam26CoprimeGrid",
+      "sha256": "f5f8fe3ed98948acc2fe472121daef8a862005b1b81fb6a1bcf0036e20c52f26"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberFields / Pell & Imaginary Orbits",
+      "drop_rejected": true,
+      "module": "MinedFam27PellOrbits",
+      "sha256": "c988490a2d48d2b2ac1bbce915a7058b01ecdd44fca91e436e758364059481aa"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Analysis / Generalized Continued Fractions",
+      "drop_rejected": true,
+      "module": "MinedFam28GCFPrefixes",
+      "sha256": "cc524887eed1cc6f15b736db29aec3b9689d624dc12d60c1a0bf10a90c083959"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Geometry / Homology Boundary Linearity",
+      "drop_rejected": true,
+      "module": "MinedFam29HomologyLinear",
+      "sha256": "6a9c7adaf9647bb8a97cd96b2da1436011fce52c6216e357fa0c490078afda04"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Probability / Chebyshev & Variance Sweep",
+      "drop_rejected": true,
+      "module": "MinedFam30ProbScaleSweep",
+      "sha256": "1e0e4f38ed9b3e66287c6e288a876ae228a40a14627f5ffc86cd3290ac843949"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 600,
+  "out_db": "equations_db_v7.jsonl",
+  "out_db_sha256": "4d01d0e4fc59f631e11faf0b8113983811f3730b61990bdc7cb78c1b3e3186f2",
+  "prior_rows": 1169,
+  "rng_free": true,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v6.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.207-ROUND5-6FAM-600",
+  "total_rows": 1769
+}

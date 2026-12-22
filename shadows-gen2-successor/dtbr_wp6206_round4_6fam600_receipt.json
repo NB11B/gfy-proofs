@@ -1,0 +1,68 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Fermat Little Theorem",
+      "drop_rejected": true,
+      "module": "MinedFam19ModFermat",
+      "sha256": "031d3e5184d42a824da74413305a838bb0af7e80274a4c44f649a9a3658eae1b"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Sequences / Fibonacci & Lucas",
+      "drop_rejected": true,
+      "module": "MinedFam20FibonacciLucas",
+      "sha256": "2064530a6e0edca07fe82e5c693f665e742925b6b9035db31a999fcead32d135"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "DTBR4 / Barycentric Mixing",
+      "drop_rejected": true,
+      "module": "MinedFam21BarycentricMix",
+      "sha256": "bb06315f61f3e3cb0a7ee01963dbc366c2b7993af821977686a99b47ac633fe7"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Complexity / Retained DAG vs Tree",
+      "drop_rejected": true,
+      "module": "MinedFam22RetainedDAG",
+      "sha256": "1de59fee7fbc79db5d626d73f0293c1081b4a261f29e9c60e164f36006bb09c8"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Order / Closure Operators",
+      "drop_rejected": true,
+      "module": "MinedFam23ClosureGalois",
+      "sha256": "0456dd4ba804177331bf4900ba5be39ccc3de18f9cdacc270384d8e5ca78c1e6"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "DivisionAlgebras / Octonion Non-Assoc",
+      "drop_rejected": true,
+      "module": "MinedFam24CayleyDickson",
+      "sha256": "8ad379bae6b69ecb2c1dcc4420b761575d29a0c1de08b8808ff7627eb45fb2ee"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 600,
+  "out_db": "equations_db_v6.jsonl",
+  "out_db_sha256": "654cf502739b01842cdafa88ae254dd106b445847cf6cd4ad2a6b8c2d06dc560",
+  "prior_rows": 569,
+  "rng_free": true,
+  "source_db": "equations_db_v5.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.206-ROUND4-6FAM-600",
+  "total_rows": 1169
+}

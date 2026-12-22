@@ -1,0 +1,68 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "NumberTheory / SmoothExclusion",
+      "drop_rejected": true,
+      "module": "MinedFam1NumberTheory",
+      "sha256": "458c2f4356a41bf0b0bd421f066c29a1d5350b47da95db7a0b2e2f3ad6019338"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Algebra / Pell & GroupHom",
+      "drop_rejected": true,
+      "module": "MinedFam2Algebra",
+      "sha256": "270ef07e8ca1b89042902aedf4f0d3c31771254ade9516e3f87b97d1f1fb0e7a"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Combinatorics / Pascal & PIE",
+      "drop_rejected": true,
+      "module": "MinedFam3Combinatorics",
+      "sha256": "8f293f60ecad0b3ec9dde6381601cbb5acd29a8945525f86a32bd15b8846fecb"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Geometry / Homology & S4",
+      "drop_rejected": true,
+      "module": "MinedFam4Geometry",
+      "sha256": "d4a2cdc213c0ed11ede40d243f5bbdbce0ee26f522c3bf597b95bfc699b0d513"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Probability / Markov, Var & Cheb",
+      "drop_rejected": true,
+      "module": "MinedFam5Probability",
+      "sha256": "7d3c71117497b6c1051bc8611541c65e74ccaa5f024554f3c4a92f0084b71723"
+    },
+    {
+      "audited": 25,
+      "axioms_ok": true,
+      "count": 25,
+      "domain": "Logic / RNS, CRT & WeightedDAG",
+      "drop_rejected": true,
+      "module": "MinedFam6LogicRNS",
+      "sha256": "04112a3fd88d1ecf9b7976a5e449234f35be3ec023a572eaf9f94042a323f532"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 150,
+  "out_db": "equations_db_v3.jsonl",
+  "out_db_sha256": "53c645d17eeb423b2c081c1f5d3548ec241bc3a17639d3d076636a2e2574225b",
+  "prior_rows": 119,
+  "rng_free": true,
+  "source_db": "equations_db_v2.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.203-6FAM-150",
+  "total_rows": 269
+}

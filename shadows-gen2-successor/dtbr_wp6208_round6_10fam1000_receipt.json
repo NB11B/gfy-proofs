@@ -1,0 +1,105 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Modular Inverses",
+      "drop_rejected": true,
+      "module": "MinedFam31ModInverses",
+      "sha256": "6c67c721e93a1b156d7eb56b06dd428fca512d8d382a77caf4e617a9de14284e"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Quadratic Residues",
+      "drop_rejected": true,
+      "module": "MinedFam32QuadraticResidues",
+      "sha256": "8d21c6173ccab738c78965f16d9063e20cc29d05dbef2d493163e4f481c6fddd"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Geometry / Pythagorean Triples",
+      "drop_rejected": true,
+      "module": "MinedFam33PythagoreanTriples",
+      "sha256": "422b680175f093eb122f4cda80f1dbc592378af7b281720f4573ea852352b372"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Euler Totient",
+      "drop_rejected": true,
+      "module": "MinedFam34EulerTotient",
+      "sha256": "3ebc0e7d49f4e49d23c113c8ed1cdaf01b03e8012e9d0a5cf3b080bba19f500f"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Mobius Function",
+      "drop_rejected": true,
+      "module": "MinedFam35MobiusFunction",
+      "sha256": "e35ca6e0af12831ec84f91bb7343fd5357a544a0d7247c216d46f5dc991a6ee3"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Combinatorics / Binomial Identities",
+      "drop_rejected": true,
+      "module": "MinedFam36BinomialIdentities",
+      "sha256": "f44a6b34fef15211132bfcaf8e03bc7b796ae87e9c8f4a58cd3baf7c7e058cf1"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "LinearAlgebra / SL(2,Z) Products",
+      "drop_rejected": true,
+      "module": "MinedFam37SL2ZMatrices",
+      "sha256": "5fd0df29c48622f8dac8937f5bd0d8d24a34292e9a75949592cdeabf9970fb85"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberFields / Cubic Unit Scaling",
+      "drop_rejected": true,
+      "module": "MinedFam38CubicUnits",
+      "sha256": "3c7d488169118711fc77311bea194e6414a1fe8487df1154383779a8cc4c542c"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Probability / Markov Scale Sweep",
+      "drop_rejected": true,
+      "module": "MinedFam39MarkovScale",
+      "sha256": "889fb9fe1502c2c5406c8beeb6ff9b4f2115d95d5f20ad34a7534ff787d3a51c"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Complexity / WeightedDAG BitCeilings",
+      "drop_rejected": true,
+      "module": "MinedFam40DAGBitCeilings",
+      "sha256": "1cbe8f8042ff7b5b6a6515b78f268dd71b3a1d99c8d50766e559b03f9eaef286"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 1000,
+  "out_db": "equations_db_v8.jsonl",
+  "out_db_sha256": "8f03073736af94f515443544132ea516018892ee1006b715d14e98298cc78746",
+  "prior_rows": 1769,
+  "rng_free": true,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v7.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.208-ROUND6-10FAM-1000",
+  "total_rows": 2769
+}
