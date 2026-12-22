@@ -1,0 +1,17 @@
+{
+  "all_ok": true,
+  "collisions": 0,
+  "float_free": true,
+  "neg_controls_rejected": 10,
+  "newly_mined": 100,
+  "out_db": "equations_db_v22.jsonl",
+  "out_db_sha256": "b55990aaf5a445714e525b52307d9c8c85e3ae651f97f7e6f9474d5f5cdaebe6",
+  "prior_rows": 4919,
+  "rcap_sha256": "4cf096b214d60b1ceafa0e4870897ff358d52d485319535a77fd3c158a79190a",
+  "rng_free": true,
+  "round": 20,
+  "scap_sha256": "b60e2afabab0ee4b6b1ca04bf8faca42cd075242fb1d26c9bfa830a7b9da9019",
+  "strata_count": 143,
+  "total_rows": 5019,
+  "wp": "WP 6.224"
+}

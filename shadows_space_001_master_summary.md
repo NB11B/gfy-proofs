@@ -1,11 +1,11 @@
-# SHADOWS-SPACE-001 — Master Research Summary (`1,319/1,319` Locked)
+# SHADOWS-SPACE-001 — Master Research Summary (`1,396/1,396` Locked)
 
 > [!IMPORTANT]
-> **Baseline Lock:** [GLOBAL-MANIFEST-1319.json](file:///home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-1319.json) (`f9ee75afe14c301d6be3928b71f2972a8b10ea1142ed2fc773a544175452aaca`) — **`FLAT_SHA256_GATE: PASS (1,319/1,319)`** (all prior manifests `1040`–`1299` untouched)
-> **Rosetta Stone:** [dtbr_rosetta_stone_v114_wp1041.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v114_wp1041.json) — **`131` canonical entries**
-> **Verified Equation Ledger:** [equations_db_v17.jsonl](file:///home/nb11bdev/Work/shadows-gen2-successor/equations_db_v17.jsonl) (`7e575eb4a044231e58aae4d8a886a784e88cc966650281cd96034de131668869`) — **`4,519 / 4,519` `VERIFIED` & `UNIVERSAL`** (`EQ-0001`–`EQ-4519`, `not_in_manifest=0`)
-> **Unified `VerifiedStratum` Super-Capstone:** [SuperStrataCapstone93.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/SuperStrataCapstone93.lean) — **`93` typed `VerifiedStratum` instances** (`23` + `70` across `MinedFam61`–`MinedFam130`)
-> **Public GitHub Releases (`NB11B/gfy-proofs`):** `v1.0.0-manifest-1057` (`0f56d83`) · `v1.1.0-manifest-1142` (`dfc45ff`) · `v1.2.0-manifest-1194` (`6e3c3fc`) · **`v1.3.0-manifest-1213`** (`a5a617e`, `latest`)
+> **Baseline Lock:** [GLOBAL-MANIFEST-1396.json](file:///home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-1396.json) (`6d24c5168cf66ab5c59847b70506b01994048261024af2999171dcd2f0e1944a`) — **`FLAT_SHA256_GATE: PASS (1,396/1,396)`** (prior `GLOBAL-MANIFEST-1319.json` untouched: `PASS (1,319/1,319)`)
+> **Rosetta Stone:** [dtbr_rosetta_stone_v115_wp1042.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v115_wp1042.json) — **`132` canonical entries**
+> **Verified Equation Ledger:** [equations_db_v22.jsonl](file:///home/nb11bdev/Work/shadows-gen2-successor/equations_db_v22.jsonl) — **`5,019 / 5,019` `VERIFIED` & `UNIVERSAL`** (`EQ-0001`–`EQ-5019`, `not_in_manifest=0`)
+> **Unified `VerifiedStratum` Super-Capstone:** [SuperStrataCapstone143.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/SuperStrataCapstone143.lean) — **`143` typed `VerifiedStratum` instances** (`23` + `120` across `MinedFam61`–`MinedFam180`)
+> **Public GitHub Releases (`NB11B/gfy-proofs`):** `v1.0.0-manifest-1057` (`0f56d83`) · `v1.1.0-manifest-1142` (`dfc45ff`) · `v1.2.0-manifest-1194` (`6e3c3fc`) · `v1.3.0-manifest-1213` (`a5a617e`) · **`v2.0.0-manifest-1319`** (`a99c74d`, `latest`)
 > **Public GitHub Releases (`NB11B/gfy-proofs`):** `v1.0.0-manifest-1057` (`0f56d83`) · **`v1.1.0-manifest-1142`** (`dfc45ff`, `latest`)
 > **Unified Kernel Spine Capstone:** [MonographSpineCapstone25.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/MonographSpineCapstone25.lean) (`bc39939a0337c745ce00db25d355109c8aabbdbb7349fb3ab58fd89017223e08`) — **30 real `.olean` modules / 132 edges (`depth=6`), 23 `VerifiedStratum` instances** (+ [AdapterProbabilityList.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/AdapterProbabilityList.lean) = **31** compiled modules)
 > **Unified Verification Matrix:** [test_matrix_unified_wp6196.py](file:///home/nb11bdev/Work/shadows-gen2-successor/test_matrix_unified_wp6196.py) — **`19/19 PASS`** (byte-identical across `PYTHONHASHSEED=11` and `999`)
