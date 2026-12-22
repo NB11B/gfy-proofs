@@ -1,0 +1,42 @@
+{
+  "all_ok": true,
+  "candidates": [
+    {
+      "file_sha256": "bb057d57988883bd0bf61d822d245638d8565cb08a2edacf683d5e53cd55578b",
+      "id": "STAGE3-ORDCONT-02",
+      "module": "Stage3OrderContinuityBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 4
+    },
+    {
+      "file_sha256": "93f39edc8e6b529318a60a059f626f87fbf5138d3e36c3efc126ea469ee04ea3",
+      "id": "STAGE3-LINLIE-03",
+      "module": "Stage3LinLieOperatorBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 5
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mut_galois_mono_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_alexandroff_preimage_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_jacobi_sign_flip",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_sl2_det_drop",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.239-STAGE3-CLUSTERS-2-3"
+}

@@ -1,0 +1,260 @@
+{
+  "cross_lane_pairs_scored": 1133,
+  "float_free": true,
+  "modules_wl_indexed": 60,
+  "msc_classes_scanned": 60,
+  "rng_free": true,
+  "ticket": "SHADOWS-SPACE-001-WP6.241-KERNEL-EXPR-WL-PROPOSER",
+  "top_12_exact_1000_ties": 0,
+  "top_12_kernel_wl_proposals": [
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC53_DiscreteGaussBonnet",
+        "MSC68_DAGKeyBound"
+      ],
+      "pair": [
+        "53",
+        "68"
+      ],
+      "score": 483,
+      "shared_dtbr_roots": [
+        "recursion"
+      ],
+      "shared_wl_colors": 28,
+      "union_wl_colors": 73,
+      "wl_jaccard_milli": 383
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC28_FiniteMeasure",
+        "MSC90_FarkasCert"
+      ],
+      "pair": [
+        "28",
+        "90"
+      ],
+      "score": 571,
+      "shared_dtbr_roots": [
+        "recursion",
+        "\u03a9"
+      ],
+      "shared_wl_colors": 26,
+      "union_wl_colors": 70,
+      "wl_jaccard_milli": 371
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC28_FiniteMeasure",
+        "MSC76_KirchhoffFlux"
+      ],
+      "pair": [
+        "28",
+        "76"
+      ],
+      "score": 420,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_wl_colors": 24,
+      "union_wl_colors": 75,
+      "wl_jaccard_milli": 320
+    },
+    {
+      "lanes": [
+        "CONSERVATION_STRUCT",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC76_KirchhoffFlux",
+        "MSC90_FarkasCert"
+      ],
+      "pair": [
+        "76",
+        "90"
+      ],
+      "score": 518,
+      "shared_dtbr_roots": [
+        "FoldInvariant",
+        "\u03a9"
+      ],
+      "shared_wl_colors": 22,
+      "union_wl_colors": 69,
+      "wl_jaccard_milli": 318
+    },
+    {
+      "lanes": [
+        "EXACT_CORE",
+        "EXACT_SKELETON"
+      ],
+      "modules": [
+        "MSC57_BarySubdivEuler",
+        "MSC62_SampleCenteredSum"
+      ],
+      "pair": [
+        "57",
+        "62"
+      ],
+      "score": 402,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_wl_colors": 26,
+      "union_wl_colors": 86,
+      "wl_jaccard_milli": 302
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC62_SampleCenteredSum",
+        "MSC78_DiscreteMaxwell"
+      ],
+      "pair": [
+        "62",
+        "78"
+      ],
+      "score": 293,
+      "shared_dtbr_roots": [],
+      "shared_wl_colors": 27,
+      "union_wl_colors": 92,
+      "wl_jaccard_milli": 293
+    },
+    {
+      "lanes": [
+        "EXACT_CORE",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC39_FibCassini",
+        "MSC86_CoriolisZeroWork"
+      ],
+      "pair": [
+        "39",
+        "86"
+      ],
+      "score": 287,
+      "shared_dtbr_roots": [],
+      "shared_wl_colors": 23,
+      "union_wl_colors": 80,
+      "wl_jaccard_milli": 287
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC32_BivarMeanVal",
+        "MSC86_CoriolisZeroWork"
+      ],
+      "pair": [
+        "32",
+        "86"
+      ],
+      "score": 371,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_wl_colors": 22,
+      "union_wl_colors": 81,
+      "wl_jaccard_milli": 271
+    },
+    {
+      "lanes": [
+        "EXACT_CORE",
+        "EXACT_SKELETON"
+      ],
+      "modules": [
+        "MSC22_SL2ZClosure",
+        "MSC41_BernsteinUnity"
+      ],
+      "pair": [
+        "22",
+        "41"
+      ],
+      "score": 261,
+      "shared_dtbr_roots": [],
+      "shared_wl_colors": 23,
+      "union_wl_colors": 88,
+      "wl_jaccard_milli": 261
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC35_DiscreteHeatMax",
+        "MSC52_ConvexHalfspace"
+      ],
+      "pair": [
+        "35",
+        "52"
+      ],
+      "score": 460,
+      "shared_dtbr_roots": [
+        "geometry",
+        "\u03a9"
+      ],
+      "shared_wl_colors": 19,
+      "union_wl_colors": 73,
+      "wl_jaccard_milli": 260
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC58_DiscreteExtDeriv",
+        "MSC92_SIRPopInvariant"
+      ],
+      "pair": [
+        "58",
+        "92"
+      ],
+      "score": 258,
+      "shared_dtbr_roots": [],
+      "shared_wl_colors": 15,
+      "union_wl_colors": 58,
+      "wl_jaccard_milli": 258
+    },
+    {
+      "lanes": [
+        "EXACT_CORE",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC39_FibCassini",
+        "MSC78_DiscreteMaxwell"
+      ],
+      "pair": [
+        "39",
+        "78"
+      ],
+      "score": 354,
+      "shared_dtbr_roots": [
+        "Comp"
+      ],
+      "shared_wl_colors": 26,
+      "union_wl_colors": 102,
+      "wl_jaccard_milli": 254
+    }
+  ],
+  "top_12_wl_jacc_max": 383,
+  "top_12_wl_jacc_min": 254
+}

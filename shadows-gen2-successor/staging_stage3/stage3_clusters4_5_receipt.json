@@ -1,0 +1,37 @@
+{
+  "all_ok": true,
+  "candidates": [
+    {
+      "file_sha256": "ba8394d018f2d16ef2f009f0b775385c9a9d8668496374d053053b39ae2d7042",
+      "id": "STAGE3-ZEROSUM-04",
+      "module": "Stage3ZeroSumBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 5
+    },
+    {
+      "file_sha256": "a2fcbbfb0a76756bb784f522f8a4316e0561f6e5398684d7dde036ee36a8464e",
+      "id": "STAGE3-CONSFOLD-05",
+      "module": "Stage3ConservationFoldBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 2
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mut_stokes_sign_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_sir_leak",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_bary_subdiv_leak",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.240-STAGE3-CLUSTERS-4-5"
+}

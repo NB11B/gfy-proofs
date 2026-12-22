@@ -1,0 +1,325 @@
+{
+  "cross_lane_pairs_scored": 544,
+  "float_free": true,
+  "msc_classes_scanned": 60,
+  "obstruction_families": {
+    "CONSERVATION_NORM": [
+      "12",
+      "15",
+      "16",
+      "20",
+      "22",
+      "35",
+      "44",
+      "57",
+      "70",
+      "80",
+      "82",
+      "83",
+      "85",
+      "92"
+    ],
+    "DUALITY_MINIMAX": [
+      "06",
+      "52",
+      "60",
+      "90",
+      "91"
+    ],
+    "INVOLUTION_ANTISYM": [
+      "17",
+      "20",
+      "47",
+      "78",
+      "81",
+      "82"
+    ],
+    "NILPOTENT_EXACT_ZERO": [
+      "05",
+      "14",
+      "39",
+      "55",
+      "58",
+      "62",
+      "74",
+      "76",
+      "78",
+      "80",
+      "86"
+    ]
+  },
+  "rng_free": true,
+  "ticket": "SHADOWS-SPACE-001-WP6.238-CROSS-CLUSTER-PROPOSER",
+  "top_12_diverse_cross_lane_proposals": [
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC35_DiscreteHeatMax",
+        "MSC57_BarySubdivEuler"
+      ],
+      "pair": [
+        "35",
+        "57"
+      ],
+      "score": 1550,
+      "shared_dtbr_roots": [
+        "geometry",
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [
+        "CONSERVATION_NORM"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC35_DiscreteHeatMax",
+        "MSC92_SIRPopInvariant"
+      ],
+      "pair": [
+        "35",
+        "92"
+      ],
+      "score": 1550,
+      "shared_dtbr_roots": [
+        "FoldInvariant",
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [
+        "CONSERVATION_NORM"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC44_DiscreteRadon",
+        "MSC92_SIRPopInvariant"
+      ],
+      "pair": [
+        "44",
+        "92"
+      ],
+      "score": 1550,
+      "shared_dtbr_roots": [
+        "log_scale",
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [
+        "CONSERVATION_NORM"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC44_DiscreteRadon",
+        "MSC57_BarySubdivEuler"
+      ],
+      "pair": [
+        "44",
+        "57"
+      ],
+      "score": 1400,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [
+        "CONSERVATION_NORM"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC58_DiscreteExtDeriv",
+        "MSC76_KirchhoffFlux"
+      ],
+      "pair": [
+        "58",
+        "76"
+      ],
+      "score": 1400,
+      "shared_dtbr_roots": [
+        "geometry"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [
+        "NILPOTENT_EXACT_ZERO"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC62_SampleCenteredSum",
+        "MSC76_KirchhoffFlux"
+      ],
+      "pair": [
+        "62",
+        "76"
+      ],
+      "score": 1400,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [
+        "NILPOTENT_EXACT_ZERO"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC28_FiniteMeasure",
+        "MSC90_FarkasCert"
+      ],
+      "pair": [
+        "28",
+        "90"
+      ],
+      "score": 1300,
+      "shared_dtbr_roots": [
+        "recursion",
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC42_HadamardParseval",
+        "MSC86_CoriolisZeroWork"
+      ],
+      "pair": [
+        "42",
+        "86"
+      ],
+      "score": 1300,
+      "shared_dtbr_roots": [
+        "IsInversePair",
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "EXACT_CORE"
+      ],
+      "modules": [
+        "MSC62_SampleCenteredSum",
+        "MSC90_FarkasCert"
+      ],
+      "pair": [
+        "62",
+        "90"
+      ],
+      "score": 1300,
+      "shared_dtbr_roots": [
+        "recursion",
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_CORE",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC15_DiagMat3Trace",
+        "MSC85_KeplerArealVel"
+      ],
+      "pair": [
+        "15",
+        "85"
+      ],
+      "score": 1250,
+      "shared_dtbr_roots": [],
+      "shared_features": 3,
+      "shared_obstruction_tags": [
+        "CONSERVATION_NORM"
+      ],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC30_CauchyRiemannDisc",
+        "MSC86_CoriolisZeroWork"
+      ],
+      "pair": [
+        "30",
+        "86"
+      ],
+      "score": 1150,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_features": 1,
+      "shared_obstruction_tags": [],
+      "skeleton_jaccard_milli": 1000
+    },
+    {
+      "lanes": [
+        "EXACT_SKELETON",
+        "CONSERVATION_STRUCT"
+      ],
+      "modules": [
+        "MSC47_AdjointInvol",
+        "MSC85_KeplerArealVel"
+      ],
+      "pair": [
+        "47",
+        "85"
+      ],
+      "score": 1150,
+      "shared_dtbr_roots": [
+        "\u03a9"
+      ],
+      "shared_features": 3,
+      "shared_obstruction_tags": [],
+      "skeleton_jaccard_milli": 1000
+    }
+  ]
+}

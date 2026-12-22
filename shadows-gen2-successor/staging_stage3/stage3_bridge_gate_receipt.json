@@ -1,0 +1,25 @@
+{
+  "debruijn_hashes": {
+    "bridge_nilpotency_msc55_msc78": "d6f70ba9a024c8965a371f5effac95bbac09dac18c007220bf247de2b38cd31d",
+    "bridge_symmetry_msc18_msc81_msc83": "5b00fbeb4fb9889a51d333b78605a84f1a22566f62708bbac7aa28133f2bc10b",
+    "maxwell_exact_cancel": "2db70214bfe56ee78b69f2f5b80b8414201c49832c87c53133d182ddd24b4892",
+    "stage3_functorial_bridge_master": "8882be1dce795afe41a3882b262b743166d73b5cf143e4318fe7feecf811545e",
+    "stage3_strata_count": "a94b02491efdc2253bf0a024982aeb0106afaea6f9ec3b4ce0c08bdac10b40a9"
+  },
+  "file_sha256": "514d3efb338afb38c4e6adc6a2f7f3dca7b8cf10a05a3d19e06097f3dc469e11",
+  "mutation_rc": 1,
+  "preseeded_dbj": 6527,
+  "preseeded_skel": 66,
+  "sign_drop_maxwell_cancel_rc": 1,
+  "sign_drop_maxwell_cancel_rejected": true,
+  "skeleton_hashes": {
+    "bridge_nilpotency_msc55_msc78": "dbdaa5ad9d207f717db07a5c566cbf04bbe2c66705c4021cf5643d2391a94c15",
+    "bridge_symmetry_msc18_msc81_msc83": "5b00fbeb4fb9889a51d333b78605a84f1a22566f62708bbac7aa28133f2bc10b",
+    "maxwell_exact_cancel": "484290f0c96cc599ad09e2a8d21d7a3af94a4dbf0c3c4cec9a94623b89d65409",
+    "stage3_functorial_bridge_master": "65e139a41ad3539a6caa4805734a98d6bf0a5880c595a9204c480675559adba9",
+    "stage3_strata_count": "86b8e0e2dc673ed89b13ff14d7b38d73c4174f0f8ac6daafe0cc433b935fa233"
+  },
+  "status": "ACCEPTED",
+  "theorems_audited": 5,
+  "ticket": "SHADOWS-SPACE-001-WP6.237-STAGE3-BRIDGE-GATE-V2"
+}
