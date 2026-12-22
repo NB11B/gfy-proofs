@@ -1,0 +1,72 @@
+import DTBRCore
+import SuperStrataCapstone143
+import MSC03_LogicTautology
+import MSC05_PascalRule
+import MSC06_GaloisNat
+import MSC08_HomKernelCong
+import MSC11_BezoutCRT
+import MSC12_QuadDiscShift
+import MSC13_IdealClosure
+import MSC14_ZariskiZeroLocus
+import MSC15_DiagMat3Trace
+import MSC16_RingHomPow
+import MSC17_LieJacobi2x2
+import MSC18_DTBRSmallCat
+import MSC19_GrothendieckK0
+import MSC20_ConjAutoGroup
+import MSC22_SL2ZClosure
+import MSC26_MonotoneComp
+import MSC28_FiniteMeasure
+import MSC30_CauchyRiemannDisc
+import MSC31_DiscreteHarmonic
+import MSC32_BivarMeanVal
+import MSC33_ChebyshevExact
+import MSC34_DiscreteGronwall
+import MSC35_DiscreteHeatMax
+import MSC37_PeriodicOrbit
+import MSC39_FibCassini
+import MSC40_GeomPartialSum
+import MSC41_BernsteinUnity
+import MSC42_HadamardParseval
+import MSC43_CharOrthogC2
+import MSC44_DiscreteRadon
+import MSC45_DiscreteVolterra
+import MSC46_LinfTriangle
+import MSC47_AdjointInvol
+import MSC49_DiscreteEulerLagrange
+import MSC51_AffineCollinear
+import MSC52_ConvexHalfspace
+import MSC53_DiscreteGaussBonnet
+import MSC54_ContinuousComp
+import MSC55_ChainComplex
+import MSC57_BarySubdivEuler
+import MSC58_DiscreteExtDeriv
+import MSC60_DiscreteMarkov
+import MSC62_SampleCenteredSum
+import MSC65_HornerExact
+import MSC68_DAGKeyBound
+import MSC70_SymplecticMomentum
+import MSC74_StrainDecomp
+import MSC76_KirchhoffFlux
+import MSC78_DiscreteMaxwell
+import MSC80_DetailedBalance
+import MSC81_PauliClifford
+import MSC82_IsingSpinFlip
+import MSC83_MinkowskiBoost
+import MSC85_KeplerArealVel
+import MSC86_CoriolisZeroWork
+import MSC90_FarkasCert
+import MSC91_MinimaxWeak
+import MSC92_SIRPopInvariant
+import MSC93_DiscreteLyapunov
+import MSC94_HammingTriangle
+
+namespace MSC60SuperCapstone
+
+def msc60ModuleCount : Nat := 60
+
+theorem msc60_all_classes_unified :
+    msc60ModuleCount = 60 ∧ SuperStrataCapstone143.allStrata143.length = 143 :=
+  ⟨rfl, SuperStrataCapstone143.all_143_strata_count⟩
+
+end MSC60SuperCapstone

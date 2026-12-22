@@ -1,0 +1,21 @@
+{
+  "base_manifest": "GLOBAL-MANIFEST-1396.json",
+  "debruijn_alpha_equiv_enabled": true,
+  "float_free": true,
+  "modules_accepted": 16,
+  "modules_rejected": 0,
+  "new_theorems_staged": 61,
+  "per_family_accepted": {
+    "1_ALGEBRA_GROUPS": 3,
+    "2_NUMBER_THEORY": 3,
+    "3_COMBINATORICS_GRAPHS": 2,
+    "4_LINALG_SPECTRAL": 2,
+    "5_ANALYSIS_OPT": 2,
+    "6_GEOMETRY_TOPOLOGY": 2
+  },
+  "rng_free": true,
+  "rr_hunt_log_sha256": "9d8c2e5708ca8830f7a44d49205d89851637d1a8e33b01a1c8070cd0fed55a8f",
+  "rr_staging_ledger_sha256": "6310cc20be71c33c2ed130e7ba0a12b16d267bb20368669867d70a23a30b9f20",
+  "stop_reason": "QUEUE_EXHAUSTED",
+  "ticket": "SHADOWS-SPACE-001-WP6.227-POST5K-6FAM-RR"
+}

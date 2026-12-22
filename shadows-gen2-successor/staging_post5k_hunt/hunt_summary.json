@@ -1,0 +1,14 @@
+{
+  "all_ok": true,
+  "base_manifest": "GLOBAL-MANIFEST-1396.json",
+  "base_rows": 5019,
+  "candidates_total": 6,
+  "float_free": true,
+  "hunt_log_sha256": "d5549518c33d1f7f210850330f7428114c7e37b6801342753ecaa79c34260331",
+  "modules_accepted": 6,
+  "modules_rejected": 0,
+  "new_theorems_staged": 26,
+  "rng_free": true,
+  "staging_ledger_sha256": "eb04eedf83b5361afcdd7c05e96ff34436cb667a3e9db2d02ecd23c4267dc95a",
+  "ticket": "SHADOWS-SPACE-001-WP6.225-POST5K-HUNT"
+}

@@ -1,0 +1,40 @@
+{
+  "coverage_pct": 0,
+  "dtbr_root_fanout": {
+    "ClosureOp": 2,
+    "Comp": 13,
+    "Conj": 6,
+    "DTBR4": 7,
+    "FoldInvariant": 10,
+    "FreezeOrderSwap": 9,
+    "IsInversePair": 15,
+    "Iter": 10,
+    "MonoidInvariant": 6,
+    "SmoothExclusion": 1,
+    "VerifiedStratum": 2,
+    "algebra": 15,
+    "geometry": 12,
+    "log_scale": 20,
+    "recursion": 22,
+    "\u03a9": 31
+  },
+  "excluded_meta_classes": [
+    "00",
+    "01",
+    "97"
+  ],
+  "lane_distribution": {
+    "CONSERVATION_STRUCT": 11,
+    "EXACT_CORE": 27,
+    "EXACT_SKELETON": 22
+  },
+  "raw_queue_sha256": "1437cf08ce286264d7b1a467868be9d7b6e69987f0ec6b3ba962e6690431727c",
+  "rooted_queue_sha256": "f30e6bb381b4e99b1e3ec16f0bbff2c6967495f29bb39bc0637cc52d5c3bbf9d",
+  "status_counts": {
+    "OPEN": 60,
+    "PARTIAL": 0,
+    "VERIFIED": 0
+  },
+  "ticket": "SHADOWS-SPACE-001-WP6.229-MSC2020-ROOTED-TRACKER",
+  "total_classes": 60
+}

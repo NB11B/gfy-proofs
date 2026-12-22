@@ -1,0 +1,9 @@
+{
+  "anti_template_clone_ctrl_passed": true,
+  "ledger_sha256": "5c1bdfdcced3fe91cb2275e05d19b49bac6dbaadb9b4e03dff9cf81dffe0a687",
+  "modules_accepted": 12,
+  "modules_rejected": 0,
+  "theorems_accepted": 24,
+  "ticket": "SHADOWS-SPACE-001-WP6.233-MSC2020-TARGET-SPECIFIC",
+  "unique_skeleton_hashes": 24
+}

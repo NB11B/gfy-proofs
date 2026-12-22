@@ -1,0 +1,22 @@
+{
+  "by_kind": {
+    "msc2020_3lane": 14,
+    "msc2020_rem42": 42,
+    "msc2020_specific": 24,
+    "post5k": 26,
+    "rr_6fam": 61
+  },
+  "clean_all_60_of_60": true,
+  "historical_overlaps": 0,
+  "historical_unique_dbj": 6360,
+  "msc_classes_covered": 60,
+  "msc_classes_missing": [],
+  "msc_classes_total": 60,
+  "pairwise_dbj_dups": 0,
+  "skeleton_checked": 66,
+  "skeleton_dups": 0,
+  "staged_total": 167,
+  "ticket": "SHADOWS-SPACE-001-WP6.236-MSC60-FULL-AUDIT",
+  "unique_skeletons": 66,
+  "unique_staged_dbj": 167
+}

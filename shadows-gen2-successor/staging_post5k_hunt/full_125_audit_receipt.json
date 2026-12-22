@@ -1,0 +1,18 @@
+{
+  "by_kind": {
+    "msc2020_3lane": 14,
+    "msc2020_specific": 24,
+    "post5k": 26,
+    "rr_6fam": 61
+  },
+  "clean_all": true,
+  "historical_overlaps": 0,
+  "historical_unique_dbj": 6360,
+  "pairwise_dbj_dups": 0,
+  "specific_skeleton_dups": 0,
+  "specific_theorems_checked": 24,
+  "staged_total": 125,
+  "ticket": "SHADOWS-SPACE-001-WP6.234-FULL-125-DUAL-HASH-AUDIT",
+  "unique_specific_skeletons": 24,
+  "unique_staged_dbj": 125
+}

@@ -1,0 +1,131 @@
+{
+  "clean_zero_staged_overlaps": true,
+  "failed_batch_details": [],
+  "failed_batches": 0,
+  "historical_hashes_file": "/home/nb11bdev/Work/shadows-gen2-successor/staging_post5k_hunt/historical_debruijn_hashes.json",
+  "historical_hashes_sha256": "28e2b522c4d4c167c19851fff9844de210aad253b3033db5193d9340430013a9",
+  "historical_modules_scanned": 237,
+  "historical_theorems_indexed": 7178,
+  "internal_historical_dup_groups_count": 151,
+  "internal_historical_dup_sample": [
+    {
+      "debruijn_sha256": "0029017583e12a85d3c6ee6098fa3d59194108d651efb1332c522f38ad14d99e",
+      "theorems": [
+        "MinedFam51GaussianUniversal.g_mul_one._proof_1_1",
+        "MinedFam52EisensteinUniversal.e_mul_one._proof_1_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "036175d64cb85d02bf9c8dc1f8eb794a6e7da1d2e4e39c2dda3882c14081c7e4",
+      "theorems": [
+        "AdapterRNS.rnsStratum._proof_1",
+        "AdapterReedSolomon.reedSolomonStratum._proof_1",
+        "SeamRNSWeightedDAG.seamRnsDagStratum._proof_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "050b3b7e0ece12e02acdfec95737411047daae8ae4483ccdd6b37bdd819b012f",
+      "theorems": [
+        "AdapterChebyshev.chebyshev_inequality_dtbr4",
+        "AdapterChebyshevList.chebyshev_dtbr4_via_list"
+      ]
+    },
+    {
+      "debruijn_sha256": "07726299607e6128d4cdbefad7307b674aac7e8d51bae7a703d7654f7f7c3237",
+      "theorems": [
+        "MinedFam77.cfProd.eq_1",
+        "MinedFam77.cfProd_nil"
+      ]
+    },
+    {
+      "debruijn_sha256": "07729279e1d3261dc5f5f6bd055d37966b86a53d89811ff139d84a7d6e4d0570",
+      "theorems": [
+        "MinedFam111.rem_cubic_diff",
+        "MinedFam111.rem_cubic_diff._proof_1_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "07a8ee035a4473591e7c21e57a7f9d5ffebb84866b7e09d78cc7def79bd6a9cd",
+      "theorems": [
+        "MinedFam56FigurateInduction.sq_diff_consecutive",
+        "MinedFam56FigurateInduction.sq_diff_consecutive._proof_1_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "07c78adb2427858ff00437cdd29306bb793ae6c81e712eb9806b85b9d66f147f",
+      "theorems": [
+        "AdapterChebyshev.chebyshev_inequality_dtbr4._proof_1_3",
+        "AdapterChebyshevList.cheb_term_le._proof_1_3"
+      ]
+    },
+    {
+      "debruijn_sha256": "0e16668ad9a03071b5e5b227f4ffeecef35f041d54298a5f4dc48cfa5cf7c286",
+      "theorems": [
+        "MinedFam12CrossSeams.sm_05_lattice_dfa_neg",
+        "SeamLatticeDFA.seam_lattice_dfa_both_neg_controls"
+      ]
+    },
+    {
+      "debruijn_sha256": "0e90dd7fcb4829d64b4b717cacd172534185702a3442a0f0a1ca999605d53e00",
+      "theorems": [
+        "MinedFam141.t4_const_kernel._proof_1_1",
+        "MinedFam142.t4_const_kernel._proof_1_1",
+        "MinedFam143.t4_const_kernel._proof_1_1",
+        "MinedFam144.t4_const_kernel._proof_1_1",
+        "MinedFam145.t4_const_kernel._proof_1_1",
+        "MinedFam146.t4_const_kernel._proof_1_1",
+        "MinedFam147.t4_const_kernel._proof_1_1",
+        "MinedFam148.t4_const_kernel._proof_1_1",
+        "MinedFam149.t4_const_kernel._proof_1_1",
+        "MinedFam150.t4_const_kernel._proof_1_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "0eafd9d2db3edae7c828581aa4a1aa2f5ff2d82c15ec94fa7a5716ca07522d05",
+      "theorems": [
+        "MinedFam110.derang_alt_rec._proof_1_1",
+        "MinedFam58FibonacciInduction.fib_cassini._proof_1_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "0f21122279fb68eb687bdd57872b823bbe89621a20f61e5d4fdca3e20b0e660c",
+      "theorems": [
+        "MinedFam13Quaternions.qMonoid._proof_3",
+        "MinedFam13Quaternions.q_01_euler_4sq"
+      ]
+    },
+    {
+      "debruijn_sha256": "0fe46c7ce8df90358c0a0c04860a5460790b838226e77c11d03e8d5a13d6c54d",
+      "theorems": [
+        "MinedFam65PolyPowerInduction.horner_quad_eval._proof_1_2",
+        "MinedFam75.evalP_quad._proof_1_2"
+      ]
+    },
+    {
+      "debruijn_sha256": "1541a5b3659ef80424a831d708a1ee9421517faab34d1f34c9a32cbfb2d03035",
+      "theorems": [
+        "MinedFam85.jensen_midpoint_eq_at_diag",
+        "MinedFam85.jensen_midpoint_eq_at_diag._proof_1_1"
+      ]
+    },
+    {
+      "debruijn_sha256": "15f5ea2f73d203c4b9bc0a54798219c1ec664d49652da0b61309e4c89abf1e21",
+      "theorems": [
+        "AdapterSmooth.euclid_prime_7",
+        "MinedFam1NumberTheory.nt_24_is_euclid_prime_7"
+      ]
+    },
+    {
+      "debruijn_sha256": "19deb435cd65cd9af10e258538ebfe1fbf81cfe257081b9627b3ed2182eac305",
+      "theorems": [
+        "AdapterSmooth.euclid_prime_3",
+        "MinedFam1NumberTheory.nt_22_is_euclid_prime_3"
+      ]
+    }
+  ],
+  "staged_theorems_checked": 87,
+  "staged_vs_historical_overlaps": [],
+  "staged_vs_historical_overlaps_count": 0,
+  "ticket": "SHADOWS-SPACE-001-WP6.228-HISTORICAL-DEBRUIJN-BACKFILL",
+  "unique_historical_debruijn_hashes": 6360
+}

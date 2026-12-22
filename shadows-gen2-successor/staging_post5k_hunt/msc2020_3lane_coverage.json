@@ -1,0 +1,20 @@
+{
+  "classes_seeded_this_run": 6,
+  "float_free": true,
+  "ledger_sha256": "27f1cd1ea17f928ed273ae8583c25e752bec742f6ed04f738f4ab74fec7b0a2f",
+  "log_sha256": "8ccd38bdcb3ade12f85229a7b4143a5a61ab8218a8d396f2e57dce17e9ac248f",
+  "modules_accepted": 7,
+  "modules_rejected": 0,
+  "new_theorems": 14,
+  "rng_free": true,
+  "ticket": "SHADOWS-SPACE-001-WP6.230-MSC2020-3LANE-RR",
+  "total_classes": 60,
+  "verified_msc_ids": [
+    "18",
+    "31",
+    "39",
+    "55",
+    "70",
+    "83"
+  ]
+}

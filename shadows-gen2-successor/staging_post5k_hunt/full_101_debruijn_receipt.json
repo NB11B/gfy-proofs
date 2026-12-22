@@ -1,0 +1,16 @@
+{
+  "by_kind": {
+    "msc2020": 14,
+    "post5k": 26,
+    "rr_6fam": 61
+  },
+  "clean_101_of_101": true,
+  "historical_overlaps": [],
+  "historical_overlaps_count": 0,
+  "historical_unique_dbj": 6360,
+  "pairwise_staged_dup_groups": 0,
+  "pairwise_staged_dups": {},
+  "staged_total": 101,
+  "ticket": "SHADOWS-SPACE-001-WP6.231-FULL-101-DEBRUIJN-CROSSCHECK",
+  "unique_staged_dbj": 101
+}

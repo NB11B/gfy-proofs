@@ -1,0 +1,61 @@
+{
+  "all_ok": true,
+  "debruijn_alpha_equiv_enabled": true,
+  "manifest_1396_untouched": true,
+  "probes": [
+    {
+      "caught_axioms": [
+        "PoisonTaintL0.oracle_cheat"
+      ],
+      "gate": "GATE2_AXIOMS",
+      "ok": true,
+      "probe": "1a_GATE2_TAINT_1HOP"
+    },
+    {
+      "caught_axioms": [
+        "PoisonTaintL0.oracle_cheat"
+      ],
+      "gate": "GATE2_AXIOMS",
+      "ok": true,
+      "probe": "1b_GATE2_TAINT_2HOP_MULTILINE"
+    },
+    {
+      "gate": "GATE3_DEDUP",
+      "ok": true,
+      "probe": "2a_GATE3_DEDUP_WS_CASE",
+      "source_id": "EQ-0001"
+    },
+    {
+      "colliding_theorems": [
+        "thm_renamed"
+      ],
+      "gate": "GATE3_DEDUP_ALPHA_EQUIV",
+      "ok": true,
+      "probe": "2b_GATE3_DEDUP_ALPHA_EQUIV_LEAN"
+    },
+    {
+      "ok": true,
+      "probe": "2c_GATE3_DISTINCT_TYPE_ACCEPTED",
+      "status": "ACCEPTED"
+    },
+    {
+      "gate": "GATE4_MUTATION",
+      "ok": true,
+      "probe": "3_GATE4_WEAK_MUTATION_RC0",
+      "reason": "mutation_accepted"
+    },
+    {
+      "colliding_theorems": [
+        "shift_ge"
+      ],
+      "gate": "GATE3_CLONE_SKELETON",
+      "ok": true,
+      "probe": "4_GATE3_CLONE_SKELETON"
+    }
+  ],
+  "probes_passed": 7,
+  "probes_total": 7,
+  "staging_ledger_untouched": true,
+  "ticket": "SHADOWS-SPACE-001-WP6.226-POST5K-POISON-GATES-V2",
+  "uses_production_evaluate_candidate": true
+}
