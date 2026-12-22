@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "DiscreteCalculus / Summation by Parts",
+      "drop_rejected": true,
+      "module": "MinedFam121",
+      "sha256": "df013a0cc3d2ea6431dce750523f624d77b2138c3ab69d4a51e0266b802c3407"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "DiscreteCalculus / 2D Green Theorem",
+      "drop_rejected": true,
+      "module": "MinedFam122",
+      "sha256": "16373c9e3bec294d1a8eab1a6fff6603c3a2df79fe951cd47508196a2e7c7947"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "OrderTheory / Knaster-Tarski LFP",
+      "drop_rejected": true,
+      "module": "MinedFam123",
+      "sha256": "c4c8bebf2d98c6b98aeb39ac425433d262618a75bcbebd661702a15a9e03a14b"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "OrderTheory / Galois Connection",
+      "drop_rejected": true,
+      "module": "MinedFam124",
+      "sha256": "b19f7cc34aad5a7fafcba39920a26ebb4d12a17d16840901ceda5319272ab2ae"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NetworkFlow / Max-Flow <= Min-Cut",
+      "drop_rejected": true,
+      "module": "MinedFam125",
+      "sha256": "84aba08dbe5e5028640e42ba8370d893991cf473cc904a555194f8ab7f1883eb"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "GraphPaths / Bellman-Ford Relaxation",
+      "drop_rejected": true,
+      "module": "MinedFam126",
+      "sha256": "7faed56b8f8b6399d94cdce96a0a32ec012ec51f8f8e02f6a6c9f3996dda137f"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "GameTheory / Minimax Saddle Point",
+      "drop_rejected": true,
+      "module": "MinedFam127",
+      "sha256": "a527abb07589478dee5c3a08088e6d7e381dec8ec1609e69dfa880796e5b190a"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "GameTheory / Nim-Sum Bouton Core",
+      "drop_rejected": true,
+      "module": "MinedFam128",
+      "sha256": "684676caed31a98e0fa8757e3a966db8bd29bee2fdc282af19162462b5e26ea3"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Explicit Fin PHP",
+      "drop_rejected": true,
+      "module": "MinedFam129",
+      "sha256": "88a4d2d13f22e78761c2b12da6fc04a09d3fae0fa332260909d62757f77de77d"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Ramsey R(3,3) = 6",
+      "drop_rejected": true,
+      "module": "MinedFam130",
+      "sha256": "9ab0375e65684dec849a92d8bdf3af0bb21e5ae759b425bcf04e3cbb2a299c13"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v17.jsonl",
+  "out_db_sha256": "7e575eb4a044231e58aae4d8a886a784e88cc966650281cd96034de131668869",
+  "prior_rows": 4419,
+  "rng_free": true,
+  "round15_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v16.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.219-ROUND15-10FAM-STRATA",
+  "total_rows": 4519
+}

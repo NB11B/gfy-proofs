@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Algebras / Sedenion DTBR16 Zero-Divisors",
+      "drop_rejected": true,
+      "module": "MinedFam81",
+      "sha256": "301c1e6ebabf53c8610c8c9f3c97e55a05806f0134e5549c978b913261b97754"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "SpectralGraph / Graph Laplacian PSD",
+      "drop_rejected": true,
+      "module": "MinedFam82",
+      "sha256": "45e8deeee0157abd7e551d98ed3230384d7ac6b6d596922b1b85c1f7c8e04cf8"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Geometry / Barycentric Contraction Invariants",
+      "drop_rejected": true,
+      "module": "MinedFam83",
+      "sha256": "f25d767e180114a5ceb8da6d563b49a8e3baaf1e92f35808b4b156ba13f96bdd"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberTheory / Modular Pow & FLT Witnesses",
+      "drop_rejected": true,
+      "module": "MinedFam84",
+      "sha256": "6f6c60ae786105944d6b56b841646eeac4520404405f27305b46f6b5f44bd145"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Analysis / Discrete Convexity & Jensen",
+      "drop_rejected": true,
+      "module": "MinedFam85",
+      "sha256": "4e57145df3dcd8fb54cdb445646c8e44e1a70ae2d155bfcaf83d76f69fa4147f"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Algebra / Symmetric Polynomials & Vieta",
+      "drop_rejected": true,
+      "module": "MinedFam86",
+      "sha256": "7880e66400c76cc9481912ca329de769db559e7899930e9ab2a05a25dad89ff6"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "MetricGeometry / DTBR4 Manhattan Metric",
+      "drop_rejected": true,
+      "module": "MinedFam87",
+      "sha256": "332a0362859de0aa0bbb3fc188918f267d948584e3e217fdd5f370c4e8e4db3f"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "ModularArithmetic / Constructive CRT",
+      "drop_rejected": true,
+      "module": "MinedFam88",
+      "sha256": "efdd3ad78f1cef9de29bb70f4e9143254f318a7ac4f3391d4259b897d80f4d7a"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Automata / Parity DFA Homomorphism",
+      "drop_rejected": true,
+      "module": "MinedFam89",
+      "sha256": "d9d8cefaf48e7e08e0ae82c73e752508cfa293393bc024931881cb9c90857b1c"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Foundations / Cross-Domain Bridge R11 DTBR16",
+      "drop_rejected": true,
+      "module": "MinedFam90",
+      "sha256": "f7d211f36c80af8c0e194cc15f6e4a83e2d34c936fff23e324a003f0c9d8156e"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v13.jsonl",
+  "out_db_sha256": "6cbd0f48566d8ed45c1621eb4a940618a823a4b753211d08cc17e1b01a9527c2",
+  "prior_rows": 4019,
+  "rng_free": true,
+  "round11_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v12.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.214-ROUND11-10FAM-STRATA",
+  "total_rows": 4119
+}

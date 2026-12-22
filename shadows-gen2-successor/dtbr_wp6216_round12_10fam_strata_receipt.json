@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / 3x3 Determinant Multiplicativity",
+      "drop_rejected": true,
+      "module": "MinedFam91",
+      "sha256": "f20abf5ab1145d245f0237097c0b70b8addb4b1f5664759de817207369966390"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / 3x3 Adjugate-Inverse Identity",
+      "drop_rejected": true,
+      "module": "MinedFam92",
+      "sha256": "a0f2ee86aef9ebbc3c18b36577af5d36e5294827d1c46a29da7fc6d9bb9e21f0"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / 3x3 Cayley-Hamilton",
+      "drop_rejected": true,
+      "module": "MinedFam93",
+      "sha256": "5aa0da99610fef9030f7800814d77811564d212a41e2215b439401864b311aeb"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / Lagrange & Cauchy-Schwarz",
+      "drop_rejected": true,
+      "module": "MinedFam94",
+      "sha256": "9e5beeabbb8b2f2e22632f78d48e86ffadbb7f44970f7a97428870a4515349cd"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LatticeGeometry / Pick Theorem",
+      "drop_rejected": true,
+      "module": "MinedFam95",
+      "sha256": "2b158f78016e00b6fd58b23fc60149e4c97278f8a811c791652f44be96bb9c6d"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LatticeGeometry / 2D Unimodular Basis",
+      "drop_rejected": true,
+      "module": "MinedFam96",
+      "sha256": "aef42076ad5f238624851095266dd93d1dca47b63c9d12e8e27292fbc202ca34"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / Exact Gram-Schmidt 3-Vector",
+      "drop_rejected": true,
+      "module": "MinedFam97",
+      "sha256": "5199004e75ccfd99343c8974984752bf1ea63aa746cdc0b80bd9314be404ef8b"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / Hadamard Determinant Bound",
+      "drop_rejected": true,
+      "module": "MinedFam98",
+      "sha256": "5fe880ce479394cc85a71021b627011e7c2db6004440c93f258799b5a6317878"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberTheory / NTT Orthogonality mod 17",
+      "drop_rejected": true,
+      "module": "MinedFam99",
+      "sha256": "6b74ab310ebd30cd7de881b5f6ac41d8274c809d2186f69be65b203978dc88f7"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / Circulant Commutativity",
+      "drop_rejected": true,
+      "module": "MinedFam100",
+      "sha256": "b4dd103406abba3a8800d23e2bca9f8eb85d184350e85d26b3c8302dc7072970"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v14.jsonl",
+  "out_db_sha256": "91da59e2c445bd7442f73ed9ff20985f2f9689b7e91e46e8aaa6b1567180b0f3",
+  "prior_rows": 4119,
+  "rng_free": true,
+  "round12_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v13.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.216-ROUND12-10FAM-STRATA",
+  "total_rows": 4219
+}

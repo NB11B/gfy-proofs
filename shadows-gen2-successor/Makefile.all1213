@@ -1,0 +1,4 @@
+.PHONY: verify-all-1213
+
+verify-all-1213:
+	python3 verify_all_1213.py

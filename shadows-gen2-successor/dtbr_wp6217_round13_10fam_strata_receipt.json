@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Vandermonde Convolution",
+      "drop_rejected": true,
+      "module": "MinedFam101",
+      "sha256": "b6d192a2bc1a3e6a5e34a998d96aff7fa14f90651a6ca4286c5ba978ff65bd57"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Hockey-Stick Identity",
+      "drop_rejected": true,
+      "module": "MinedFam102",
+      "sha256": "4cf52e9009e5d63f82f875421a5020f4accb27010e706188f05781e304a83441"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Catalan & Dyck Balance",
+      "drop_rejected": true,
+      "module": "MinedFam103",
+      "sha256": "6a5d58a6b710f61a04dc961a4de4506559a628e606d0f6d6c48c3ad063ec09ba"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Stirling Numbers S2",
+      "drop_rejected": true,
+      "module": "MinedFam104",
+      "sha256": "3e73d268cfbf76b0f9ce1fcd61b54b1a263635669f83be61b5223b42f4c26d72"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "CodingTheory / Hamming Distance Metric",
+      "drop_rejected": true,
+      "module": "MinedFam105",
+      "sha256": "46349a9fa5bf676fd5ff2d5f8d3a4cb965a998d598e5696df288a156ba389245"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "CodingTheory / Hamming(7,4) Syndrome",
+      "drop_rejected": true,
+      "module": "MinedFam106",
+      "sha256": "1d955b37cbf042be9895291323190fe6a1605b68ad64c2b97775d48f4981b3e3"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "CodingTheory / CRC-4 Error Detection",
+      "drop_rejected": true,
+      "module": "MinedFam107",
+      "sha256": "375f1b908c29bed916fac0128e06ed303269159dda59bc8cc9c21c0c8734cc80"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Automata / LFSR3 Maximal Period",
+      "drop_rejected": true,
+      "module": "MinedFam108",
+      "sha256": "4cce5b2ece3b92d5cd192d13615d821b7421ff0b6ae670723435a06892a919d9"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Automata / FST Monoid Composition",
+      "drop_rejected": true,
+      "module": "MinedFam109",
+      "sha256": "2f3acf1ca0ff5c96ebc433e742781b0f6df10a3cb4d0a51ebefabd5c72451fd6"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Derangement Recurrence",
+      "drop_rejected": true,
+      "module": "MinedFam110",
+      "sha256": "491b1ad4094e7f2a0df00483723ba468cc4195293c947317424807ecf2c8d935"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v15.jsonl",
+  "out_db_sha256": "3763d825a625200abc18046063820e0594e766f2702bb8bca848df62a83fe83b",
+  "prior_rows": 4219,
+  "rng_free": true,
+  "round13_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v14.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.217-ROUND13-10FAM-STRATA",
+  "total_rows": 4319
+}

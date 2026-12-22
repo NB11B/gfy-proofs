@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Polynomials / Remainder & Factor Theorem",
+      "drop_rejected": true,
+      "module": "MinedFam111",
+      "sha256": "fe60afec5d6775e19a08de945c2638fbf87276ce40c828246f6864ce5b8f226f"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Polynomials / Lagrange Interpolation",
+      "drop_rejected": true,
+      "module": "MinedFam112",
+      "sha256": "1cf188ac9b217d14a6199b953391f3913d845ef549e37eac669a98ee8e86d60a"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Polynomials / Resultant & Common Roots",
+      "drop_rejected": true,
+      "module": "MinedFam113",
+      "sha256": "50d82d3e34519916833389c7b5c49153409aa98ce2e084ec4f9b0dd3ea976f1a"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "DAGs / Node-Sharing Equivalence",
+      "drop_rejected": true,
+      "module": "MinedFam114",
+      "sha256": "57e30999d1f86902f11debef1e88b36b0efe55202ce0d07df1b1b889b003f7a2"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "ExactArithmetic / Fraction Normalization",
+      "drop_rejected": true,
+      "module": "MinedFam115",
+      "sha256": "d74a5b243d63f679de147f76023bd7d9daefa98431012d8d157ad00f9c4429fe"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Polynomials / Horner vs Direct Eval",
+      "drop_rejected": true,
+      "module": "MinedFam116",
+      "sha256": "81912f7bfb1ac1f99cb4b0397eeb301a6fbb8e46dccedb2b46a1a41b7cbb579f"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Algorithms / Karatsuba 2-Limb Identity",
+      "drop_rejected": true,
+      "module": "MinedFam117",
+      "sha256": "2af6787dfa9df8ad0bdb6214470a68605a7ae2e9f55420e4508a8a1f19933a16"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Logic / Boolean NNF & De Morgan",
+      "drop_rejected": true,
+      "module": "MinedFam118",
+      "sha256": "9662e928508f40845f48d8a524b6a38fb542bdd2b31a0e1d912d93eec8c8bb2b"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "SharpSAT / Tseitin Gate Equisatisfiability",
+      "drop_rejected": true,
+      "module": "MinedFam119",
+      "sha256": "799d966b43db7b85ef7f14f93efa06e578304b532dc5ade8ad31a0f42eb2aae8"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Complexity / Bit-Cost Monotonicity",
+      "drop_rejected": true,
+      "module": "MinedFam120",
+      "sha256": "6b7b3bfb85cf6b486a8696c35fdc6ad2ad495b63f36fd97ad5cc9f64d7be135c"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v16.jsonl",
+  "out_db_sha256": "ad79f027023469b72813dbecc801459eabf92cb4ae7df6b3a161d71d234fb688",
+  "prior_rows": 4319,
+  "rng_free": true,
+  "round14_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v15.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.218-ROUND14-10FAM-STRATA",
+  "total_rows": 4419
+}
