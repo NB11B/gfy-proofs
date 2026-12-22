@@ -1,0 +1,4 @@
+.PHONY: verify-all-383
+
+verify-all-383:
+	python3 verify_all_383.py

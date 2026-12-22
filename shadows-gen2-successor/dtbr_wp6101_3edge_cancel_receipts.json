@@ -1,0 +1,239 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.101",
+  "float_free": true,
+  "rng_free": true,
+  "full_cancel_triples_k6": [
+    {
+      "triple": [
+        2,
+        2,
+        6
+      ],
+      "c1_4": 24,
+      "k6_max_den": 864,
+      "k6_bound": 191102976,
+      "cancel_factor_exact": "221184",
+      "cancel_bits_saved": 18
+    },
+    {
+      "triple": [
+        3,
+        2,
+        3
+      ],
+      "c1_4": 18,
+      "k6_max_den": 1458,
+      "k6_bound": 34012224,
+      "cancel_factor_exact": "23328",
+      "cancel_bits_saved": 15
+    },
+    {
+      "triple": [
+        3,
+        8,
+        15
+      ],
+      "c1_4": 720,
+      "k6_max_den": 11664000,
+      "k6_bound": 2176782336000000,
+      "cancel_factor_exact": "186624000",
+      "cancel_bits_saved": 27
+    },
+    {
+      "triple": [
+        3,
+        14,
+        9
+      ],
+      "c1_4": 756,
+      "k6_max_den": 13502538,
+      "k6_bound": 2917096519063104,
+      "cancel_factor_exact": "216040608",
+      "cancel_bits_saved": 28
+    },
+    {
+      "triple": [
+        4,
+        5,
+        12
+      ],
+      "c1_4": 480,
+      "k6_max_den": 216000,
+      "k6_bound": 191102976000000,
+      "cancel_factor_exact": "884736000",
+      "cancel_bits_saved": 30
+    },
+    {
+      "triple": [
+        5,
+        8,
+        5
+      ],
+      "c1_4": 400,
+      "k6_max_den": 2000000,
+      "k6_bound": 64000000000000,
+      "cancel_factor_exact": "32000000",
+      "cancel_bits_saved": 25
+    },
+    {
+      "triple": [
+        6,
+        2,
+        2
+      ],
+      "c1_4": 24,
+      "k6_max_den": 864,
+      "k6_bound": 191102976,
+      "cancel_factor_exact": "221184",
+      "cancel_bits_saved": 18
+    },
+    {
+      "triple": [
+        6,
+        5,
+        6
+      ],
+      "c1_4": 360,
+      "k6_max_den": 364500,
+      "k6_bound": 34012224000000,
+      "cancel_factor_exact": "93312000",
+      "cancel_bits_saved": 26
+    },
+    {
+      "triple": [
+        7,
+        4,
+        7
+      ],
+      "c1_4": 392,
+      "k6_max_den": 1882384,
+      "k6_bound": 56693912375296,
+      "cancel_factor_exact": "30118144",
+      "cancel_bits_saved": 25
+    },
+    {
+      "triple": [
+        9,
+        14,
+        3
+      ],
+      "c1_4": 756,
+      "k6_max_den": 13502538,
+      "k6_bound": 2917096519063104,
+      "cancel_factor_exact": "216040608",
+      "cancel_bits_saved": 28
+    },
+    {
+      "triple": [
+        10,
+        3,
+        10
+      ],
+      "c1_4": 600,
+      "k6_max_den": 1687500,
+      "k6_bound": 729000000000000,
+      "cancel_factor_exact": "432000000",
+      "cancel_bits_saved": 29
+    },
+    {
+      "triple": [
+        12,
+        5,
+        4
+      ],
+      "c1_4": 480,
+      "k6_max_den": 216000,
+      "k6_bound": 191102976000000,
+      "cancel_factor_exact": "884736000",
+      "cancel_bits_saved": 30
+    },
+    {
+      "triple": [
+        15,
+        8,
+        3
+      ],
+      "c1_4": 720,
+      "k6_max_den": 11664000,
+      "k6_bound": 2176782336000000,
+      "cancel_factor_exact": "186624000",
+      "cancel_bits_saved": 27
+    }
+  ],
+  "control_triples_k6": [
+    {
+      "triple": [
+        2,
+        3,
+        5
+      ],
+      "c1_4": 35,
+      "k6_max_den": 5832000,
+      "k6_bound": 729000000,
+      "cancel_factor_exact": "125",
+      "cancel_bits_saved": 7
+    },
+    {
+      "triple": [
+        3,
+        5,
+        7
+      ],
+      "c1_4": 183,
+      "k6_max_den": 49633171875,
+      "k6_bound": 1340095640625,
+      "cancel_factor_exact": "27",
+      "cancel_bits_saved": 5
+    },
+    {
+      "triple": [
+        4,
+        5,
+        6
+      ],
+      "c1_4": 222,
+      "k6_max_den": 3456000000,
+      "k6_bound": 2985984000000,
+      "cancel_factor_exact": "864",
+      "cancel_bits_saved": 10
+    }
+  ],
+  "max_cancel_triple": {
+    "triple": [
+      4,
+      5,
+      12
+    ],
+    "c1_4": 480,
+    "k6_max_den": 216000,
+    "k6_bound": 191102976000000,
+    "cancel_factor_exact": "884736000",
+    "cancel_bits_saved": 30
+  },
+  "diag_c1_4_eq_1_p2q": [
+    [
+      3,
+      2
+    ]
+  ],
+  "diag_c1_4_eq_2_p2q": [
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      10,
+      3
+    ]
+  ],
+  "diag_c1_4_eq_3_p2q": [],
+  "all_ok": true
+}

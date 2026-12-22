@@ -1,0 +1,4 @@
+.PHONY: verify-all-401
+
+verify-all-401:
+	python3 verify_all_401.py

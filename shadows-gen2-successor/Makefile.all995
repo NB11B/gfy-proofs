@@ -1,0 +1,4 @@
+.PHONY: verify-all-995
+
+verify-all-995:
+	python3 verify_all_995.py

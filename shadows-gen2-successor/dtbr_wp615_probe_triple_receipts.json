@@ -1,0 +1,64 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.15",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "1/1",
+  "omega_resolved": "1/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "protected_files_checked": 219,
+  "candidate_sequence_sha256": "e1785ad6221d7f435e92d77482b604460df3c0096c960608534cefccc283505a",
+  "probe_collision": {
+    "weak_vertex_only_collides": true,
+    "full_with_centroid_catches": true,
+    "bad_universal_claim_lean_rc": 1,
+    "bad_universal_claim_rejected": true
+  },
+  "triple_face_thirds_closure": {
+    "output_at_centroid": [
+      "2/3",
+      "1/3",
+      "0/1",
+      "0/1"
+    ],
+    "l1_distance_to_thirds": "0/1",
+    "omega_conserved": true,
+    "idempotent": true,
+    "status": "CLOSED"
+  },
+  "theorems": {
+    "DTBRAutoMetaV2.vertex_id_ne_id_at_centroid": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRAutoMetaV2.tripleFace23_reaches_thirds_at_e0": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRAutoMetaV2.tripleFace23_omega_conserved": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "all_ok": true
+}

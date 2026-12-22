@@ -1,0 +1,15 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.9",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "shape": {"M": 1536, "K": 576},
+  "bench_steps": 256,
+  "width1_fallbacks": 0,
+  "rows": [
+    {"B": 1, "fixedred_max_abs_diff": 0, "ulp_mismatches": 0, "control_max_abs_diff": 7.62939453e-06, "control_ulp_mismatches": 1269, "serial_b1_tps": 254103.88, "fixedred_tps": 254625.91, "ratio_vs_b1": 1.002, "omega_ok": true, "pass": true},
+    {"B": 2, "fixedred_max_abs_diff": 0, "ulp_mismatches": 0, "control_max_abs_diff": 7.62939453e-06, "control_ulp_mismatches": 2469, "serial_b1_tps": 255700.57, "fixedred_tps": 312650.37, "ratio_vs_b1": 1.223, "omega_ok": true, "pass": true},
+    {"B": 4, "fixedred_max_abs_diff": 0, "ulp_mismatches": 0, "control_max_abs_diff": 7.62939453e-06, "control_ulp_mismatches": 4924, "serial_b1_tps": 252971.77, "fixedred_tps": 360871.58, "ratio_vs_b1": 1.427, "omega_ok": true, "pass": true},
+    {"B": 8, "fixedred_max_abs_diff": 0, "ulp_mismatches": 0, "control_max_abs_diff": 7.62939453e-06, "control_ulp_mismatches": 9848, "serial_b1_tps": 253347.48, "fixedred_tps": 399283.67, "ratio_vs_b1": 1.576, "omega_ok": true, "pass": true},
+    {"B": 16, "fixedred_max_abs_diff": 0, "ulp_mismatches": 0, "control_max_abs_diff": 7.62939453e-06, "control_ulp_mismatches": 19737, "serial_b1_tps": 254498.45, "fixedred_tps": 422893.09, "ratio_vs_b1": 1.662, "omega_ok": true, "pass": true}
+  ],
+  "all_ok": true
+}

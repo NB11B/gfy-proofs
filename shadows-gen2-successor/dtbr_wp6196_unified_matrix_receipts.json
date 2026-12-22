@@ -1,0 +1,192 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.196-UNIFIED-MATRIX",
+  "float_free": true,
+  "rng_free": true,
+  "total_tests": 19,
+  "total_passed": 19,
+  "all_passed": true,
+  "sections": {
+    "cat1_lean_spine": [
+      {
+        "name": "seam_rns_dag_drop_bitceiling",
+        "passed": true,
+        "rc": 1
+      },
+      {
+        "name": "seam_lattice_dfa_drop_extensive",
+        "passed": true,
+        "rc": 1
+      },
+      {
+        "name": "seam_comb_dimacs_drop_php_gap",
+        "passed": true,
+        "rc": 1
+      },
+      {
+        "name": "seam_homology_prob_drop_sign",
+        "passed": true,
+        "rc": 1
+      },
+      {
+        "name": "chebyshev_list_single_neg_weight",
+        "passed": true,
+        "rc": 1
+      },
+      {
+        "name": "capstone25_single_axiom_audit",
+        "passed": true,
+        "axioms": {
+          "MonographSpineCapstone25.monograph_spine_25_master": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "MonographSpineCapstone25.all_23_strata_count": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      {
+        "name": "prob_list_unification_test",
+        "passed": true,
+        "axioms": {
+          "AdapterProbabilityList.markov_inequality_list": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "AdapterProbabilityList.variance_nonneg_list": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "AdapterProbabilityList.markov_dtbr4_via_list": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "AdapterProbabilityList.markov_list_fails_neg_weight": []
+        }
+      }
+    ],
+    "cat2_dag_build": [
+      {
+        "name": "dag_v8_cycle_rejection",
+        "passed": true
+      },
+      {
+        "name": "dag_v8_missing_import_rejection",
+        "passed": true
+      },
+      {
+        "name": "explorer_v6_offline_link_check",
+        "passed": true,
+        "modules": 30,
+        "edges": 132,
+        "missing_in_manifest": [],
+        "missing_in_html": []
+      }
+    ],
+    "cat3_autopilot": [
+      {
+        "name": "autopilot_3hop_taint_quarantine",
+        "passed": true,
+        "axioms_ok": false
+      },
+      {
+        "name": "autopilot_sorry_and_native_decide_quarantine",
+        "passed": true,
+        "sorry_rejected": true,
+        "native_decide_rejected": true
+      }
+    ],
+    "cat4_gpu_cprime": [
+      {
+        "name": "gpu_bitmask_all_fail_flags",
+        "passed": true,
+        "details": {
+          "ff1": {
+            "rc": 4,
+            "fail_flag": 1,
+            "expected_mask": 1,
+            "ok": true
+          },
+          "ff2": {
+            "rc": 4,
+            "fail_flag": 2,
+            "expected_mask": 2,
+            "ok": true
+          },
+          "ff4": {
+            "rc": 4,
+            "fail_flag": 4,
+            "expected_mask": 4,
+            "ok": true
+          },
+          "ff3": {
+            "rc": 4,
+            "fail_flag": 3,
+            "expected_mask": 3,
+            "ok": true
+          }
+        }
+      },
+      {
+        "name": "gpu_bandwidth_overflow_guard_k16",
+        "passed": true,
+        "rc": 3
+      },
+      {
+        "name": "gpu_bypass_accounting_check",
+        "passed": true,
+        "php_sum": 1024,
+        "php_expected": 1024,
+        "sh128_sum": 8128,
+        "sh128_expected": 8128
+      },
+      {
+        "name": "gpu_malformed_dimacs_no_header",
+        "passed": true,
+        "rc": 2
+      },
+      {
+        "name": "gpu_mixed_literal_3cnf_parity",
+        "passed": true,
+        "details": [
+          {
+            "w": 1,
+            "match": true,
+            "r0": 249309217
+          },
+          {
+            "w": 2,
+            "match": true,
+            "r0": 1596503292
+          }
+        ]
+      }
+    ],
+    "cat5_manifest_rosetta": [
+      {
+        "name": "manifest_immutability_gate",
+        "passed": true,
+        "manifests": {
+          "948": true,
+          "962": true,
+          "977": true,
+          "985": true,
+          "995": true,
+          "1002": true
+        }
+      },
+      {
+        "name": "rosetta_stone_v93_grep_audit",
+        "passed": true,
+        "stale_refs_found": [],
+        "entries": 110
+      }
+    ]
+  }
+}

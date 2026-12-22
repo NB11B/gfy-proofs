@@ -1,0 +1,48 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.134",
+  "float_free": true,
+  "rng_free": true,
+  "all_order_parity_4way": true,
+  "all_dens_dvd_suffix": true,
+  "rows": [
+    {
+      "name": "dimacs_grid_5x5",
+      "n_vars": 25,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "best_heuristic": "natural",
+      "nodes": {
+        "natural": 53,
+        "min_fill": 661,
+        "min_degree": 708,
+        "min_cut_width": 62
+      },
+      "rat_bits": {
+        "natural": 1147,
+        "min_fill": 2650,
+        "min_degree": 2744,
+        "min_cut_width": 1132
+      }
+    },
+    {
+      "name": "dimacs_torus_4x4",
+      "n_vars": 16,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "best_heuristic": "natural",
+      "nodes": {
+        "natural": 34,
+        "min_fill": 271,
+        "min_degree": 271,
+        "min_cut_width": 39
+      },
+      "rat_bits": {
+        "natural": 546,
+        "min_fill": 1018,
+        "min_degree": 1018,
+        "min_cut_width": 618
+      }
+    }
+  ],
+  "all_ok": true
+}

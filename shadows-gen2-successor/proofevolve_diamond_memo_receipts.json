@@ -1,0 +1,100 @@
+{
+  "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.3",
+  "all_ok": true,
+  "rows": [
+    {
+      "case": "diamond_shared_closed",
+      "arm_a": {
+        "closed": true,
+        "closed_nodes": 4,
+        "distinct_total": 4,
+        "raw_visits": 5,
+        "unfinished_count": 0,
+        "unfinished": [],
+        "rho": "1",
+        "masked_distractor": false
+      },
+      "arm_b": {
+        "closed": true,
+        "closed_nodes": 4,
+        "distinct_total": 4,
+        "unfinished_count": 0,
+        "rho": "1",
+        "masked_distractor": false
+      },
+      "pass": true
+    },
+    {
+      "case": "diamond_shared_missing",
+      "arm_a": {
+        "closed": false,
+        "closed_nodes": 1,
+        "distinct_total": 5,
+        "raw_visits": 6,
+        "unfinished_count": 1,
+        "unfinished": [
+          "open/shared_missing=505/162"
+        ],
+        "rho": "1/5",
+        "masked_distractor": false
+      },
+      "arm_b": {
+        "closed": false,
+        "closed_nodes": 1,
+        "distinct_total": 5,
+        "unfinished_count": 1,
+        "rho": "1/5",
+        "masked_distractor": false
+      },
+      "pass": true
+    },
+    {
+      "case": "diamond_branch2_distractor",
+      "arm_a": {
+        "closed": false,
+        "closed_nodes": 2,
+        "distinct_total": 5,
+        "raw_visits": 5,
+        "unfinished_count": 1,
+        "unfinished": [
+          "arctan_rem/pi_2t=505/163"
+        ],
+        "rho": "2/5",
+        "masked_distractor": false
+      },
+      "arm_b": {
+        "closed": true,
+        "closed_nodes": 4,
+        "distinct_total": 4,
+        "unfinished_count": 0,
+        "rho": "1",
+        "masked_distractor": true
+      },
+      "pass": true
+    },
+    {
+      "case": "diamond_deep_nested",
+      "arm_a": {
+        "closed": false,
+        "closed_nodes": 4,
+        "distinct_total": 9,
+        "raw_visits": 10,
+        "unfinished_count": 1,
+        "unfinished": [
+          "open/deep_missing=17/19"
+        ],
+        "rho": "4/9",
+        "masked_distractor": false
+      },
+      "arm_b": {
+        "closed": false,
+        "closed_nodes": 4,
+        "distinct_total": 9,
+        "unfinished_count": 1,
+        "rho": "4/9",
+        "masked_distractor": false
+      },
+      "pass": true
+    }
+  ]
+}

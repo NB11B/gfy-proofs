@@ -1,0 +1,43 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.40",
+  "direction": "EXTERNAL_TO_DTBR",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 334,
+  "pairs_tested": 275,
+  "pairs_passed": 275,
+  "max_descent_steps": 18,
+  "candidate_sequence_sha256": "15b6c9a53a4bb5d5f0722aaaacef4099d4bc23778cefe6c1dc54bcf6f5fc642d",
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean",
+    "lean_sha256": "168dc78d92a0504f9336b80db27eb313ef8369dee282226160bb2b4cce12723f",
+    "timeout": "None",
+    "theorems": {
+      "DTBROrderNV13.euclid_step_gcd_conserved": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV13.euclid_step_strict_descent": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV13.egcd_bezout_identity": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "all_ok": true
+}

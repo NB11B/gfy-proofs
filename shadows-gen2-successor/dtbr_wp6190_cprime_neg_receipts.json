@@ -1,0 +1,33 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.190-CPRIME-NEG-CONTROLS",
+  "float_free": true,
+  "rng_free": true,
+  "all_rejected": true,
+  "gpu_control": {
+    "name": "gpu_corrupt_residue_ge_mod",
+    "rc": 4,
+    "fail_flag": 1,
+    "conserved_ok": false,
+    "rejected": true
+  },
+  "autopilot_controls": [
+    {
+      "name": "poison_sorry",
+      "axioms_ok": false,
+      "lean_rc": 0,
+      "quarantined": true
+    },
+    {
+      "name": "poison_custom_axiom",
+      "axioms_ok": false,
+      "lean_rc": 0,
+      "quarantined": true
+    },
+    {
+      "name": "poison_weakened_claim",
+      "axioms_ok": false,
+      "lean_rc": 1,
+      "quarantined": true
+    }
+  ]
+}

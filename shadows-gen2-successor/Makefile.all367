@@ -1,0 +1,4 @@
+.PHONY: verify-all-367
+
+verify-all-367:
+	python3 verify_all_367.py

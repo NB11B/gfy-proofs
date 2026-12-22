@@ -1,0 +1,4 @@
+.PHONY: verify-all-808
+
+verify-all-808:
+	python3 verify_all_808.py

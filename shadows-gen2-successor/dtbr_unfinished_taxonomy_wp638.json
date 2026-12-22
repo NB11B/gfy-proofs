@@ -1,0 +1,41 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.38",
+  "title": "Explicit Three-Way UNFINISHED Taxonomy (Constraint B — Honest Epistemic Status)",
+  "status_enum": ["ADMITTED", "REJECTED", "ARITHMETIC_OBSTRUCTION", "MATHLIB_BOUNDARY", "UNDECIDED_BUDGET"],
+  "classifications": [
+    {
+      "status": "ARITHMETIC_OBSTRUCTION",
+      "definition": "Provably unreachable in the current rational ring; paired with a Lean 4 non-membership proof.",
+      "examples": [
+        {
+          "target": "(2/3, 1/3, 0, 0) from pure dyadic doubleMid01",
+          "ring": "Z[1/2]",
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
+          "lean_witness": "DTBROrderNV12.three_not_dvd_pow2_all_k"
+        }
+      ]
+    },
+    {
+      "status": "MATHLIB_BOUNDARY",
+      "definition": "Requires continuum/analytic imports outside the standalone Mathlib-free Lean 4 core.",
+      "examples": [
+        {
+          "target": "zeta23/Challenge.lean and zeta23/Challenge/XiPrime.lean",
+          "scan_receipt": "dtbr_wp617_zeta23_scan_receipts.json",
+          "note": "Read-only scan of 326 files; only 2 axiom-printer scripts are Mathlib-free."
+        }
+      ]
+    },
+    {
+      "status": "UNDECIDED_BUDGET",
+      "definition": "Neither proof nor counterexample found within current search order/budget N; never silently dropped or mislabeled false.",
+      "examples": [
+        {
+          "target": "Saturation limit of 3-lane stratified Order-N semigroup beyond k = 8",
+          "receipt": "dtbr_wp634_order8_and_leaky_receipts.json",
+          "note": "Branching ratio decayed to 2465/2129 (~1.16) at k = 8 (9,883 classes); asymptotic saturation remains open."
+        }
+      ]
+    }
+  ]
+}

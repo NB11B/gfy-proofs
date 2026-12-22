@@ -1,0 +1,10 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.195-RNS-DAG-NEG",
+  "float_free": true,
+  "rng_free": true,
+  "all_rejected": true,
+  "rns_dag_drop_bitceiling_rc": 1,
+  "rns_dag_drop_bitceiling_rejected": true,
+  "cycle_rejected": true,
+  "missing_import_rejected": true
+}

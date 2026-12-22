@@ -1,0 +1,4 @@
+.PHONY: verify-all-667
+
+verify-all-667:
+	python3 verify_all_667.py

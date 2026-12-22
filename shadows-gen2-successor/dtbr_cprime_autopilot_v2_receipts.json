@@ -1,0 +1,35 @@
+{
+  "ticket": "SHADOWS-SPACE-001-CPRIME-AUTOPILOT-V2",
+  "float_free": true,
+  "rng_free": true,
+  "dag_modules": 25,
+  "dag_edges": 91,
+  "survivor_count": 2,
+  "promote_requested": false,
+  "promotion": null,
+  "results": [
+    {
+      "id": "seam_comb_dimacs_php32",
+      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
+      "theorems": [
+        "SeamCombDIMACS.php_3_2_implies_no_collision_free",
+        "SeamCombDIMACS.php_seam_sharp_at_eq_card"
+      ],
+      "status": "SURVIVED",
+      "axioms_ok": true,
+      "drop_rejected": true
+    },
+    {
+      "id": "seam_comb_dimacs_drop_php",
+      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
+      "theorems": [
+        "SeamCombDIMACS.php_3_2_implies_no_collision_free"
+      ],
+      "status": "SURVIVED",
+      "axioms_ok": true,
+      "drop_rejected": true
+    }
+  ]
+}

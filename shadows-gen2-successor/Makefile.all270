@@ -1,0 +1,4 @@
+.PHONY: verify-all-270
+
+verify-all-270:
+	python3 verify_all_270.py

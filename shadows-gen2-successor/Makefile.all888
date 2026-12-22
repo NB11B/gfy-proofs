@@ -1,0 +1,4 @@
+.PHONY: verify-all-888
+
+verify-all-888:
+	python3 verify_all_888.py

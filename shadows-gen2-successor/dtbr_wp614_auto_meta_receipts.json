@@ -1,0 +1,534 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.14",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "1/1",
+  "omega_resolved": "1/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "locked_files_checked": 215,
+  "candidate_sequence_sha256": "7cc0577e6ca7a2952f6645f06bd230336ccf03a30cd7b4f076e3d999342a4f05",
+  "discovery": {
+    "total_enumerated": 112,
+    "pruned_trivial_or_known": 43,
+    "novel_distinct_count": 53,
+    "commuting_pairs": [
+      "doubleMid01<->swap01",
+      "doubleMid01<->swap23",
+      "leakyOp<->projectToW0Sum",
+      "leakyOp<->swap12",
+      "leakyOp<->swap23",
+      "negateW0<->swap12",
+      "negateW0<->swap23",
+      "projectToW0Sum<->swap12",
+      "projectToW0Sum<->swap23",
+      "swap01<->swap23"
+    ],
+    "non_commuting_pairs_count": 18,
+    "novel_sample_order3_cycles": [
+      "Comp(rotL, swap01)",
+      "Comp(rotL, swap12)",
+      "Comp(rotL, swap23)",
+      "Comp(swap01, swap12)",
+      "Comp(swap12, swap01)"
+    ],
+    "novel_sample_idempotents": [
+      "Comp(doubleMid01, projectToW0Sum)",
+      "Comp(rotL, projectToW0Sum)",
+      "Comp(swap01, projectToW0Sum)",
+      "Conj(doubleMid01, negateW0, negateW0)",
+      "Conj(doubleMid01, swap12, swap12)"
+    ],
+    "novel_candidates": [
+      {
+        "expr": "Comp(doubleMid01, leakyOp)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(doubleMid01, negateW0)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/3"
+      },
+      {
+        "expr": "Comp(doubleMid01, projectToW0Sum)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": true,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/3"
+      },
+      {
+        "expr": "Comp(doubleMid01, rotL)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/3"
+      },
+      {
+        "expr": "Comp(doubleMid01, swap12)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/3"
+      },
+      {
+        "expr": "Comp(doubleMid01, swap23)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/3"
+      },
+      {
+        "expr": "Comp(leakyOp, doubleMid01)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(leakyOp, leakyOp)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/1"
+      },
+      {
+        "expr": "Comp(leakyOp, negateW0)",
+        "combinator": "Comp",
+        "probe_quadrant": "FT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(leakyOp, projectToW0Sum)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "5/3"
+      },
+      {
+        "expr": "Comp(leakyOp, rotL)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(leakyOp, swap01)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(leakyOp, swap12)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(leakyOp, swap23)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(negateW0, doubleMid01)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Comp(negateW0, leakyOp)",
+        "combinator": "Comp",
+        "probe_quadrant": "FT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "7/3"
+      },
+      {
+        "expr": "Comp(negateW0, projectToW0Sum)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/1"
+      },
+      {
+        "expr": "Comp(negateW0, rotL)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Comp(negateW0, swap01)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Comp(negateW0, swap12)",
+        "combinator": "Comp",
+        "probe_quadrant": "FT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Comp(negateW0, swap23)",
+        "combinator": "Comp",
+        "probe_quadrant": "FT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Comp(projectToW0Sum, negateW0)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/2"
+      },
+      {
+        "expr": "Comp(rotL, doubleMid01)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(rotL, leakyOp)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "5/3"
+      },
+      {
+        "expr": "Comp(rotL, negateW0)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(rotL, projectToW0Sum)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": true,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/1"
+      },
+      {
+        "expr": "Comp(rotL, rotL)",
+        "combinator": "Comp",
+        "probe_quadrant": "TT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(rotL, swap01)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": true,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(rotL, swap12)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": true,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(rotL, swap23)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": true,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(swap01, leakyOp)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(swap01, negateW0)",
+        "combinator": "Comp",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(swap01, projectToW0Sum)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": true,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Comp(swap01, swap12)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": true,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(swap01, swap23)",
+        "combinator": "Comp",
+        "probe_quadrant": "TT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(swap12, doubleMid01)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Comp(swap12, swap01)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": true,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Comp(swap12, swap23)",
+        "combinator": "Comp",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": true,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(doubleMid01, negateW0, negateW0)",
+        "combinator": "Conj",
+        "probe_quadrant": "FF",
+        "is_idempotent": true,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Conj(doubleMid01, swap12, swap12)",
+        "combinator": "Conj",
+        "probe_quadrant": "TF",
+        "is_idempotent": true,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Conj(leakyOp, negateW0, negateW0)",
+        "combinator": "Conj",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Conj(leakyOp, swap01, swap01)",
+        "combinator": "Conj",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "1/1"
+      },
+      {
+        "expr": "Conj(negateW0, swap01, swap01)",
+        "combinator": "Conj",
+        "probe_quadrant": "FT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(projectToW0Sum, negateW0, negateW0)",
+        "combinator": "Conj",
+        "probe_quadrant": "FF",
+        "is_idempotent": true,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(rotL, negateW0, negateW0)",
+        "combinator": "Conj",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "4/3"
+      },
+      {
+        "expr": "Conj(rotL, swap01, swap01)",
+        "combinator": "Conj",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(rotL, swap12, swap12)",
+        "combinator": "Conj",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(rotL, swap23, swap23)",
+        "combinator": "Conj",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(swap01, negateW0, negateW0)",
+        "combinator": "Conj",
+        "probe_quadrant": "FT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/1"
+      },
+      {
+        "expr": "Conj(swap01, swap12, swap12)",
+        "combinator": "Conj",
+        "probe_quadrant": "TT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Conj(swap12, swap23, swap23)",
+        "combinator": "Conj",
+        "probe_quadrant": "TT",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      },
+      {
+        "expr": "Iter(leakyOp, 3)",
+        "combinator": "Iter",
+        "probe_quadrant": "FF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "3/1"
+      },
+      {
+        "expr": "Iter(rotL, 3)",
+        "combinator": "Iter",
+        "probe_quadrant": "TF",
+        "is_idempotent": false,
+        "is_order3_cycle": false,
+        "min_l1_to_thirds": "2/3"
+      }
+    ],
+    "missing_link_thirds_from_dyadic": {
+      "target": [
+        "2/3",
+        "1/3",
+        "0/1",
+        "0/1"
+      ],
+      "reached_by_dyadic_doubleMid01": false,
+      "status": "UNFINISHED",
+      "reason": "3 does not divide 2^d for any finite dyadic depth d (log_scale mismatch)."
+    }
+  },
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1/discovered_order2_identities.lean",
+    "lean_sha256": "0e4f1181aa59b6abffe2376d4b1528be38616cfe27d8b7add3b7f06690577afd",
+    "lean_rc": 0,
+    "stderr": "",
+    "theorems": {
+      "DTBRAutoMetaV1.conj_swap12_by_swap01_eq_swap02": {
+        "lean_rc": 0,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRAutoMetaV1.doubleMid01_idempotent_w0": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRAutoMetaV1.comp_swap01_swap12_order3": {
+        "lean_rc": 0,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRAutoMetaV1.swap01_swap23_commute_all": {
+        "lean_rc": 0,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRAutoMetaV1.omega_conserved_conj_swap23_swap01": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "all_ok": true
+}

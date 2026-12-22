@@ -1,0 +1,82 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.78",
+  "float_free": true,
+  "rng_free": true,
+  "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v40/dtbr_dyck_soundness.lean",
+  "lean_sha256": "80a1cd6ee04600cc4e24b2bd51ee7576543f310f67a05cccc71c71ff618cd849",
+  "theorems": {
+    "DTBROrderNV40DyckSound.checkBalanceEnd_shift": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.checkBalanceEnd_append": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.checkBalance_eq_end_zero": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.checkBalanceEnd_netBalance": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.isDyck_imp_netBalance_zero": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.dyck_append": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.dyck_wrap": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.unmatched_close_refuted": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.unmatched_open_refuted": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    },
+    "DTBROrderNV40DyckSound.net_zero_not_sufficient": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "all_ok": true
+}

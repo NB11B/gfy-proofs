@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="1816" viewBox="0 -36 2640 1816">
+<rect x="0" y="-36" width="2640" height="1816" fill="#f8fafc"/>
+<text x="48" y="52" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="bold" fill="#0f172a">DTBR Pascal’s-Triangle Shadow Grammar Atlas (36 Registered Operators)</text>
+<text x="48" y="80" font-family="DejaVu Sans, sans-serif" font-size="13.5" fill="#475569">Σ = {D, T, B, R} (D=0, T=1) · Left wing: 4 legacy binary tags (B{D,T,B,R}) · Main triangle: 32 escaped operators (R{D,T}⁵) bucketed by Hamming weight k = count(T) → 1-5-10-10-5-1</text>
+<g transform="translate(48, 96)">
+<rect x="0" y="0" width="14" height="14" rx="3" fill="#b45309"/><text x="20" y="12" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#334155">Legacy B-prefix (4)</text>
+<rect x="175" y="0" width="14" height="14" rx="3" fill="#15803d"/><text x="195" y="12" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#334155">RDD: Ports &amp; Constants (8)</text>
+<rect x="395" y="0" width="14" height="14" rx="3" fill="#1d4ed8"/><text x="415" y="12" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#334155">RDT: Unary Core (8)</text>
+<rect x="575" y="0" width="14" height="14" rx="3" fill="#be123c"/><text x="595" y="12" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#334155">RTD: Trig &amp; Hyp I (8)</text>
+<rect x="765" y="0" width="14" height="14" rx="3" fill="#7c3aed"/><text x="785" y="12" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#334155">RTT: Hyp II &amp; Binary (8)</text>
+</g>
+<rect x="820" y="136" width="180" height="58" rx="10" fill="#334155"/>
+<text x="834" y="162" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">D</text>
+<text x="860" y="161" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#e2e8f0">bit 0 / binary fan</text>
+<text x="834" y="182" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#cbd5e1">Row 0 origin</text>
+<rect x="1040" y="136" width="180" height="58" rx="10" fill="#334155"/>
+<text x="1054" y="162" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">T</text>
+<text x="1080" y="161" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#e2e8f0">bit 1 / ternary fan</text>
+<text x="1054" y="182" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#cbd5e1">Row 0 origin</text>
+<rect x="1260" y="136" width="180" height="58" rx="10" fill="#b45309"/>
+<text x="1274" y="162" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">B</text>
+<text x="1300" y="161" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#e2e8f0">legacy prefix (4)</text>
+<text x="1274" y="182" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#cbd5e1">Row 0 origin</text>
+<rect x="1480" y="136" width="180" height="58" rx="10" fill="#0f172a"/>
+<text x="1494" y="162" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">R</text>
+<text x="1520" y="161" font-family="DejaVu Sans, sans-serif" font-size="11.5" fill="#e2e8f0">escape prefix (32)</text>
+<text x="1494" y="182" font-family="DejaVu Sans, sans-serif" font-size="10" fill="#cbd5e1">Row 0 origin</text>
+<rect x="44" y="232" width="370" height="398" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="60" y="258" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#92400e">LEFT WING — LEGACY BINARY TAGS (B-PREFIX)</text>
+<path d="M 1350 194 C 1350 224, 414 310, 394 310" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="60" y="278" width="336" height="66" rx="8" fill="#b45309"/>
+<text x="74" y="302" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">BD   →   x + y</text>
+<text x="74" y="325" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#fef3c7">signed addition (common den retained)</text>
+<path d="M 1350 194 C 1350 224, 414 394, 394 394" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="60" y="362" width="336" height="66" rx="8" fill="#b45309"/>
+<text x="74" y="386" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">BT   →   x - y</text>
+<text x="74" y="409" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#fef3c7">NEG(y) then A</text>
+<path d="M 1350 194 C 1350 224, 414 478, 394 478" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="60" y="446" width="336" height="66" rx="8" fill="#b45309"/>
+<text x="74" y="470" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">BB   →   x × y</text>
+<text x="74" y="493" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#fef3c7">dependent product M(x, y)</text>
+<path d="M 1350 194 C 1350 224, 414 562, 394 562" fill="none" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="60" y="530" width="336" height="66" rx="8" fill="#b45309"/>
+<text x="74" y="554" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">BR   →   x / y</text>
+<text x="74" y="577" font-family="DejaVu Sans, sans-serif" font-size="11" fill="#fef3c7">divisor swap + M (y ≠ 0 guard)</text>
+<rect x="444" y="232" width="2152" height="1508" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="466" y="258" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="bold" fill="#0f172a">MAIN PASCAL’S TRIANGLE — ESCAPED {D, T} EXPANSION UNDER R (ROWS k = 0..5, COUNT BY HAMMING WEIGHT w = count(T))</text>
+<path d="M 1570 194 C 1570 234, 1518.0 250, 1518.0 280" fill="none" stroke="#0f172a" stroke-width="2" stroke-opacity="0.6"/>
+<path d="M 1518.0 322 C 1518.0 342, 1343.0 333, 1343.0 355" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1518.0 322 C 1518.0 342, 1693.0 333, 1693.0 355" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1343.0 397 C 1343.0 417, 1168.0 410, 1168.0 432" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1343.0 397 C 1343.0 417, 1518.0 410, 1518.0 432" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1693.0 397 C 1693.0 417, 1518.0 410, 1518.0 432" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1693.0 397 C 1693.0 417, 1868.0 410, 1868.0 432" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1168.0 474 C 1168.0 494, 993.0 493, 993.0 515" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1168.0 474 C 1168.0 494, 1343.0 493, 1343.0 515" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1518.0 474 C 1518.0 494, 1343.0 493, 1343.0 515" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1518.0 474 C 1518.0 494, 1693.0 493, 1693.0 515" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1868.0 474 C 1868.0 494, 1693.0 493, 1693.0 515" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1868.0 474 C 1868.0 494, 2043.0 493, 2043.0 515" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 993.0 557 C 993.0 577, 818.0 576, 818.0 598" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 993.0 557 C 993.0 577, 1168.0 576, 1168.0 598" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1343.0 557 C 1343.0 577, 1168.0 576, 1168.0 598" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1343.0 557 C 1343.0 577, 1518.0 576, 1518.0 598" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1693.0 557 C 1693.0 577, 1518.0 576, 1518.0 598" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1693.0 557 C 1693.0 577, 1868.0 576, 1868.0 598" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 2043.0 557 C 2043.0 577, 1868.0 576, 1868.0 598" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 2043.0 557 C 2043.0 577, 2218.0 576, 2218.0 598" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 818.0 640 C 818.0 660, 643.0 673, 643.0 695" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 818.0 640 C 818.0 660, 993.0 673, 993.0 695" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1168.0 640 C 1168.0 660, 993.0 673, 993.0 695" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1168.0 640 C 1168.0 660, 1343.0 673, 1343.0 695" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1518.0 640 C 1518.0 660, 1343.0 673, 1343.0 695" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1518.0 640 C 1518.0 660, 1693.0 673, 1693.0 695" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 1868.0 640 C 1868.0 660, 1693.0 673, 1693.0 695" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 1868.0 640 C 1868.0 660, 2043.0 673, 2043.0 695" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<path d="M 2218.0 640 C 2218.0 660, 2043.0 673, 2043.0 695" fill="none" stroke="#475569" stroke-width="1.3" stroke-opacity="0.45"/>
+<path d="M 2218.0 640 C 2218.0 660, 2393.0 673, 2393.0 695" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.45" stroke-dasharray="4,3"/>
+<rect x="1433.0" y="280" width="170" height="42" rx="8" fill="#0f172a"/>
+<text x="1518.0" y="298" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^0,T^0}  (C(0,0)=1)</text>
+<text x="1518.0" y="313" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 0, weight 0</text>
+<rect x="1258.0" y="355" width="170" height="42" rx="8" fill="#1e293b"/>
+<text x="1343.0" y="373" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^1,T^0}  (C(1,0)=1)</text>
+<text x="1343.0" y="388" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 1, weight 0</text>
+<rect x="1608.0" y="355" width="170" height="42" rx="8" fill="#1e293b"/>
+<text x="1693.0" y="373" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^0,T^1}  (C(1,1)=1)</text>
+<text x="1693.0" y="388" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 1, weight 1</text>
+<rect x="1083.0" y="432" width="170" height="42" rx="8" fill="#1e293b"/>
+<text x="1168.0" y="450" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^2,T^0}  (C(2,0)=1)</text>
+<text x="1168.0" y="465" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 2, weight 0</text>
+<rect x="1433.0" y="432" width="170" height="42" rx="8" fill="#1e293b"/>
+<text x="1518.0" y="450" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^1,T^1}  (C(2,1)=2)</text>
+<text x="1518.0" y="465" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 2, weight 1</text>
+<rect x="1783.0" y="432" width="170" height="42" rx="8" fill="#1e293b"/>
+<text x="1868.0" y="450" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^0,T^2}  (C(2,2)=1)</text>
+<text x="1868.0" y="465" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 2, weight 2</text>
+<rect x="913.0" y="515" width="160" height="42" rx="8" fill="#1e293b"/>
+<text x="993.0" y="533" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^3,T^0}  (C(3,0)=1)</text>
+<text x="993.0" y="548" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 3, weight 0</text>
+<rect x="1263.0" y="515" width="160" height="42" rx="8" fill="#1e293b"/>
+<text x="1343.0" y="533" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^2,T^1}  (C(3,1)=3)</text>
+<text x="1343.0" y="548" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 3, weight 1</text>
+<rect x="1613.0" y="515" width="160" height="42" rx="8" fill="#1e293b"/>
+<text x="1693.0" y="533" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^1,T^2}  (C(3,2)=3)</text>
+<text x="1693.0" y="548" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 3, weight 2</text>
+<rect x="1963.0" y="515" width="160" height="42" rx="8" fill="#1e293b"/>
+<text x="2043.0" y="533" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^0,T^3}  (C(3,3)=1)</text>
+<text x="2043.0" y="548" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 3, weight 3</text>
+<rect x="738.0" y="598" width="160" height="42" rx="8" fill="#334155"/>
+<text x="818.0" y="616" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^4,T^0}  (C(4,0)=1)</text>
+<text x="818.0" y="631" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 4, weight 0</text>
+<rect x="1088.0" y="598" width="160" height="42" rx="8" fill="#334155"/>
+<text x="1168.0" y="616" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^3,T^1}  (C(4,1)=4)</text>
+<text x="1168.0" y="631" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 4, weight 1</text>
+<rect x="1438.0" y="598" width="160" height="42" rx="8" fill="#334155"/>
+<text x="1518.0" y="616" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^2,T^2}  (C(4,2)=6)</text>
+<text x="1518.0" y="631" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 4, weight 2</text>
+<rect x="1788.0" y="598" width="160" height="42" rx="8" fill="#334155"/>
+<text x="1868.0" y="616" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^1,T^3}  (C(4,3)=4)</text>
+<text x="1868.0" y="631" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 4, weight 3</text>
+<rect x="2138.0" y="598" width="160" height="42" rx="8" fill="#334155"/>
+<text x="2218.0" y="616" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">R·{D^0,T^4}  (C(4,4)=1)</text>
+<text x="2218.0" y="631" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="9.5" fill="#cbd5e1">row 4, weight 4</text>
+<rect x="487.0" y="695" width="312" height="38" rx="8" fill="#0f172a"/>
+<text x="643.0" y="719" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">w=0  (5D, 0T)  ·  C(5,0) = 1</text>
+<rect x="487.0" y="745" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="499.0" y="769" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDDDD   (RDD)</text>
+<text x="499.0" y="793" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">π</text>
+<text x="499.0" y="814" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">4(arctan(1/2)+arctan(1/3))</text>
+<rect x="837.0" y="695" width="312" height="38" rx="8" fill="#0f172a"/>
+<text x="993.0" y="719" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">w=1  (4D, 1T)  ·  C(5,1) = 5</text>
+<rect x="837.0" y="745" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="849.0" y="769" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDDDT   (RDD)</text>
+<text x="849.0" y="793" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">e</text>
+<text x="849.0" y="814" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">EX(1)</text>
+<rect x="837.0" y="841" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="849.0" y="865" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDDTD   (RDD)</text>
+<text x="849.0" y="889" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">i</text>
+<text x="849.0" y="910" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">(0, 1) imaginary chart</text>
+<rect x="837.0" y="937" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="849.0" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDTDD   (RDD)</text>
+<text x="849.0" y="985" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">1</text>
+<text x="849.0" y="1006" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">unit seed</text>
+<rect x="837.0" y="1033" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="849.0" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTDDD   (RDT)</text>
+<text x="849.0" y="1081" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">exp(x)</text>
+<text x="849.0" y="1102" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">EX(x)</text>
+<rect x="837.0" y="1129" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="849.0" y="1153" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDDDD   (RTD)</text>
+<text x="849.0" y="1177" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">sin(x)</text>
+<text x="849.0" y="1198" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">Q(S(p, m), 2i)</text>
+<rect x="1187.0" y="695" width="312" height="38" rx="8" fill="#0f172a"/>
+<text x="1343.0" y="719" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">w=2  (3D, 2T)  ·  C(5,2) = 10</text>
+<rect x="1187.0" y="745" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="1199.0" y="769" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDDTT   (RDD)</text>
+<text x="1199.0" y="793" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">-1</text>
+<text x="1199.0" y="814" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">NEG(1)</text>
+<rect x="1187.0" y="841" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="1199.0" y="865" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDTDT   (RDD)</text>
+<text x="1199.0" y="889" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">2</text>
+<text x="1199.0" y="910" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">D(1) binary fan</text>
+<rect x="1187.0" y="937" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="1199.0" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDTTD   (RDD)</text>
+<text x="1199.0" y="985" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">x</text>
+<text x="1199.0" y="1006" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">port x lookup</text>
+<rect x="1187.0" y="1033" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1199.0" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTDDT   (RDT)</text>
+<text x="1199.0" y="1081" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">ln(x)</text>
+<text x="1199.0" y="1102" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">LG(x)</text>
+<rect x="1187.0" y="1129" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1199.0" y="1153" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTDTD   (RDT)</text>
+<text x="1199.0" y="1177" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">inv(x)</text>
+<text x="1199.0" y="1198" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">swap / Q(1, x)</text>
+<rect x="1187.0" y="1225" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1199.0" y="1249" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTTDD   (RDT)</text>
+<text x="1199.0" y="1273" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">minus(x)</text>
+<text x="1199.0" y="1294" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">NEG(x) swap</text>
+<rect x="1187.0" y="1321" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1199.0" y="1345" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDDDT   (RTD)</text>
+<text x="1199.0" y="1369" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">cos(x)</text>
+<text x="1199.0" y="1390" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">H(A(p, m))</text>
+<rect x="1187.0" y="1417" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1199.0" y="1441" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDDTD   (RTD)</text>
+<text x="1199.0" y="1465" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">tan(x)</text>
+<text x="1199.0" y="1486" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">Q(sin x, cos x)</text>
+<rect x="1187.0" y="1513" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1199.0" y="1537" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDTDD   (RTD)</text>
+<text x="1199.0" y="1561" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">arccos(x)</text>
+<text x="1199.0" y="1582" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">IM LG(x+i√(1-x²))</text>
+<rect x="1187.0" y="1609" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1199.0" y="1633" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTDDD   (RTT)</text>
+<text x="1199.0" y="1657" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">tanh(x)</text>
+<text x="1199.0" y="1678" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">Q(sinh x, cosh x)</text>
+<rect x="1537.0" y="695" width="312" height="38" rx="8" fill="#0f172a"/>
+<text x="1693.0" y="719" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">w=3  (2D, 3T)  ·  C(5,3) = 10</text>
+<rect x="1537.0" y="745" width="312" height="84" rx="8" fill="#15803d"/>
+<text x="1549.0" y="769" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDDTTT   (RDD)</text>
+<text x="1549.0" y="793" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">y</text>
+<text x="1549.0" y="814" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">port y lookup</text>
+<rect x="1537.0" y="841" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1549.0" y="865" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTDTT   (RDT)</text>
+<text x="1549.0" y="889" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">half(x)</text>
+<text x="1549.0" y="910" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">H(x) den ×2</text>
+<rect x="1537.0" y="937" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1549.0" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTTDT   (RDT)</text>
+<text x="1549.0" y="985" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">√x</text>
+<text x="1549.0" y="1006" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">0 or EX(H(LG(x)))</text>
+<rect x="1537.0" y="1033" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1549.0" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTTTD   (RDT)</text>
+<text x="1549.0" y="1081" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">sqr(x)</text>
+<text x="1549.0" y="1102" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">M(x, x)</text>
+<rect x="1537.0" y="1129" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1549.0" y="1153" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDDTT   (RTD)</text>
+<text x="1549.0" y="1177" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">arcsin(x)</text>
+<text x="1549.0" y="1198" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">IM LG(√(1-x²)+ix)</text>
+<rect x="1537.0" y="1225" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1549.0" y="1249" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDTDT   (RTD)</text>
+<text x="1549.0" y="1273" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">arctan(x)</text>
+<text x="1549.0" y="1294" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">IM LG(1+ix)</text>
+<rect x="1537.0" y="1321" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1549.0" y="1345" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDTTD   (RTD)</text>
+<text x="1549.0" y="1369" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">sinh(x)</text>
+<text x="1549.0" y="1390" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">H(S(u, v))</text>
+<rect x="1537.0" y="1417" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1549.0" y="1441" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTDDT   (RTT)</text>
+<text x="1549.0" y="1465" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">arsinh(x)</text>
+<text x="1549.0" y="1486" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">LG(x+√(x²+1))</text>
+<rect x="1537.0" y="1513" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1549.0" y="1537" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTDTD   (RTT)</text>
+<text x="1549.0" y="1561" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">arcosh(x)</text>
+<text x="1549.0" y="1582" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">LG(x+√(x-1)√(x+1))</text>
+<rect x="1537.0" y="1609" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1549.0" y="1633" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTTDD   (RTT)</text>
+<text x="1549.0" y="1657" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">logₓ(y)</text>
+<text x="1549.0" y="1678" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">Q(LG(y), LG(x))</text>
+<rect x="1887.0" y="695" width="312" height="38" rx="8" fill="#0f172a"/>
+<text x="2043.0" y="719" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">w=4  (1D, 4T)  ·  C(5,4) = 5</text>
+<rect x="1887.0" y="745" width="312" height="84" rx="8" fill="#1d4ed8"/>
+<text x="1899.0" y="769" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RDTTTT   (RDT)</text>
+<text x="1899.0" y="793" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">σ(x)</text>
+<text x="1899.0" y="814" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">(1+exp(-x))⁻¹</text>
+<rect x="1887.0" y="841" width="312" height="84" rx="8" fill="#be123c"/>
+<text x="1899.0" y="865" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTDTTT   (RTD)</text>
+<text x="1899.0" y="889" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">cosh(x)</text>
+<text x="1899.0" y="910" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">H(A(u, v))</text>
+<rect x="1887.0" y="937" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1899.0" y="961" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTDTT   (RTT)</text>
+<text x="1899.0" y="985" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">artanh(x)</text>
+<text x="1899.0" y="1006" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">H(LG(Q(1+x,1-x)))</text>
+<rect x="1887.0" y="1033" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1899.0" y="1057" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTTDT   (RTT)</text>
+<text x="1899.0" y="1081" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">pow(x,y)</text>
+<text x="1899.0" y="1102" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">EX(M(y, LG(x)))</text>
+<rect x="1887.0" y="1129" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="1899.0" y="1153" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTTTD   (RTT)</text>
+<text x="1899.0" y="1177" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">avg(x,y)</text>
+<text x="1899.0" y="1198" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">H(A(x, y))</text>
+<rect x="2237.0" y="695" width="312" height="38" rx="8" fill="#0f172a"/>
+<text x="2393.0" y="719" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">w=5  (0D, 5T)  ·  C(5,5) = 1</text>
+<rect x="2237.0" y="745" width="312" height="84" rx="8" fill="#7c3aed"/>
+<text x="2249.0" y="769" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RTTTTT   (RTT)</text>
+<text x="2249.0" y="793" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="bold" fill="#fef9c3">hypot(x,y)</text>
+<text x="2249.0" y="814" font-family="DejaVu Sans, sans-serif" font-size="10.5" fill="#f1f5f9">√(A(M(x,x),M(y,y)))</text>
+</svg>

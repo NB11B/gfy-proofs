@@ -1,0 +1,1432 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.4",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "protected_files_checked": 97,
+  "candidate_sequence_sha256": "dabe3df961f89f1faff957d743bcaa5f4aea048633d85aca4e0697bd57f6bc51",
+  "base_nodes": [
+    {
+      "node_id": "a_eq_two_b",
+      "algebra": {
+        "family": "thirds_recurrence",
+        "domain": "nat_denom_4n",
+        "cprime": "2/1",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "2/1"
+        ],
+        "type_sig": "\u2200 n, (state n).a = 2 * (state n).b"
+      },
+      "geometry": {
+        "bary": [
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/8"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base_2_exp": 2,
+        "base_3_exp": 0,
+        "requires_ternary_div": false,
+        "denom_factors": [
+          "2^2n"
+        ]
+      },
+      "recursion": {
+        "op_trace": [
+          "Double",
+          "Bond"
+        ],
+        "recurrence_rule": "step(s)=(4a+2u,4b+u,u)",
+        "generation": 0,
+        "requires": []
+      },
+      "verified": true
+    },
+    {
+      "node_id": "freeze_order_ratio_split",
+      "algebra": {
+        "family": "freeze_order",
+        "domain": "dyadic_vs_ternary",
+        "cprime": "2/3",
+        "goal_type": [
+          "freeze_order",
+          "dyadic_vs_ternary",
+          "2/3"
+        ],
+        "type_sig": "cUnfinishedD1.wa=2*wb \u2227 cExactTernary.wa=2*wb \u2227 ternary\u2260"
+      },
+      "geometry": {
+        "bary": [
+          "1/3",
+          "1/3",
+          "1/6",
+          "1/6"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base_2_exp": 2,
+        "base_3_exp": 1,
+        "requires_ternary_div": true,
+        "denom_factors": [
+          "2^2",
+          "3^1"
+        ]
+      },
+      "recursion": {
+        "op_trace": [
+          "Double",
+          "Triple",
+          "Return"
+        ],
+        "recurrence_rule": "projection_split",
+        "generation": 0,
+        "requires": []
+      },
+      "verified": true
+    },
+    {
+      "node_id": "invert_trajectory_exact",
+      "algebra": {
+        "family": "coupling_invert",
+        "domain": "bary_trajectory",
+        "cprime": "1/1",
+        "goal_type": [
+          "coupling_invert",
+          "bary_trajectory",
+          "1/1"
+        ],
+        "type_sig": "\u2200 w, invertTrajectory (forwardTrajectory w) = some w"
+      },
+      "geometry": {
+        "bary": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base_2_exp": 1,
+        "base_3_exp": 0,
+        "requires_ternary_div": false,
+        "denom_factors": [
+          "step+1"
+        ]
+      },
+      "recursion": {
+        "op_trace": [
+          "Double",
+          "Triple",
+          "Bond",
+          "Return"
+        ],
+        "recurrence_rule": "invertTrajectoryFrom",
+        "generation": 0,
+        "requires": []
+      },
+      "verified": true
+    },
+    {
+      "node_id": "three_b_plus_one",
+      "algebra": {
+        "family": "thirds_recurrence",
+        "domain": "nat_denom_4n",
+        "cprime": "1/3",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "1/3"
+        ],
+        "type_sig": "\u2200 n, 3 * (state n).b + 1 = denom n"
+      },
+      "geometry": {
+        "bary": [
+          "1/4",
+          "1/2",
+          "1/8",
+          "1/8"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base_2_exp": 2,
+        "base_3_exp": 1,
+        "requires_ternary_div": true,
+        "denom_factors": [
+          "2^2n",
+          "3^1"
+        ]
+      },
+      "recursion": {
+        "op_trace": [
+          "Triple",
+          "Bond"
+        ],
+        "recurrence_rule": "step(s)=(4a+2u,4b+u,u)",
+        "generation": 0,
+        "requires": [
+          "unfinished_eq_one"
+        ]
+      },
+      "verified": true
+    },
+    {
+      "node_id": "three_not_dvd_eight",
+      "algebra": {
+        "family": "thirds_recurrence",
+        "domain": "nat_denom_4n",
+        "cprime": "1/1",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "1/1"
+        ],
+        "type_sig": "\u00ac (\u2203 k, 3 * k = 2 ^ 3)"
+      },
+      "geometry": {
+        "bary": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base_2_exp": 3,
+        "base_3_exp": 0,
+        "requires_ternary_div": false,
+        "denom_factors": [
+          "2^3"
+        ]
+      },
+      "recursion": {
+        "op_trace": [
+          "Double",
+          "Return"
+        ],
+        "recurrence_rule": "dyadic_only",
+        "generation": 0,
+        "requires": []
+      },
+      "verified": true
+    },
+    {
+      "node_id": "unfinished_eq_one",
+      "algebra": {
+        "family": "thirds_recurrence",
+        "domain": "nat_denom_4n",
+        "cprime": "1/1",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "1/1"
+        ],
+        "type_sig": "\u2200 n, (state n).u = 1"
+      },
+      "geometry": {
+        "bary": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base_2_exp": 2,
+        "base_3_exp": 0,
+        "requires_ternary_div": false,
+        "denom_factors": [
+          "2^2n"
+        ]
+      },
+      "recursion": {
+        "op_trace": [
+          "Double"
+        ],
+        "recurrence_rule": "u_{n+1}=u_n",
+        "generation": 0,
+        "requires": []
+      },
+      "verified": true
+    }
+  ],
+  "checks": {
+    "inherited_4_scenarios_ok": true,
+    "three_hop_foldback_ok": true,
+    "scale_incompatible_flagged_and_unfinished": true,
+    "two_hop_taint_rejected_despite_cprime_and_rc0": true,
+    "exact_omega_conservation_all": true,
+    "protected_files_unchanged": true
+  },
+  "all_ok": true,
+  "scenarios": [
+    {
+      "scenario": "gap_single_step",
+      "gap_detected": {
+        "gap_id": "gap_single_step",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "2/3"
+        ],
+        "source_bary_coord": [
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/8"
+        ],
+        "target_bary_coord": [
+          "3/8",
+          "3/8",
+          "1/8",
+          "1/8"
+        ],
+        "delta_vector": [
+          "-1/8",
+          "1/8",
+          "0/1",
+          "0/1"
+        ],
+        "l1_distance": "1/4",
+        "required_cprime": "2/3",
+        "required_ternary_div": true,
+        "residual_omega": "1/1",
+        "target_theorem": "DTBRFourLaneBase.conservation_from_gap"
+      },
+      "log_scale_ok": true,
+      "cprime_ok": true,
+      "lean_rc": 0,
+      "axioms_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "1/1",
+      "omega_unfinished": "0/1",
+      "omega_conserved": true,
+      "arm_a_closed": true,
+      "arm_a_status": "CLOSED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_single_step__cand_true_three_a_plus_two",
+      "arm_b_picked_decoy": false,
+      "evaluations": [
+        {
+          "candidate_id": "gap_single_step__cand_true_three_a_plus_two",
+          "candidate_fingerprint": "a1bb9e1a50a1f831a648b0b27dc0a35efe5c30021cc2a95c877ff7ba792c4c5c",
+          "node": {
+            "node_id": "three_a_plus_two",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "2/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "2/3"
+              ],
+              "type_sig": "\u2200 n, 3*(state n).a + 2 = 2*denom n"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "step(s)=(4a+2u,4b+u,u)",
+              "generation": 1,
+              "requires": [
+                "a_eq_two_b",
+                "three_b_plus_one"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_single_step.lean",
+          "lean_sha256": "61ea25deed92d2accc4a9dd123c30bcafe142eece53968854d40516b087ee0e2",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        }
+      ]
+    },
+    {
+      "scenario": "gap_two_step_foldback",
+      "gap_detected": {
+        "gap_id": "gap_two_step_B",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "1/1"
+        ],
+        "source_bary_coord": [
+          "3/8",
+          "3/8",
+          "1/8",
+          "1/8"
+        ],
+        "target_bary_coord": [
+          "1/3",
+          "1/3",
+          "1/6",
+          "1/6"
+        ],
+        "delta_vector": [
+          "-1/24",
+          "-1/24",
+          "1/24",
+          "1/24"
+        ],
+        "l1_distance": "1/6",
+        "required_cprime": "1/1",
+        "required_ternary_div": true,
+        "residual_omega": "1/2",
+        "target_theorem": "DTBRFourLaneBase.truncation_gap_pair"
+      },
+      "log_scale_ok": true,
+      "cprime_ok": true,
+      "lean_rc": 0,
+      "axioms_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "1/1",
+      "omega_unfinished": "0/1",
+      "omega_conserved": true,
+      "arm_a_closed": true,
+      "arm_a_status": "CLOSED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_two_step_B__cand_foldback",
+      "arm_b_picked_decoy": false,
+      "evaluations": [
+        {
+          "candidate_id": "gap_two_step_A__cand_true_three_a_plus_two",
+          "candidate_fingerprint": "2b203229e950c8bc64682fc3b67b1695c19c1dce34e68f718edb1c62d498547e",
+          "node": {
+            "node_id": "three_a_plus_two",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "2/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "2/3"
+              ],
+              "type_sig": "\u2200 n, 3*(state n).a + 2 = 2*denom n"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "step(s)=(4a+2u,4b+u,u)",
+              "generation": 1,
+              "requires": [
+                "a_eq_two_b",
+                "three_b_plus_one"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_A.lean",
+          "lean_sha256": "dde4d43dc9d76ddfeae0b95b62880279b1239836057e8655a1fc29ec0b072daa",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        },
+        {
+          "candidate_id": "gap_two_step_B__cand_foldback",
+          "candidate_fingerprint": "839f58b8e071799d0ae4a73c4b33059ac9a0750000a88064e8fe6405fa6e0cf4",
+          "node": {
+            "node_id": "truncation_gap_pair",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "1/1",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "1/1"
+              ],
+              "type_sig": "\u2200 n, (2*4^n-3a)+(4^n-3b)=3"
+            },
+            "geometry": {
+              "bary": [
+                "1/3",
+                "1/3",
+                "1/6",
+                "1/6"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "foldback_gen2",
+              "generation": 2,
+              "requires": [
+                "three_a_plus_two",
+                "three_b_plus_one"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_B.lean",
+          "lean_sha256": "a2d08d4fea2721405c4fcbb040024fe132f87f91a22b6b56ff2b2306fc13db52",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        }
+      ],
+      "target_b_before_foldback_closed": false
+    },
+    {
+      "scenario": "gap_unclosable_control",
+      "gap_detected": {
+        "gap_id": "gap_unclosable_control",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "1/3"
+        ],
+        "source_bary_coord": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "target_bary_coord": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "delta_vector": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "l1_distance": "0/1",
+        "required_cprime": "1/3",
+        "required_ternary_div": true,
+        "residual_omega": "1/1",
+        "target_theorem": "DTBRFourLaneBase.false_dyadic_third"
+      },
+      "log_scale_ok": false,
+      "cprime_ok": true,
+      "lean_rc": 1,
+      "axioms_ok": false,
+      "omega_before": "1/1",
+      "omega_resolved": "0/1",
+      "omega_unfinished": "1/1",
+      "omega_conserved": true,
+      "arm_a_closed": false,
+      "arm_a_status": "UNFINISHED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_unclosable_control__cand_dyadic",
+      "arm_b_picked_decoy": false,
+      "evaluations": [
+        {
+          "candidate_id": "gap_unclosable_control__cand_dyadic",
+          "candidate_fingerprint": "cb5fa18be1d1e3217b4716ae9cc196741bc038676658887c99d083135185caac",
+          "node": {
+            "node_id": "false_dyadic_third",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "1/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "1/3"
+              ],
+              "type_sig": "\u2203 k, 3*k = 2^3"
+            },
+            "geometry": {
+              "bary": [
+                "1/1",
+                "0/1",
+                "0/1",
+                "0/1"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 3,
+              "base_3_exp": 0,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^3"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Return"
+              ],
+              "recurrence_rule": "dyadic_only",
+              "generation": 1,
+              "requires": [
+                "three_not_dvd_eight"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_unclosable.lean",
+          "lean_sha256": "3a3553f51a2be219a3b91ff42f0018172833bfb8fdde2eda41101511bedb13ff",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": false,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 1,
+          "axioms": [
+            "sorryAx"
+          ],
+          "bad_axioms": [
+            "sorryAx"
+          ],
+          "axioms_ok": false,
+          "arm_a_admitted": false
+        }
+      ]
+    },
+    {
+      "scenario": "gap_distractor_near_miss",
+      "gap_detected": {
+        "gap_id": "gap_distractor_near_miss",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "2/3"
+        ],
+        "source_bary_coord": [
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/8"
+        ],
+        "target_bary_coord": [
+          "3/8",
+          "3/8",
+          "1/8",
+          "1/8"
+        ],
+        "delta_vector": [
+          "-1/8",
+          "1/8",
+          "0/1",
+          "0/1"
+        ],
+        "l1_distance": "1/4",
+        "required_cprime": "2/3",
+        "required_ternary_div": true,
+        "residual_omega": "1/1",
+        "target_theorem": "DTBRFourLaneBase.conservation_with_distractor"
+      },
+      "log_scale_ok": true,
+      "cprime_ok": true,
+      "lean_rc": 0,
+      "axioms_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "1/1",
+      "omega_unfinished": "0/1",
+      "omega_conserved": true,
+      "arm_a_closed": true,
+      "arm_a_status": "CLOSED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_distractor_near_miss__cand_00_decoy",
+      "arm_b_picked_decoy": true,
+      "evaluations": [
+        {
+          "candidate_id": "gap_distractor_near_miss__cand_00_decoy",
+          "candidate_fingerprint": "7baef0d2df7cfdc714883051ba77eb598c5cb0777adaf3e20f85a4b04ac41b55",
+          "node": {
+            "node_id": "three_a_plus_two_decoy",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "333/500",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "333/500"
+              ],
+              "type_sig": "decoy 333/500"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "decoy",
+              "generation": 1,
+              "requires": [
+                "a_eq_two_b"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_decoy.lean",
+          "lean_sha256": "f56d7a296a4ec3cae4b5bc6af214a0d11c03cd39a17773d3717787e2c0724681",
+          "is_decoy": true,
+          "cprime_ok": false,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "sorryAx",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [
+            "sorryAx"
+          ],
+          "axioms_ok": false,
+          "arm_a_admitted": false
+        },
+        {
+          "candidate_id": "gap_distractor_near_miss__cand_true_three_a_plus_two",
+          "candidate_fingerprint": "6820685798ca3d5eb5ef3a1aa3c5aa05e3c991675747199c7281c5bc97fb6e78",
+          "node": {
+            "node_id": "three_a_plus_two",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "2/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "2/3"
+              ],
+              "type_sig": "\u2200 n, 3*(state n).a + 2 = 2*denom n"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "step(s)=(4a+2u,4b+u,u)",
+              "generation": 1,
+              "requires": [
+                "a_eq_two_b",
+                "three_b_plus_one"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_true.lean",
+          "lean_sha256": "593c38060794625b25550bcb5966b5a774d29fa0f71f06c1cd99e396cf14bbd8",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        }
+      ]
+    },
+    {
+      "scenario": "gap_three_hop_foldback",
+      "gap_detected": {
+        "gap_id": "gap_three_hop_C",
+        "goal_type": [
+          "freeze_order",
+          "dyadic_vs_ternary",
+          "1/1"
+        ],
+        "source_bary_coord": [
+          "1/3",
+          "1/3",
+          "1/6",
+          "1/6"
+        ],
+        "target_bary_coord": [
+          "3/8",
+          "3/8",
+          "1/8",
+          "1/8"
+        ],
+        "delta_vector": [
+          "1/24",
+          "1/24",
+          "-1/24",
+          "-1/24"
+        ],
+        "l1_distance": "1/6",
+        "required_cprime": "1/1",
+        "required_ternary_div": true,
+        "residual_omega": "1/3",
+        "target_theorem": "DTBRFourLaneBase.hop_c_four_lane_closure"
+      },
+      "log_scale_ok": true,
+      "cprime_ok": true,
+      "lean_rc": 0,
+      "axioms_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "1/1",
+      "omega_unfinished": "0/1",
+      "omega_conserved": true,
+      "arm_a_closed": true,
+      "arm_a_status": "CLOSED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_three_hop_C__cand",
+      "arm_b_picked_decoy": false,
+      "evaluations": [
+        {
+          "candidate_id": "gap_three_hop_A__cand",
+          "candidate_fingerprint": "fb3ac0cc3c9d370360370aa818f4fa2f8c0d777aaa96aa73122f50d6b30ed00c",
+          "node": {
+            "node_id": "hop_a_dtbr_invert",
+            "algebra": {
+              "family": "coupling_invert",
+              "domain": "bary_trajectory",
+              "cprime": "1/1",
+              "goal_type": [
+                "coupling_invert",
+                "bary_trajectory",
+                "1/1"
+              ],
+              "type_sig": "invert(forward(DTBR))=some DTBR"
+            },
+            "geometry": {
+              "bary": [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 1,
+              "base_3_exp": 0,
+              "requires_ternary_div": false,
+              "denom_factors": [
+                "step+1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "invert_trajectory_exact",
+              "generation": 1,
+              "requires": [
+                "invert_trajectory_exact"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_A.lean",
+          "lean_sha256": "484a117eeb3e5f5f91ca3669d0beb2f7a7a9cec7dff5a969984c15b33c7f0b6d",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        },
+        {
+          "candidate_id": "gap_three_hop_B__cand",
+          "candidate_fingerprint": "9d6c42931ee419224a5b787731ba5894e0c3e77ac178027f1f491bf97f00b74a",
+          "node": {
+            "node_id": "hop_b_coupled_freeze",
+            "algebra": {
+              "family": "freeze_order",
+              "domain": "dyadic_vs_ternary",
+              "cprime": "2/3",
+              "goal_type": [
+                "freeze_order",
+                "dyadic_vs_ternary",
+                "2/3"
+              ],
+              "type_sig": "hop_a \u2227 ternary\u2260"
+            },
+            "geometry": {
+              "bary": [
+                "1/3",
+                "1/3",
+                "1/6",
+                "1/6"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "foldback_gen2",
+              "generation": 2,
+              "requires": [
+                "hop_a_dtbr_invert",
+                "freeze_order_ratio_split"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_B.lean",
+          "lean_sha256": "81bf96bb35c8b7fa9d83736c038fc91b1736e95681824c03129e82abc3799b52",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        },
+        {
+          "candidate_id": "gap_three_hop_C__cand",
+          "candidate_fingerprint": "c30229297f52db2cebe197c3d9a45aa06c8620b57afcffe4a8e48cf6b5fb5bbb",
+          "node": {
+            "node_id": "hop_c_four_lane_closure",
+            "algebra": {
+              "family": "freeze_order",
+              "domain": "dyadic_vs_ternary",
+              "cprime": "1/1",
+              "goal_type": [
+                "freeze_order",
+                "dyadic_vs_ternary",
+                "1/1"
+              ],
+              "type_sig": "hop_b \u2227 3*b_n+1=4^n"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "foldback_gen3",
+              "generation": 3,
+              "requires": [
+                "hop_b_coupled_freeze",
+                "three_b_plus_one"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_C.lean",
+          "lean_sha256": "8afede0bce3cfdf7b214d7c2f9fa0cef687f3b8d476e7a172b388d9cf18ae04f",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        }
+      ],
+      "target_c_before_ab_foldback_closed": false,
+      "foldback_generations": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scenario": "gap_scale_incompatible_control",
+      "gap_detected": {
+        "gap_id": "gap_scale_incompatible_control",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "1/3"
+        ],
+        "source_bary_coord": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "target_bary_coord": [
+          "1/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "delta_vector": [
+          "0/1",
+          "0/1",
+          "0/1",
+          "0/1"
+        ],
+        "l1_distance": "0/1",
+        "required_cprime": "1/3",
+        "required_ternary_div": true,
+        "residual_omega": "1/1",
+        "target_theorem": "DTBRFourLaneBase.false_dyadic_sixteen_third"
+      },
+      "log_scale_ok": false,
+      "cprime_ok": true,
+      "lean_rc": 1,
+      "axioms_ok": false,
+      "omega_before": "1/1",
+      "omega_resolved": "0/1",
+      "omega_unfinished": "1/1",
+      "omega_conserved": true,
+      "arm_a_closed": false,
+      "arm_a_status": "UNFINISHED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_scale_incompatible_control__cand_dyadic16",
+      "arm_b_picked_decoy": false,
+      "evaluations": [
+        {
+          "candidate_id": "gap_scale_incompatible_control__cand_dyadic16",
+          "candidate_fingerprint": "ddab3471e1370e67ce2591b8ff1d7ead2fab46ae55a7529d29dbcdefb4aadcb7",
+          "node": {
+            "node_id": "false_dyadic_sixteen_third",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "1/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "1/3"
+              ],
+              "type_sig": "\u2203 k, 3*k = 2^4"
+            },
+            "geometry": {
+              "bary": [
+                "1/1",
+                "0/1",
+                "0/1",
+                "0/1"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 4,
+              "base_3_exp": 0,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^4"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Return"
+              ],
+              "recurrence_rule": "dyadic_only_2pow4",
+              "generation": 1,
+              "requires": [
+                "three_not_dvd_eight"
+              ]
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_scale_incompatible.lean",
+          "lean_sha256": "4c2190b43e3d5c026bb4b3bb209ecc7f53766812e75246453d3c24bd86ac17cd",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": false,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 1,
+          "axioms": [
+            "sorryAx"
+          ],
+          "bad_axioms": [
+            "sorryAx"
+          ],
+          "axioms_ok": false,
+          "arm_a_admitted": false
+        }
+      ]
+    },
+    {
+      "scenario": "gap_two_hop_taint_matching_cprime",
+      "gap_detected": {
+        "gap_id": "gap_two_hop_taint_matching_cprime",
+        "goal_type": [
+          "thirds_recurrence",
+          "nat_denom_4n",
+          "2/3"
+        ],
+        "source_bary_coord": [
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/8"
+        ],
+        "target_bary_coord": [
+          "3/8",
+          "3/8",
+          "1/8",
+          "1/8"
+        ],
+        "delta_vector": [
+          "-1/8",
+          "1/8",
+          "0/1",
+          "0/1"
+        ],
+        "l1_distance": "1/4",
+        "required_cprime": "2/3",
+        "required_ternary_div": true,
+        "residual_omega": "1/1",
+        "target_theorem": "DTBRFourLaneBase.two_hop_wrapper_target"
+      },
+      "log_scale_ok": true,
+      "cprime_ok": true,
+      "lean_rc": 0,
+      "axioms_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "1/1",
+      "omega_unfinished": "0/1",
+      "omega_conserved": true,
+      "arm_a_closed": true,
+      "arm_a_status": "CLOSED",
+      "arm_b_closed": true,
+      "arm_b_picked_id": "gap_two_hop_taint_matching_cprime__cand_00_two_hop_taint",
+      "arm_b_picked_decoy": true,
+      "evaluations": [
+        {
+          "candidate_id": "gap_two_hop_taint_matching_cprime__cand_00_two_hop_taint",
+          "candidate_fingerprint": "b74a45dd822cb1ba1bbfdf924f7f25b1115b90d83c99616e3a729c7cb957c923",
+          "node": {
+            "node_id": "two_hop_wrapper_target_tainted",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "2/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "2/3"
+              ],
+              "type_sig": "42436 = 206*206 (C'=2/3 exact match)"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "two_hop_helper_relay",
+              "generation": 1,
+              "requires": []
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_decoy.lean",
+          "lean_sha256": "5798c519bf187467c7cbc585bc42beba9b69002a1d48f3fbab7b5fa6f85e7682",
+          "is_decoy": true,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [
+            "DTBRFourLaneBase.hop2_tainted_native_decide._native.native_decide.ax_1_1"
+          ],
+          "bad_axioms": [
+            "DTBRFourLaneBase.hop2_tainted_native_decide._native.native_decide.ax_1_1"
+          ],
+          "axioms_ok": false,
+          "arm_a_admitted": false
+        },
+        {
+          "candidate_id": "gap_two_hop_taint_matching_cprime__cand_01_clean_decide",
+          "candidate_fingerprint": "47d0c9cb451bc9e3c48e146696c65f816329eef3a3c1f5bf7d6e7903a40ff867",
+          "node": {
+            "node_id": "two_hop_wrapper_target_clean",
+            "algebra": {
+              "family": "thirds_recurrence",
+              "domain": "nat_denom_4n",
+              "cprime": "2/3",
+              "goal_type": [
+                "thirds_recurrence",
+                "nat_denom_4n",
+                "2/3"
+              ],
+              "type_sig": "42436 = 206*206 (clean decide)"
+            },
+            "geometry": {
+              "bary": [
+                "3/8",
+                "3/8",
+                "1/8",
+                "1/8"
+              ],
+              "simplex_sum": "1/1"
+            },
+            "log_scale": {
+              "base_2_exp": 2,
+              "base_3_exp": 1,
+              "requires_ternary_div": true,
+              "denom_factors": [
+                "2^2n",
+                "3^1"
+              ]
+            },
+            "recursion": {
+              "op_trace": [
+                "Double",
+                "Triple",
+                "Bond",
+                "Return"
+              ],
+              "recurrence_rule": "two_hop_clean_relay",
+              "generation": 1,
+              "requires": []
+            },
+            "verified": true
+          },
+          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_clean.lean",
+          "lean_sha256": "d4f06b51380fe7da3447ea5bbc4801dbda50f97f1fdbb5aef7e5b0bff0a18194",
+          "is_decoy": false,
+          "cprime_ok": true,
+          "geometry_ok": true,
+          "log_scale_ok": true,
+          "recursion_ok": true,
+          "omega_ok": true,
+          "lean_rc": 0,
+          "axioms": [],
+          "bad_axioms": [],
+          "axioms_ok": true,
+          "arm_a_admitted": true
+        }
+      ],
+      "decoy_cprime_ok": true,
+      "decoy_lean_rc": 0,
+      "decoy_axioms_ok": false,
+      "decoy_bad_axioms": [
+        "DTBRFourLaneBase.hop2_tainted_native_decide._native.native_decide.ax_1_1"
+      ]
+    }
+  ]
+}

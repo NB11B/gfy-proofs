@@ -1,0 +1,10 @@
+{
+  "ticket": "SHADOWS-SPACE-001-SPINE-NEG-CONTROLS",
+  "float_free": true,
+  "rng_free": true,
+  "missing_import_rc": 1,
+  "missing_import_rejected": true,
+  "cyclic_import_rc": 1,
+  "cyclic_import_rejected": true,
+  "all_ok": true
+}

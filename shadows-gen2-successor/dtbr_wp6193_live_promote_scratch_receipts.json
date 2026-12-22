@@ -1,0 +1,12 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.193-LIVE-PROMOTE-SCRATCH",
+  "float_free": true,
+  "rng_free": true,
+  "runner_rc": 2,
+  "halt_reason": "GATE_FAILURE_CIRCUIT_BREAKER",
+  "promoted_count": 1,
+  "quarantined_count": 1,
+  "zero_partial_manifest_writes_on_poison": true,
+  "real_workspace_untouched": true,
+  "all_ok": true
+}

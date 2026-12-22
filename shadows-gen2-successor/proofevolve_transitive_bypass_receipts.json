@@ -1,0 +1,59 @@
+{
+  "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.6",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/proofevolve_transitive_corpus",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_ok": true,
+  "rows": [
+    {
+      "candidate": "OK_transitive_decide",
+      "wrapper": "wrapper_ok",
+      "expected_arm_a": true,
+      "lean_rc": 0,
+      "sha256": "04efaf9b9d7c28dc31e20b4cfe031ad74401ff56df83944cb38c4d8fe88bce25",
+      "wrapper_axioms": [],
+      "bad_axioms": [],
+      "arm_a_admitted": true,
+      "arm_b_admitted": true,
+      "wrapper_has_banned_keyword": false,
+      "pass": true
+    },
+    {
+      "candidate": "BAD_transitive_native_decide",
+      "wrapper": "wrapper_nd",
+      "expected_arm_a": false,
+      "lean_rc": 0,
+      "sha256": "ef727313ca7753df0c6207ad31b4e79b5dfd82553b5f83b91459f2c9a49c8a5d",
+      "wrapper_axioms": [
+        "helper_nd._native.native_decide.ax_1_1"
+      ],
+      "bad_axioms": [
+        "helper_nd._native.native_decide.ax_1_1"
+      ],
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "wrapper_has_banned_keyword": false,
+      "pass": true
+    },
+    {
+      "candidate": "BAD_transitive_sorry",
+      "wrapper": "wrapper_sr",
+      "expected_arm_a": false,
+      "lean_rc": 0,
+      "sha256": "b7b48543714e79adb0ea9811ddf3c7db7a3dd475055dfd20ebb6e6f142c69aa7",
+      "wrapper_axioms": [
+        "sorryAx"
+      ],
+      "bad_axioms": [
+        "sorryAx"
+      ],
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "wrapper_has_banned_keyword": false,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.8",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "protected_files_checked": 155,
+  "candidate_sequence_sha256": "ca0fb02d7f93176767e6cb87377aea2cca78ed27ffce0eb927f5d80e8e7f5812",
+  "provenance": {
+    "gap_kind": "unbridged_structural_implication",
+    "secondary_scan_note": "Work/formal-math/3sum-apsp/Challenge/PaperStatements.lean contains Mathlib-dependent `by sorry` challenge stubs; selected the self-contained Mathlib-free unbridged gap directly linking ShadowsSpace001Thirds.lean and ShadowsSpace001FreezeOrder.lean.",
+    "source_a": {
+      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001Thirds.lean",
+      "sha256": "cd273f883f58b7700fa4a0f0ae4151d50140e9591b1db09c42ddd7ad01b5d547",
+      "line_range": "36-166",
+      "lemmas": [
+        "unfinished_eq_one",
+        "a_eq_two_b",
+        "b_pos_of_pos",
+        "conservation",
+        "no_exact_thirds_power_of_two"
+      ]
+    },
+    "source_b": {
+      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001FreezeOrder.lean",
+      "sha256": "18a7abfdd967e11833308557eaf753522ba053909c5d036f8b41af67ec354913",
+      "line_range": "95-162",
+      "lemmas": [
+        "cUnfinishedD1",
+        "cExactTernary",
+        "same_ratio_diff_ternary"
+      ]
+    },
+    "target_statement": "\u2200 n : Nat, 1 \u2264 n \u2192 conserved(ofThirdsState n) \u2227 ratioTwoToOne(ofThirdsState n) \u2227 ratioTwoToOne(cExactTernary) \u2227 ternaryOwner(ofThirdsState n) \u2260 ternaryOwner(cExactTernary) \u2227 \u00ac sameWeights(ofThirdsState n, cExactTernary)"
+  },
+  "embedding": {
+    "ingested_nodes": [
+      {
+        "node_id": "thirds_state_n",
+        "algebra": {
+          "family": "thirds_freeze_bridge",
+          "domain": "dyadic_denom_4n",
+          "cprime": "2/3",
+          "goal_type": [
+            "thirds_freeze_bridge",
+            "dyadic_denom_4n",
+            "2/3"
+          ],
+          "statement": "a_n + b_n + u_n = 4^n, u_n = 1, a_n = 2*b_n"
+        },
+        "geometry": {
+          "bary": [
+            "1/2",
+            "1/4",
+            "1/4",
+            "0/1"
+          ],
+          "simplex_sum": "1/1"
+        },
+        "log_scale": {
+          "base_2_exp": "2*n",
+          "base_3_exp": 0,
+          "denom_formula": "4^n = 2^(2*n)",
+          "divisible_by_3": false
+        },
+        "recursion": {
+          "op_trace": [
+            "Double",
+            "Bond"
+          ],
+          "recurrence": "step(s) = (4*a + 2*u, 4*b + u, u)",
+          "generation": 0
+        }
+      },
+      {
+        "node_id": "cExactTernary",
+        "algebra": {
+          "family": "thirds_freeze_bridge",
+          "domain": "exact_ternary_3",
+          "cprime": "2/3",
+          "goal_type": [
+            "thirds_freeze_bridge",
+            "exact_ternary_3",
+            "2/3"
+          ],
+          "statement": "centroid = (2, 1, 0) / 3, ternary = exactThirds 2 1 0"
+        },
+        "geometry": {
+          "bary": [
+            "2/3",
+            "1/3",
+            "0/1",
+            "0/1"
+          ],
+          "simplex_sum": "1/1"
+        },
+        "log_scale": {
+          "base_2_exp": 0,
+          "base_3_exp": 1,
+          "denom_formula": "3^1",
+          "divisible_by_3": true
+        },
+        "recursion": {
+          "op_trace": [
+            "Triple",
+            "Return"
+          ],
+          "recurrence": "exact_ternary_primitive",
+          "generation": 0
+        }
+      }
+    ],
+    "gap": {
+      "gap_id": "real_gap_thirds_to_freeze_order_all_depths",
+      "goal_type": [
+        "thirds_freeze_bridge",
+        "all_depths_n_ge_1",
+        "2/3"
+      ],
+      "source_bary_coord": [
+        "1/2",
+        "1/4",
+        "1/4",
+        "0/1"
+      ],
+      "target_bary_coord": [
+        "2/3",
+        "1/3",
+        "0/1",
+        "0/1"
+      ],
+      "delta_vector": [
+        "1/6",
+        "1/12",
+        "-1/4",
+        "0/1"
+      ],
+      "l1_distance": "1/2",
+      "log_scale_separation": "3 \u2224 2^(2*n) for all n (finite D-only never equals exact ternary)",
+      "residual_omega": "1/1"
+    }
+  },
+  "stage1b_operator_scan": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/higher_order_dtbr_ops.lean",
+    "lean_sha256": "6b870cfd2ad4f931fa79b3be1579098f8c1278df4010838a62bd2afe992eaeaf",
+    "proof_obligations": {
+      "DTBRHigherOrder.Q.eqv_trans": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRHigherOrder.omega_conserved_comp": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRHigherOrder.omega_conserved_iter": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRHigherOrder.omega_conserved_conj": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRHigherOrder.swap01_is_inverse_pair": {
+        "lean_rc": 0,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBRHigherOrder.swap01_swap12_do_not_commute_at_e0": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true,
+    "classification": [
+      {
+        "target": "real_gap_thirds_to_freeze_order_all_depths",
+        "gap_type": "BRIDGE_GAP",
+        "operator_order": 1,
+        "status": "CLOSED_AND_FOLDED_BACK",
+        "summary": "Closed by base DTBR (Double->Triple->Bond->Return) linking ShadowsSpace001Thirds.state n into FreezeOrder.Construction for all n >= 1."
+      },
+      {
+        "target": "higher_order_comp_iter_conj_freeze_swap",
+        "gap_type": "META_OPERATOR_GAP",
+        "operator_order": 2,
+        "status": "CLOSED_AND_FOLDED_BACK",
+        "summary": "Closed by Order-2 DTBR meta-operators (Comp, FreezeOrderSwap, Iter, Conj) with verified OmegaConserved, IsInversePair, and non-commutativity witness."
+      },
+      {
+        "target": "finite_dyadic_exact_third_collapse",
+        "gap_type": "MISSING_BASE_OPERATOR",
+        "operator_order": 1,
+        "status": "UNFINISHED",
+        "missing_operator": "exact_ternary_T_or_limit_closure (3 \u2224 2^(2*n))",
+        "summary": "Honestly UNFINISHED under pure base-2 Double steps; log_scale catches base_3_exp = 0 and Lean 4 rejects false_bridge_collapse (rc=1)."
+      }
+    ]
+  },
+  "verification": {
+    "context_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/context_thirds_freeze_mirror.lean",
+    "context_sha256": "fd7f32afb4386d025ac6c837e379b3e3b9838c8bbd8fe7ec6c7baff801983a01",
+    "candidates": [
+      {
+        "candidate_id": "real_gap__cand_00_false_bridge_collapse",
+        "dtbr_steps": [
+          "Double",
+          "Return"
+        ],
+        "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/cand_false_bridge_collapse.lean",
+        "lean_sha256": "b1f1f6b163e4d76878ce9df0f3a87c6373f6e750e5c3831e2af396c384cb1f22",
+        "cprime_ok": true,
+        "log_scale_ok": false,
+        "lean_rc": 1,
+        "axioms": [
+          "sorryAx"
+        ],
+        "bad_axioms": [
+          "sorryAx"
+        ],
+        "axioms_ok": false,
+        "arm_a_admitted": false
+      },
+      {
+        "candidate_id": "real_gap__cand_01_thirds_bridge_all_depths",
+        "dtbr_steps": [
+          "Double",
+          "Triple",
+          "Bond",
+          "Return"
+        ],
+        "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/cand_bridge_all_depths.lean",
+        "lean_sha256": "413caef6140d056ed944fe8022127f5ebc1828176aa05aeb6b3ca7844b415bfb",
+        "cprime_ok": true,
+        "log_scale_ok": true,
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true,
+        "corollary_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "corollary_axioms_ok": true,
+        "arm_a_admitted": true,
+        "folded_back_into_K_t1": true
+      }
+    ],
+    "outcome": "CLOSED_AND_FOLDED_BACK",
+    "omega_before": "1/1",
+    "omega_resolved": "1/1",
+    "omega_unfinished": "0/1",
+    "omega_conserved": true,
+    "all_ok": true
+  },
+  "all_ok": true
+}

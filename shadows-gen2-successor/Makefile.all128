@@ -1,0 +1,4 @@
+.PHONY: verify-all-128
+
+verify-all-128:
+	python3 verify_all_128.py

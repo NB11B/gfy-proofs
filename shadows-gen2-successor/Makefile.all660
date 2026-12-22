@@ -1,0 +1,4 @@
+.PHONY: verify-all-660
+
+verify-all-660:
+	python3 verify_all_660.py

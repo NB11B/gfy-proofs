@@ -1,0 +1,38 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.186-6PILLAR-FALSIFICATION",
+  "float_free": true,
+  "rng_free": true,
+  "all_6_rejected": true,
+  "results": [
+    {
+      "name": "pillar1_drop_closure_extensive",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "pillar2_drop_grouphom_map_one",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "pillar3_drop_php_gap",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "pillar4_drop_prob_nonneg",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "pillar5_drop_homology_signs",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "pillar6_drop_dfa_even_ones",
+      "lean_rc": 1,
+      "rejected": true
+    }
+  ]
+}

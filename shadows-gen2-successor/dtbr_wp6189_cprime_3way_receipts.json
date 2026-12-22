@@ -1,0 +1,77 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.189-CPRIME-3WAY",
+  "float_free": true,
+  "rng_free": true,
+  "all_ok": true,
+  "baseline_sha256": "4380aaa70423f2bb611583be60b89d64b4713a7a05a761c5d245183a0a3ddc00",
+  "cprime_sha256": "a46ab18c16db7f8f7e935f2d8f8f21937ca6680d6cdb58133adf0f5677fa93cc",
+  "results": [
+    {
+      "name": "php_3_2_unsat",
+      "n_vars": 6,
+      "n_clauses": 9,
+      "auto_band_w": 4,
+      "rns32_exact_match": true,
+      "cprime": {
+        "zero_skips": 960,
+        "id_skips": 32,
+        "mul_ops": 32,
+        "fail_flag": 0,
+        "conserved_ok": true
+      },
+      "residue0": 0
+    },
+    {
+      "name": "chain_10",
+      "n_vars": 10,
+      "n_clauses": 9,
+      "auto_band_w": 1,
+      "rns32_exact_match": true,
+      "cprime": {
+        "zero_skips": 0,
+        "id_skips": 352,
+        "mul_ops": 224,
+        "fail_flag": 0,
+        "conserved_ok": true
+      },
+      "residue0": 3408
+    },
+    {
+      "name": "shuffled_chain_n128",
+      "n_vars": 128,
+      "n_clauses": 127,
+      "auto_band_w": 1,
+      "rns32_exact_match": true,
+      "cprime": {
+        "zero_skips": 0,
+        "id_skips": 5056,
+        "mul_ops": 3072,
+        "fail_flag": 0,
+        "conserved_ok": true
+      },
+      "residue0": 287351625
+    },
+    {
+      "name": "band3sat_n40_w2",
+      "n_vars": 40,
+      "n_clauses": 57,
+      "auto_band_w": 2,
+      "rns32_exact_match": true,
+      "cprime": {
+        "zero_skips": 0,
+        "id_skips": 3008,
+        "mul_ops": 1856,
+        "fail_flag": 0,
+        "conserved_ok": true
+      },
+      "residue0": 718446439
+    },
+    {
+      "name": "band3sat_n40_w4_guard",
+      "expected_rc": 3,
+      "base_rc": 3,
+      "cprime_rc": 3,
+      "guard_match": true
+    }
+  ]
+}

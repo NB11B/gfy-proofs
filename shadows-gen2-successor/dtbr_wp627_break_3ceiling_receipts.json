@@ -1,0 +1,85 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.27",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 281,
+  "max_base3_exp_reached": 5,
+  "broke_3_power_1_ceiling": true,
+  "ternary_progression": [
+    {
+      "step_k": 1,
+      "w0": "2/3",
+      "w1": "1/3",
+      "expected_denom": 3,
+      "actual_denom": 3,
+      "omega_conserved": true
+    },
+    {
+      "step_k": 2,
+      "w0": "5/9",
+      "w1": "4/9",
+      "expected_denom": 9,
+      "actual_denom": 9,
+      "omega_conserved": true
+    },
+    {
+      "step_k": 3,
+      "w0": "14/27",
+      "w1": "13/27",
+      "expected_denom": 27,
+      "actual_denom": 27,
+      "omega_conserved": true
+    },
+    {
+      "step_k": 4,
+      "w0": "41/81",
+      "w1": "40/81",
+      "expected_denom": 81,
+      "actual_denom": 81,
+      "omega_conserved": true
+    },
+    {
+      "step_k": 5,
+      "w0": "122/243",
+      "w1": "121/243",
+      "expected_denom": 243,
+      "actual_denom": 243,
+      "omega_conserved": true
+    }
+  ],
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean",
+    "lean_sha256": "fa5378649aa140202f37034a780f90cff40e04f0d120ec82734db2d564534ce2",
+    "theorems": {
+      "DTBROrderNV4.doubleMid01_denom_exact": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV4.dyadic_iter_pow2_bound": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV4.tripleMid01_iter2_hits_denom_9": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV4.tripleMid01_iter3_hits_denom_27": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "candidate_sequence_sha256": "6b11d21a479a6902e6f5177e08aea3985e4bcf59fbe7ea0a0e56bab16dec91c9",
+  "all_ok": true
+}

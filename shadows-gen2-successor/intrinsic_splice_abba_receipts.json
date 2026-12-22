@@ -1,0 +1,421 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.2",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "model": "/home/nb11bdev/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "dtype": "float32",
+  "pairing": "ABBA",
+  "use_cache": true,
+  "host_k_policy": null,
+  "reflex_policy": null,
+  "all_parity": true,
+  "all_kv_trim_ok": true,
+  "wins_vs_serial": 15,
+  "losses_vs_serial": 0,
+  "cells": [
+    {
+      "prompt_id": "repeat_pattern",
+      "horizon": 64,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 139.49,
+      "serial_tok_per_s_runs": [
+        134.56,
+        144.43
+      ],
+      "dtbr_tok_per_s_med": 347.91,
+      "dtbr_tok_per_s_runs": [
+        327.52,
+        368.3
+      ],
+      "speedup_ratio": 2.494,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 23,
+      "draft_proposals": 7,
+      "mean_draft_len": 12.29,
+      "rollbacks": 43,
+      "kv_trim_events": 4,
+      "peak_cuda_mem_bytes_serial": 584113152,
+      "peak_cuda_mem_bytes_dtbr": 593863680,
+      "vram_delta_mb": 9.3,
+      "omega_conserved": "64/64"
+    },
+    {
+      "prompt_id": "math_thirds",
+      "horizon": 64,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 144.41,
+      "serial_tok_per_s_runs": [
+        144.44,
+        144.38
+      ],
+      "dtbr_tok_per_s_med": 180.68,
+      "dtbr_tok_per_s_runs": [
+        180.56,
+        180.8
+      ],
+      "speedup_ratio": 1.251,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 49,
+      "draft_proposals": 7,
+      "mean_draft_len": 22.0,
+      "rollbacks": 138,
+      "kv_trim_events": 7,
+      "peak_cuda_mem_bytes_serial": 585083904,
+      "peak_cuda_mem_bytes_dtbr": 601644544,
+      "vram_delta_mb": 15.79,
+      "omega_conserved": "64/64"
+    },
+    {
+      "prompt_id": "code_struct",
+      "horizon": 64,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 144.33,
+      "serial_tok_per_s_runs": [
+        144.37,
+        144.29
+      ],
+      "dtbr_tok_per_s_med": 167.66,
+      "dtbr_tok_per_s_runs": [
+        167.8,
+        167.52
+      ],
+      "speedup_ratio": 1.162,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 53,
+      "draft_proposals": 7,
+      "mean_draft_len": 11.0,
+      "rollbacks": 65,
+      "kv_trim_events": 7,
+      "peak_cuda_mem_bytes_serial": 588739584,
+      "peak_cuda_mem_bytes_dtbr": 598283776,
+      "vram_delta_mb": 9.1,
+      "omega_conserved": "64/64"
+    },
+    {
+      "prompt_id": "factual_short",
+      "horizon": 64,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 143.97,
+      "serial_tok_per_s_runs": [
+        144.43,
+        143.5
+      ],
+      "dtbr_tok_per_s_med": 157.85,
+      "dtbr_tok_per_s_runs": [
+        157.89,
+        157.81
+      ],
+      "speedup_ratio": 1.096,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 56,
+      "draft_proposals": 9,
+      "mean_draft_len": 11.78,
+      "rollbacks": 96,
+      "kv_trim_events": 8,
+      "peak_cuda_mem_bytes_serial": 583701504,
+      "peak_cuda_mem_bytes_dtbr": 593883136,
+      "vram_delta_mb": 9.71,
+      "omega_conserved": "64/64"
+    },
+    {
+      "prompt_id": "adversarial_nonrepeat",
+      "horizon": 64,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 144.43,
+      "serial_tok_per_s_runs": [
+        144.68,
+        144.17
+      ],
+      "dtbr_tok_per_s_med": 368.85,
+      "dtbr_tok_per_s_runs": [
+        369.3,
+        368.41
+      ],
+      "speedup_ratio": 2.554,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 23,
+      "draft_proposals": 8,
+      "mean_draft_len": 6.0,
+      "rollbacks": 6,
+      "kv_trim_events": 1,
+      "peak_cuda_mem_bytes_serial": 587510784,
+      "peak_cuda_mem_bytes_dtbr": 592823296,
+      "vram_delta_mb": 5.07,
+      "omega_conserved": "64/64"
+    },
+    {
+      "prompt_id": "repeat_pattern",
+      "horizon": 128,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 143.94,
+      "serial_tok_per_s_runs": [
+        144.56,
+        143.33
+      ],
+      "dtbr_tok_per_s_med": 659.59,
+      "dtbr_tok_per_s_runs": [
+        658.24,
+        660.94
+      ],
+      "speedup_ratio": 4.582,
+      "serial_forward_calls": 128,
+      "dtbr_forward_calls": 25,
+      "draft_proposals": 9,
+      "mean_draft_len": 16.44,
+      "rollbacks": 43,
+      "kv_trim_events": 4,
+      "peak_cuda_mem_bytes_serial": 586773504,
+      "peak_cuda_mem_bytes_dtbr": 599435264,
+      "vram_delta_mb": 12.08,
+      "omega_conserved": "128/128"
+    },
+    {
+      "prompt_id": "math_thirds",
+      "horizon": 128,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 146.83,
+      "serial_tok_per_s_runs": [
+        146.78,
+        146.87
+      ],
+      "dtbr_tok_per_s_med": 240.15,
+      "dtbr_tok_per_s_runs": [
+        240.23,
+        240.08
+      ],
+      "speedup_ratio": 1.636,
+      "serial_forward_calls": 128,
+      "dtbr_forward_calls": 73,
+      "draft_proposals": 17,
+      "mean_draft_len": 25.24,
+      "rollbacks": 373,
+      "kv_trim_events": 17,
+      "peak_cuda_mem_bytes_serial": 586957824,
+      "peak_cuda_mem_bytes_dtbr": 606871040,
+      "vram_delta_mb": 18.99,
+      "omega_conserved": "128/128"
+    },
+    {
+      "prompt_id": "code_struct",
+      "horizon": 128,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 147.03,
+      "serial_tok_per_s_runs": [
+        146.64,
+        147.41
+      ],
+      "dtbr_tok_per_s_med": 262.84,
+      "dtbr_tok_per_s_runs": [
+        261.45,
+        264.23
+      ],
+      "speedup_ratio": 1.788,
+      "serial_forward_calls": 128,
+      "dtbr_forward_calls": 68,
+      "draft_proposals": 10,
+      "mean_draft_len": 25.7,
+      "rollbacks": 196,
+      "kv_trim_events": 10,
+      "peak_cuda_mem_bytes_serial": 588739584,
+      "peak_cuda_mem_bytes_dtbr": 614569984,
+      "vram_delta_mb": 24.63,
+      "omega_conserved": "128/128"
+    },
+    {
+      "prompt_id": "factual_short",
+      "horizon": 128,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 147.23,
+      "serial_tok_per_s_runs": [
+        147.37,
+        147.09
+      ],
+      "dtbr_tok_per_s_med": 182.49,
+      "dtbr_tok_per_s_runs": [
+        182.51,
+        182.47
+      ],
+      "speedup_ratio": 1.24,
+      "serial_forward_calls": 128,
+      "dtbr_forward_calls": 98,
+      "draft_proposals": 17,
+      "mean_draft_len": 20.88,
+      "rollbacks": 324,
+      "kv_trim_events": 17,
+      "peak_cuda_mem_bytes_serial": 586650624,
+      "peak_cuda_mem_bytes_dtbr": 607061504,
+      "vram_delta_mb": 19.47,
+      "omega_conserved": "128/128"
+    },
+    {
+      "prompt_id": "adversarial_nonrepeat",
+      "horizon": 128,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 146.38,
+      "serial_tok_per_s_runs": [
+        146.77,
+        145.99
+      ],
+      "dtbr_tok_per_s_med": 498.71,
+      "dtbr_tok_per_s_runs": [
+        499.18,
+        498.24
+      ],
+      "speedup_ratio": 3.407,
+      "serial_forward_calls": 128,
+      "dtbr_forward_calls": 33,
+      "draft_proposals": 18,
+      "mean_draft_len": 5.72,
+      "rollbacks": 6,
+      "kv_trim_events": 1,
+      "peak_cuda_mem_bytes_serial": 587510784,
+      "peak_cuda_mem_bytes_dtbr": 595741696,
+      "vram_delta_mb": 7.85,
+      "omega_conserved": "128/128"
+    },
+    {
+      "prompt_id": "repeat_pattern",
+      "horizon": 256,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 145.68,
+      "serial_tok_per_s_runs": [
+        146.11,
+        145.25
+      ],
+      "dtbr_tok_per_s_med": 1062.91,
+      "dtbr_tok_per_s_runs": [
+        1062.33,
+        1063.49
+      ],
+      "speedup_ratio": 7.296,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 30,
+      "draft_proposals": 14,
+      "mean_draft_len": 19.36,
+      "rollbacks": 43,
+      "kv_trim_events": 4,
+      "peak_cuda_mem_bytes_serial": 592671744,
+      "peak_cuda_mem_bytes_dtbr": 605640704,
+      "vram_delta_mb": 12.37,
+      "omega_conserved": "256/256"
+    },
+    {
+      "prompt_id": "math_thirds",
+      "horizon": 256,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 145.41,
+      "serial_tok_per_s_runs": [
+        145.16,
+        145.66
+      ],
+      "dtbr_tok_per_s_med": 245.56,
+      "dtbr_tok_per_s_runs": [
+        245.99,
+        245.13
+      ],
+      "speedup_ratio": 1.689,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 137,
+      "draft_proposals": 39,
+      "mean_draft_len": 32.15,
+      "rollbacks": 1134,
+      "kv_trim_events": 39,
+      "peak_cuda_mem_bytes_serial": 592856064,
+      "peak_cuda_mem_bytes_dtbr": 620775424,
+      "vram_delta_mb": 26.63,
+      "omega_conserved": "256/256"
+    },
+    {
+      "prompt_id": "code_struct",
+      "horizon": 256,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 145.45,
+      "serial_tok_per_s_runs": [
+        145.34,
+        145.57
+      ],
+      "dtbr_tok_per_s_med": 249.69,
+      "dtbr_tok_per_s_runs": [
+        250.03,
+        249.36
+      ],
+      "speedup_ratio": 1.717,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 141,
+      "draft_proposals": 20,
+      "mean_draft_len": 34.7,
+      "rollbacks": 578,
+      "kv_trim_events": 20,
+      "peak_cuda_mem_bytes_serial": 593562624,
+      "peak_cuda_mem_bytes_dtbr": 632376832,
+      "vram_delta_mb": 37.02,
+      "omega_conserved": "256/256"
+    },
+    {
+      "prompt_id": "factual_short",
+      "horizon": 256,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 145.3,
+      "serial_tok_per_s_runs": [
+        145.39,
+        145.21
+      ],
+      "dtbr_tok_per_s_med": 165.25,
+      "dtbr_tok_per_s_runs": [
+        165.19,
+        165.3
+      ],
+      "speedup_ratio": 1.137,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 211,
+      "draft_proposals": 34,
+      "mean_draft_len": 32.21,
+      "rollbacks": 1049,
+      "kv_trim_events": 34,
+      "peak_cuda_mem_bytes_serial": 592548864,
+      "peak_cuda_mem_bytes_dtbr": 618464256,
+      "vram_delta_mb": 24.71,
+      "omega_conserved": "256/256"
+    },
+    {
+      "prompt_id": "adversarial_nonrepeat",
+      "horizon": 256,
+      "parity": true,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 145.26,
+      "serial_tok_per_s_runs": [
+        145.22,
+        145.3
+      ],
+      "dtbr_tok_per_s_med": 627.5,
+      "dtbr_tok_per_s_runs": [
+        628.41,
+        626.59
+      ],
+      "speedup_ratio": 4.32,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 51,
+      "draft_proposals": 36,
+      "mean_draft_len": 5.92,
+      "rollbacks": 6,
+      "kv_trim_events": 1,
+      "peak_cuda_mem_bytes_serial": 593316864,
+      "peak_cuda_mem_bytes_dtbr": 601547776,
+      "vram_delta_mb": 7.85,
+      "omega_conserved": "256/256"
+    }
+  ]
+}

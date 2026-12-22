@@ -1,0 +1,97 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.16",
+  "source_file": "/home/nb11bdev/Work/formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/Logs.lean",
+  "source_sha256": "f6dd6e11b4ed080c40e938dfa7b25ffb4a3f37f6dbff2b33516abc4fcd7a9300",
+  "main_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/logs_transfer.lean",
+  "main_lean_sha256": "031f1098816be9fc8b2280e80dc8f0d1c4a9660d39599b4a2f583ac8fd2efe38",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "1/1",
+  "omega_resolved": "1/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "locked_files_checked": 227,
+  "candidate_sequence_sha256": "ce516cb2826de1e2f2fdca8ac54a1b64b5b0d2b8539e5aa38b216fa746c70422",
+  "theorems": {
+    "DTBRCrossDomainLogs.log2Time_step_conservation": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainLogs.clog2Time_step_conservation": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainLogs.cbrtCeilTime_step_conservation": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainLogs.cbrt_succ_cube_le_8n": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainLogs.halfCeil_bounds": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainLogs.halfTime_le_linear": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "bad_halfceil_control": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/cand_bad_halfceil_underbound.lean",
+    "lean_sha256": "1659923641ec6deaf89e8352c447cba9aa4da302688971ea79b32722fcf86e93",
+    "lean_rc": 1,
+    "axioms": [
+      "sorryAx"
+    ],
+    "bad_axioms": [
+      "sorryAx"
+    ],
+    "axioms_ok": false
+  },
+  "exact_sweep_rows": 81,
+  "exact_sweep_ok": true,
+  "all_ok": true
+}

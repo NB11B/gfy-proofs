@@ -1,0 +1,4 @@
+.PHONY: verify-all-588
+
+verify-all-588:
+	python3 verify_all_588.py

@@ -1,0 +1,4 @@
+.PHONY: verify-all-830
+
+verify-all-830:
+	python3 verify_all_830.py

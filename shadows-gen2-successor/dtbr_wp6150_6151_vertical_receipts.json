@@ -1,0 +1,107 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.150-6.151-ALL-3-FRONTIERS",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "all_gpu_tm_match_cpu_exact": true,
+  "gpu_tm_results": [
+    {
+      "name": "grid_4x4",
+      "n_vars": 16,
+      "n_states": 8,
+      "gpu_crt_val": "365589504",
+      "cpu_exact_val": "365589504",
+      "exact_match": true
+    },
+    {
+      "name": "torus_4x4",
+      "n_vars": 16,
+      "n_states": 7,
+      "gpu_crt_val": "279558144",
+      "cpu_exact_val": "279558144",
+      "exact_match": true
+    },
+    {
+      "name": "torus_5x5",
+      "n_vars": 25,
+      "n_states": 11,
+      "gpu_crt_val": "8322662449152",
+      "cpu_exact_val": "8322662449152",
+      "exact_match": true
+    },
+    {
+      "name": "grid_8x8",
+      "n_vars": 64,
+      "n_states": 55,
+      "gpu_crt_val": "9882453646804981148947554855026688",
+      "cpu_exact_val": "9882453646804981148947554855026688",
+      "exact_match": true
+    },
+    {
+      "name": "grid_10x10",
+      "n_vars": 100,
+      "n_states": 144,
+      "gpu_crt_val": "467550790661769721565963626068755369411262004955447296",
+      "cpu_exact_val": "467550790661769721565963626068755369411262004955447296",
+      "exact_match": true
+    }
+  ],
+  "torus_5x5_nongreedy_search": {
+    "row_major_frontier": 10,
+    "bfs_from_0_frontier": 10,
+    "min_over_2000_random_orders": 11,
+    "greedy_mcw_frontier": 9,
+    "any_found_lt_9": false
+  },
+  "frontier2_rns_thresholds": [
+    {
+      "n_vars": 4,
+      "prod_p_bits": 8,
+      "k_primes_required": 1,
+      "mod_prod_strictly_gt_prod_p": true
+    },
+    {
+      "n_vars": 8,
+      "prod_p_bits": 16,
+      "k_primes_required": 1,
+      "mod_prod_strictly_gt_prod_p": true
+    },
+    {
+      "n_vars": 16,
+      "prod_p_bits": 31,
+      "k_primes_required": 2,
+      "mod_prod_strictly_gt_prod_p": true
+    },
+    {
+      "n_vars": 25,
+      "prod_p_bits": 48,
+      "k_primes_required": 2,
+      "mod_prod_strictly_gt_prod_p": true
+    },
+    {
+      "n_vars": 36,
+      "prod_p_bits": 70,
+      "k_primes_required": 3,
+      "mod_prod_strictly_gt_prod_p": true
+    },
+    {
+      "n_vars": 64,
+      "prod_p_bits": 124,
+      "k_primes_required": 5,
+      "mod_prod_strictly_gt_prod_p": true
+    },
+    {
+      "n_vars": 100,
+      "prod_p_bits": 193,
+      "k_primes_required": 7,
+      "mod_prod_strictly_gt_prod_p": true
+    }
+  ],
+  "all_f2_thresholds_ok": true,
+  "frontier3_semigroup_word_lb": {
+    "total_states_depth_le_6": 52,
+    "all_valuation_sum_le_word_len": true,
+    "tight_witnesses_eq": 28
+  },
+  "all_ok": true
+}

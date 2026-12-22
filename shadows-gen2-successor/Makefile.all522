@@ -1,0 +1,4 @@
+.PHONY: verify-all-522
+
+verify-all-522:
+	python3 verify_all_522.py

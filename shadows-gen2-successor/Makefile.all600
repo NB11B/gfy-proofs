@@ -1,0 +1,4 @@
+.PHONY: verify-all-600
+
+verify-all-600:
+	python3 verify_all_600.py

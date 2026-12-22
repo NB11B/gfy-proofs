@@ -1,0 +1,4 @@
+.PHONY: verify-all-320
+
+verify-all-320:
+	python3 verify_all_320.py

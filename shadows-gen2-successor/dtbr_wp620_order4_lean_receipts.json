@@ -1,0 +1,34 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.20",
+  "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v2/order4_identities.lean",
+  "lean_sha256": "c83f59e2287ebc3e8e7187194b3baa1923399da346fab60aa79a3c36d0deea59",
+  "float_free": true,
+  "rng_free": true,
+  "theorems": {
+    "DTBROrderNV2.order4_conj_tripleFace23_reaches_13_0_0_23": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV2.order4_doubleMid_of_conj_thirds_eq_half": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV2.order4_iter_conj_4cycle_eq_id": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    },
+    "DTBROrderNV2.order4_tripleFace23_swap23_invariant": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "all_ok": true
+}

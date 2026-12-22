@@ -1,0 +1,96 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.7",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 152,
+  "candidate_sequence_sha256": "7ba04ef2a6f5d8ba49dda4d7384ebbb92f0f1273a1aaa6ad789172278f7be2af",
+  "chains": [
+    {
+      "chain_id": "two_mod_clean_decide",
+      "leaf_module": "CleanLeafV5",
+      "mid_module": "MidCleanV5",
+      "wrapper_module": "WrapCleanV5",
+      "leaf_sha256": "a4e7995b80df696f1b15e97843c47c5633ce5d7a5c269beec5c77ea8b7cca935",
+      "mid_sha256": "268e5f6f08537473950d54e1762be8510e43e4be66959b46ebd1d26dc43dc7b4",
+      "wrapper_sha256": "cea35b89de46fde3d90f5017a2cf38d2c81aaeb645aabec11af4a2fc1b8fe0d8",
+      "cprime_ok": true,
+      "log_scale_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "1/1",
+      "omega_unfinished": "0/1",
+      "omega_conserved": true,
+      "wrapper_clean_text": true,
+      "expected_arm_a": true,
+      "arm_a_admitted": true,
+      "arm_b_admitted": true,
+      "lean_rc": 0,
+      "axioms": [],
+      "bad_axioms": [],
+      "axioms_ok": true,
+      "pass": true
+    },
+    {
+      "chain_id": "two_mod_tainted_sorry",
+      "leaf_module": "SorryLeafV5",
+      "mid_module": "MidSorryV5",
+      "wrapper_module": "WrapSorryV5",
+      "leaf_sha256": "346a1802542e32d754d29f9ed591d23dff0a366034270944b6db3f8e28a8f6c5",
+      "mid_sha256": "b032ee2898d4a802aec452fe4fe5d2b8208c2270d58243996607331451aef120",
+      "wrapper_sha256": "3dacc1dba8dece2793669191dbfca50af8fdd8d69c5d9019dfd7dacd3b41d14f",
+      "cprime_ok": true,
+      "log_scale_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "0/1",
+      "omega_unfinished": "1/1",
+      "omega_conserved": true,
+      "wrapper_clean_text": true,
+      "expected_arm_a": false,
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "lean_rc": 0,
+      "axioms": [
+        "sorryAx"
+      ],
+      "bad_axioms": [
+        "sorryAx"
+      ],
+      "axioms_ok": false,
+      "pass": true
+    },
+    {
+      "chain_id": "two_mod_tainted_native_decide",
+      "leaf_module": "NativeLeafV5",
+      "mid_module": "MidNativeV5",
+      "wrapper_module": "WrapNativeV5",
+      "leaf_sha256": "297132ada5ba4c344b8ab28b89d8c1e620500311ddf3ebecb353c230b30dad43",
+      "mid_sha256": "f0cf4bc84c86d1fc6293bd28181494dd34a590b235a052c8c9a97f4ddbf9e109",
+      "wrapper_sha256": "59618c34be441b9534ecbe1557ab4e1b9032f2f93723327499bc2312259f6269",
+      "cprime_ok": true,
+      "log_scale_ok": true,
+      "omega_before": "1/1",
+      "omega_resolved": "0/1",
+      "omega_unfinished": "1/1",
+      "omega_conserved": true,
+      "wrapper_clean_text": true,
+      "expected_arm_a": false,
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "lean_rc": 0,
+      "axioms": [
+        "NativeLeafV5.leaf_fact._native.native_decide.ax_1_1"
+      ],
+      "bad_axioms": [
+        "NativeLeafV5.leaf_fact._native.native_decide.ax_1_1"
+      ],
+      "axioms_ok": false,
+      "pass": true
+    }
+  ],
+  "all_ok": true
+}

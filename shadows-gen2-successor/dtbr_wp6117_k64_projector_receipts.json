@@ -1,0 +1,11 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.117",
+  "float_free": true,
+  "rng_free": true,
+  "k4_permutations": 720,
+  "k4_tr1_count": 96,
+  "k4_tr1_exact_centroid_count": 96,
+  "k4_total_idempotent_count": 96,
+  "exact_iff_tr1_is_centroid_projector": true,
+  "all_ok": true
+}

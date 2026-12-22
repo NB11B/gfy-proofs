@@ -1,0 +1,73 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.146-6.147-GPU-SCALE",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "total_trials": 12288,
+  "torus_5x5_mcw_exact_9_all_3072": true,
+  "gpu_multi_heuristic_results": [
+    {
+      "name": "torus_5x5",
+      "n_vars": 25,
+      "trials": 3072,
+      "mcw_min": 9,
+      "mcw_max": 9,
+      "mcw_sum": 27648,
+      "nat_sum": 45365,
+      "deg_sum": 44729,
+      "fill_sum": 45341,
+      "mcw_strict_wins_vs_all": 3072,
+      "ties_best": 0
+    },
+    {
+      "name": "grid_7x7",
+      "n_vars": 49,
+      "trials": 3072,
+      "mcw_min": 7,
+      "mcw_max": 12,
+      "mcw_sum": 22953,
+      "nat_sum": 80420,
+      "deg_sum": 68074,
+      "fill_sum": 69545,
+      "mcw_strict_wins_vs_all": 3072,
+      "ties_best": 0
+    },
+    {
+      "name": "torus_7x7",
+      "n_vars": 49,
+      "trials": 3072,
+      "mcw_min": 13,
+      "mcw_max": 16,
+      "mcw_sum": 40466,
+      "nat_sum": 86228,
+      "deg_sum": 84094,
+      "fill_sum": 81621,
+      "mcw_strict_wins_vs_all": 3072,
+      "ties_best": 0
+    },
+    {
+      "name": "grid_4x4x4",
+      "n_vars": 64,
+      "trials": 3072,
+      "mcw_min": 14,
+      "mcw_max": 25,
+      "mcw_sum": 50035,
+      "nat_sum": 114674,
+      "deg_sum": 106047,
+      "fill_sum": 104356,
+      "mcw_strict_wins_vs_all": 3072,
+      "ties_best": 0
+    }
+  ],
+  "rns_overflow_test": {
+    "n_vars": 28,
+    "exact_scaled_wmc": "18761995008",
+    "single_modulus_m0": 2147483647,
+    "single_modulus_residue": 1582125832,
+    "overflows_single_mod": true,
+    "single_mod_aliases": true,
+    "crt_recovered": "18761995008",
+    "crt_exact_match": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,23 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.179-SEAM-FALSIFICATION",
+  "float_free": true,
+  "rng_free": true,
+  "all_3_weakened_rejected": true,
+  "results": [
+    {
+      "name": "seam1_drop_omega_conservation",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "seam2_drop_symbol_integrity",
+      "lean_rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "seam3_drop_exponential_width",
+      "lean_rc": 1,
+      "rejected": true
+    }
+  ]
+}

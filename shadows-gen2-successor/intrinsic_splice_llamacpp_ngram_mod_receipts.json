@@ -1,0 +1,99 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.5",
+  "binary": "/home/nb11bdev/.local/bin/llama-cli",
+  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "precision": "Q4_K_M / Q8_0 KV (external native reference, NOT fp32 parity comparator)",
+  "max_new_tokens": 256,
+  "ignore_eos": true,
+  "serial_flags": [
+    "-st",
+    "--simple-io",
+    "--temp",
+    "0",
+    "--ignore-eos",
+    "-n",
+    "256",
+    "--spec-type",
+    "none"
+  ],
+  "ngram_mod_flags": [
+    "-st",
+    "--simple-io",
+    "--temp",
+    "0",
+    "--ignore-eos",
+    "-n",
+    "256",
+    "--spec-type",
+    "ngram-mod",
+    "--spec-ngram-mod-n-min",
+    "2",
+    "--spec-ngram-mod-n-max",
+    "8",
+    "--spec-ngram-mod-n-match",
+    "2"
+  ],
+  "all_ok": true,
+  "rows": [
+    {
+      "prompt_id": "repeat_pattern",
+      "target_tokens": 256,
+      "all_exit_0": true,
+      "serial_raw_gen_tps_med": 637.4,
+      "ngram_mod_raw_gen_tps_med": 1132.7,
+      "ratio_ngram_mod_vs_serial": 1.777,
+      "serial_prompt_tps_med": 4100.1,
+      "ngram_mod_prompt_tps_med": 4007.5,
+      "serial_wall_med_s": 1.002,
+      "ngram_mod_wall_med_s": 0.823
+    },
+    {
+      "prompt_id": "math_thirds",
+      "target_tokens": 256,
+      "all_exit_0": true,
+      "serial_raw_gen_tps_med": 636.4,
+      "ngram_mod_raw_gen_tps_med": 695.9,
+      "ratio_ngram_mod_vs_serial": 1.093,
+      "serial_prompt_tps_med": 4352.6,
+      "ngram_mod_prompt_tps_med": 4297.3,
+      "serial_wall_med_s": 1.001,
+      "ngram_mod_wall_med_s": 0.97
+    },
+    {
+      "prompt_id": "code_struct",
+      "target_tokens": 256,
+      "all_exit_0": true,
+      "serial_raw_gen_tps_med": 636.9,
+      "ngram_mod_raw_gen_tps_med": 629.6,
+      "ratio_ngram_mod_vs_serial": 0.989,
+      "serial_prompt_tps_med": 4563.3,
+      "ngram_mod_prompt_tps_med": 4994.2,
+      "serial_wall_med_s": 1.004,
+      "ngram_mod_wall_med_s": 1.007
+    },
+    {
+      "prompt_id": "factual_short",
+      "target_tokens": 256,
+      "all_exit_0": true,
+      "serial_raw_gen_tps_med": 638.3,
+      "ngram_mod_raw_gen_tps_med": 774.5,
+      "ratio_ngram_mod_vs_serial": 1.213,
+      "serial_prompt_tps_med": 3801.0,
+      "ngram_mod_prompt_tps_med": 3738.6,
+      "serial_wall_med_s": 0.991,
+      "ngram_mod_wall_med_s": 0.929
+    },
+    {
+      "prompt_id": "organic_nonrepeat",
+      "target_tokens": 256,
+      "all_exit_0": true,
+      "serial_raw_gen_tps_med": 636.8,
+      "ngram_mod_raw_gen_tps_med": 813.7,
+      "ratio_ngram_mod_vs_serial": 1.278,
+      "serial_prompt_tps_med": 5102.0,
+      "ngram_mod_prompt_tps_med": 5108.1,
+      "serial_wall_med_s": 0.994,
+      "ngram_mod_wall_med_s": 0.907
+    }
+  ]
+}

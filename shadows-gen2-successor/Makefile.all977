@@ -1,0 +1,4 @@
+.PHONY: verify-all-977
+
+verify-all-977:
+	python3 verify_all_977.py

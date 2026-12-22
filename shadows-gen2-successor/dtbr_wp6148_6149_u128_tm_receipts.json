@@ -1,0 +1,58 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.148-6.149-U128-TM",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "u128_gpu_total_trials": 1536,
+  "all_u128_mcw_strict_wins": true,
+  "u128_gpu_results": [
+    {
+      "name": "grid_8x8",
+      "n_vars": 64,
+      "trials": 512,
+      "mcw_min": 8,
+      "mcw_max": 14,
+      "mcw_sum": 4374,
+      "nat_sum": 17491,
+      "mcw_strict_wins": 512
+    },
+    {
+      "name": "grid_9x9",
+      "n_vars": 81,
+      "trials": 512,
+      "mcw_min": 9,
+      "mcw_max": 15,
+      "mcw_sum": 4890,
+      "nat_sum": 22160,
+      "mcw_strict_wins": 512
+    },
+    {
+      "name": "grid_10x10",
+      "n_vars": 100,
+      "trials": 512,
+      "mcw_min": 10,
+      "mcw_max": 16,
+      "mcw_sum": 5382,
+      "nat_sum": 27312,
+      "mcw_strict_wins": 512
+    }
+  ],
+  "tm_prior_parity_ok": true,
+  "tm_wmc_exact": {
+    "grid_4x4": "20992",
+    "torus_4x4": "20992",
+    "grid_4x5": "112896",
+    "torus_5x5": "0",
+    "torus_5x5_crt_match": true,
+    "grid_6x6": "5160042496",
+    "grid_6x6_crt_match": true
+  },
+  "torus_5x5_tiebreak_mcw": {
+    "asc": 9,
+    "desc": 9,
+    "even_first": 9,
+    "odd_first": 9
+  },
+  "torus_5x5_all_tiebreaks_eq_9": true,
+  "all_ok": true
+}

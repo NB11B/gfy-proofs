@@ -1,0 +1,4 @@
+.PHONY: verify-all-1032
+
+verify-all-1032:
+	python3 verify_all_1032.py

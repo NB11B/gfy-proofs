@@ -1,0 +1,4 @@
+.PHONY: verify-all-407
+
+verify-all-407:
+	python3 verify_all_407.py

@@ -1,0 +1,119 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.26",
+  "source_engine": "WP6.24_recursive_rewriter",
+  "final_classes": 1888,
+  "float_free": true,
+  "rng_free": true,
+  "per_order": [
+    {
+      "order": 1,
+      "novel_added": 14,
+      "branch_ratio_exact": "N/A",
+      "min_base2_exp": 0,
+      "median_base2_exp": 2,
+      "max_base2_exp": 2,
+      "max_base3_exp": 1,
+      "top_left_ops": {
+        "doubleMid01": 3,
+        "swap01": 4,
+        "swap12": 6,
+        "swap23": 1
+      },
+      "top_right_ops": {
+        "doubleMid01": 1,
+        "swap01": 2,
+        "swap12": 5,
+        "swap23": 3,
+        "tripleFace23": 3
+      }
+    },
+    {
+      "order": 2,
+      "novel_added": 60,
+      "branch_ratio_exact": "30/7",
+      "min_base2_exp": 0,
+      "median_base2_exp": 2,
+      "max_base2_exp": 3,
+      "max_base3_exp": 1,
+      "top_left_ops": {
+        "doubleMid01": 15,
+        "swap01": 14,
+        "swap12": 25,
+        "swap23": 6
+      },
+      "top_right_ops": {
+        "doubleMid01": 7,
+        "swap01": 7,
+        "swap12": 17,
+        "swap23": 14,
+        "tripleFace23": 15
+      }
+    },
+    {
+      "order": 3,
+      "novel_added": 225,
+      "branch_ratio_exact": "15/4",
+      "min_base2_exp": 0,
+      "median_base2_exp": 2,
+      "max_base2_exp": 9,
+      "max_base3_exp": 1,
+      "top_left_ops": {
+        "doubleMid01": 99,
+        "swap01": 54,
+        "swap12": 62,
+        "swap23": 10
+      },
+      "top_right_ops": {
+        "doubleMid01": 36,
+        "swap01": 15,
+        "swap12": 92,
+        "swap23": 56,
+        "tripleFace23": 26
+      }
+    },
+    {
+      "order": 4,
+      "novel_added": 462,
+      "branch_ratio_exact": "154/75",
+      "min_base2_exp": 2,
+      "median_base2_exp": 4,
+      "max_base2_exp": 12,
+      "max_base3_exp": 1,
+      "top_left_ops": {
+        "doubleMid01": 295,
+        "swap01": 48,
+        "swap12": 97,
+        "swap23": 22
+      },
+      "top_right_ops": {
+        "doubleMid01": 56,
+        "swap01": 45,
+        "swap12": 217,
+        "swap23": 131,
+        "tripleFace23": 13
+      }
+    },
+    {
+      "order": 5,
+      "novel_added": 1121,
+      "branch_ratio_exact": "1121/462",
+      "min_base2_exp": 3,
+      "median_base2_exp": 6,
+      "max_base2_exp": 15,
+      "max_base3_exp": 1,
+      "top_left_ops": {
+        "doubleMid01": 822,
+        "swap01": 91,
+        "swap12": 184,
+        "swap23": 24
+      },
+      "top_right_ops": {
+        "doubleMid01": 107,
+        "swap01": 171,
+        "swap12": 542,
+        "swap23": 292,
+        "tripleFace23": 9
+      }
+    }
+  ]
+}

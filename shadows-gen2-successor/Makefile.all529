@@ -1,0 +1,4 @@
+.PHONY: verify-all-529
+
+verify-all-529:
+	python3 verify_all_529.py

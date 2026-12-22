@@ -1,0 +1,4 @@
+.PHONY: verify-all-948
+
+verify-all-948:
+	python3 verify_all_948.py

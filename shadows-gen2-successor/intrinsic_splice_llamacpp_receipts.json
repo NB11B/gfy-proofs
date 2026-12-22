@@ -1,0 +1,88 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.4",
+  "binary": "/home/nb11bdev/.local/bin/llama-cli",
+  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "precision": "Q4_K_M / Q8_0 KV (external native reference, NOT fp32 parity comparator)",
+  "max_new_tokens": 256,
+  "serial_flags": [
+    "-st",
+    "--temp",
+    "0",
+    "-n",
+    "256",
+    "--spec-type",
+    "none"
+  ],
+  "lookup_flags": [
+    "-st",
+    "--temp",
+    "0",
+    "-n",
+    "256",
+    "--spec-type",
+    "ngram-simple",
+    "--spec-ngram-simple-size-n",
+    "2",
+    "--spec-ngram-simple-size-m",
+    "8"
+  ],
+  "smollm2_1_7b_status": "skipped: not_cached",
+  "all_ok": true,
+  "rows": [
+    {
+      "prompt_id": "repeat_pattern",
+      "all_exit_0": true,
+      "serial_gen_tps_med": 554.2,
+      "lookup_gen_tps_med": 563.4,
+      "ratio_lookup_vs_serial": 1.017,
+      "serial_prompt_tps_med": 4038.5,
+      "lookup_prompt_tps_med": 4150.5,
+      "serial_wall_med_s": 0.624,
+      "lookup_wall_med_s": 0.613
+    },
+    {
+      "prompt_id": "math_thirds",
+      "all_exit_0": true,
+      "serial_gen_tps_med": 638.7,
+      "lookup_gen_tps_med": 665.2,
+      "ratio_lookup_vs_serial": 1.041,
+      "serial_prompt_tps_med": 4267.4,
+      "lookup_prompt_tps_med": 4266.4,
+      "serial_wall_med_s": 0.861,
+      "lookup_wall_med_s": 0.799
+    },
+    {
+      "prompt_id": "code_struct",
+      "all_exit_0": true,
+      "serial_gen_tps_med": 636.5,
+      "lookup_gen_tps_med": 607.5,
+      "ratio_lookup_vs_serial": 0.954,
+      "serial_prompt_tps_med": 4908.3,
+      "lookup_prompt_tps_med": 4232.3,
+      "serial_wall_med_s": 0.938,
+      "lookup_wall_med_s": 0.976
+    },
+    {
+      "prompt_id": "factual_short",
+      "all_exit_0": true,
+      "serial_gen_tps_med": 660.1,
+      "lookup_gen_tps_med": 595.3,
+      "ratio_lookup_vs_serial": 0.902,
+      "serial_prompt_tps_med": 3763.3,
+      "lookup_prompt_tps_med": 3765.5,
+      "serial_wall_med_s": 0.7,
+      "lookup_wall_med_s": 0.711
+    },
+    {
+      "prompt_id": "organic_nonrepeat",
+      "all_exit_0": true,
+      "serial_gen_tps_med": 633.5,
+      "lookup_gen_tps_med": 647.0,
+      "ratio_lookup_vs_serial": 1.021,
+      "serial_prompt_tps_med": 4975.1,
+      "lookup_prompt_tps_med": 4812.3,
+      "serial_wall_med_s": 0.742,
+      "lookup_wall_med_s": 0.726
+    }
+  ]
+}

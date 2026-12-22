@@ -1,0 +1,11 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.73",
+  "float_free": true,
+  "rng_free": true,
+  "clean_rc": 0,
+  "missing_rc": 1,
+  "exact_missing_printed": true,
+  "missing_output": "FLAT_SHA256_GATE SCRATCH-MISSING-MANIFEST.json: FAIL (1/1)\nERRORS: MISSING:tracked_missing.txt",
+  "manifest_477_unchanged": true,
+  "all_ok": true
+}

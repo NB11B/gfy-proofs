@@ -1,0 +1,4 @@
+.PHONY: verify-all-434
+
+verify-all-434:
+	python3 verify_all_434.py

@@ -1,0 +1,17 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.57",
+  "float_free": true,
+  "rng_free": true,
+  "inplace_guard": {
+    "rc": 1,
+    "rejected": true,
+    "v9_unchanged": true
+  },
+  "tainted_with_rosetta_out": {
+    "rc": 1,
+    "rejected": true,
+    "rosetta_out_absent": true
+  },
+  "manifest_407_unchanged": true,
+  "all_ok": true
+}

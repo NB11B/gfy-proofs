@@ -1,0 +1,4 @@
+.PHONY: verify-all-466
+
+verify-all-466:
+	python3 verify_all_466.py

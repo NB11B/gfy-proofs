@@ -1,0 +1,146 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.122",
+  "float_free": true,
+  "rng_free": true,
+  "sum_doubling_linear_bits_ok": true,
+  "sum_rows": [
+    {
+      "k": 0,
+      "nodes": 1,
+      "bits": 1,
+      "bound_k_plus_1": 1
+    },
+    {
+      "k": 2,
+      "nodes": 3,
+      "bits": 3,
+      "bound_k_plus_1": 3
+    },
+    {
+      "k": 4,
+      "nodes": 5,
+      "bits": 5,
+      "bound_k_plus_1": 5
+    },
+    {
+      "k": 8,
+      "nodes": 9,
+      "bits": 9,
+      "bound_k_plus_1": 9
+    },
+    {
+      "k": 12,
+      "nodes": 13,
+      "bits": 13,
+      "bound_k_plus_1": 13
+    },
+    {
+      "k": 16,
+      "nodes": 17,
+      "bits": 17,
+      "bound_k_plus_1": 17
+    }
+  ],
+  "self_squaring_exp_bits_ok": true,
+  "self_squaring_rows": [
+    {
+      "k": 0,
+      "nodes": 1,
+      "bits": 2,
+      "expected_2powk_plus_1": 2
+    },
+    {
+      "k": 1,
+      "nodes": 2,
+      "bits": 3,
+      "expected_2powk_plus_1": 3
+    },
+    {
+      "k": 2,
+      "nodes": 3,
+      "bits": 5,
+      "expected_2powk_plus_1": 5
+    },
+    {
+      "k": 3,
+      "nodes": 4,
+      "bits": 9,
+      "expected_2powk_plus_1": 9
+    },
+    {
+      "k": 4,
+      "nodes": 5,
+      "bits": 17,
+      "expected_2powk_plus_1": 17
+    },
+    {
+      "k": 5,
+      "nodes": 6,
+      "bits": 33,
+      "expected_2powk_plus_1": 33
+    },
+    {
+      "k": 6,
+      "nodes": 7,
+      "bits": 65,
+      "expected_2powk_plus_1": 65
+    },
+    {
+      "k": 7,
+      "nodes": 8,
+      "bits": 129,
+      "expected_2powk_plus_1": 129
+    },
+    {
+      "k": 8,
+      "nodes": 9,
+      "bits": 257,
+      "expected_2powk_plus_1": 257
+    }
+  ],
+  "bounded_dag_poly_bitcost_ok": true,
+  "bounded_dag_rows": [
+    {
+      "layers": 2,
+      "nodes": 3,
+      "max_node_bits": 4,
+      "node_bound": 5,
+      "total_dag_bits": 7,
+      "poly_total_bound": 15
+    },
+    {
+      "layers": 4,
+      "nodes": 5,
+      "max_node_bits": 7,
+      "node_bound": 9,
+      "total_dag_bits": 19,
+      "poly_total_bound": 45
+    },
+    {
+      "layers": 8,
+      "nodes": 9,
+      "max_node_bits": 13,
+      "node_bound": 17,
+      "total_dag_bits": 61,
+      "poly_total_bound": 153
+    },
+    {
+      "layers": 16,
+      "nodes": 17,
+      "max_node_bits": 25,
+      "node_bound": 33,
+      "total_dag_bits": 217,
+      "poly_total_bound": 561
+    },
+    {
+      "layers": 32,
+      "nodes": 33,
+      "max_node_bits": 49,
+      "node_bound": 65,
+      "total_dag_bits": 817,
+      "poly_total_bound": 2145
+    }
+  ],
+  "key_separation": "At k=8 (ONLY 9 retained DAG nodes): sum-doubling takes 9 bits vs self-squaring taking 257 bits (exponential 2^k+1)!",
+  "all_ok": true
+}

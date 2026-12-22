@@ -1,0 +1,97 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.132",
+  "float_free": true,
+  "rng_free": true,
+  "heuristics": [
+    "natural",
+    "min_fill",
+    "min_degree",
+    "min_cut_width"
+  ],
+  "all_order_parity_4way": true,
+  "all_dens_dvd_suffix": true,
+  "all_bits_le_bound": true,
+  "rows": [
+    {
+      "name": "dimacs_grid_3x3",
+      "n_vars": 9,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "all_bits_le_bound": true,
+      "best_heuristic": "natural",
+      "nodes": {
+        "natural": 19,
+        "min_fill": 51,
+        "min_degree": 51,
+        "min_cut_width": 20
+      },
+      "rat_bits": {
+        "natural": 165,
+        "min_fill": 234,
+        "min_degree": 234,
+        "min_cut_width": 167
+      }
+    },
+    {
+      "name": "dimacs_grid_4x4",
+      "n_vars": 16,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "all_bits_le_bound": true,
+      "best_heuristic": "natural",
+      "nodes": {
+        "natural": 34,
+        "min_fill": 199,
+        "min_degree": 199,
+        "min_cut_width": 38
+      },
+      "rat_bits": {
+        "natural": 546,
+        "min_fill": 942,
+        "min_degree": 942,
+        "min_cut_width": 627
+      }
+    },
+    {
+      "name": "dimacs_ladder_16",
+      "n_vars": 16,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "all_bits_le_bound": true,
+      "best_heuristic": "min_cut_width",
+      "nodes": {
+        "natural": 44,
+        "min_fill": 44,
+        "min_degree": 44,
+        "min_cut_width": 44
+      },
+      "rat_bits": {
+        "natural": 917,
+        "min_fill": 917,
+        "min_degree": 917,
+        "min_cut_width": 917
+      }
+    },
+    {
+      "name": "dimacs_ladder_32",
+      "n_vars": 32,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "all_bits_le_bound": true,
+      "best_heuristic": "min_cut_width",
+      "nodes": {
+        "natural": 92,
+        "min_fill": 92,
+        "min_degree": 92,
+        "min_cut_width": 92
+      },
+      "rat_bits": {
+        "natural": 3633,
+        "min_fill": 3633,
+        "min_degree": 3633,
+        "min_cut_width": 3633
+      }
+    }
+  ],
+  "all_ok": true
+}

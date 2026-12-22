@@ -1,0 +1,4 @@
+.PHONY: verify-all-392
+
+verify-all-392:
+	python3 verify_all_392.py

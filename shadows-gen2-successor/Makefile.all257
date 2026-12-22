@@ -1,0 +1,4 @@
+.PHONY: verify-all-257
+
+verify-all-257:
+	python3 verify_all_257.py

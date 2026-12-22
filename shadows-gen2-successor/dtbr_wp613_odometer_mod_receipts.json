@@ -1,0 +1,61 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.13",
+  "main_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/odometer_carry_semantics.lean",
+  "main_lean_sha256": "bfeb76c3d3692bba8619d803424e48545c629b0f8137dc16b482af50d365827f",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "1/1",
+  "omega_resolved": "1/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "locked_files_checked": 207,
+  "candidate_sequence_sha256": "e4bc51155f7ec362db2d9f319df9655678ebf8400ccfb9452b87ca3f5d4df46e",
+  "theorems": {
+    "DTBRCrossDomainWP613.val_lt_pow": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainWP613.val_incDigits_mod": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainWP613.incDigits_zero_base_counterexample": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "bad_no_mod_control": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/cand_bad_odometer_no_mod.lean",
+    "lean_sha256": "de68bf1992000d38bcbd19a30074f433cea59f3826b73d8a7284695b46504318",
+    "lean_rc": 1,
+    "axioms": [
+      "sorryAx"
+    ],
+    "bad_axioms": [
+      "sorryAx"
+    ],
+    "axioms_ok": false
+  },
+  "exhaustive_sweep_rows": 137,
+  "exhaustive_sweep_ok": true,
+  "all_ok": true
+}

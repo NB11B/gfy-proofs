@@ -1,0 +1,72 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.24",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 267,
+  "wp623_shallow_pruned": 24,
+  "improvement_over_wp623": 1369,
+  "candidate_sequence_sha256": "cc4601446f0507a8871adb737f5fb61cd83632da54dd37e85fe7b5ed85d04365",
+  "total_raw": 8733,
+  "total_pre_pruned": 1393,
+  "total_evaluated": 7340,
+  "total_pre_prune_ratio": "1393/8733",
+  "final_classes": 1888,
+  "levels": [
+    {
+      "order": 1,
+      "raw_candidates": 47,
+      "pre_pruned_by_recursive_L": 22,
+      "pre_prune_ratio": "22/47",
+      "rewrite_steps_fired": 27,
+      "evaluated": 25,
+      "post_rewrites": 11,
+      "novel_added": 14,
+      "cumulative_classes": 20
+    },
+    {
+      "order": 2,
+      "raw_candidates": 406,
+      "pre_pruned_by_recursive_L": 199,
+      "pre_prune_ratio": "199/406",
+      "rewrite_steps_fired": 199,
+      "evaluated": 207,
+      "post_rewrites": 147,
+      "novel_added": 60,
+      "cumulative_classes": 80
+    },
+    {
+      "order": 3,
+      "raw_candidates": 1608,
+      "pre_pruned_by_recursive_L": 504,
+      "pre_prune_ratio": "21/67",
+      "rewrite_steps_fired": 759,
+      "evaluated": 1104,
+      "post_rewrites": 879,
+      "novel_added": 225,
+      "cumulative_classes": 305
+    },
+    {
+      "order": 4,
+      "raw_candidates": 2760,
+      "pre_pruned_by_recursive_L": 384,
+      "pre_prune_ratio": "16/115",
+      "rewrite_steps_fired": 1068,
+      "evaluated": 2376,
+      "post_rewrites": 1914,
+      "novel_added": 462,
+      "cumulative_classes": 767
+    },
+    {
+      "order": 5,
+      "raw_candidates": 3912,
+      "pre_pruned_by_recursive_L": 284,
+      "pre_prune_ratio": "71/978",
+      "rewrite_steps_fired": 1394,
+      "evaluated": 3628,
+      "post_rewrites": 2507,
+      "novel_added": 1121,
+      "cumulative_classes": 1888
+    }
+  ],
+  "all_ok": true
+}

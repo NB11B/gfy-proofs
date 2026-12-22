@@ -1,0 +1,89 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.142-6.143-GPU",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "cuda_compiler": "nvcc 13.5 (-O3 -arch=native)",
+  "float_free": true,
+  "rng_free": true,
+  "cutwidth_sweep_total_trials": 4096,
+  "all_4096_mcw_strict_wins": true,
+  "torus_5x5_mcw_exact_9_all_1024": true,
+  "cutwidth_results": [
+    {
+      "name": "grid_5x5",
+      "n_vars": 25,
+      "trials": 1024,
+      "mcw_min": 5,
+      "mcw_max": 8,
+      "mcw_sum": 5543,
+      "nat_min": 9,
+      "nat_max": 17,
+      "nat_sum": 13727,
+      "mcw_strict_wins": 1024,
+      "ties": 0
+    },
+    {
+      "name": "torus_5x5",
+      "n_vars": 25,
+      "trials": 1024,
+      "mcw_min": 9,
+      "mcw_max": 9,
+      "mcw_sum": 9216,
+      "nat_min": 11,
+      "nat_max": 19,
+      "nat_sum": 15107,
+      "mcw_strict_wins": 1024,
+      "ties": 0
+    },
+    {
+      "name": "grid_6x6",
+      "n_vars": 36,
+      "trials": 1024,
+      "mcw_min": 6,
+      "mcw_max": 10,
+      "mcw_sum": 6598,
+      "nat_min": 14,
+      "nat_max": 24,
+      "nat_sum": 19629,
+      "mcw_strict_wins": 1024,
+      "ties": 0
+    },
+    {
+      "name": "torus_6x6",
+      "n_vars": 36,
+      "trials": 1024,
+      "mcw_min": 11,
+      "mcw_max": 13,
+      "mcw_sum": 11461,
+      "nat_min": 17,
+      "nat_max": 25,
+      "nat_sum": 21326,
+      "mcw_strict_wins": 1024,
+      "ties": 0
+    }
+  ],
+  "all_gpu_crt_match_cpu_fraction_oracle": true,
+  "rns_crt_parity": [
+    {
+      "name": "grid_4x4",
+      "n_vars": 16,
+      "gpu_crt_scaled_wmc": 20992,
+      "cpu_fraction_scaled_wmc": 20992,
+      "exact_match": true
+    },
+    {
+      "name": "torus_4x4",
+      "n_vars": 16,
+      "gpu_crt_scaled_wmc": 20992,
+      "cpu_fraction_scaled_wmc": 20992,
+      "exact_match": true
+    },
+    {
+      "name": "grid_4x5",
+      "n_vars": 20,
+      "gpu_crt_scaled_wmc": 112896,
+      "cpu_fraction_scaled_wmc": 112896,
+      "exact_match": true
+    }
+  ],
+  "all_ok": true
+}

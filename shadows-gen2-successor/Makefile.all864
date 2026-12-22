@@ -1,0 +1,4 @@
+.PHONY: verify-all-864
+
+verify-all-864:
+	python3 verify_all_864.py

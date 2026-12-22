@@ -1,0 +1,2851 @@
+{
+  "manifest": "GLOBAL-MANIFEST-711.json",
+  "work_package": "WP 9.92",
+  "count": 711,
+  "files": [
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-index.md",
+      "sha256": "657efcd8b65bb8608aeb518279c62406e55f9f47767b90b17acd889f13c3492a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase1-rational.md",
+      "sha256": "5de2a13019b1dca7c8596c173131f11c3104d5f78a33041546a0c675428d2ff5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase2-composition.md",
+      "sha256": "8464d59b03529b9c7ee5aeb7afc0c4e6a338cd2b9484b4da89229999a62a0c59"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase3-analytic.md",
+      "sha256": "ab3ba72745285bb0449e459444910696f8ed097edc6050c64f4136d04371a8e8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase4-regimes.md",
+      "sha256": "608a7294f480736c88eb8184b5afcaacae93083884a2872a46677d4af5bd922d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-sep-zero.md",
+      "sha256": "d7ddfc7a5c46f7d562f52b6dfae0b0487953f5825984eeb793d2a3eeee6d588e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_sep_zero_test.py",
+      "sha256": "ee7bf8952e5683c121d19bf30a8128ac2ccb9707cb3e74502c8b17ebcdeb0009"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-composition-ext.md",
+      "sha256": "4f25028858a4cf39888cea58f26db21276dba36c1213e253fe82d5e4d27be3e9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_composition_test.py",
+      "sha256": "430a2fd5dc2ccdbe08258e56c6d18e74183477c91c67733bfa02b59bdc558e9e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-series-tail.md",
+      "sha256": "c9d71ff724b9d9670b01e099853281137c7ffd4c8d11e132b0657acd9de33fbe"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_series_tail_test.py",
+      "sha256": "5794440b72d1ef8b8797634f8e20ae33b8bed1cd34918b8992bce1e5a8c68c94"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-arctan-rem.md",
+      "sha256": "6b31de2940d72528429815ff31774931df117ff72674b47bf434d0cbdab6c266"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_arctan_rem_test.py",
+      "sha256": "960a2ecb9b841a79a3e2bce8073c5a59f0b76e67b84e9d5f0f334e4c41ee4587"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-cprime-parity.md",
+      "sha256": "f532b37ea58c13dcccbe04b610ac888d214c10a10333e1881eca23efcc595b40"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_cprime_parity_test.py",
+      "sha256": "9cd5a59cc883ba439b575b2ab1d057e7486fc891a9e89aad0a2cf1c51201bbf0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-branch-bit.md",
+      "sha256": "3269b7f6702b6b793cb7f31bd1e6f545043d2a05dc3d074cd999a6fab464162f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_branch_bit_test.py",
+      "sha256": "7e2171f671cb72b6fce0eae2dedcddf33672d633dfda7c6b10ca1db4e9ef20e7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-trig-certs.md",
+      "sha256": "c721d1977cc1d2923cc8e68e023526ae35215df61718ee4e0bd4b4edd6371a3e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_trig_certs_test.py",
+      "sha256": "34f641c0f47f06d7b4e8155233dd8d11ddeb117e2b02aa244d237ca77edcdb39"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001Thirds.lean",
+      "sha256": "cd273f883f58b7700fa4a0f0ae4151d50140e9591b1db09c42ddd7ad01b5d547"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-thirds-report.md",
+      "sha256": "c98af9881058c9484c6ffbbe06c1ae5cd72b7d8081f2881bba428a02910b5851"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_thirds_check.py",
+      "sha256": "59e78ba76bbe4f0e72d1b73d711612e3d1997026dd186340e05db970d83048eb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001FreezeOrder.lean",
+      "sha256": "18a7abfdd967e11833308557eaf753522ba053909c5d036f8b41af67ec354913"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-freeze-order-report.md",
+      "sha256": "7e57752ca42a25bbf27ce6e2dcaf9912e45810d7b0d2ecaac7f0199803817147"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_freeze_order_check.py",
+      "sha256": "f0ca8f044d9e6f80519b4205363804351a40a9a3204e4e79b98488db51dcd7f7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/WHITEPAPER-REV03-ADDENDUM.md",
+      "sha256": "2887d468950bec00c27c16c75eef6f99a8a96d123cf87f977eb8abf356f9ed69"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001Coupling.lean",
+      "sha256": "a7228cb4ff2badd039e8e3d5254ecc5c0a7d4c42b6f238ba48a90f913f9913e6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_receipt_harness.py",
+      "sha256": "15438a2f1e24f1d613efebda340c18afa94b9d709cc9b7c6bcb33e05cf1cfeab"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/ProofEvolveReceipt.lean",
+      "sha256": "98b297f5e32caa3663d76506fc75005e13eb3f38ec8abf3b207af9949df133da"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-spec.md",
+      "sha256": "cee3dcf0a1edb568db86b14c8d31b831bc3ad486c99aaead907a7785c922817a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_dag_harness.py",
+      "sha256": "f1168ac7d06b23a89a8725775302876a065b6e7545f0c98e002fc965072dedf7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_dag_receipts.json",
+      "sha256": "b56009838272082df0fc58f65b57a40cf3cd2fc377716f5326186f3dbe1e5202"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-dag-spec.md",
+      "sha256": "16b555b455397df9cafbd5d85a6b6cebd49b27e19a033620b7eb9de0bd02e736"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_harness.py",
+      "sha256": "bac4955dba1cb82f20562869d68314d6fa8746a273caf04b035a1c19f9893ba0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_receipts.json",
+      "sha256": "dda4fb018ca9e2b2065ecce3797a05ba62b947736d0f4dfd3a9beecf18621e2d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-spec.md",
+      "sha256": "3e211102a6f2dc9db221fe9e3ef170380f0637ccc12c417f0fd83c605d4148cc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_abba.py",
+      "sha256": "4795bc04a612a92b1cf5430c1c0c7c43ccb3940c8e87f6ad2febfd3334db841f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_abba_receipts.json",
+      "sha256": "85e6cf1b2b066a1a20f3a108201bbf55f073548966b1f5f811cfbb080d320377"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-abba-spec.md",
+      "sha256": "cb8a3a26f71cc776d09ec92dd27560b779e9023b05c3d50ebca39a790f81d9df"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_worstcase.py",
+      "sha256": "ae5aaea1f3e35f7cb08c25171b4c7923d058a5a2611e24f9c9fb4c74839d205b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_worstcase_receipts.json",
+      "sha256": "29eb27cb763d3c3aa64cf5376aa5d332420fad2362c693729139da3f70aba35f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-worstcase-spec.md",
+      "sha256": "e01d77e709e4c763733f8aa38b397feb1bb722b686a1e32e2d383ca034993b9f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ref.py",
+      "sha256": "807ece1c152dcfd0b59d5ddd5ae7276be5bde6e75973fe33c204aaef5b0fdeff"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_receipts.json",
+      "sha256": "5f427d5f5193f168ac4507f5849fac0c51b566aee6adc439eaafce4045af6abd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-llamacpp-spec.md",
+      "sha256": "22a96d45013a88155c57fdd5bfed2a8ac5495bd0f80edca3ecf5b52c70c181ab"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-45.json",
+      "sha256": "a7c5e00132b2a782928aa5b1b867b6415a5c6f05220cf3e81a5f2ea8b1e10aa4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all.py",
+      "sha256": "0e26822ef0dd13486d9c48e9fdac048b6567f98c2115c044eabbfc2d67640c3e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all",
+      "sha256": "788b28c8918b69e27826cfb9a552530707b4398b84b630e25493b5de2b41dce2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_diamond_memo_harness.py",
+      "sha256": "711db4041de692bf0584a424057f7efdae12941cbbe62eb7390409f36efaf4bc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_diamond_memo_receipts.json",
+      "sha256": "8f60aa412c6710d52f8d97ac3645f34ac5a3a38a015d8d1564b1f98b768a774f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-diamond-memo-spec.md",
+      "sha256": "7abb8ae4b902ea58da4e08bfdeca0ef8c542ea586b2b4ea9636a39ac6bae5fa0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ngram_mod.py",
+      "sha256": "76b756bac6ec137a3e687d22d0a9d04fca41022c2e9f574857e81f3a638f5670"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ngram_mod_receipts.json",
+      "sha256": "8a1a0d60a4e85dd4ffda4c4c482883f863e391b15968f126ecfd0f32b74e5983"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-ngram-mod-spec.md",
+      "sha256": "003a5f0f0a3b379228a4fb863dc3a32097cf78ee1d8fe64ad249b6348fa49f13"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-54.json",
+      "sha256": "a0af771ca7c40065f58ba2387e406bad1c7360dddac23390c1cd36754a37fee5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_54.py",
+      "sha256": "5cc2bc350825395133fc3c1c7e411659d1bfb4d57ec6d5fb4ab0fbc0cab651b1"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all54",
+      "sha256": "8d913a863ccb7acf0b1c64fe9edcc145cf431b63d1cf82354c128ce41ff97a64"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_live_diamond_harness.py",
+      "sha256": "eb6535370db8e23abb0c7bd8396481183f7050304b5472e42a5d513d61e40f34"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_live_diamond_receipts.json",
+      "sha256": "b2da0c84d2e7e323fa041ce0883c6aae061c5ad08520b70486b041d44efe91dc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-live-diamond-spec.md",
+      "sha256": "21e2067ed57504ed231ef1dba0be3af71d5c1c44a5f3f78bebdc9163f0b5c755"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_kernel_bypass_harness.py",
+      "sha256": "ea3bf09708a428406723ba2c88e96e542efaca612e1c00e85ca8a3ac637e5c0a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_kernel_bypass_receipts.json",
+      "sha256": "d19225e5cc105d5225c07d23227b40d892e120243b1fe18de65e91117d05eca8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-kernel-bypass-spec.md",
+      "sha256": "696669338b1044e72d3c00a8a94c56e3886a38689eadece0b853617ba86567f6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_transitive_bypass_harness.py",
+      "sha256": "f803f82b5e883d42b2b7d837c7c26dedea3279aea2dd1f31d511819080ab5103"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_transitive_bypass_receipts.json",
+      "sha256": "b442653c808fc5649c0b8f36abe2539aa867cea232c7f92601f6bcc128f0f5bb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-transitive-bypass-spec.md",
+      "sha256": "678bed0b001945988e9ec16778a5564e2f6e2bc1c9d3a3e362a2fd272e449641"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-66.json",
+      "sha256": "856311ffc2c1536e3a9b0daa604a74c418d38956481bbc47290d0845156c24fd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_66.py",
+      "sha256": "3763547186546d615c5964a76f978e34e29596e24146b2858f09b7bf4b37a047"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all66",
+      "sha256": "f3f296441d0aa673b96c651b3eaa8cecedad3492455a93801a972ece25ce87cd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_corpus_scale_harness.py",
+      "sha256": "238b18b2184be9a162eae754c754b68a3bdb341454a686ac7d02d764b9a43e62"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_corpus_scale_receipts.json",
+      "sha256": "97049bbfcb51036eba4dcbf0f88f7eedad2b16fe01f46f06d589df582743fac1"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-corpus-scale-spec.md",
+      "sha256": "e88965ae6d1bbd94fcd73d1fc091de0a9df7d0f9048f1ef20708696011adbca2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native/dtbr_splice_bench.cu",
+      "sha256": "258279863d58d1b9badada02ab55728533395e366fda5ed950a435ffd02af039"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native/Makefile",
+      "sha256": "102863c74317e0fee2ebcc8c8a5aa36dffdcbe55e7b5c9136308aed1575afb82"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_receipts.json",
+      "sha256": "e8178033d0697b3b59ae30c1efa03cd4eb4519ce746da88d11f96ce3b51377aa"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-native-spec.md",
+      "sha256": "bfc8b93a76a2c54b43bc4db5bb70bcff954895e9389de1a9690c7eefbf30e55e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_margin/dtbr_splice_margin.cu",
+      "sha256": "b31e708bb73f55e586a32a9eb18bf8dfe14ca6a05e06bdfdfc4fa670d62b78a1"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_margin/Makefile",
+      "sha256": "68c1c29568998a4d358436126c4cdccf36673c70978b619596a78425f8307b51"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_margin_receipts.json",
+      "sha256": "209bf67220705d85ff8a7bd195409e2cbad11d844e89f8dac0c0017bfc527018"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-margin-spec.md",
+      "sha256": "5393394ac048fede52670394aaed451afdbe0e298470fa0b7406da0d14c5cd3f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_det/dtbr_splice_det.cu",
+      "sha256": "8c53c5a7492e486dee94f50d4fdc48271b7f774ab21ae2ac53ee61b6d49fea81"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_det/Makefile",
+      "sha256": "d579f7174b26fbdb45e1b453d4918fd28a9a7cf0cf9961bbab70e30674949b22"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_det_receipts.json",
+      "sha256": "fc4e84b52b99ce87520d677042009eb109399e4986f30b900e6c2f728506b48e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-det-spec.md",
+      "sha256": "deb0667674feca04e8dac3dc5b153c5c7f1c486b02b468895f55648072bc5730"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-84.json",
+      "sha256": "898f660b5c1f75e52142237513d9e028f50ee80e5b19018e768746c448293860"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_84.py",
+      "sha256": "653aaaacfa8a82019adee70e6cb26d4f404e51236646628c755c7219c76a6e02"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all84",
+      "sha256": "e7c4b2d4ce50345959ce962b4e96863ba03a04825b1e71c4a2868269f1ab87b7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_fixedred/fixedred_matmul.cu",
+      "sha256": "927254fa440280d70f7f63b0e72218f3d80de5d7eba103a44d846eec5d2e60e7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_fixedred/Makefile",
+      "sha256": "5bdd9cfe9798a4725f7bf6915fd6b10385cfa8e34da536dcda632df51e42bf34"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_fixedred_receipts.json",
+      "sha256": "e64b8cec739ec24f92f1175ff81a939987435abebe7b73733278ad4c84852428"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-fixedred-spec.md",
+      "sha256": "09e73b6ca27f82d05084088a052de3595b70d411844eb09deefc4c3924e64db3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-91.json",
+      "sha256": "20ae448189cd30dfd45f4473dac72e9605feff15ff5c1af8c961048b1c97a46d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_91.py",
+      "sha256": "89deaf156dc7c5a0187e6401b91ddfb7abac95720a20799ccf7ef1935add46cd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all91",
+      "sha256": "4439cc37d40a419def1ba8583da02a73cfc13621d511a7fc691f4758d2f76dbf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_e2e_fixedred/dtbr_splice_e2e_fixedred.cu",
+      "sha256": "0906fd91331274311f945e27679a4ee573d75a3385518a91ebd5ab68f56371cb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_e2e_fixedred/Makefile",
+      "sha256": "c4b5ffe566742744cca09838467eae4a175b4a1db91bdc07276aa8c20070b6c3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_native_e2e_fixedred_receipts.json",
+      "sha256": "20d59f9e6a298f869f62b453d5cd7cd5d64cdae8b193d8b342fa61eba5a6994b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-e2e-fixedred-spec.md",
+      "sha256": "62690306963a7238fd42a60199bda7c55e2314aeec14157aa8a4fe92b81488ff"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_discovery_loop_harness.py",
+      "sha256": "3620ebf9322456d369b62e002bec979fc18d8a30ec883adec60a580b33dd3fd4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_discovery_loop_receipts.json",
+      "sha256": "f1c3ac7695c96170b324fe5e9467ae0d8a6f0ff5f55ea616dab51f532c85c6d7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-dtbr-discovery-spec.md",
+      "sha256": "40fe161ce6b04854b6f7e9234c4c8abc6f12cf1292cf36723bfe665c08e8be0e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/cand_gap_distractor_decoy.lean",
+      "sha256": "48caaedb11cbc50fb7720be2b23e5ffdf9c24dfe52da5da9610be129b9358abb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/cand_gap_distractor_true.lean",
+      "sha256": "8501cc133aab5691b53307c04a4d9d0cb2413895d497dd4c4c95d23675710d72"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/cand_gap_single_step.lean",
+      "sha256": "f2ad023c37fa9f34cf0aa1d672c7161fb9a4db7fb638cce1467b6cf0a88f1c14"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/cand_gap_two_step_foldback_A.lean",
+      "sha256": "e734c1c91f699c1a7dc3df817b4d2411139eb2b5b0d6f26b28f644219f3e5477"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/cand_gap_two_step_foldback_B.lean",
+      "sha256": "95eaa17194a0b80a10479ca5beec9e2d38222744385656cf2c034dd71e8fcf4f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/cand_gap_unclosable_control.lean",
+      "sha256": "d9fbc5afffe1ee8336995d0cbc681a6444c477658484acb47ccc96102aec9d05"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/known_base_lemmas.lean",
+      "sha256": "c99c52c8d4843708089f548df0109db1f5e75e94c949613f2ba93af6ae3f2d46"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/target_gap_distractor_near_miss.lean.spec",
+      "sha256": "51b1e3ae58e302d98a53e83f3ccb417e983a569722a8755046a8204d60c1a4cb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/target_gap_single_step.lean.spec",
+      "sha256": "e0bfe97edd4b4b0e7af35cf2d6faffb33079a3839988de35b97612cde9123e5b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/target_gap_two_step_foldback.lean.spec",
+      "sha256": "1bc39490d53b14048d8b1f280120d1ef30a288bd2bb3c7c1210dfcdf9963e483"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus/target_gap_unclosable_control.lean.spec",
+      "sha256": "0bbc460a07b25cbfd6d308829b4024361c1168397294f2a1a1de9256cdd46a87"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_four_lane_harness.py",
+      "sha256": "0a96eee80cb4e0c798f8c03ea4279b26e9c913e48820ae983bc7c0e13460e224"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_four_lane_receipts.json",
+      "sha256": "7576e8f809d81907ba6fbf72f74ca12deb7169701284b4beafe89079c8ecedc8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-four-lane-spec.md",
+      "sha256": "37f1891908b866512638363fdebd77f3bc1c2e7fd998c61aa2fd01db0c5466bb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_decoy.lean",
+      "sha256": "f56d7a296a4ec3cae4b5bc6af214a0d11c03cd39a17773d3717787e2c0724681"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_true.lean",
+      "sha256": "593c38060794625b25550bcb5966b5a774d29fa0f71f06c1cd99e396cf14bbd8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_scale_incompatible.lean",
+      "sha256": "4c2190b43e3d5c026bb4b3bb209ecc7f53766812e75246453d3c24bd86ac17cd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_single_step.lean",
+      "sha256": "61ea25deed92d2accc4a9dd123c30bcafe142eece53968854d40516b087ee0e2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_A.lean",
+      "sha256": "484a117eeb3e5f5f91ca3669d0beb2f7a7a9cec7dff5a969984c15b33c7f0b6d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_B.lean",
+      "sha256": "81bf96bb35c8b7fa9d83736c038fc91b1736e95681824c03129e82abc3799b52"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_C.lean",
+      "sha256": "8afede0bce3cfdf7b214d7c2f9fa0cef687f3b8d476e7a172b388d9cf18ae04f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_clean.lean",
+      "sha256": "d4f06b51380fe7da3447ea5bbc4801dbda50f97f1fdbb5aef7e5b0bff0a18194"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_decoy.lean",
+      "sha256": "5798c519bf187467c7cbc585bc42beba9b69002a1d48f3fbab7b5fa6f85e7682"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_A.lean",
+      "sha256": "dde4d43dc9d76ddfeae0b95b62880279b1239836057e8655a1fc29ec0b072daa"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_B.lean",
+      "sha256": "a2d08d4fea2721405c4fcbb040024fe132f87f91a22b6b56ff2b2306fc13db52"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_unclosable.lean",
+      "sha256": "3a3553f51a2be219a3b91ff42f0018172833bfb8fdde2eda41101511bedb13ff"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/known_four_lane_base.lean",
+      "sha256": "392affd35eaf8414dde5450ddf028b7e540d8cadd6cab8a5dcb579ea11bd4f4e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-128.json",
+      "sha256": "cdcb991dacffb5166a605144cf2fa6521c54211d209f8d403d74b1d6c22c7567"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_128.py",
+      "sha256": "694a45753a2bd873eb514a31113e226743c5b8d7359b4610199ad1c533df9191"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all128",
+      "sha256": "61d4d6a77b076876865f7ebf1355a97398fd16ce83271f71c137f64cc4c515e5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp65_ladder_taint_harness.py",
+      "sha256": "046e7bcedd6d5bc068cc860c382f4d77a017de14289ae581896afbc637a0c034"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp65_ladder_taint_receipts.json",
+      "sha256": "73aea2b7fc8330c9ca044f14fe4fdd032aa06cb7d90cbe01de928a7e60b55d1d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp65-spec.md",
+      "sha256": "0f5a79ebfa69c833452b03eae10327f25c833ea6afd7f3e17809806976ba56b3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k12.lean",
+      "sha256": "a860e2eecb50066f89e7ad2050e22b2c1ecc83a0ae440809fe87569d96a80145"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k3.lean",
+      "sha256": "d20647a4225fa716bcd5be3c208d90ce3cd450e9d93a0de64221ff66ade59f97"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k6.lean",
+      "sha256": "7586bf9f234edf215614904b7cab14ca9a67003f24ddd71b3b869b187e0fbcf3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_three_hop_custom_axiom_clean.lean",
+      "sha256": "f814b4723ec8b0a686f5e719dc89d30c20f6fbd6840aa19af4905683c5ef4351"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_three_hop_custom_axiom_decoy.lean",
+      "sha256": "c9dd8d9fbc760ef0111c70ba2fa5350cb242381f5d6b2e00de58ab80be1e77d5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/inherited_four_lane_base.lean",
+      "sha256": "392affd35eaf8414dde5450ddf028b7e540d8cadd6cab8a5dcb579ea11bd4f4e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp66_crossmod_diamond_harness.py",
+      "sha256": "28d88c7a7915db498f3b55176a4d5a8ca8b790ac2e139397065d1b63b5bd7944"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp66_crossmod_diamond_receipts.json",
+      "sha256": "134e4909d6ec86093b9c1e2a382890e7a22998d433d3035d9e93daf5d8fa6795"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp66-spec.md",
+      "sha256": "2388592218e8498a9bc63fc6868790e4e18eb3c03969b8a6975e8ec96f95fd26"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/CleanHelper.lean",
+      "sha256": "c20aed9e0ff8a951c1511caefe865a71d6a96460ec01f45dcf569b272bdca405"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/TaintedHelper.lean",
+      "sha256": "4df7a48eb9cdc01708504a085d035d79b90fe7a19cdbc2fb080bfad84f800c8b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/cand_v4_diamond_k12.lean",
+      "sha256": "464c841f0895117d806f75632be73a056b2e01c6bb5ea3c5be66cb30289c2774"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/cand_v4_diamond_k24.lean",
+      "sha256": "b5e6c5037628978dd7609570ac01b938c926b535eecdb452eb609daf8974f71a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/wrapper_imports_clean.lean",
+      "sha256": "c56c458fc6f4a00947f4fbf02cfcf4157f92b7a8c63997c2240e0cf0e2e20a9d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/wrapper_imports_tainted.lean",
+      "sha256": "f3d9961e2095ac535ba9e23b198cf3d374c4e53e33a4de84552f86087a574197"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-149.json",
+      "sha256": "4426266442516a92d0e84e2ef4cd6fa6bea95ab117065c71182413aa8387989c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_149.py",
+      "sha256": "897369ffec3572918c6045da150f93ecea21ee25ab6f8fdc1196714faa979549"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all149",
+      "sha256": "764d34064bedd8bb1e224c8195349bbf2cb0822908e6e842efc94bd3932e56f8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp67_two_mod_chain_harness.py",
+      "sha256": "b35fa34e1cd70e25de99716b8cc7a5f912138628237ae454afd396a39052cab8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp67_two_mod_chain_receipts.json",
+      "sha256": "471abfd5051164b20afdfd3867cf16ce6d2874936ea7b3c677926008d8e7e8a9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp67-spec.md",
+      "sha256": "9a67cd190175714ec1783d09c9c2d2ff86bf43f99e24c70bf08aa48ab4add8c5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/CleanLeafV5.lean",
+      "sha256": "a4e7995b80df696f1b15e97843c47c5633ce5d7a5c269beec5c77ea8b7cca935"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/MidCleanV5.lean",
+      "sha256": "268e5f6f08537473950d54e1762be8510e43e4be66959b46ebd1d26dc43dc7b4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/MidNativeV5.lean",
+      "sha256": "f0cf4bc84c86d1fc6293bd28181494dd34a590b235a052c8c9a97f4ddbf9e109"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/MidSorryV5.lean",
+      "sha256": "b032ee2898d4a802aec452fe4fe5d2b8208c2270d58243996607331451aef120"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/NativeLeafV5.lean",
+      "sha256": "297132ada5ba4c344b8ab28b89d8c1e620500311ddf3ebecb353c230b30dad43"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/SorryLeafV5.lean",
+      "sha256": "346a1802542e32d754d29f9ed591d23dff0a366034270944b6db3f8e28a8f6c5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/WrapCleanV5.lean",
+      "sha256": "cea35b89de46fde3d90f5017a2cf38d2c81aaeb645aabec11af4a2fc1b8fe0d8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/WrapNativeV5.lean",
+      "sha256": "59618c34be441b9534ecbe1557ab4e1b9032f2f93723327499bc2312259f6269"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5/WrapSorryV5.lean",
+      "sha256": "3dacc1dba8dece2793669191dbfca50af8fdd8d69c5d9019dfd7dacd3b41d14f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp68_real_gap_harness.py",
+      "sha256": "7fde314ad15dbc909da4b2e8315111a7c7ddf768b5870441b14b9cc4c2fb2a74"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp68_real_gap_receipts.json",
+      "sha256": "466a7fe6a565e32aaa4af7ae3688bab16471c00520ef0e71f514a9c5589ab901"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp68-spec.md",
+      "sha256": "5a7af421cc37bdbeff12219a0b5e97d18eca1a1ff5d2fa956787e520f3c81aea"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/cand_bridge_all_depths.lean",
+      "sha256": "413caef6140d056ed944fe8022127f5ebc1828176aa05aeb6b3ca7844b415bfb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/cand_false_bridge_collapse.lean",
+      "sha256": "b1f1f6b163e4d76878ce9df0f3a87c6373f6e750e5c3831e2af396c384cb1f22"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/context_thirds_freeze_mirror.lean",
+      "sha256": "fd7f32afb4386d025ac6c837e379b3e3b9838c8bbd8fe7ec6c7baff801983a01"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/higher_order_dtbr_ops.lean",
+      "sha256": "6b870cfd2ad4f931fa79b3be1579098f8c1278df4010838a62bd2afe992eaeaf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-171.json",
+      "sha256": "cebd96eeb301991648df63e828dbbdd8c54ba5f10d6a1d4cbdb4605e83db7488"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_171.py",
+      "sha256": "787bdd82f22c06fded6768894d99ddbb4aecaba6124491aa250763e1cf2c525e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all171",
+      "sha256": "d0c39a561e17a49da3f9be3c9beac774d4ec53bd02088866f7f5c9f9ce8e618a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp69_coupling_bridge_harness.py",
+      "sha256": "7710b38efdf9585dce2388b15342920ba0128fb61493b77142771c042785186d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp69_coupling_bridge_receipts.json",
+      "sha256": "592370646ec112717c55993a4a38e3310630444cb387e39cfad23a00ffe00d81"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp69-spec.md",
+      "sha256": "0e8ead8422526e120a99d584e865b5757f260361b7ed5ec9c33cd806a59909a9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/cand_bad_collapse_inverse.lean",
+      "sha256": "651c5cf9a7c964952cb746f2cd8f1f1aa0ca4461ef2b388f2f309db23ebe1748"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/cand_bad_leaky_omega.lean",
+      "sha256": "60535df83fe44f21bed35dd0d1652eefdf4794111ef75662fbf72064d227757c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/coupling_bridge_all_depths.lean",
+      "sha256": "a55dac8d77baded0144a7ae63cd243b99579ad356aa7d83fae7b0944491dc6d6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/order2_refutations.lean",
+      "sha256": "4c8400ce9e3c5b10ebaf7fe1e08e9a186fb18cfad86a4979a64dd2d0cf055604"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-181.json",
+      "sha256": "eb013c089c7a341212e4bb0bff531d7a96b61b732d32c88fb263011c89b4ae0e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_181.py",
+      "sha256": "48c827f246bb42dbe96a57f7f41bb088e841c5bae77e5dc76e3cd7dbfb02aac9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all181",
+      "sha256": "d208b78332ac0e6cfa3123975c264ae6d86e59a23caaa2e322c548f70c1c8345"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp610_unified_harness.py",
+      "sha256": "f5fe27d281a29aafeaa7e8219203cf00f362119c88edcd2917477ac2086ea61a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp610_unified_receipts.json",
+      "sha256": "d4203dfc61d55f08f16d44e535b4a1c0031328ad20ad7981796cc5527b6b7cd6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp610-spec.md",
+      "sha256": "9b1e41eba5f716b30cfccdc7b57ff73d00b1bdc792c6953d816081beb76fc33d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
+      "sha256": "b1f568cb5cfb38b2aad3d5a51a734f3a948aa539186b7b286b263963c2073500"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-188.json",
+      "sha256": "3439ed29e58306ab2f6475c7e1765bd276d0678cfd8fa7486d65f7f29b435ced"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_188.py",
+      "sha256": "7d4b30c5a58f383b804f16c8191f97f52651a3142890f3b478412df009601f81"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all188",
+      "sha256": "abce61dda2c310af0414ea5d5fe0982651f87cd3c28d4121d2e655839b699952"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp611_cross_domain_harness.py",
+      "sha256": "5a52f4e6dbe0af89b1640d8bd123bff9d4b1093bf35118c955622e816d12e67e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp611_cross_domain_receipts.json",
+      "sha256": "3e5e8776f9424370b987f2c98e67cbbe7a882888e1ea711682d34ba66d864108"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp611-spec.md",
+      "sha256": "a4381cdbb1317887f1d42e7b47367b3f98141c59ce5e1b596df723ab87aed57a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v1/cand_bad_powtable_sublinear.lean",
+      "sha256": "f48a38588833b1741a6b9ae446d6bc0f813d1e52e9a19dc5ce982c228a3cdc4c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v1/pow_table_transfer.lean",
+      "sha256": "d5a0909af158d93c99f015e9393360e9a0cfd373f3ea989c8fdc2d998115338d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-196.json",
+      "sha256": "829234c54a1d9072ea66684c628b0e16fc1a11bb0ec0e1ff392e02f6df2de6e7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_196.py",
+      "sha256": "17eb97e5feb4e88d3df61057beaadb210880b912f6b81f0d3a9838f31227e735"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all196",
+      "sha256": "668fc73e0b004ba1912185a423a681b4f8e545e9f9b589bc08b0305a57607d92"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp612_odometer_boundary_harness.py",
+      "sha256": "636752975620c078473cbb6f32c4b364c5c26b55b28473518222c5b4ba7ddb28"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp612_odometer_boundary_receipts.json",
+      "sha256": "4477e87c0c9d556d9061b3359d18a220b08de6d779764724256735502806e396"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp612-spec.md",
+      "sha256": "60baed403c7d19f073c400c3497ff73e9c5a601515c4a23b1d883bf56e83ef9a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v2/cand_bad_powsum_no_guard.lean",
+      "sha256": "e9c1b2286369b79145a74f840a3cf1977751fdc9a2c887aaec835a99a7618dde"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v2/odometer_and_powtable_boundary.lean",
+      "sha256": "e372fd2ea55cb68b3632caf588a67c6e00e158edaa8abd0205787c6f8364f204"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-204.json",
+      "sha256": "05597716ac95d9cb7e4ab14a655d8ba58197c871bf843ae2414f2b74f74eaecc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_204.py",
+      "sha256": "bf5de9aeb094920e470ff60346c5a0aa029dd074f55d6ba9fd24401d53363469"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all204",
+      "sha256": "19f5cd32e7844ccc6ede747fa9a150e3dbe857899624a286a078525c39c49d57"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp613_odometer_mod_harness.py",
+      "sha256": "9fa74c1e626218f4623b7000e219c0736e263a93861c1c6575b3f44954912475"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp613_odometer_mod_receipts.json",
+      "sha256": "d7926834fe36e531996f69e154522d7bc5c2f7665e3c7da06ba28c7eb1ab20c2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp613-spec.md",
+      "sha256": "59ff79efff0f057f548f8dc11c45557e23696b93a68585707f58b9a79409014b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/cand_bad_odometer_no_mod.lean",
+      "sha256": "de68bf1992000d38bcbd19a30074f433cea59f3826b73d8a7284695b46504318"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/odometer_carry_semantics.lean",
+      "sha256": "bfeb76c3d3692bba8619d803424e48545c629b0f8137dc16b482af50d365827f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-212.json",
+      "sha256": "49dc9734ae3ae585fab1c77569251835ddeb7a262844887455a695df99200e02"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_212.py",
+      "sha256": "d64b94c4946978060a4b0059278c018a1e037ee6ebb55168066a4ac6338c5709"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all212",
+      "sha256": "d4869c6bfde888f2ce8320f02d9ee1d93999800c3b392489f39c94ef54085155"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp614_auto_meta_discovery_harness.py",
+      "sha256": "0245a6f5ac61930ed2ee2f95d24a08e3d0ef2388fbdb807b720d858ed556563c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp614_auto_meta_receipts.json",
+      "sha256": "e105899d445b9313e2480ceb079501a30fd680c6f5915b111be641716a101219"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp614-spec.md",
+      "sha256": "e6b3d4b5f500b2550653ac9aef9f3e3a6d03c6cf75bb19e66bd93e806e567ed5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1/discovered_order2_identities.lean",
+      "sha256": "0e4f1181aa59b6abffe2376d4b1528be38616cfe27d8b7add3b7f06690577afd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp615_probe_collision_triple_harness.py",
+      "sha256": "0567c79374be76c48c72b656967f9ac25900cc7ec8881cf92b2837cd3849be68"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp615_probe_triple_receipts.json",
+      "sha256": "a38a986ed4e11dcd97f64d9677e285e06e94aeacbfcebe35a9620580908adc84"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp615-spec.md",
+      "sha256": "5675769854a50ff5a36a8ddaa5f77127d5a96c7ed38054aa53d140adf9be2a50"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2/cand_bad_vertex_id_eq_id.lean",
+      "sha256": "74208b774b2564e59c2512760c81253594dd64faa0aad2d2dc9ced7a87af8309"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2/probe_collision_and_triple_face.lean",
+      "sha256": "63e13f3bbb3b5abdb39e8d3eceb15784a486013bcd83feebba7bd23d3e0a0725"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-224.json",
+      "sha256": "1dc39d394f8f51423113700b9e2a79d3ca8a5836f98498d012e841faa4c16a4f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_224.py",
+      "sha256": "c13653fae937cdad7bd412c27c88c8b6e0fa53a66f8e26f75a98566044c6d2e2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all224",
+      "sha256": "9c032165d394f3ba72212255f604b4f39ff4efbb704e879209784ba2b7acca46"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp616_logs_transfer_harness.py",
+      "sha256": "7933b4664755e8a50496f484ab0c4f79072080df5e1965e89bb8da02340d33c4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp616_logs_transfer_receipts.json",
+      "sha256": "5fb04c07cb6423cde588a8c6d48b4e501eaed28e335d66dd8a897e7fa91b9004"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp616-spec.md",
+      "sha256": "dec3476086254866c770b3b7b1f86113887b777324c50e79f48e9d4b6b11407d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/cand_bad_halfceil_underbound.lean",
+      "sha256": "1659923641ec6deaf89e8352c447cba9aa4da302688971ea79b32722fcf86e93"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/logs_transfer.lean",
+      "sha256": "031f1098816be9fc8b2280e80dc8f0d1c4a9660d39599b4a2f583ac8fd2efe38"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp617_zeta23_scan_receipts.json",
+      "sha256": "315a029a3b841cee9985af1c48c9716799ad0cb1a70cf318e9fed2eba1aeddd0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp617-spec.md",
+      "sha256": "da9d00a3226bed35286fb4ab2641cb415caa0055d4df9c907b1adf2e643b8f29"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-234.json",
+      "sha256": "e2f0abeb54c3ec4481cded74535c42ef329c8018c30c3db4e923512aba993bdf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_234.py",
+      "sha256": "a90a8c1cdc0d1d3778affb78e6703ca351bfab3bb69633aec5c0c7f105b66016"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all234",
+      "sha256": "3f982e50371691aa65e01225cbf9e13be370168cf282f3e9efa25efe9851edaf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp618_order_n_harness.py",
+      "sha256": "e305ece2442304dd56b7334971fab40e9ba513eea226a06fa1685c6cc0b22a57"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp618_order_n_receipts.json",
+      "sha256": "b252a4d48b0c24b813765040364b733156a5822c57f1aa9f590013c2215e8514"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp618-spec.md",
+      "sha256": "b431f4f769d985712618e1c4b5d41a59c001f280ea5cdcc38d074e8902f48eee"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1/cand_bad_order3_probe_collision.lean",
+      "sha256": "5f4a7132ca13460e9b24ee9314d7d4a6ab9262cc20cb7959a2c04bc3c0abca81"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1/order_n_discoveries.lean",
+      "sha256": "1113a683e1d7f0ae0a85a37d2e54b1ade2701eee2301101f8e2f1f57368db529"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-242.json",
+      "sha256": "b09144eb16e070ef1fd7eae6d8be8adc7bfe99f0a9f16383826179606122e610"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_242.py",
+      "sha256": "3ddec0438bb390f3535adede2d3cdec2d7f3b4f3735f4ffa29e0971bb6604227"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all242",
+      "sha256": "e6faeadaf34fcc2737701944a6009b44eb0fa881dcb591ccd65fc37a1ea363bb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp619_order4_sweep_harness.py",
+      "sha256": "c19936fc715e40216fcb1481f0daa1871994a920e083818fc94e4b023bd9e647"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp619_order4_sweep_receipts.json",
+      "sha256": "4c9a5d1dbeb484d45b2caaf429733d70fa18f2ff3a494d33a834e65f029a3079"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp619-spec.md",
+      "sha256": "b8a4d8d1729ead5495f3098228d6f3a429f01cc7d84dba5a33e10fc45f3ef0a6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-248.json",
+      "sha256": "624cd339b7774994ebbb7e6f78e8b34883ca2319514eff6cac6bafaa5df7524d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_248.py",
+      "sha256": "b2641b26d21090911780634c9f806554db167f396212f5cea099793cdead57aa"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all248",
+      "sha256": "2731b122acdaf13853e68b03ba555b326bdfb52706f62e4f8ca06717155b40c6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v2/order4_identities.lean",
+      "sha256": "c83f59e2287ebc3e8e7187194b3baa1923399da346fab60aa79a3c36d0deea59"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp620_order4_lean_receipts.json",
+      "sha256": "85a9684743dc843eba294f6f5718d36b78fdf0b6205a2fe1374101c215cc8dbb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp620-spec.md",
+      "sha256": "b2746b1c7d7abe7cf0a888a2e223b43e5364e7f76839dc4559a912855704196b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp621_order5_sweep_harness.py",
+      "sha256": "bc15eb7a777bd20a345ffe3380d698905669083ef118585c251b109068c8af02"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp621_order5_sweep_receipts.json",
+      "sha256": "2fa80ac106869d6490c0a85bfa5a603de2203e9888b16b293e9bd906d70774f2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp621-spec.md",
+      "sha256": "b65fd9211591fc8e4e23c5b18dc996ed687d5a0c25c2b6cfd53aeb0d5381af2e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-257.json",
+      "sha256": "24f9c7a289c215864e4160f78b27aae687dd9d478a9efcfb65b357d6771b20fd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_257.py",
+      "sha256": "096e632921399daa6b7228a5b072e3f2dd3a982e24048182632ac43478ee3a09"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all257",
+      "sha256": "54660a1f714a36f9686e3afe1cc83355fb01dc56e20c57907d17de25095ca54c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp622_order5_orbit_receipts.json",
+      "sha256": "ba4b73f027f9425f56968ffc655a2d7ee6f495667cd15d8440e18360c83de9ed"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp623_closed_loop_barrier_harness.py",
+      "sha256": "f5b0806950a31c5053f86e15ee0cfe0d17ffc90a19b7000e2dfdd98bdc4843e3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp623_closed_loop_barrier_receipts.json",
+      "sha256": "45c65178daf4ffc91af07a6293ebb34573d5ff36e2764ef47cac02142e7f85f4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp623-spec.md",
+      "sha256": "01a9dfdaa3294b8d95e6efd1218d07b41cbcc08a4001c53a8c84e7ae7a194419"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-264.json",
+      "sha256": "9efe5d3898c168121782c351a3ba1140130f239abf6b3491f14330d2e53a8d61"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_264.py",
+      "sha256": "6e4c6740458b017a69e5f48e43e96632a9e459f52cb135d8ae0540cb0c48f639"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all264",
+      "sha256": "f1694af2eeba9391d1800ac54bde5330c97b3165f57d7611e04be82953153477"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp624_recursive_rewriter_harness.py",
+      "sha256": "e1a09b35536642bc0b89b9b50defa1c5fe29d1f3620c28d559e462c8bdccb68d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp624_recursive_rewriter_receipts.json",
+      "sha256": "49712e82f9d440cab9ee3580530008b3d040f0a6c4d4f55b9995db8ed6de8846"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp624-spec.md",
+      "sha256": "54a6f0209e3cbb8319eb8995ecaed7eee4094845748c460d2c51242d841341fa"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-270.json",
+      "sha256": "ff93162538a09ac47995801cdf68aff32080a08ec6fcd7845cd361806f7e1484"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_270.py",
+      "sha256": "ca1a26ebde1826165d2bd9819836cf87c250157f2389281eccef8d287892b7ca"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all270",
+      "sha256": "3ad8aa253d1dbf933a390f4c3271cf6126ec46d3c0984869b83736e6639b9641"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
+      "sha256": "66c9cf6a1aa87d2b3c8fc90564dbad48f14956565b05e186dcc0d85342d2cb84"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp625_order5_rules_harness.py",
+      "sha256": "2fb764a0dc8bbc51569ad6fba8bba068fb6582158e7d682b5a16c79f17726f6a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp625_order5_rules_receipts.json",
+      "sha256": "84144f0ecda6cb1a0c183a80759db368837b292ec9e107aa7e3b7ce481a0a00c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp625-spec.md",
+      "sha256": "c075a9ed8d7beeb91a5d4fd8775af496d4dfaf290d43d38033197fa1cb5a8aa0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp626_growth_law_receipts.json",
+      "sha256": "b502b4a2db8b6a00e00f247d95e5a417960669348ab5fcacb44c2a74894917c6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-278.json",
+      "sha256": "3d3892664f734c5a4389bfe581ab86bceb8f8a797fd7706dbb1167e0a7a096ec"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_278.py",
+      "sha256": "fa5f7fa717411a5d9a1acc2c10855712d674386f10683e38dd858f020d79720b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all278",
+      "sha256": "948d40b35a66ab4e57eee06c6aba0206d89cfa4365fa4c2182cdae57ecd2306f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean",
+      "sha256": "fa5378649aa140202f37034a780f90cff40e04f0d120ec82734db2d564534ce2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp627_break_3ceiling_harness.py",
+      "sha256": "dc20e36bf182dd060360e9ed42520c3f2dde7b9ad67534e656cfa336b01826e0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp627_break_3ceiling_receipts.json",
+      "sha256": "5dc098d17d7fe8b7b5137e2a3639af310f1f77368ea9130633c89bff937d31e7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp627-spec.md",
+      "sha256": "036b5dc8b081d2a7cac436808986b5e7552d0bcb122503b4d6a742c0380cc8f3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-285.json",
+      "sha256": "c690f2400247f2c4b1de2018de8fd45bdbb0575d2c8613f82e006da496db16a6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_285.py",
+      "sha256": "85c0e86458475de12e01a4819662696527a58ca9b9bcffae5934e25e251c4db2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all285",
+      "sha256": "bd54f854dcef741eaa05b5f8ac8fa261cfa09f8dab0560c7458088b87504af72"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
+      "sha256": "87e51cb8f6179983a65812cb47e1da4ad65bcc2cd5aa3492c2672808ca1d1697"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp629_triple_mid_sweep_harness.py",
+      "sha256": "27e4c1ddfba7b1c2b02951e1239efb1afdb81a9c428e5e4cf8c84eccf2db12d1"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp629_triple_mid_sweep_receipts.json",
+      "sha256": "2cb64aa020e60c52ef11153940ae520079710d56a2991cb5720be53799fa3b52"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp629-spec.md",
+      "sha256": "44ea103ed62732515134530969625d9eaaf3337a1a45d505ebebe91f15000a34"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-292.json",
+      "sha256": "7935361b7b460a6bff87e2e30d78b99815b84b5e2ddc8292e52224626ec8f707"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_292.py",
+      "sha256": "50ed9803bf08992221a0d18fecf81f6284f6a58d3665564a264462ebdd81d0eb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all292",
+      "sha256": "5687c039d18856af04798198ad6f174e06759a5c770a3315e6ca48603cd49af3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
+      "sha256": "5fded3d0c4c7c6bbe44ced659ac8cda2b3daca3dd4d2dd5fc387583e9d49d6ef"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp630_target_ablation_harness.py",
+      "sha256": "1900c0552c1f515d7255d26df82d332ca8a6cdc91665b66e88d4d500763b1a26"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp630_target_ablation_receipts.json",
+      "sha256": "8501010d97ca4ed7a10aaa4025884d0f11e149d62ae904b53d7ef96e1fd60745"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp631_order7_stratified_harness.py",
+      "sha256": "99716288933ba4fb39cda6c56d6593d6b01d846aaf0d98adc7422ed2800e1ab1"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp631_order7_stratified_receipts.json",
+      "sha256": "fe6ccc9b07c9687d425c8682553fbc28549a38d4f407c659b2f654919d2845f0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-300.json",
+      "sha256": "0bcbe2ad09583a7efcaec000ddedf3557e6464475474b8a82a2247b48c4f932a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_300.py",
+      "sha256": "d729ba9747b9c54609b9ed0706edf25d763331c23a45ca4454f05b54c418cfc3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all300",
+      "sha256": "5768d701b919c2ea71cbab81db1d650fe9e5a150eea91a527eadb30247a61b62"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
+      "sha256": "e8edd4eb6f7c9d1b2ac1741a598ebfdcf80dcda815a397e5a018584e8ac4f05b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp632_right_reset_harness.py",
+      "sha256": "7e12344c15368217bf1e725d9d6d185d7594d7a1443be2ab680bb268640aa668"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp632_right_reset_receipts.json",
+      "sha256": "7c40a36d6e48a85035a76a74875e49547ebb8191a5572bf7bdb715097134dc5d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_wp633.json",
+      "sha256": "cd3752f6dc78939d0bd12fcf5735ca1415de9415d58da45d869439c7dcbb33c0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-rosetta-stone.md",
+      "sha256": "b9aa1703950b42bff86b70401269e5b4fd3ddc99f7f7269b098e95c775e802a0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-308.json",
+      "sha256": "685ff0073a962829380c1ddeb643e7690663d9863475a5a00e25b61b7687f135"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_308.py",
+      "sha256": "4b42d60a246ed7664bf31610ed4a447630495265837e69b23d90412bfab5772e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all308",
+      "sha256": "803458fb4b95d2d2303692021e3f22f84289282c8a09b2d888ca5d2b58f230e5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v8/right_reset_leaky_refutation.lean",
+      "sha256": "4399857f5d3c789020f7704ab7033fabde8e6a0db6a4176a9e1d20ab609af51d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp634_order8_and_leaky_harness.py",
+      "sha256": "4403d01da7e516a42bdffdc25e192e75f3fb14b56fd51c74996d6d9fa8a46f22"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp634_order8_and_leaky_receipts.json",
+      "sha256": "52f545fc3fd997fba2a52f0948ce52d0af54e5676828039a8fa05674ba0b58da"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v9/quint_mid_and_p_generalization.lean",
+      "sha256": "94f3e9cfb3d3cef7c1046728c88a36b3b1e5c743ca0df0bfaf039ee27cce65c3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v2_wp635.json",
+      "sha256": "bd3f91bf04d7594254aac6b2d1c16098114924b3e4bd403978ef5f07c4429433"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-316.json",
+      "sha256": "da4dcfdafc444398646912b61ad8c78fb8e8b3152c2cf94d6017551bd77620f0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_316.py",
+      "sha256": "96f626ee268df707b22068bffb15ebc0d4f4c7d8be1f47364f81c410d3e44e03"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all316",
+      "sha256": "9c118d79708c0de652c14e6fa4e2b2e25b25969599cc16dcda581fefd8a0802b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v10/mix_mid_universal_p.lean",
+      "sha256": "b23e80ff69d90c25fd5e31e68521094dc86fe6022827cd68953bc937d710f848"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-320.json",
+      "sha256": "6b29f27692ca55b468e97b2bbc341cd4aafd3e41e6745859f70d1d3ce75f346d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_320.py",
+      "sha256": "be67f6c15900ab90ee268c659ed3578ac5a55b552050a2dcaea78ae5b7d8f16f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all320",
+      "sha256": "6fc97f00aa22de26c2230eb604a130274d51eafee76c922cca758e7a973aaeba"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v11/mix_mid_commute_and_boundary.lean",
+      "sha256": "719337d9d35ea3b86b9f43d42389ce92fd5d89839ca362666c8331dc3d134273"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v3_wp637.json",
+      "sha256": "6b5f28040c08e0ead260ac352129536aacb9a8b88f9c96fb37fa5402b281bbdc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
+      "sha256": "a964c386d34e4678fb17623c452d664fe66e58a226f9839941d970ddf2a36846"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean",
+      "sha256": "ac2a2ff05692d8d2145722ce4967d7c77df909b610f9c6fe9cee60fddec2c79d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_unfinished_taxonomy_wp638.json",
+      "sha256": "01328ac4276420b0fd4381168706a66b9426311fc45c2b58e1d7806d37c7a5e6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp639_constraints_abc_harness.py",
+      "sha256": "2af84b7073380e521d9b10a6aed4fc269eb5f7d5a7a37247fa759542160ec297"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp639_constraints_abc_receipts.json",
+      "sha256": "a1b828772ee80c9867248fe54485b8bbd525d69b7b235b9edfa66ea7829e973e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v4_wp639.json",
+      "sha256": "5f660e1cceeb1bd1930c9a66894f0b6fc84df4684e8b2cc37daa4d0c4a611915"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-331.json",
+      "sha256": "1b51c573b6dd359c07330a2f0b784526c394f230614c5c3d0ef5d09fc3bae6b0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_331.py",
+      "sha256": "cad317048f9595328bd788049b8462640052b7a96cd7f0484c928b31603f4cb3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all331",
+      "sha256": "41a186084cd011ff5b83834db2129060510d38d6a2d87885aae56487b69c7ab4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean",
+      "sha256": "168dc78d92a0504f9336b80db27eb313ef8369dee282226160bb2b4cce12723f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp640_euclid_blind_harness.py",
+      "sha256": "110cd04b4eebe1a21c830825c7c0ba76afe90e268b9836ff80ae0ca6348931c2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp640_euclid_blind_receipts.json",
+      "sha256": "e2525897bfc53979b292f5c29e131c05f6c606e15a0c1aca9f81adc51b36dc26"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-337.json",
+      "sha256": "512d49eb250e59a31e176fc3f8c717bded31ffbe8272361b12cadeb5955b284e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_337.py",
+      "sha256": "110ce27f46b79346e343f14ea05787f9c2d085f5049b6160455dac1dbc6f21a5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all337",
+      "sha256": "7b306756004eaaadcc96951b7b17c7f65b934f9271819b758870c7701920245a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v14/overlapping_edge_noncomm.lean",
+      "sha256": "92da964f33258d8487f624805e9ed3a42ad86ef4484c28a6f9fcd267c48eaa68"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v5_wp641.json",
+      "sha256": "8fd2f1c7869ac767ec089353917c6dc4c3c1e9b7aa259489f84f2f0ef2dd0298"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v15/dtbr_euclid_and_sqrt2.lean",
+      "sha256": "b18e1e3aefa0f72548f421e32de8022a2b3bc7fd1bcccbba3002cb04c34ea89e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp642_dtbr_native_harness.py",
+      "sha256": "6e8da63b50c3b820622362c30534c04ece3fc563447563f7b0e034c74dbf6d90"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp642_dtbr_native_receipts.json",
+      "sha256": "99de7d02050ed58fe93b5b430f1be5f3add1bb081776b0ec9ce1d32b4f89a30a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v6_wp642.json",
+      "sha256": "6c4153aae8c795c0538dcc880430e1dabda2549a83cf879e5c18f5a2219f9497"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-346.json",
+      "sha256": "01b345928455c3de5d0fa00cf748a722c8a522f9bf719ff4c8f4d2f6a4cfcd28"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_346.py",
+      "sha256": "4402057d998e0c4f43a1af05cb329b33b0b979b1e0ae5e63afe68f16b99902ed"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all346",
+      "sha256": "ad092822a8e13d4df18c3571da78127535b7a07cfff0a3a1614cf71b2c80e279"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v16/pell_and_euclid_negative_controls.lean",
+      "sha256": "7dfc3fe4e3542dadc247e679e38af9840657eaa23888c401f84cabedbf332653"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-350.json",
+      "sha256": "50b8a4163fe903470654eb5f37242d85cb4963a880ef2248df0e58c312dacede"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_350.py",
+      "sha256": "065f3bbd540db13cbc78da2ac613f53554663ad6c9edbf3cace50b3a7dd5639a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all350",
+      "sha256": "e6299634c1879f2941b2487cbcc9ca27ee5bf4bf156bc6c1c7931ef0f1bf1121"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v17/dtbr_pell_sqrt3.lean",
+      "sha256": "136a1ed269dd14c59f8835f07a26d9d5ec7ee0e9294c33c53f1e2a2f347eb4ef"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-354.json",
+      "sha256": "a663a5c3ec7166693f07aab9a903bab6a3d7d49a8befce3d9d0e49e0f315311c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_354.py",
+      "sha256": "4daa63253866a81b082786d0504890c7d648f3a7bb21fac844102f3580b508f4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all354",
+      "sha256": "72354606db0fde012670e5c5c6e0d5a552871b39933e0eeb9b5eb36dad55833b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v18/dtbr_brahmagupta_pell_universal.lean",
+      "sha256": "87836b5fb65f3dee0ff36efc7b19968e8f3cf1cfebdca959f0c7d7cb93a5621e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-358.json",
+      "sha256": "2725f54fd93d72cb939d22dd8a86569ac82ca31c97aac8cf72f690e765b1df0c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_358.py",
+      "sha256": "20abb5a2e6e11f080df7b35fd839a5a173107921778b4bfbf0ab0ab03c3aa12d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all358",
+      "sha256": "9c3ce0eff8c25fc2e612ec5100456c742ebf0c0e555bd9bad5014e14d1e5a987"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v19/pell_non_unit_refutation.lean",
+      "sha256": "c3cd133085b6493774a70512f294115ee2ad64872b4b5d245f709061b85043b2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v7_wp646.json",
+      "sha256": "36fe56f872bbd0a792277367d2257107f1d6f33b52b09a9fc0fd1e85f5626da8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-363.json",
+      "sha256": "83be85bea9dc928da679bb72578006cea55a189d1d57baff671ca856d690b377"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_363.py",
+      "sha256": "90ca06daaeac4634c1e62625b4879b01d9856d91381c78d458bbfb40036a7818"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all363",
+      "sha256": "8a64e5fe7a1fd649c8d6f1ac6700862584dde5058bdb18638c0cf8455f5fa886"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v20/dtbr_pell_abelian_group.lean",
+      "sha256": "3e2bf6a6527f0ab6416165ddae163e16133279b17b18cb3cc3bfdc174f10b61b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-367.json",
+      "sha256": "b28299b68b9d6dd9adabd54bbce259780b3ff6a14821ffbf109e5645dfe4e95e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_367.py",
+      "sha256": "367bc92f6e5d01dd339202b8ca7ea5a3ac0373b7dca89e562a6972e77c8109c3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all367",
+      "sha256": "7f89fc12c084ee013bd16114de61989c6f0d3c00e0cd3faa1045780945d0a390"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v21/dtbr_pell_assoc_and_inv_boundary.lean",
+      "sha256": "0a01198249c436f7d56a5dd30c4653438aa7abbd1f99d36f6d1dffbd8c8418e8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-371.json",
+      "sha256": "f7b0579e83a72284c305a9e6e342eabf74a9231f4986ebb45df58dc48744b069"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_371.py",
+      "sha256": "56121c0239a09a963a74a270082d62114d537096b4d19da8abf3bf8767767db9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all371",
+      "sha256": "672ec775a64e85e0a8bd2806d170e2949342891f27f0e6efa58675df89500ae2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v22/dtbr_pell_inv_unique.lean",
+      "sha256": "00f34f6ff629c2d86a17b88c2dad9e9434d69e12d9b506b9f9e7ee92b9283e63"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-375.json",
+      "sha256": "b1e3ca5a360cf3d15eea835d569c2cb12f75d0893025a9b3e7485c76f78ce402"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_375.py",
+      "sha256": "c7b73689b2f41bd615d762db8157ba98d0049ad49a9076d79136365841127388"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all375",
+      "sha256": "0b101d988140874e2c3e1f1563b28de8ce63ba38ca49e051c9a8fe3aea7cab65"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v23/dtbr_pell_inv_unique_neg.lean",
+      "sha256": "e622bda79de78b73db10c7fbef954dcce4f1287ce12d5fe788fc4114a84fa445"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-379.json",
+      "sha256": "e8235299fb524a38683ccefd51f723515d78e0b31ff5042d52a6e1602ee1d51e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_379.py",
+      "sha256": "ae138655e9bf0c4e376ece173cee26ef4835fc460d3defdb2c0a84ff9ae9a1e4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all379",
+      "sha256": "de82d94b1b900b6a10fd8de6bb05d71e58c63df6748ac2b94b9c315e0e7bb5b9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v24/dtbr_cubic_e_cf_and_dual.lean",
+      "sha256": "dc15c2b2a7b18c0e049cc0c853a5eb773d4d42897ab709ea04d3f79353383c59"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-383.json",
+      "sha256": "1766c820f30df96c47bef6dab7ca25d3c14ec922979d15d3487ecb5c7490891c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_383.py",
+      "sha256": "734ddf5374fa9b650441867cce37f5908e585cc72769da5693c8f8eca5e2028d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all383",
+      "sha256": "2e2d25dd8cf8d8e2c5f61c98e929035b79d73e5f2dc973eaa80327068364fb7c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v25/dtbr_cubic_norm_diag_gaussian.lean",
+      "sha256": "33b150a89c3122cf7e103c3c7830327080e662842b63a9176cc02615c0dc5bca"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-387.json",
+      "sha256": "c84c5c9c8a7120798c2834453861f5fe1d114fc309ad86a60631ca14cf9d5ae0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_387.py",
+      "sha256": "b9531cafb75a80b544642c03e647761e977675f1ec1a1ffd6c984067a66e049d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all387",
+      "sha256": "5192f0a90f8598132d737bf6df66230ee87564749abfcb2b1c60c3b455da06f4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v26/dtbr_cubic_nonunit_and_finite_diag.lean",
+      "sha256": "1ef6799260d556ec14a104e332028d896d25b22efdf88bbfcdde597189c6cc22"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v8_wp653.json",
+      "sha256": "128ea94cef4ea60736bab5caa75bfa7b9ecd1a20a73380d441e99e2e9b794e87"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-392.json",
+      "sha256": "992c7d849ed8b76ddc7231b7d8f795bcdc58dd60fd08d84694916ac087270a02"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_392.py",
+      "sha256": "96aeb2e0659d4f9e4418abf5c13f7e376ef53ddb4643c9b07abaefc4368f2134"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all392",
+      "sha256": "b2aae4fa779d3246f43a2f86897632e94dc05819026bc6cda738e61a18114c8d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v27/dtbr_dual_chain_and_pi_gcf.lean",
+      "sha256": "4948aae6228eb3c7e4f40d80cc6c66070d034c477984667f6f9557b0d478a273"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-396.json",
+      "sha256": "8f0ea5bbbbeccf4283aaeaf35e60489edd91a31860f586e070670953d8521ef8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_396.py",
+      "sha256": "c20ac2191ac9c7a2eafd3c437c91825202423aa5ad93c13f109e9fb659c77b71"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all396",
+      "sha256": "14e31302f759ffcdd8f28435e2d4062cdc91d759e8f21df1284beaf91ba5ce5b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v28/dtbr_gcf_prod_rule.lean",
+      "sha256": "021fdc6de4c0b3cefbd9b68b044d0d7516d9f492542682da53722317d2af1310"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_pipeline.py",
+      "sha256": "20ec54cf059ac73a6aef60deda163aad3c4d228464232785e6e26fe38424eb53"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-401.json",
+      "sha256": "d82482e230fdbf94b290bcc5f220f17141faa4b75821e3c4ecf3e8385bde0d09"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_401.py",
+      "sha256": "991ba8b79ff3eab54d97e348c98853193dac18e17d21bc477eb805d8010e5fb8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all401",
+      "sha256": "3fc45dfc3250a85c818f549ea61a143c23f043941ec31e900dd7d16be0c67d0a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_pipeline_v2.py",
+      "sha256": "5a876375a4ccb20bc9d4a3347bdc4016fbc22d9335261bb47a93bf43c47fe52a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp656_pipeline_rejection_receipts.json",
+      "sha256": "4bc39b599671f474230019cdbf197bc2f7a78cf75d69f3883541f1e5c4bad080"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v9_wp944.json",
+      "sha256": "5dc4a843c9d2b557a8c2f958466c2814724a1f4faa26decb7c34788d9f1f751a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-407.json",
+      "sha256": "7b5da1e810148a66bbef06812dfac4013eca36449414c054bb255eca1c528010"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_407.py",
+      "sha256": "cde83a3ac4044fe1af8f4e1397e771cba036b8c15aa26b210b74ee29648d727d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all407",
+      "sha256": "37f12020348a4758946838a547b7bd521fee5616ebbb3e39831cad66852aa40d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp657_v2_guards_receipts.json",
+      "sha256": "cc48559b570324c34e3cfce93def9abc60dc131e7f20ab4affe491ce24f6ca17"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v29/dtbr_eisenstein_c6.lean",
+      "sha256": "5eb4c8f07ad5acd80f493c0638d96e5282dcf017949d719a6707e6d6b1c56ebd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v10_wp945.json",
+      "sha256": "4bc4df989f737882ce45dced4644bd78065a4f6b4fbfe0d2f34d2fafa47ce405"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-413.json",
+      "sha256": "1787515fcabbddf49b8a90cd2f94dc68c325785f684ecdcc83d71ca5ad7ceb93"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_413.py",
+      "sha256": "36d9cfa511a45fd0b94652b5ca1c1c4d618779887a6b105f65e81505f4f87f19"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all413",
+      "sha256": "c25b36181365c1c3079ffa999e36ae0da9d4a535357c650dafcf26a83c5c9dba"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v30/dtbr_quaternions_and_eis_boundary.lean",
+      "sha256": "81924aa2f719640b89c771b9d0cede74f223597135b971decae9bf4761ae2bae"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v11_wp946.json",
+      "sha256": "7b66e0d427f0498e4940d26cbbb927baedaed96b27306679f29329ad88840990"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-418.json",
+      "sha256": "e1878d8fe8eb6220669f7af0deee2378ecacab716a4381ef9c588266e5386b7a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_418.py",
+      "sha256": "6a6856e343a447fc65c3e10ba125cd1e53ac97f67e72fa1a6b52c8c4072a819f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all418",
+      "sha256": "a097edeb5c5f9720333d8d789a00fd9f678d2594246410b6f5615a5c7de1578f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v31/dtbr_q8_assoc_and_eis_c6.lean",
+      "sha256": "ab29012a55547d4e215b1c296683879d410a0af2135c1497036dbfc35e2a985a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v12_wp947.json",
+      "sha256": "7e3308d61eff8b217b015eaf6b46c7bcc18bf79b16ecfe6fff0f3b13f785188f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-423.json",
+      "sha256": "dc87ca5aae60849c34a7e02bef35b55abf9b29d4ec4374fa884f81e8a93a94c2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_423.py",
+      "sha256": "576bfa77ec405fd044ecd0894deaf877a6a9a84701d3bb583757b666ce5fb809"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all423",
+      "sha256": "132964d418d2a83660488457adad0d619bba0926ce5da9e2c1213027947c04a3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v32/RosettaStoneMaster.lean",
+      "sha256": "7d31eae1ad7f37fa39dc1f2957d16dabe35d148066b2dd6828612507e49789aa"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_flat.py",
+      "sha256": "f376d9b2f396055dd113166ffb7c31d10705cf424e0d685cd5e58bc252cf0451"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v13_wp948.json",
+      "sha256": "5a51e9bb7ddcd0954624887bdf097ba9e192fd86488b9025e00f6e5d4abe2ec9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-429.json",
+      "sha256": "0a540ce459b68f5d111c7b9d88ad800bca616c3035851271cfdb2834a897008e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_429.py",
+      "sha256": "98a82ad40dda2f6d3f64a988ab95a11b3f81472428324994cb9034b660336f5e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all429",
+      "sha256": "97b2ef6abac37a8c63b31719cbd0a73d482bf8de6047ce89f141fc92394d6953"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v33/dtbr_quat_no_zero_div_and_specializations.lean",
+      "sha256": "39d2696ab518faad01d039fd2035465ebe1a5a085ff32ede2ffdcaaa8bc40064"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v14_wp949.json",
+      "sha256": "a7f787744e978575627f93f618eee32b4a7e9f784e12dfa85065b02bbef4058f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-434.json",
+      "sha256": "980754009784e958ee6ba24aff78315694bc9764caca3edb348dbb6181699bc9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_434.py",
+      "sha256": "fb1edc04be4d1619c74471ce97689b035043c7f85c2b8e4207e13bdff627358a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all434",
+      "sha256": "73a7fb1f31211d5efe4a1746263fe422043c405301212d5933d895a230db6dd6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v34/dtbr_sedenion_zero_divisor.lean",
+      "sha256": "08e88d58a72abce76b31cf0b6621f1154dad4dd7343a245137eb7db1ba18181c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_queue_runner.py",
+      "sha256": "7bffee65f1c5370d25adf7b06d2e01de3e1b6f21b61715fbb3409ca1a07c2e41"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v15_wp950.json",
+      "sha256": "e27ba29d7a946b55ab6abac989627049325ebbe3bdc8a21d6307765ee67c77c3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-440.json",
+      "sha256": "1a46cc3fe5eb975905462fa4ca66b5dfc14c8bbd0873a484a0302ffcba224eee"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_440.py",
+      "sha256": "3cb3b8507812ea1b4e4337d8155217eec8528cc31a161eed65b0c5336754ad44"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all440",
+      "sha256": "627b4d19ab7d56b458847903395e0992533e46c6e141779727a1c4068b5fcb81"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v35/RosettaStoneMasterV2.lean",
+      "sha256": "a95d0fa53f5dbe9f365ee07bfbbe1b67948a6dfdb4e3cc01b6b7b9161a201daf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v16_wp951.json",
+      "sha256": "f2824f887b7e3a67f63dde2df52db3203fac39626f78e9242dc61f78becf74ab"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-445.json",
+      "sha256": "e9b45e3e251254a75eded7c81f4ae149aab167be2dea5310c31751d7f94a2151"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_445.py",
+      "sha256": "58c367ac4d9aa8407bfb473848a876e111da93d87dbddf7164fb0d83223933d9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all445",
+      "sha256": "c67fb50f6c8c152f844f6924781c96581681f9a0514fe771f8632d065d06a2b7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v36/dtbr_finite_field_fermat.lean",
+      "sha256": "dc9fb6d8228b96888b461888e4b83b51303a2e422334ce8c184620ac9cb15aa5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v17_wp952.json",
+      "sha256": "a448951deca8a58cc54ecff3d605782e77aa1a342318951952417b94d0a74c1c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-450.json",
+      "sha256": "ddb4efb64a7b3bcf5e73fdf3deb6623cd50a346be2f1e67965a84eeb36636094"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_450.py",
+      "sha256": "cf765d1ef691631c04039819e221f416026cd9fe678a6c12f972fb605244d311"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all450",
+      "sha256": "f8c9575c787ddc959e3469982e6dec2b23b63ffe13a5aadc2f95d245433c4bb6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v36/dtbr_crt_bijection.lean",
+      "sha256": "78a95bb2acc34713fdc38964d60d40551bf7cb96fa653f8593d19b15965292ab"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v18_wp953.json",
+      "sha256": "52427aa685a8ef7377e320ee77fb8c7d53b259819815aaef13f653bf3dfc4661"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-455.json",
+      "sha256": "70b4acb1d8f96638d835efc19b4993d3c7eed0cc59494302975f34edec4b1780"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_455.py",
+      "sha256": "127958e72ed5a2f234e1496fa3c0287adce633fb8f0ac819a9f6b004536dc81b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all455",
+      "sha256": "bcff2cd4c5cc3ce078686580d3fe6f09d302fa6010741f25057910014dbd35b4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp667_nonlean_breaker_receipts.json",
+      "sha256": "11a4987218261522e8180131f440eb9242f87b11b9a3053dc18fad3ea7787032"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v37/dtbr_boolean_demorgan.lean",
+      "sha256": "d12f50d78a4ea80091309665263c2e9c34bcf745fcab0b6255341b969fbdf438"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v19_wp954.json",
+      "sha256": "2b4c3d5b3848c3922728dc3c2bb576a7fc9a9431a47a9239b88d307853b4cdd5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-461.json",
+      "sha256": "6d4673f261268df5c80779988ad9d94d3357a62c4c4d561444ea4b2cac5effb8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_461.py",
+      "sha256": "429686114c0286057abea8e56a3b806bdc9def18a7f496082ab208030c42caa3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all461",
+      "sha256": "91baac2628f86038c2452dfde831799e6fed3aa3e220e67cba30735badbbc52c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v37/dtbr_graph_handshaking.lean",
+      "sha256": "2a8390a540af49bd22aaa897b9205fe44ab33f0538a3ed3764af099e785e83ef"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v20_wp955.json",
+      "sha256": "8f08a09d6ea65d10da00ea60ac15fb8c071a4582e476a3ee2056ffb33e879c4a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-466.json",
+      "sha256": "8763f78b598b0eb028a7d65d4188e9f00e8ce3858d72375ba3b36d238f7cccfe"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_466.py",
+      "sha256": "6f27f62404b8a8f0294463565a87556508d2edec14efe0f1e4333fc40d6b186d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all466",
+      "sha256": "80e785ced99767bfb4ad7a6605a63f6cd24f35e6fee2635515971e670c1a7e9c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp670_flat_drift_receipts.json",
+      "sha256": "4f4aa65312d52d178b613339ecb1105282bbbd0ad0c4cc817d8582c2d060f82f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v38/dtbr_insertion_sort_invariants.lean",
+      "sha256": "47e58cd06a7f03ea14cfcddf8225e2b1dff941b4005cba1696a15c4a866cd61d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v21_wp956.json",
+      "sha256": "f8521705626bfc2388554ff1c2a53926c9363a5a8ce37f50c6d33914991becdb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-472.json",
+      "sha256": "51b46ea657878356dc22815c1e1f87eb6667a23df0e0095a6b0553579a367fcf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_472.py",
+      "sha256": "c8d02f43d8413f8519ea8d8bb9f6bbc72c146921408b9c603a05d510650aba49"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all472",
+      "sha256": "0afbd470a06380e4c34430d48166fe8c18ba21edc23d802164401351cf93281a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v38/dtbr_pigeonhole_finite.lean",
+      "sha256": "03f63f857e2514806aaada6c2ac61a72ecddb79128bc373b307ccf212fdc1de1"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v22_wp957.json",
+      "sha256": "25c7dd7b8fc914e7a5477972c1c9103e63d0d2beba2c263b929b2da4f26b2f24"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-477.json",
+      "sha256": "ff0488d62d6c26fb79aa0fcf9ee1919c861d72f6bd5a380d8c4d618e93f4cffe"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_477.py",
+      "sha256": "7322ffefedd86e13b027c9d2642afc07d87d407716f1e0a43baebadc8513bf8f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all477",
+      "sha256": "6bc441f9eeb029ae35b565cd4031792bee08afc4eed95bec219c2a8609f7884f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp673_flat_missing_drift_receipts.json",
+      "sha256": "5369106ad6e0292a88092114f552f66abb2834aaa838a93e7a9a815ceb1f85bc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v39/dtbr_insertion_sort_complete.lean",
+      "sha256": "e2498dd521d6cb47b5846541fbed996eef73a32e03e489f1f673250b9aa03e2b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp674_sort_complete_receipts.json",
+      "sha256": "f43853939c26c74d9173344fc0e5c8bf71df8752c4f9dedb9e64b3aff70f263c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v39/dtbr_finite_series.lean",
+      "sha256": "d7e52db2b4b16635664f27afcf23de0abe7bb9f161c8a17b5d44c8010e837ff6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v23_wp958.json",
+      "sha256": "1c64c20a253460aae8157a5665d74f19451db56e4acec76fa31101a8c9846c60"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-485.json",
+      "sha256": "16fd1fb26d58a98c84b250138103f229a746b7d1f1b868a32b1738e3a30b2a43"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_485.py",
+      "sha256": "a384363bff6166881184cb4e487a3e536def210845c28d531fc5ec5220034080"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all485",
+      "sha256": "468f2ecbbeffb76d10b7b9f4590d1c65d0ee4576ce866197a33afba4fa40d69c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v39/dtbr_dyck_balanced_parens.lean",
+      "sha256": "16d4a19517290edafe262ef5ccd3d4cc5cf86e1846c816b67bfd55fa5be43f68"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v24_wp959.json",
+      "sha256": "990610ec8f18377bbc6d1ea35e3a1e3234e7706779fa816bd0bd1fa1a2a89e2b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-490.json",
+      "sha256": "59d9a7b79ff114ab6dcf9b7af5a01da5acbf46f6fb6041447f2a7ccfa7155601"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_490.py",
+      "sha256": "0b2fd8f5375c1744580aba35b7853acbe0dd2cdbbbf7704b964d2e61e52c8308"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all490",
+      "sha256": "80740ff267fe0250200ed921dd5dbe394a2add43c16af5692cbff34ef565932f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp677_flat_count_drift_receipts.json",
+      "sha256": "9dc4268963e30f88c2912eeefaf93cf6440e3d813bada3879d4f020ace315568"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v40/dtbr_dyck_soundness.lean",
+      "sha256": "80a1cd6ee04600cc4e24b2bd51ee7576543f310f67a05cccc71c71ff618cd849"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp678_dyck_soundness_receipts.json",
+      "sha256": "2e3f6718122b55e4faf46225096dd10963e3637d0a9e938b5c24e2b9ae5a14b7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v40/dtbr_bst_invariants.lean",
+      "sha256": "f0ca34857c12cc1f1439114807f7cf1f35f9af1212908a93f6f9b290496a9b22"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v25_wp960.json",
+      "sha256": "894ee99dc2da05edd4d6d0e4f14adb12af694e440fa3a37e9d6d227ddb58d561"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-498.json",
+      "sha256": "6f0ee084e0406c2a9e6e93582206d5d159c7d32b2ca1451bfed2277a8a0f2bc3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_498.py",
+      "sha256": "f51a0d2a6df2f13f6f1916a1db98eb8dda800d0e077d0b492d3970ee4be0758e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all498",
+      "sha256": "f5c7c57bb7724fc6bbb27bf0d2dcd71065d31a14a66f0bfa4137ad296b11791e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v40/dtbr_pascal_binomial.lean",
+      "sha256": "aaa5a239d2bb21e41789955f44f50cce9c2d5eb9762771028dc029a522a047fe"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v26_wp961.json",
+      "sha256": "e9a9e9b7f105252029c6d1aa72282f612fa25a92ee73ae816388999e3211e99d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-503.json",
+      "sha256": "b1fc3d34981fefd4de68ac144a8d1214911c53d42e0ccd0170024c8eb9891547"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_503.py",
+      "sha256": "0a5da8844cac8fd6de3e33ae8c52febb36ac0900f2e4d63e8e09bd60b5e12f33"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all503",
+      "sha256": "334a0fa56dd0efa4522d9a2d891c5d905d941ea944d0ff5b32bf82e8e51a1bb0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v41/dtbr_bst_lookup_exact.lean",
+      "sha256": "7d9eb9c2f8dd2aff3bbaa594d57ecbea31e21f45af8f631d6834b9d33d48dad3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp681_bst_exact_receipts.json",
+      "sha256": "7c847dd3955da249b32e8c245903f69ee7c2726893d66d99fbea9e39acda31d5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v41/RosettaStoneMasterV3.lean",
+      "sha256": "c387743f0a42a4455245cc527f562fccb3a293e9c86166d3d8376e43e5fdf3c4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v27_wp962.json",
+      "sha256": "b0e23108142b653a7e8005460e35c6e4271bf567012a76ec0ed306379975b2a0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-510.json",
+      "sha256": "9768acc1800a31429d848c5c138e8e00d19623f41bea67510aed642e7b2aff57"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_510.py",
+      "sha256": "f37880d9109bb6e4fbd2b55dc0ff23995c9e994a280c74c7563c9b038c50c5e8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all510",
+      "sha256": "f83be264158c6dd8edc51d3db7366c235d274e8d938aab159d386809a95e9388"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v42/dtbr_bst_inorder_sorted.lean",
+      "sha256": "757f4ae6b49e2f7becb38c3d58053bf3538a5b791c54df43a07f39779315a619"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp683_bst_sorted_receipts.json",
+      "sha256": "0f45b8bb43ef7c68284336404806a028158d9963fd1c0d11847c72a67895d6c8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v42/dtbr_min_heap_invariants.lean",
+      "sha256": "16001252131f01723908eead961194ca6e3948b719576c660bbc8de3298e6e93"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v28_wp963.json",
+      "sha256": "5af37f22e6ac468f65e09c48b01448fcc255adda9e4200b4426c505d83b6723d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-517.json",
+      "sha256": "853f4e5e3ff3ad75fd5c19947327e42519aa1361849cf43d620f90f0c36e5f4e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_517.py",
+      "sha256": "f2f36db5843b625bcff00d1829a1e041154d360731a32e258837cf806ab1a550"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all517",
+      "sha256": "db6474a0ffa62ed116a37e28728cb1470401cb01276150be3ff503e6031a8529"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v42/dtbr_rpn_compiler.lean",
+      "sha256": "6c29ca96160a45b770e52e662cf9da75c7d957724a03429c76eadfb1d079565c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v29_wp964.json",
+      "sha256": "65ecc1ab49d8980051858554ad250ef012123593227754caa21240fb82e1983c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-522.json",
+      "sha256": "b026a55a84efab14a6e189ea95dcb8b5ad963055660d18cc1374723d411f4619"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_522.py",
+      "sha256": "3d5cd21a71ac371fb9d8e72bb09a65333c44292340c746cd68354fce892ce2f4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all522",
+      "sha256": "f97b9ee764491bdef3bde6921619a9fb156f5337987fc9f41b448e0135e41db9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_conjecture_engine_wp686.py",
+      "sha256": "ed83d664b98843b220ffe52be51c5cf395ff59c46182d28307fb00f5973f3e0e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp686_conjecture_receipts.json",
+      "sha256": "6bf342259d987965a77eeb62de7f0fef6bf852bcef232fe36d5b2b42e28fa94f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v43/dtbr_dag_bitcost_bounds.lean",
+      "sha256": "f15d543a5fc64aec1ddc408bf71345d047e863075d8d80a8271f74903eec750c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v30_wp965.json",
+      "sha256": "bb4efc5345285a0b99694523e441f7f06e691c193492acfeb5f2b66e0fdca4ec"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-529.json",
+      "sha256": "e0619b0033fa360abda6a1a35b892cbb47cb7fcc495a7625841ddb90d756b125"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_529.py",
+      "sha256": "32db418d816582ffbc5bed039cfb8202af0414a3dac7c2fa659250b6693dc4a3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all529",
+      "sha256": "6c94e89c245d4a0d966516cc01d49b7ba404538f954df60796f4446c09d86a84"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v43/dtbr_lane_factorization_nogo.lean",
+      "sha256": "566736d328fc33e74d84ff0ce0403f0e6973c2cf49a88383ab991c357f44dc56"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v31_wp966.json",
+      "sha256": "24925fa80919de33cf2ef67205308dcd21d4384f7b2bcdf2246308ec1df202da"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-534.json",
+      "sha256": "f73546160e40d7d18c90adc94597a8103b23d3ec3c092643cfe661c6c4e69b33"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_534.py",
+      "sha256": "0bf51f66a2706a70b524c4e0e23c2406b543e283890bd902029fcde26fdb7799"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all534",
+      "sha256": "9fbaf257f3497757e728038800b6dd2024231f4ea725bf00b934efdfdd020dec"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_word_conjecture_wp689.py",
+      "sha256": "e928c6b22080836349a04e2c07a159c053015e361251660b4d154fbe9e2c449f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp689_word_receipts.json",
+      "sha256": "95e1e58341345965f16d13637b8810f8e8ad0834cd27f8aa8bd7f970c7912d87"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v44/dtbr_noncomm_den_asymmetry.lean",
+      "sha256": "094fab11c764b62dbc40b9f015bf1b873673f2a4c383016c120f25051b343fb3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v32_wp967.json",
+      "sha256": "8bf58979bc6869bea8c8d310953520cb5ff1a43b8e6980688889ef553d4bc10f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-541.json",
+      "sha256": "44a24f48b41a587b3c95721ed40d4a300b1d7220d9897f61dc3e5e94ae786d86"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_541.py",
+      "sha256": "f18676e474e42538327d8b8626062ede1c56afd6d94e71da6e564ff85e6be9ec"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all541",
+      "sha256": "c607084462608fe25a7bec84e286d41a0a0aba688374f35feb6e7f83ed951ee6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_support_pruning_wp691.py",
+      "sha256": "bf0622bea33a21dc084aafca83ff09bd6b14517c9deaf84e1a840e49c9d0ff0a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp691_support_receipts.json",
+      "sha256": "1863f378247115cf0e4bacd4c4da7573d02112d3147c964c3f513f770020424b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v45/dtbr_unbounded_asymmetry_and_support.lean",
+      "sha256": "2250f0396388335161d4dc33646836d3ff4f12ca01e189a39353adc7f1266819"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v33_wp968.json",
+      "sha256": "a7fe3f35c8a51ca24e89dc3fbfcf9d02f9311e93f289cb3021a8d077eab07dcf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-548.json",
+      "sha256": "79ea98cf424503de35a39fd5d8f09f3ec641eab084f504f5fe402388ea5c5847"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_548.py",
+      "sha256": "5fe5738a3a46279043383eff38f70e9ee1cb3a6e915f78d80f2f4dff75e26c01"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all548",
+      "sha256": "c895133a47e5c4b0f58669c8b33ee47ac8608273a03ddf781794736fc8efec77"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_even_q_parity_wp693.py",
+      "sha256": "cd3dcf97889270722f0763802100e15a01ec922ca2528e350b9c363824b55654"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp693_even_q_receipts.json",
+      "sha256": "4f70b4ebb1182e4902ac2e8d1d602fba0108b7094087af95e920b4bab0cddf17"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v46/BitCostAndNoGoMaster.lean",
+      "sha256": "60011ce8b92f978d85378e61fbcb2089b8ad2f04c274a978994a8e3e6f2c79e2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v34_wp969.json",
+      "sha256": "ee81bab5ba813bdc848bb51b489ec490b8aca2d8af7db300cd58294d33624ae8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-555.json",
+      "sha256": "c801001a6ec7a3049e24f092441012cb8d122e15c512d0fdc2192915cab37401"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_555.py",
+      "sha256": "c0026d02b86a13761575fe497ccc43e800b42a76b4d5ee63f95cf369f9719b79"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all555",
+      "sha256": "3724eee66716250ea55b4bd81506a769fda82f7a1c14a1d7cc3e54e80695a3aa"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_alternating_chains_wp695.py",
+      "sha256": "0969459d66a16bdb60755b6fd02e9fd0ff92c185056b41c4b1caf311be42a633"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp695_alternating_receipts.json",
+      "sha256": "42c771858c1b3555ba87f7de8a4a01ec53b3d67ad5cee7da22b69960123e4c10"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v47/dtbr_rat_diff_closed_form.lean",
+      "sha256": "b1d1057d4db2cc3c4d48ac2d800769dcf508bdb72b556e32aab3af80699cf92b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v35_wp970.json",
+      "sha256": "4e6719c6b49683963bb26c5693798572318c828a9adf18de1b224dcbb500e40f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-562.json",
+      "sha256": "01f5c1f67d4443c4e7b57b88acb729e6375ad32ba9b0c52a8ea0dc0a526b4a2e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_562.py",
+      "sha256": "992b3a8594ba27e71a772aff6b2230af11450a4bf2621579b449d9aa29899d95"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all562",
+      "sha256": "6043619dd8e51c27f75fb6fa229de8455db355d62aa52363b61661f78c5cf126"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_alternating_phase_wp697.py",
+      "sha256": "928b788dcc038809e9cd6d7dc02131c99a5e07aad27ba8f0c0a8a370374504ae"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp697_phase_receipts.json",
+      "sha256": "1d8959f381025a737d9a554d03a25a559c88af89016d4a8bdbd5202ea7663401"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v48/dtbr_alt_charpoly_cancellation.lean",
+      "sha256": "1b134ee8267d1abe1f852ec6d0e3878dec7ea406f66597d2469e6e5a4a418977"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v36_wp971.json",
+      "sha256": "98681a8c008ee84857c27e080fc4b3a1e406187aeae864e1d54dde8468a2f95f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-569.json",
+      "sha256": "e83065478e769502c3e72451894554ab9e3203240589b3c2a9940bb0d8829521"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_569.py",
+      "sha256": "6bb76146b560ea2ddb0531b9454e9fcfcca15cc7adc291704ee4b4c585c944c8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all569",
+      "sha256": "98191d8114f112e73d6dd578090b3831a884413b10a26d695ee1e4e43af9d41d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_4lane_trace_wp699.py",
+      "sha256": "9c02b89a8f43e52279da04e48eb18b537aba1c7e36417c87dca557b8291f3b59"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp699_4lane_trace_receipts.json",
+      "sha256": "84b7caed02539ab97f0ff65325efbf73c0811eadb9d126516e562cd3aed416ba"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v49/dtbr_unique_35_and_4lane_trace.lean",
+      "sha256": "4e8ee0e61457e27363ce46a65b76f671da95140c04042154985ce8fe6095d6d4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v37_wp972.json",
+      "sha256": "b89c4a4b184cf08a1f6e52b7abd48c791eb9d41ced6eea1852767bc5cd05a746"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-576.json",
+      "sha256": "2f9a13a5531c2206645578c2df7f3a46e695534470670c61778fa2f391db1a85"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_576.py",
+      "sha256": "f0b8b57d292eec56087b88904c8a00ca62af7ece8b0efbdfbb1beb86cd751ec7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all576",
+      "sha256": "dafa286fbccfc16d992c7c2027b4886dbd4da572d652f59af2ececdf86bbd5cb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_3edge_cancel_wp6101.py",
+      "sha256": "db9cd015cca704b35442009e0d4db374de91662c97df0b56cf88ed333c91ba49"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6101_3edge_cancel_receipts.json",
+      "sha256": "db047075280ead3c84d0b3caa8374948fea1ce9d9b7a7cb97d8ad9d5a9893f61"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v50/SpectralCancellationMaster.lean",
+      "sha256": "feea5d9ca9a180937fbc90be54fe4ceb8936ea6a255d6620979b0536bdd0d909"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v38_wp973.json",
+      "sha256": "4dcaa0d967ebc448679e0423d24a859db4d7f57d5ef4ad499ff1e5a1f94a4feb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-583.json",
+      "sha256": "1b39940beb108ea687fb6a59cf2b33d07137c4fee0a833a6162c18232944b912"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_583.py",
+      "sha256": "4fa7170df8fe241ac184fab1cf249379ccbbf3e2fbfc3217b60d61f5f440cb5c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all583",
+      "sha256": "022f57e2f560d4b989018276445707f798071302f81da68847e6b7b765a10a84"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v51/dtbr_diag_complete_classification.lean",
+      "sha256": "92265583513a55a0a2a01dfa9adec31d6df432b39c21c6959a0380d51fd1fc26"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v39_wp974.json",
+      "sha256": "056596ec51481bd42c83056149e58920ca8330b54aa80505510202e6a4b0d139"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-588.json",
+      "sha256": "a511f68b1a3a5000d9a155c80fae4577601bbb94fa86bd0917ceff5e46d2ea86"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_588.py",
+      "sha256": "c8a32d180b116137e7f69ff53f6bc1032a2c902e515b084ec65f9f664f7e0b0b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all588",
+      "sha256": "d306524a0eab6e291a8ecdcc5cd35a61661e0eab1aaf599d1e604cd95574ac64"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_n_lane_trace_wp6104.py",
+      "sha256": "fdca808124a2e2aa78f566aef6e59eaf8e8746c64d4e98b445a693228f969304"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6104_n_lane_receipts.json",
+      "sha256": "46f8b621cb38b1450ff7a45467d90e4946b8b258b270bdf3a2830c81da629719"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v52/dtbr_3edge_m1_and_nlane.lean",
+      "sha256": "b0969d79b50baa7c6a612eeb48c28011f8ab04f53b46648c36c481071ed33594"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v40_wp975.json",
+      "sha256": "fc23f434e9c2dad58efcef3513da83ee3a2e4b37caeae4d1c7ab157660ce48df"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-595.json",
+      "sha256": "ce00f45db361274b8c9a0715da4ac8dd6e123c9236b24bfa56157429c29b31db"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_595.py",
+      "sha256": "cd2b48e5aa6612f8f1fbb551b4d433dd686b069b84a8bbb86216907b58b3f986"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all595",
+      "sha256": "226c9d49a8e20bb2b99e445e11a5e7a64e46217746a6c8a78d5b546a8c0f78e7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v52/dtbr_universal_nlane_trace.lean",
+      "sha256": "e2b4ac47593753c5ceb400bac57978904e4bcd3023f43628a1e7d4c971223ed9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v41_wp976.json",
+      "sha256": "4f9e78ad2bc153385b804238e25382dbff4741a20a8fddf73b9d0baa5b25955f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-600.json",
+      "sha256": "f8a26114ab340cbcf09f5f5627c226874cf6e2cff6b7bc4d490a2b8687dbe550"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_600.py",
+      "sha256": "e88f10425b9465eaadb7af6d3154c971f7fdd0854a6ba9f689906d6e574879b7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all600",
+      "sha256": "bae5fb1fce55dc25f342251e14b43858137ac15295636bd5c834a259d8b558d0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_star_k13_trace_wp6107.py",
+      "sha256": "91c9e85732f1afcb374b9c8b81b284ea37b79af291400c7fb5d120fd42f33bc4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6107_star_k13_receipts.json",
+      "sha256": "5876e826c0314a5705f0630f110b943a382533e3e010633da02da1ad6a6c60ce"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v53/dtbr_star_k13_and_topology.lean",
+      "sha256": "5079983d96e41e366b9fe927e8682b0d396eb35cd78fc14acd01cb386002d3c0"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v42_wp977.json",
+      "sha256": "23767a49f0648433667ccec69d1a4e29ff509ed9bca8609a4eb35ad25540bad3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-607.json",
+      "sha256": "7bad8561a8bcf2974942d0485e49a9fbe85c911d0c6fe9b3a5862e58697fcc3f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_607.py",
+      "sha256": "64f9f8f62b777481d44388b756fc4f5133800dab7b9858ebe1fd300441457840"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all607",
+      "sha256": "32dee195b2cb4e3eef4d4dcbbc1f0a56f07fba2d81e9b133777f55b8def61848"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_graph_trace_holonomy_wp6109.py",
+      "sha256": "9328ab29bc6d9d51f98a6bbb6012db704c64aaf0965a27087c36180bb3fc8415"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6109_holonomy_receipts.json",
+      "sha256": "e31354e6ac79e6e0670a549ed5b91f636080d9cc888a6412082ec6095b9be7f3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v54/dtbr_cycle_holonomy_law.lean",
+      "sha256": "f583d99bed4bcb243d062650bd8fd5919206dc6f01c5658b5f1a150e09230a81"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v43_wp978.json",
+      "sha256": "ef7408dfe89929acaa5fa85dbb29aaa82dc31c13ea3b4a78a28751611304b3b9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-614.json",
+      "sha256": "1efe831097ad13764e28ea9a9aa544a48e13b030e446c451ae82c569e375c506"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_614.py",
+      "sha256": "9e531191dc7ad3e9c5ead9a20e3d6ae9edd339dfd450f97a886cdb58b7d00737"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all614",
+      "sha256": "d52d21f37b5dcd128a1aef81eff9edced264dd5c51dfdb6ebf364a2395321459"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_multicycle_holonomy_wp6111.py",
+      "sha256": "85ae40a30ba18c4cbeb61959b07b04183906973e25eee3f4081c1ef302e45697"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6111_multicycle_receipts.json",
+      "sha256": "ee9a133cd812e03e4316dd5b1ef9254dcc04a0cda78b06d186475bbf4a54f585"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v55/dtbr_general_cm_and_holonomy.lean",
+      "sha256": "a4fb24b6dd3fd44f7f7b0ef04c0b36ba76934b33e11c7e8df9e54b23064ff58b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v44_wp979.json",
+      "sha256": "fbbe54d4f269b94d19ab2fcba1d4088fcf6e50fd12fc593c2d008d1a11e2fd02"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-621.json",
+      "sha256": "08df815828b20f6141b11e9faeee0f340119b6876f19967963f858394386ea83"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_621.py",
+      "sha256": "6687d246dcad96a6dda7fd3854fa7a7560d89e1be3b2cb99bd49bdb49aeb02c7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all621",
+      "sha256": "03d5f04388e0de6b6620d537b13490b68663252c0e1e6111010a92837dc10e17"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_diamond_spectrum_wp6113.py",
+      "sha256": "7a43fbbe51b43322ee7558babe5029b0090951c5378ad17daf12ef0d000cd6ce"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6113_diamond_receipts.json",
+      "sha256": "ff98724f25fbb821ffb85f7c3ccc4f0fd5601a8b786dc302315f9cb47c954684"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v56/dtbr_bowtie_and_diamond_spectrum.lean",
+      "sha256": "b2b46e3c7f974756948ee436fcec018639bbba82d04d1ccbb5e5285e58c0a2b3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v45_wp980.json",
+      "sha256": "314f6a7bc408e07508a30cecb314fe000e216799bcf9c3a34d2827b002a6ce0d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-628.json",
+      "sha256": "e4fe88dff5b881806de0dd4a116a05d56b7695711cf8ef7f61172f92404f6457"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_628.py",
+      "sha256": "f78b1b84b6ccd0a51c744a059838cde085f0232f939cad28f3f90604bb61d497"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all628",
+      "sha256": "8925aea0f66750084283a964ef27ba39e7ae308145e3074b2a35100d867a8dcd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_k4_spectrum_and_bouquet_wp6115.py",
+      "sha256": "021de21cac6f27347a90c1b30ce6670ce8ecc4e7545abc9b711f6a1a92c492ca"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6115_k4_bouquet_receipts.json",
+      "sha256": "ec7d858bf7fd3b3867edfdaf0f925b4dbbe86cb85ca64636be7ad3dd51e4c409"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v57/dtbr_k4_spectrum_and_bouquet.lean",
+      "sha256": "30982857fa31c25e1ae2482ffbfdf386d0d42fc47de0364ce68d9331457cd86a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v46_wp981.json",
+      "sha256": "675d2a18fdadc1b4a7d96b00347a8dd75507370a20212f17fa10dac5ad5f0193"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-635.json",
+      "sha256": "7d3402df906ab0ff0ed94b3f52065a977f6f5af6f19eca837d23bcc0c1a58d55"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_635.py",
+      "sha256": "f42446390b7741aafae3534ac1201d5ff59f5ac098042421b4f87c047d93be04"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all635",
+      "sha256": "2bb17c7d8d8c5b34fdef287cfb17ccee6b0ba112c7444a261787aac1425ae5a6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6117_k64_projector_receipts.json",
+      "sha256": "571f39492ba454ba4eb4bfe5cafea019fc8cb40491cd624aece128a6440ba1d6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v58/GraphHolonomyMaster.lean",
+      "sha256": "f6a2999fbc939ab7cd58ab5b64081d7235f06e0913de42e4b423dd9903c39d3a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v47_wp982.json",
+      "sha256": "2d119741960079e3578000a912de091ced762c3dbdd2e5e96b12cb89f1b9d4d8"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-641.json",
+      "sha256": "4f383d3fa0bd533048cbe27877fb3f5d9f3246f3d525d139790df20c2f26f439"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_641.py",
+      "sha256": "d86d447299a5783f0e2c3b93a20e11b4ad768867415b8c0566cc061a8957a6a6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all641",
+      "sha256": "1ee2f1cfbbd72714275ae813d9d922f80bde627a9e4e8f3ce173f2bda24e2119"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_butterfly_all_pow2_wp6119.py",
+      "sha256": "b7f7f6e488ce23a8ece961aed8aa45e1bc01c494af83d96a6c906b7d147a07dd"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6119_butterfly_receipts.json",
+      "sha256": "334c4039f392e92f4e0d5ad82c38395e473d219c872debf2333fa2cab4dc4cba"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v59/dtbr_butterfly_centroid_iff.lean",
+      "sha256": "629af97c6c2026cc3101785a3de889f8e5329e1ea01a20fc1e8041139e7ab373"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v48_wp983.json",
+      "sha256": "d1c7c271c7de48322f1882a95664b5cefd142c347245aaa980e1a3cf9802229a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-648.json",
+      "sha256": "3b99b3dbeabf7afb6cc8499b325f15644722533a626ae479baf0e09d268e0ee4"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_648.py",
+      "sha256": "f475f2fa5cef5c3834d9aa37cc180bed0eb0475adfcb36086747ce6d23a2f426"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all648",
+      "sha256": "71497b25fce7e320e6b17adf3c53f4ec39d4613f2a5c4f50a9609179e62a969b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v60/dtbr_cactus_iff_close.lean",
+      "sha256": "ed589e10c91e413009f2ef4773847faa22350f6c69a20b2794d21c44e181f12a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v49_wp984.json",
+      "sha256": "59e65b5b07b6fc1f7bc44ecdeb14dd1157c988bee629fb0e1ea368c853a6655a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-653.json",
+      "sha256": "d7463132f8c4fc007652b1a4a7c0895bd9cd399e859d1aba3121aad2c79f2c7e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_653.py",
+      "sha256": "e2c23dbdf8c361a35664b2855535f3a204aec4d982a1a4b57d8bdcb7f0a85f1e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all653",
+      "sha256": "bed6494931ceb83f6c6cd47ab759e93d9d3000ebf075aa77e2441515d565a28d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_sharpsat_dag_wp6122.py",
+      "sha256": "7048542130f666d4b014d7cc73acdd3c0a561b47ccad489644e0e88f2776b598"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6122_sharpsat_dag_receipts.json",
+      "sha256": "f265f2848c3d084d6d617e181e1e3d9e07d318dcd059dc8a269d0228b7d4cf49"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v60/dtbr_sharpsat_dag_recurrence.lean",
+      "sha256": "8cf1d2184ba9bae78e3ad6fb9417190543a0d2a26cb25672fa498f3c0f4c46a6"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v50_wp985.json",
+      "sha256": "7ad4a4cfc7b3ae8b8e0a94e9f7a7eedb43d8cf8ee945558e85e7ebb6838a1c69"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-660.json",
+      "sha256": "bb574009728dcdfc309fba61ac2ec9925e8126b79e066775bdf5567ac000d63f"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_660.py",
+      "sha256": "76fdd2009f4f78f5a8a1160ecb91cc9e6a0d2acddac843c28dacb05df8f22e21"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all660",
+      "sha256": "8e64ea7f3e95b01393f34eb98d29baacf01fe0429285edcb36f5efe7ea5e847d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_sharpsat_cnf_suite_wp6123.py",
+      "sha256": "518ada2c1c8b8ab919ae4f2bfeb205556bcab33db2fc8b3e16404a1db8e893cb"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6123_cnf_receipts.json",
+      "sha256": "da61e2da12a5b81bf91caf4aa8b52d024796864bde5e56aa35a81bc28bdca8bf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v61/dtbr_sharpsat_degree_tracking.lean",
+      "sha256": "5d0852ab1be6e69d5f17d9a02af56bc4286b80c0524abc1504d98ef6cc0a0ba3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v51_wp986.json",
+      "sha256": "32c4442285d2114b8a59a2904683a5315ee5227643d5999f67947d586150837a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-667.json",
+      "sha256": "95f55336ea3a698b22fe28bbe0a8427441f4c7166cb28718a8ab0110c0efc82e"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_667.py",
+      "sha256": "7f25855e7faa7340762916176bb8df7bb38f6235c7580f3a869160497da61717"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all667",
+      "sha256": "c5889c45b89788043a659024ce7f2d92c07fe9b3dc38c95cc51d32e3565674a3"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_chain_tw2_scale_wp6125.py",
+      "sha256": "c45c02624b39c1f91ab50958c644f239f5a406f90f2b994c21fd00ff3a8e56ab"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6125_scale_receipts.json",
+      "sha256": "97a67fa34b8bab6dfedde30afd2dd692d837d930d13bbff972b64100266be32c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v62/dtbr_tw2_poly_bitcost.lean",
+      "sha256": "a2583d3001d0d4db7cd694aa4d2eddd36db340d227d1624c87c258fb5a6516db"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v52_wp987.json",
+      "sha256": "6bfb3765210e8afa263f160791ccea0925c691a9f5c6fb73cd3130aaf307c0a2"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-674.json",
+      "sha256": "4c8c18ac6477b57e6eb1b9939b48ab37ebd0bcbe09fa4945c678cd326e6a7933"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_674.py",
+      "sha256": "e100ad33f4268b16a85688d6a0145798f13a962f44df23b5e2814a22d0d0e2f7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all674",
+      "sha256": "98beceb42a6b16ff488971e143d501ede1fb5aa9c921b8a52ad01373cd7c26b7"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_order_ablation_wp6127.py",
+      "sha256": "76f544fe50446654e4ede18d010ae86317500cc57ba0c63a13b94a435957e7ba"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6127_ablation_receipts.json",
+      "sha256": "d9b7031ad865f277350cc3c7af09932464a52882eab544df0adffebd77d8fb66"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v63/SharpSATDAGMaster.lean",
+      "sha256": "fe5c7ed853ab3817fff73cd6be8923931742b572bae187769852c56f66e442f5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v53_wp988.json",
+      "sha256": "4e046c2b804638dcbaa825259ad7c845744b83b11692be1cb865bc233a7b6c05"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-681.json",
+      "sha256": "839af69d47e989897a016b95a637f6e2966b6f8b240c2b67a90b689a60e24241"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_681.py",
+      "sha256": "7a8173491e0ed2d3f5b744210e4f95617fdc4ee32b789caaace792c368f2c7bf"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all681",
+      "sha256": "d7ad67809ab80c17ed49e640140c39c15c868e16765fa6c77e53710a7919cc48"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_weighted_sharpsat_wp6129.py",
+      "sha256": "82f83616030bd905a3009da60f4f90881ba6bdc4ef29bb26191878358d5320b5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6129_weighted_receipts.json",
+      "sha256": "8b940f4dc0bb00213839ceef46be1dcc048346b99192df27ce340f65c7725f04"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wmc_dimacs_wp6131.py",
+      "sha256": "5420b0c9693df56bc6e0f1be561d35d003873301ebb1a84226207a5f34550788"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6131_dimacs_receipts.json",
+      "sha256": "9268f33b8de070e15f509bbc98737b8123a4e80ca3667d70861034a972ef724c"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v64/dtbr_wmc_suffix_divisibility.lean",
+      "sha256": "4733c8b05ab3d3f0c47a94b801baded1142bc2be872fb3eedd949b4dc1d80720"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v54_wp989.json",
+      "sha256": "2518a82addba255a3e800d97dcd3d816a235cb96657ae7b919e036399718e8ae"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-690.json",
+      "sha256": "437ec993c5bab9d3c38bce93107367b11d8e5e7bdc8b4f0ffc980bd5ae2ff346"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_690.py",
+      "sha256": "7186f8d87c7907b56227af42230792450b629186d88974c0240fa6fd13dfcb2d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all690",
+      "sha256": "3afec354165ca4815f809b7c87ea3be02687c47afe9f04f50baa0c26601de060"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_ordering_comparator_wp6132.py",
+      "sha256": "9135d6644cc74e141874cdaca79e448db390bc9095456fb331cbb6dc248e21fc"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6132_comparator_receipts.json",
+      "sha256": "8bd82ec80c5652dfec49ddaa9c5e5d0b4f43685c40d245bd4607f5e9f3610600"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v65/WMC_DIMACS_Master.lean",
+      "sha256": "619599c60e87f9f61376736b675570f1f6bde6cf13fc1f176c4f272f352a6053"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v55_wp990.json",
+      "sha256": "efb5bf7cf7158297dc49908b61790a60b6358f7392c867a60ce3f5efda3a436b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-697.json",
+      "sha256": "59ac4077ae89524ae7842dadf5b8474ac6eed966b71f552d3a1f174fca3d5971"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_697.py",
+      "sha256": "243cf8486efcd015ba5ec33eb7ee131416339f0de515098643a74ad0511fe218"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all697",
+      "sha256": "611f84b6e224f2f14311d5a298687ff43b2732443253e712898be438b501f966"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_torus_grid5_wp6134.py",
+      "sha256": "07d5b8718df50feeced2a8705f893ff412ad2b77e18ff1a5929b49a5a193be5b"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6134_torus_receipts.json",
+      "sha256": "238632b6baf395a154b1508c1546d58f43cbdd3b178d789a179007db1891662a"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v66/dtbr_frontier_domination.lean",
+      "sha256": "abd01cac5bca8ccf3cdbd0c85163e490f804e5039d64f946b3c78463d7f7c95d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v56_wp991.json",
+      "sha256": "eccaba9001a8154a0dc30f0c21214a0be1f26ac4d748a77f9041a94edd937fce"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-704.json",
+      "sha256": "c2d9e787af87bcf6dd72f0f47f0c245c2bbb96d95b138b6ce3bef146754b4298"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_704.py",
+      "sha256": "d57f667a1aac97da5f2060b7f02d1b31f6ee0688dee0fd36e5d4e46f49cf6620"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all704",
+      "sha256": "8d3c17ce114c7e181f6fcd2fe0305dfa47255db8e408d8d7cca362e06b1a861d"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_shuffled_label_wp6136.py",
+      "sha256": "0050f7c12755310e493ae022760ba822a6f3322fdac3ae8604f66dd80ecb2da9"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp6136_shuffled_receipts.json",
+      "sha256": "3b02e516a03905e409c37d1408a0e180e92dde5d8dfaa1ad864a6234d07f0ed5"
+    },
+    {
+      "path": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v67/dtbr_relabel_invariance.lean",
+      "sha256": "0f442f78bdb4aa38c50682a30c31d7b82649d617e01c927f3c61135d53f4e442"
+    },
+    {
+      "path": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v57_wp992.json",
+      "sha256": "7b4039a3ae0f8d7bae37a4f7467222c813f4033832b326420ff35c29c9ab9902"
+    }
+  ]
+}

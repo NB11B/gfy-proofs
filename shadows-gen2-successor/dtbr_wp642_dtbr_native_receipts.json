@@ -1,0 +1,148 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.42",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 340,
+  "pell_sqrt2_convergents": [
+    {
+      "step_k": 0,
+      "p": 1,
+      "q": 1,
+      "ratio": "1/1",
+      "pell_norm": -1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/1"
+    },
+    {
+      "step_k": 1,
+      "p": 3,
+      "q": 2,
+      "ratio": "3/2",
+      "pell_norm": 1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/4"
+    },
+    {
+      "step_k": 2,
+      "p": 7,
+      "q": 5,
+      "ratio": "7/5",
+      "pell_norm": -1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/25"
+    },
+    {
+      "step_k": 3,
+      "p": 17,
+      "q": 12,
+      "ratio": "17/12",
+      "pell_norm": 1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/144"
+    },
+    {
+      "step_k": 4,
+      "p": 41,
+      "q": 29,
+      "ratio": "41/29",
+      "pell_norm": -1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/841"
+    },
+    {
+      "step_k": 5,
+      "p": 99,
+      "q": 70,
+      "ratio": "99/70",
+      "pell_norm": 1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/4900"
+    },
+    {
+      "step_k": 6,
+      "p": 239,
+      "q": 169,
+      "ratio": "239/169",
+      "pell_norm": -1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/28561"
+    },
+    {
+      "step_k": 7,
+      "p": 577,
+      "q": 408,
+      "ratio": "577/408",
+      "pell_norm": 1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/166464"
+    },
+    {
+      "step_k": 8,
+      "p": 1393,
+      "q": 985,
+      "ratio": "1393/985",
+      "pell_norm": -1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/970225"
+    },
+    {
+      "step_k": 9,
+      "p": 3363,
+      "q": 2378,
+      "ratio": "3363/2378",
+      "pell_norm": 1,
+      "norm_sq_conserved": true,
+      "sq_error_from_2": "1/5654884"
+    }
+  ],
+  "euclid_native_dtbr": {
+    "pairs_tested": 275,
+    "pairs_passed": 275
+  },
+  "candidate_sequence_sha256": "8575e17d8fcd2a35ddac692397c1d63092dfe34b368035640ebd5483154a8705",
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v15/dtbr_euclid_and_sqrt2.lean",
+    "lean_sha256": "b18e1e3aefa0f72548f421e32de8022a2b3bc7fd1bcccbba3002cb04c34ea89e",
+    "timeout": "None",
+    "theorems": {
+      "DTBROrderNV15.euclidDTBR_gcd_conserved": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV15.pell_norm_negates": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV15.pell_norm_sq_conserved": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV15.sqrt2_not_rational": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "all_ok": true
+}

@@ -1,0 +1,91 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.25",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 273,
+  "wp624_pre_pruned": 1393,
+  "delta_vs_wp624": 722,
+  "candidate_sequence_sha256": "f8036e87017e6676c8d5e157c2462533de005bff1d50c270500888f2db665d5e",
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
+    "lean_sha256": "66c9cf6a1aa87d2b3c8fc90564dbad48f14956565b05e186dcc0d85342d2cb84",
+    "theorems": {
+      "DTBROrderNV3.braid_01_12": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV3.braid_12_23": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV3.tripleFace23_absorbs_swap01_w0": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV3.swap01_swap12_swap23_order4": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "total_raw": 8733,
+  "total_pre_pruned": 2115,
+  "total_evaluated": 6618,
+  "total_pre_prune_ratio": "705/2911",
+  "final_classes": 1904,
+  "levels": [
+    {
+      "order": 1,
+      "raw_candidates": 47,
+      "pre_pruned": 29,
+      "pre_prune_ratio": "29/47",
+      "rewrite_steps_fired": 35,
+      "evaluated": 18,
+      "cumulative_classes": 20
+    },
+    {
+      "order": 2,
+      "raw_candidates": 406,
+      "pre_pruned": 290,
+      "pre_prune_ratio": "5/7",
+      "rewrite_steps_fired": 417,
+      "evaluated": 116,
+      "cumulative_classes": 80
+    },
+    {
+      "order": 3,
+      "raw_candidates": 1608,
+      "pre_pruned": 792,
+      "pre_prune_ratio": "33/67",
+      "rewrite_steps_fired": 1720,
+      "evaluated": 816,
+      "cumulative_classes": 302
+    },
+    {
+      "order": 4,
+      "raw_candidates": 2760,
+      "pre_pruned": 568,
+      "pre_prune_ratio": "71/345",
+      "rewrite_steps_fired": 1900,
+      "evaluated": 2192,
+      "cumulative_classes": 784
+    },
+    {
+      "order": 5,
+      "raw_candidates": 3912,
+      "pre_pruned": 436,
+      "pre_prune_ratio": "109/978",
+      "rewrite_steps_fired": 2629,
+      "evaluated": 3476,
+      "cumulative_classes": 1904
+    }
+  ],
+  "all_ok": true
+}

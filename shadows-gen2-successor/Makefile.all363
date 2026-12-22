@@ -1,0 +1,4 @@
+.PHONY: verify-all-363
+
+verify-all-363:
+	python3 verify_all_363.py

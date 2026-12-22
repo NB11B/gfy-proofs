@@ -1,0 +1,4 @@
+.PHONY: verify-all-234
+
+verify-all-234:
+	python3 verify_all_234.py

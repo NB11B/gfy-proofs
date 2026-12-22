@@ -1,0 +1,4 @@
+.PHONY: verify-all-653
+
+verify-all-653:
+	python3 verify_all_653.py

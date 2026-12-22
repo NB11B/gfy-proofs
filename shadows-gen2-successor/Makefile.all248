@@ -1,0 +1,4 @@
+.PHONY: verify-all-248
+
+verify-all-248:
+	python3 verify_all_248.py

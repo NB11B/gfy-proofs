@@ -1,0 +1,52 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.127",
+  "float_free": true,
+  "rng_free": true,
+  "formula_family": "chain_3cnf_tw2",
+  "order_a": "local [0,1,...,n-1]",
+  "order_b": "scrambled even-then-odd [0,2,...,1,3,...]",
+  "monotonic_blowup_ratio": true,
+  "rows": [
+    {
+      "n_vars": 8,
+      "model_count": 56,
+      "parity_ok": true,
+      "local_nodes": 20,
+      "scrambled_nodes": 45,
+      "node_blowup_ratio": "45/20",
+      "local_bits": 57,
+      "scrambled_bits": 111
+    },
+    {
+      "n_vars": 12,
+      "model_count": 378,
+      "parity_ok": true,
+      "local_nodes": 32,
+      "scrambled_nodes": 199,
+      "node_blowup_ratio": "199/32",
+      "local_bits": 120,
+      "scrambled_bits": 585
+    },
+    {
+      "n_vars": 16,
+      "model_count": 2585,
+      "parity_ok": true,
+      "local_nodes": 44,
+      "scrambled_nodes": 821,
+      "node_blowup_ratio": "821/44",
+      "local_bits": 204,
+      "scrambled_bits": 2788
+    },
+    {
+      "n_vars": 20,
+      "model_count": 17712,
+      "parity_ok": true,
+      "local_nodes": 56,
+      "scrambled_nodes": 3315,
+      "node_blowup_ratio": "3315/56",
+      "local_bits": 312,
+      "scrambled_bits": 12712
+    }
+  ],
+  "all_ok": true
+}

@@ -1,0 +1,30 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.191-EXT-NEG-CONTROLS",
+  "float_free": true,
+  "rng_free": true,
+  "all_rejected": true,
+  "gpu_controls": [
+    {
+      "name": "gpu_corrupt_factor_w_ge_mod",
+      "rc": 4,
+      "fail_flag": 2,
+      "expected_bit": 2,
+      "conserved_ok": false,
+      "rejected": true
+    },
+    {
+      "name": "gpu_nonconserving_out_guard",
+      "rc": 4,
+      "fail_flag": 4,
+      "expected_bit": 4,
+      "conserved_ok": false,
+      "rejected": true
+    }
+  ],
+  "taint_control": {
+    "name": "lean_1hop_olean_taint",
+    "axioms_ok": false,
+    "lean_rc": 0,
+    "quarantined": true
+  }
+}

@@ -1,0 +1,4 @@
+.PHONY: verify-all-534
+
+verify-all-534:
+	python3 verify_all_534.py

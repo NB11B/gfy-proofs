@@ -1,0 +1,22 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.10",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "quantization": "Q8_0/F32",
+  "max_new_tokens": 256,
+  "pairing": "ABBA",
+  "tile_b": 16,
+  "width1_fallbacks": 0,
+  "wp86_ungated_ref_repeat_tps": 2643.50,
+  "wp87_margin_ref_repeat_tps": 194.54,
+  "rows": [
+    {"arm": "repeat_pattern", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 276.68, "e2e_fixedred_tps": 805.31, "ratio": 2.911, "fwd_dtbr": 36, "fwd_serial": 256, "accepted_draft": 222, "rollbacks": 26, "cropped_kv": 27, "width1_fallbacks": 0, "first_diverge_step": -1},
+    {"arm": "math_thirds", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 272.20, "e2e_fixedred_tps": 189.62, "ratio": 0.697, "fwd_dtbr": 136, "fwd_serial": 256, "accepted_draft": 121, "rollbacks": 1107, "cropped_kv": 1107, "width1_fallbacks": 0, "first_diverge_step": -1},
+    {"arm": "code_struct", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 255.78, "e2e_fixedred_tps": 494.22, "ratio": 1.932, "fwd_dtbr": 71, "fwd_serial": 256, "accepted_draft": 187, "rollbacks": 276, "cropped_kv": 277, "width1_fallbacks": 0, "first_diverge_step": -1},
+    {"arm": "factual_short", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 279.73, "e2e_fixedred_tps": 388.73, "ratio": 1.390, "fwd_dtbr": 77, "fwd_serial": 256, "accepted_draft": 181, "rollbacks": 473, "cropped_kv": 474, "width1_fallbacks": 0, "first_diverge_step": -1},
+    {"arm": "organic_nonrepeat", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 257.21, "e2e_fixedred_tps": 158.33, "ratio": 0.616, "fwd_dtbr": 232, "fwd_serial": 256, "accepted_draft": 25, "rollbacks": 1007, "cropped_kv": 1007, "width1_fallbacks": 0, "first_diverge_step": -1},
+    {"arm": "forced_mismatch_len1", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 272.16, "e2e_fixedred_tps": 138.96, "ratio": 0.511, "fwd_dtbr": 257, "fwd_serial": 256, "accepted_draft": 0, "rollbacks": 256, "cropped_kv": 256, "width1_fallbacks": 0, "first_diverge_step": -1},
+    {"arm": "forced_mismatch_len8", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 272.20, "e2e_fixedred_tps": 72.95, "ratio": 0.268, "fwd_dtbr": 257, "fwd_serial": 256, "accepted_draft": 0, "rollbacks": 2020, "cropped_kv": 2020, "width1_fallbacks": 0, "first_diverge_step": -1}
+  ],
+  "all_ok": true
+}

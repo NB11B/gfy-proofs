@@ -1,0 +1,17 @@
+{
+  "all_ok": true,
+  "contradictions": [],
+  "db_path": "/home/nb11bdev/Work/shadows-gen2-successor/equations_db.jsonl",
+  "db_sha256": "a76104de47164c9eb6500a216d6328f792c9921b8696f44bf131d91ba9e8a30a",
+  "dup_ids": [],
+  "dup_rosetta_ids": [],
+  "float_free": true,
+  "manifest": "GLOBAL-MANIFEST-1040.json",
+  "missing_files": [],
+  "not_in_manifest": [],
+  "rng_free": true,
+  "sha_mismatches": [],
+  "ticket": "SHADOWS-SPACE-001-EQ-DB-BACKCHECK",
+  "total_records": 113,
+  "verified_records": 113
+}

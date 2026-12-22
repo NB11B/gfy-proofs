@@ -1,0 +1,4 @@
+.PHONY: verify-all-450
+
+verify-all-450:
+	python3 verify_all_450.py

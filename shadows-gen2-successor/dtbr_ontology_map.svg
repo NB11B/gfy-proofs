@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="1760" viewBox="0 0 2640 1760">
+<rect width="2640" height="1760" fill="#ffffff"/>
+<text x="40" y="54" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="800" fill="#0f172a">DTBRCore — Semantic Atlas of Verified Mathematics</text>
+<text x="40" y="84" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#475569">Objects, Laws, Specializations, Cross-Seam Bridges &amp; Sharp No-Go Boundaries · dtbr_rosetta_stone_v93_wp1020.json (110 canonical entries) · Lock: GLOBAL-MANIFEST-1002.json (1002 files)</text>
+<g transform="translate(40, 102)">
+<line x1="0" y1="12" x2="42" y2="12" stroke="#475569" stroke-width="2"/>
+<text x="50" y="17" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#334155">⊢ Instantiates</text>
+<line x1="190" y1="12" x2="232" y2="12" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="7,4"/>
+<text x="240" y="17" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">↪ Specializes / Extends</text>
+<line x1="440" y1="12" x2="482" y2="12" stroke="#7c3aed" stroke-width="3.2"/>
+<text x="490" y="17" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">⇄ Cross-Seam Bridge</text>
+<line x1="680" y1="12" x2="722" y2="12" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="3,4"/>
+<text x="730" y="17" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="700" fill="#991b1b">⊥ Breaks / Obstruction</text>
+<text x="960" y="17" font-family="DejaVu Sans, sans-serif" font-size="12" fill="#64748b">Zero Mathlib · Zero sorry · Zero native_decide · Zero floats · Zero RNG</text>
+</g>
+<rect x="40" y="150" width="2560" height="178" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="56" y="176" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#64748b">0. ROOT CARRIER &amp; THREE SHARED LAWS (DTBRCore)</text>
+<rect x="40" y="355" width="760" height="420" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="56" y="381" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#3b82f6">1. SYMMETRY &amp; GROUPS</text>
+<rect x="830" y="355" width="840" height="420" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="846" y="381" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#16a34a">2. NUMBER FIELDS &amp; LOCALIZATION</text>
+<rect x="1700" y="355" width="900" height="420" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+<text x="1716" y="381" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#ca8a04">3. HURWITZ / CAYLEY-DICKSON TOWER</text>
+<rect x="40" y="805" width="810" height="455" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="1.6"/>
+<text x="56" y="831" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#e11d48">4. DISCRETE MATH, CODES &amp; HOMOLOGY</text>
+<rect x="880" y="805" width="810" height="455" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+<text x="896" y="831" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#0d9488">5. PROBABILITY &amp; CONCENTRATION</text>
+<rect x="1720" y="805" width="880" height="455" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+<text x="1736" y="831" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#4f46e5">6. LOGIC, #SAT, WMC &amp; RNS-CRT</text>
+<rect x="40" y="1290" width="2560" height="210" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="56" y="1316" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#dc2626">7. SHARP OBSTRUCTIONS &amp; NO-GO BOUNDARIES (⊥)</text>
+<rect x="40" y="1530" width="2560" height="185" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="56" y="1556" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="800" fill="#7c3aed">8. CROSS-SEAM BRIDGES (⇄) &amp; UNIFIED CAPSTONE</text>
+<path d="M 1410.0 469.0 C 1410.0 359.5, 750.0 359.5, 750.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1020.0 614.0 C 1020.0 432.0, 750.0 432.0, 750.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1890.0 469.0 C 1890.0 359.5, 750.0 359.5, 750.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 2290.0 469.0 C 2290.0 359.5, 750.0 359.5, 750.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1890.0 614.0 C 1890.0 432.0, 750.0 432.0, 750.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1020.0 469.0 C 1020.0 359.5, 1250.0 359.5, 1250.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1910.0 1064.0 C 1910.0 657.0, 1250.0 657.0, 1250.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 2310.0 1064.0 C 2310.0 657.0, 1750.0 657.0, 1750.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 600.0 1064.0 C 600.0 657.0, 2250.0 657.0, 2250.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 230.0 469.0 C 230.0 359.5, 260.0 359.5, 260.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 230.0 1064.0 C 230.0 657.0, 260.0 657.0, 260.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1070.0 919.0 C 1070.0 584.5, 260.0 584.5, 260.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 1450.0 919.0 C 1450.0 584.5, 260.0 584.5, 260.0 250.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-opacity="0.55"/>
+<path d="M 600.0 469.0 C 600.0 469.0, 230.0 469.0, 230.0 469.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1890.0 469.0 C 1890.0 469.0, 1410.0 469.0, 1410.0 469.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 2290.0 469.0 C 2290.0 469.0, 1890.0 469.0, 1890.0 469.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1890.0 614.0 C 1890.0 541.5, 2290.0 541.5, 2290.0 469.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 2290.0 614.0 C 2290.0 614.0, 1890.0 614.0, 1890.0 614.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1450.0 919.0 C 1450.0 991.5, 1070.0 991.5, 1070.0 1064.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1070.0 919.0 C 1070.0 991.5, 1450.0 991.5, 1450.0 1064.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1450.0 1064.0 C 1450.0 1064.0, 1070.0 1064.0, 1070.0 1064.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 2310.0 919.0 C 2310.0 991.5, 2310.0 991.5, 2310.0 1064.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1910.0 919.0 C 1910.0 991.5, 2310.0 991.5, 2310.0 1064.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 1910.0 1064.0 C 1910.0 1064.0, 2310.0 1064.0, 2310.0 1064.0" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-opacity="0.70" stroke-dasharray="7,4"/>
+<path d="M 230.0 919.0 C 230.0 1275.0, 260.0 1275.0, 260.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 1910.0 919.0 C 1910.0 1275.0, 260.0 1275.0, 260.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 230.0 1064.0 C 230.0 1347.5, 710.0 1347.5, 710.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 1070.0 919.0 C 1070.0 1275.0, 710.0 1275.0, 710.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 2250.0 250.0 C 2250.0 940.5, 1160.0 940.5, 1160.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 600.0 1064.0 C 600.0 1347.5, 1160.0 1347.5, 1160.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 1910.0 1064.0 C 1910.0 1347.5, 1610.0 1347.5, 1610.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 2310.0 919.0 C 2310.0 1275.0, 1610.0 1275.0, 1610.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 260.0 1631.0 C 260.0 1631.0, 2130.0 1631.0, 2130.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 710.0 1631.0 C 710.0 1631.0, 2130.0 1631.0, 2130.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 1160.0 1631.0 C 1160.0 1631.0, 2130.0 1631.0, 2130.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 1610.0 1631.0 C 1610.0 1631.0, 2130.0 1631.0, 2130.0 1631.0" fill="none" stroke="#7c3aed" stroke-width="3.0" stroke-opacity="0.78"/>
+<path d="M 1020.0 469.0 C 1020.0 930.0, 250.0 930.0, 250.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<path d="M 2290.0 614.0 C 2290.0 1002.5, 645.0 1002.5, 645.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<path d="M 230.0 919.0 C 230.0 1155.0, 1435.0 1155.0, 1435.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<path d="M 1070.0 1064.0 C 1070.0 1227.5, 1830.0 1227.5, 1830.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<path d="M 1450.0 1064.0 C 1450.0 1227.5, 1830.0 1227.5, 1830.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<path d="M 1910.0 1064.0 C 1910.0 1227.5, 2225.0 1227.5, 2225.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<path d="M 2310.0 1064.0 C 2310.0 1227.5, 2225.0 1227.5, 2225.0 1391.0" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity="0.80" stroke-dasharray="3,4"/>
+<rect x="90.0" y="196.0" width="340" height="108" rx="9" fill="#0f172a" stroke="#ffffff" stroke-width="1.8"/>
+<text x="102.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">DTBR4  (Δ³ Barycentric Carrier)</text>
+<text x="102.0" y="242.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">w = (w₀, w₁, w₂, w₃) ∈ ℤ⁴</text>
+<text x="102.0" y="264.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: Comp, Iter, Conj, foldOps</text>
+<text x="102.0" y="282.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: VerifiedStratum contract</text>
+<rect x="590.0" y="196.0" width="320" height="108" rx="9" fill="#1e293b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="602.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">MonoidInvariant</text>
+<text x="602.0" y="242.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">N(x·y) = N(x)·N(y)  ⇒  N(uᵏx)=N(x)</text>
+<text x="602.0" y="264.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: unit_preserves_norm</text>
+<text x="602.0" y="282.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: norm-conserving orbits</text>
+<rect x="1090.0" y="196.0" width="320" height="108" rx="9" fill="#1e293b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1102.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">SmoothExclusion</text>
+<text x="1102.0" y="242.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">q prime, q ∉ S  ⇒  q ∤ ∏ pᵢᵉⁱ</text>
+<text x="1102.0" y="264.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: IsEuclidPrime + prodPow</text>
+<text x="1102.0" y="282.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">log: valuation barrier</text>
+<rect x="1590.0" y="196.0" width="320" height="108" rx="9" fill="#1e293b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1602.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">FoldInvariant</text>
+<text x="1602.0" y="242.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">∀f ∈ ops, P→Pf  ⇒  P(foldOps ops x)</text>
+<text x="1602.0" y="264.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: TailZero k v preserved</text>
+<text x="1602.0" y="282.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: fold_zero_skip_mod</text>
+<rect x="2090.0" y="196.0" width="320" height="108" rx="9" fill="#1e293b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="2102.0" y="220.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">ClosureOp &amp; End(DTBR4)</text>
+<text x="2102.0" y="242.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">x ≤ cl(x), cl(cl(x)) = cl(x)</text>
+<text x="2102.0" y="264.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: Comp assoc, id left/right</text>
+<text x="2102.0" y="282.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: foldOps_append functor</text>
+<rect x="70.0" y="415.0" width="320" height="108" rx="9" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="82.0" y="439.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">S₄ Coxeter Presentation</text>
+<text x="82.0" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">s₁²=s₂²=s₃²=1, braid, (s₁s₂s₃)⁴=1</text>
+<text x="82.0" y="483.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: swap01, swap12, swap23</text>
+<text x="82.0" y="501.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: tetrahedron Δ³ symmetries</text>
+<rect x="440.0" y="415.0" width="320" height="108" rx="9" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="452.0" y="439.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">D₄ Dihedral Subgroup</text>
+<text x="452.0" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">D₄ ⊂ S₄, order 8</text>
+<text x="452.0" y="483.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: square symmetries</text>
+<text x="452.0" y="501.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: face subgroup of Δ³</text>
+<rect x="70.0" y="560.0" width="320" height="108" rx="9" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+<text x="82.0" y="584.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">GroupHom &amp; Ker Closure</text>
+<text x="82.0" y="606.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">f(xy)=f(x)f(y) ⇒ ker closed</text>
+<text x="82.0" y="628.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: parityHom : ℤ → ℤ/2ℤ</text>
+<text x="82.0" y="646.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: groupHomStratum</text>
+<rect x="440.0" y="560.0" width="320" height="108" rx="9" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+<text x="452.0" y="584.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">K₄ Centroid &amp; Cactus Holonomy</text>
+<text x="452.0" y="606.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">tr(M)=∑∏(1-1/pₑ), k64=16·J₄</text>
+<text x="452.0" y="628.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">geo: isolated tr=1 mode</text>
+<text x="452.0" y="646.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">alg: order-inv on cactus</text>
+<rect x="860.0" y="415.0" width="320" height="108" rx="9" fill="#15803d" stroke="#ffffff" stroke-width="1.8"/>
+<text x="872.0" y="439.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">ℤ[1/2, 1/3, 1/5] Localization</text>
+<text x="872.0" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">mixMid01(p) barycentric steps</text>
+<text x="872.0" y="483.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: coprime prime steps</text>
+<text x="872.0" y="501.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">log: exact denom growth</text>
+<rect x="1250.0" y="415.0" width="320" height="108" rx="9" fill="#15803d" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1262.0" y="439.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Pell Units  ℚ(√d)</text>
+<text x="1262.0" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">u² - d·v² = ±1  (∀ d ∈ ℤ)</text>
+<text x="1262.0" y="483.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: abelian group, inv unique</text>
+<text x="1262.0" y="501.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: hyperbola lattice</text>
+<rect x="860.0" y="560.0" width="320" height="108" rx="9" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+<text x="872.0" y="584.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Cubic Field  ℚ(∛2)</text>
+<text x="872.0" y="606.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">a³ + 2b³ + 4c³ - 6abc = 1</text>
+<text x="872.0" y="628.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: 3-lane DTBR4 encoding</text>
+<text x="872.0" y="646.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">log: unit 1-∛2 preserves N</text>
+<rect x="1250.0" y="560.0" width="320" height="108" rx="9" fill="#16a34a" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1262.0" y="584.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">e/π GCF &amp; Dual Numbers</text>
+<text x="1262.0" y="606.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">ε²=0 chain rule; det=∏(-bᵢ)</text>
+<text x="1262.0" y="628.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: gcf_det_prod_all_prefixes</text>
+<text x="1262.0" y="646.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: dual_chain_rule_assoc</text>
+<rect x="1730.0" y="415.0" width="320" height="108" rx="9" fill="#a16207" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1742.0" y="439.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Gaussian  ℤ[i] ≅ C₄</text>
+<text x="1742.0" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">a² + b² = 1, order-4 rotation</text>
+<text x="1742.0" y="483.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: comm, assoc, no ZD</text>
+<text x="1742.0" y="501.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: square rotation</text>
+<rect x="2130.0" y="415.0" width="320" height="108" rx="9" fill="#a16207" stroke="#ffffff" stroke-width="1.8"/>
+<text x="2142.0" y="439.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Eisenstein  ℤ[ω] ≅ C₆</text>
+<text x="2142.0" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">a² - ab + b² = 1, (a-b, a)</text>
+<text x="2142.0" y="483.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: comm, assoc, no ZD</text>
+<text x="2142.0" y="501.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: hexagonal C₆</text>
+<rect x="1730.0" y="560.0" width="320" height="108" rx="9" fill="#b45309" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1742.0" y="584.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Quaternions  ℍ / Q₈</text>
+<text x="1742.0" y="606.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">Euler 4-square, all 4 lanes live</text>
+<text x="1742.0" y="628.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: assoc, NON-comm</text>
+<text x="1742.0" y="646.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: 3-sphere rotations</text>
+<rect x="2130.0" y="560.0" width="320" height="108" rx="9" fill="#b45309" stroke="#ffffff" stroke-width="1.8"/>
+<text x="2142.0" y="584.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Octonions 𝕆 &amp; Sedenions 𝕊</text>
+<text x="2142.0" y="606.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">Cayley-Dickson dim 8 → 16</text>
+<text x="2142.0" y="628.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: 𝕆 non-assoc, 𝕊 has ZD</text>
+<text x="2142.0" y="646.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: Hurwitz sharpness</text>
+<rect x="70.0" y="865.0" width="320" height="108" rx="9" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="82.0" y="889.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Combinatorics: PIE &amp; PHP</text>
+<text x="82.0" y="911.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">PHP(3→2): no inj Fin 3→Fin 2</text>
+<text x="82.0" y="933.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: incl_excl_2 / incl_excl_3</text>
+<text x="82.0" y="951.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: phpStratum</text>
+<rect x="440.0" y="865.0" width="320" height="108" rx="9" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="452.0" y="889.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Codes: Hamming &amp; RS(𝔽₇)</text>
+<text x="452.0" y="911.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">Hamming(7,4); RS 343/343 exact</text>
+<text x="452.0" y="933.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: Fermat, CRT ℤ/15ℤ</text>
+<text x="452.0" y="951.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: 1-symbol corruption</text>
+<rect x="70.0" y="1010.0" width="320" height="108" rx="9" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="82.0" y="1034.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Simplicial Homology on Δ³</text>
+<text x="82.0" y="1056.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">d₁∘d₂ = 0,  d₂∘d₃ = 0</text>
+<text x="82.0" y="1078.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">geo: χ(Δ³)=1, χ(∂Δ³)=2</text>
+<text x="82.0" y="1096.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">alg: oriented ℤ boundaries</text>
+<rect x="440.0" y="1010.0" width="320" height="108" rx="9" fill="#e11d48" stroke="#ffffff" stroke-width="1.8"/>
+<text x="452.0" y="1034.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Parity DFA &amp; Cayley-Hamilton</text>
+<text x="452.0" y="1056.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">2×2 &amp; 3×3 CH; even-ones DFA</text>
+<text x="452.0" y="1078.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: dfa_append_state</text>
+<text x="452.0" y="1096.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: mat2_det_mul, tr add</text>
+<rect x="910.0" y="865.0" width="320" height="108" rx="9" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="922.0" y="889.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Δ³ Markov &amp; Variance ≥ 0</text>
+<text x="922.0" y="911.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">a·tailMass ≤ expNum; Var ≥ 0</text>
+<text x="922.0" y="933.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: Lagrange 4-lane proof</text>
+<text x="922.0" y="951.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">geo: zero-float simplex Δ³</text>
+<rect x="1290.0" y="865.0" width="320" height="108" rx="9" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1302.0" y="889.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Δ³ Chebyshev (4-lane)</text>
+<text x="1302.0" y="911.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">t²·chebTail ≤ chebRhs</text>
+<text x="1302.0" y="933.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: cleared-denom ℤ</text>
+<text x="1302.0" y="951.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: chebyshevStratum</text>
+<rect x="910.0" y="1010.0" width="320" height="108" rx="9" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
+<text x="922.0" y="1034.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">List Chebyshev (Universal)</text>
+<text x="922.0" y="1056.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">∀ xs : List (ℤ×ℤ), w≥0</text>
+<text x="922.0" y="1078.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: recovers Δ³ as instance</text>
+<text x="922.0" y="1096.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: chebyshev_dtbr4_via_list</text>
+<rect x="1290.0" y="1010.0" width="320" height="108" rx="9" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1302.0" y="1034.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">List Markov &amp; Variance</text>
+<text x="1302.0" y="1056.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">Cauchy-Schwarz on List (ℤ×ℤ)</text>
+<text x="1302.0" y="1078.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: recovers Δ³ Markov</text>
+<text x="1302.0" y="1096.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">log: 3/3 depth falsification checks rejected (…</text>
+<rect x="1750.0" y="865.0" width="320" height="108" rx="9" fill="#4338ca" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1762.0" y="889.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">Resolution &amp; DIMACS CNF</text>
+<text x="1762.0" y="911.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">unsat: 0 % M = 0 ∀ M</text>
+<text x="1762.0" y="933.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">alg: sound resolution</text>
+<text x="1762.0" y="951.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: dimacsStratum</text>
+<rect x="2150.0" y="865.0" width="320" height="108" rx="9" fill="#4338ca" stroke="#ffffff" stroke-width="1.8"/>
+<text x="2162.0" y="889.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">WeightedDAG &amp; Frontier</text>
+<text x="2162.0" y="911.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">bits ≤ (n·2ʷ + 1)·d</text>
+<text x="2162.0" y="933.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">log: tw=2 poly vs 59.2×</text>
+<text x="2162.0" y="951.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: suffix-prod divisibility</text>
+<rect x="1750.0" y="1010.0" width="320" height="108" rx="9" fill="#4f46e5" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1762.0" y="1034.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">RNS / CRT (32-Prime ~992b)</text>
+<text x="1762.0" y="1056.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">∏Mⱼ &gt; W ⇒ unique mod ∏Mⱼ</text>
+<text x="1762.0" y="1078.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">log: grid_18×18 (174 digits)</text>
+<text x="1762.0" y="1096.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: k_min=19 threshold</text>
+<rect x="2150.0" y="1010.0" width="320" height="108" rx="9" fill="#4f46e5" stroke="#ffffff" stroke-width="1.8"/>
+<text x="2162.0" y="1034.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">C&#x27; GPU Solver (wp6189)</text>
+<text x="2162.0" y="1056.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">zero-skip + id-skip + fail_flag</text>
+<text x="2162.0" y="1078.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">log: 960 zero / 5056 id skips</text>
+<text x="2162.0" y="1096.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">rec: 32-prime exact parity</text>
+<rect x="70.0" y="1345.0" width="360" height="92" rx="9" fill="#991b1b" stroke="#fecaca" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="82.0" y="1369.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⊥  3 ∤ 2ᵏ  &amp;  5 ∤ 2ᵃ3ᵇ</text>
+<text x="82.0" y="1391.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">blocks ℤ[1/2] from 1/3</text>
+<text x="82.0" y="1413.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">SmoothExclusion</text>
+<rect x="465.0" y="1345.0" width="360" height="92" rx="9" fill="#991b1b" stroke="#fecaca" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="477.0" y="1369.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⊥  𝕆 Non-Assoc / 𝕊 ZD</text>
+<text x="477.0" y="1391.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">dim 4→8 &amp; 8→16 drop laws</text>
+<text x="477.0" y="1413.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">zero-axiom witnesses</text>
+<rect x="860.0" y="1345.0" width="360" height="92" rx="9" fill="#991b1b" stroke="#fecaca" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="872.0" y="1369.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⊥  Cantor Diagonalization</text>
+<text x="872.0" y="1391.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">UNDECIDED_BUDGET wall</text>
+<text x="872.0" y="1413.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">no finite list covers all</text>
+<rect x="1255.0" y="1345.0" width="360" height="92" rx="9" fill="#991b1b" stroke="#fecaca" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="1267.0" y="1369.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⊥  PHP(3,2) UNSAT</text>
+<text x="1267.0" y="1391.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">0 collision-free assigns</text>
+<text x="1267.0" y="1413.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">gpu = 0 == cpu = 0</text>
+<rect x="1650.0" y="1345.0" width="360" height="92" rx="9" fill="#991b1b" stroke="#fecaca" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="1662.0" y="1369.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⊥  Neg Weight Breaks Prob</text>
+<text x="1662.0" y="1391.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">[(0,2),(0,-3),(4,2)]: 1&gt;-32</text>
+<text x="1662.0" y="1413.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">Ω = 1 &gt; 0 still fails!</text>
+<rect x="2045.0" y="1345.0" width="360" height="92" rx="9" fill="#991b1b" stroke="#fecaca" stroke-width="1.8" stroke-dasharray="5,3"/>
+<text x="2057.0" y="1369.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⊥  RNS Alias / fail_flag</text>
+<text x="2057.0" y="1391.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">W ≥ ∏Mⱼ aliases; bits 1,2,4</text>
+<text x="2057.0" y="1413.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">rc=4 on corrupt residue</text>
+<rect x="70.0" y="1575.0" width="380" height="112" rx="9" fill="#6d28d9" stroke="#ffffff" stroke-width="1.8"/>
+<text x="82.0" y="1599.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⇄  SeamCombDIMACS</text>
+<text x="82.0" y="1621.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">PHP(3→2) ⇄ DIMACS UNSAT</text>
+<text x="82.0" y="1643.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">2080385f…</text>
+<rect x="520.0" y="1575.0" width="380" height="112" rx="9" fill="#6d28d9" stroke="#ffffff" stroke-width="1.8"/>
+<text x="532.0" y="1599.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⇄  SeamHomologyProb</text>
+<text x="532.0" y="1621.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">∂²=0 ⇄ Markov+Var on Δ³</text>
+<text x="532.0" y="1643.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">61ffdea5…</text>
+<rect x="970.0" y="1575.0" width="380" height="112" rx="9" fill="#6d28d9" stroke="#ffffff" stroke-width="1.8"/>
+<text x="982.0" y="1599.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⇄  SeamLatticeDFA</text>
+<text x="982.0" y="1621.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">ClosureOp ⇄ End/DFA functor</text>
+<text x="982.0" y="1643.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">3b351b1c…</text>
+<rect x="1420.0" y="1575.0" width="380" height="112" rx="9" fill="#6d28d9" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1432.0" y="1599.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">⇄  SeamRNSWeightedDAG</text>
+<text x="1432.0" y="1621.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">CRT unique ⇄ DAG bit ceiling</text>
+<text x="1432.0" y="1643.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">74006978…</text>
+<rect x="1900.0" y="1575.0" width="460" height="112" rx="9" fill="#b45309" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1912.0" y="1599.0" font-family="DejaVu Sans, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff">★  MonographSpineCapstone25</text>
+<text x="1912.0" y="1621.0" font-family="DejaVu Sans, sans-serif" font-size="11.5" font-weight="600" fill="#f1f5f9">30 modules · 23 VerifiedStratum</text>
+<text x="1912.0" y="1643.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#e2e8f0">bc39939a… · zero sorry</text>
+<text x="1912.0" y="1661.0" font-family="DejaVu Sans, sans-serif" font-size="10.2" fill="#cbd5e1">single #print axioms audit</text>
+</svg>

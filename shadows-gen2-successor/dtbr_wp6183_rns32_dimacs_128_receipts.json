@@ -1,0 +1,27 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.183-RNS32-DIMACS-128",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "uf20_sat_nonvacuous": {
+    "n_vars": 20,
+    "n_clauses": 48,
+    "gpu_val": "1959068048",
+    "cpu_val": "1959068048",
+    "gt_zero": true,
+    "match": true
+  },
+  "bandwidth_overflow_rc3": {
+    "rc": 3,
+    "rejected_rc3": true
+  },
+  "shuffled_chain_n128_rns32": {
+    "n_vars": 128,
+    "auto_band_w": 1,
+    "digits": 71,
+    "gpu_crt_val": "14417794132438532977116017830962883990939872018212088224280725931687936",
+    "cpu_exact_val": "14417794132438532977116017830962883990939872018212088224280725931687936",
+    "match": true
+  },
+  "all_ok": true
+}

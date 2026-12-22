@@ -1,0 +1,4 @@
+.PHONY: verify-all-308
+
+verify-all-308:
+	python3 verify_all_308.py

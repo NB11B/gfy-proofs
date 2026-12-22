@@ -1,0 +1,117 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.113",
+  "float_free": true,
+  "rng_free": true,
+  "diamond_permutations": 120,
+  "diamond_distinct_traces": 4,
+  "diamond_spectrum": [
+    {
+      "trace": "7/8",
+      "num_over_32": 28,
+      "delta_hol": "1/8",
+      "count": 40
+    },
+    {
+      "trace": "29/32",
+      "num_over_32": 29,
+      "delta_hol": "5/32",
+      "count": 20
+    },
+    {
+      "trace": "31/32",
+      "num_over_32": 31,
+      "delta_hol": "7/32",
+      "count": 20
+    },
+    {
+      "trace": "1",
+      "num_over_32": 32,
+      "delta_hol": "1/4",
+      "count": 40
+    }
+  ],
+  "bowtie_formula": "(s-1)(u-1)/(pqrsu) + (p-1)(r-1)/(prstu) + 1/(pqrstu)",
+  "bowtie_checks": 6,
+  "bowtie_all_exact": true,
+  "bowtie_rows": [
+    {
+      "params": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actual_hol": "5/64",
+      "pred_hol": "5/64",
+      "exact_match": true
+    },
+    {
+      "params": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "actual_hol": "23/858",
+      "pred_hol": "23/858",
+      "exact_match": true
+    },
+    {
+      "params": [
+        3,
+        5,
+        2,
+        7,
+        2,
+        11
+      ],
+      "actual_hol": "131/4620",
+      "pred_hol": "131/4620",
+      "exact_match": true
+    },
+    {
+      "params": [
+        2,
+        3,
+        2,
+        5,
+        7,
+        5
+      ],
+      "actual_hol": "29/525",
+      "pred_hol": "29/525",
+      "exact_match": true
+    },
+    {
+      "params": [
+        4,
+        3,
+        2,
+        5,
+        6,
+        7
+      ],
+      "actual_hol": "11/360",
+      "pred_hol": "11/360",
+      "exact_match": true
+    },
+    {
+      "params": [
+        5,
+        3,
+        7,
+        2,
+        11,
+        3
+      ],
+      "actual_hol": "19/1386",
+      "pred_hol": "19/1386",
+      "exact_match": true
+    }
+  ],
+  "all_ok": true
+}

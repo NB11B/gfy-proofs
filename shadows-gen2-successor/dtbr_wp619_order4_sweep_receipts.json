@@ -1,0 +1,75 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.19",
+  "max_order": 4,
+  "per_order_budget": 24,
+  "float_free": true,
+  "rng_free": true,
+  "order_monotonic": true,
+  "matches_wp618_prefix": true,
+  "order4_breaks_past_271": true,
+  "locked_files_checked": 245,
+  "candidate_sequence_sha256": "b4b93eea905ae2e08b938feab7eb1a308b68a00f8f020f5da9997d150dfb8363",
+  "levels": [
+    {
+      "order": 1,
+      "raw_candidates": 47,
+      "rewrites_to_minimal": 33,
+      "rewrite_compression_ratio": "33/47",
+      "novel_classes_added": 14,
+      "frontier_kept": 14,
+      "cumulative_distinct_classes": 20,
+      "sample_novel": [
+        "Comp(doubleMid01,swap12)",
+        "Comp(doubleMid01,swap23)",
+        "Comp(doubleMid01,tripleFace23)",
+        "Comp(swap01,swap12)"
+      ]
+    },
+    {
+      "order": 2,
+      "raw_candidates": 406,
+      "rewrites_to_minimal": 346,
+      "rewrite_compression_ratio": "173/203",
+      "novel_classes_added": 60,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 80,
+      "sample_novel": [
+        "Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12))",
+        "Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap23))",
+        "Comp(Comp(doubleMid01,swap12),Comp(swap01,swap12))",
+        "Comp(Comp(doubleMid01,swap12),Comp(swap01,swap23))"
+      ]
+    },
+    {
+      "order": 3,
+      "raw_candidates": 1608,
+      "rewrites_to_minimal": 1417,
+      "rewrite_compression_ratio": "1417/1608",
+      "novel_classes_added": 191,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 271,
+      "sample_novel": [
+        "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),Comp(swap01,swap23)))",
+        "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),Comp(swap23,swap12)))",
+        "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),swap23))",
+        "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap23),Comp(swap12,swap01)))"
+      ]
+    },
+    {
+      "order": 4,
+      "raw_candidates": 2760,
+      "rewrites_to_minimal": 2309,
+      "rewrite_compression_ratio": "2309/2760",
+      "novel_classes_added": 451,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 722,
+      "sample_novel": [
+        "Comp(Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),Comp(swap01,swap23))),Conj(swap12,doubleMid01))",
+        "Comp(Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap23),Conj(swap01,swap12))),Comp(Comp(Comp(doubleMid01,swap12),Comp(swap01,swap12)),Comp(Comp(swap01,swap23),Comp(swap12,doubleMid01))))",
+        "Comp(Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap23),Conj(swap01,swap12))),Comp(Comp(Comp(doubleMid01,swap12),Comp(swap01,swap12)),Comp(Comp(swap01,swap23),Comp(swap12,swap01))))",
+        "Comp(Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap23),Conj(swap01,swap12))),Comp(Comp(Comp(doubleMid01,swap12),Comp(swap01,swap12)),Comp(Comp(swap01,swap23),Conj(swap01,swap12))))"
+      ]
+    }
+  ],
+  "all_ok": true
+}

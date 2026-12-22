@@ -1,0 +1,177 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.18",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "1/1",
+  "omega_resolved": "1/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "locked_files_checked": 237,
+  "candidate_sequence_sha256": "1a56783d856ee057fd6a009e7ae2312306c3e19480c8e0b8034dc3b1bc62c457",
+  "order_n_ladder": {
+    "max_order": 3,
+    "per_order_budget": 24,
+    "order_monotonic": true,
+    "discovered_13_23_via_conj": true,
+    "levels": [
+      {
+        "order": 1,
+        "raw_candidates": 47,
+        "rewrites_to_minimal": 33,
+        "novel_classes_added": 14,
+        "frontier_kept": 14,
+        "cumulative_distinct_classes": 20,
+        "sample_novel": [
+          "Comp(doubleMid01,swap12)",
+          "Comp(doubleMid01,swap23)",
+          "Comp(doubleMid01,tripleFace23)",
+          "Comp(swap01,swap12)"
+        ]
+      },
+      {
+        "order": 2,
+        "raw_candidates": 406,
+        "rewrites_to_minimal": 346,
+        "novel_classes_added": 60,
+        "frontier_kept": 24,
+        "cumulative_distinct_classes": 80,
+        "sample_novel": [
+          "Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12))",
+          "Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap23))",
+          "Comp(Comp(doubleMid01,swap12),Comp(swap01,swap12))",
+          "Comp(Comp(doubleMid01,swap12),Comp(swap01,swap23))"
+        ]
+      },
+      {
+        "order": 3,
+        "raw_candidates": 1608,
+        "rewrites_to_minimal": 1417,
+        "novel_classes_added": 191,
+        "frontier_kept": 24,
+        "cumulative_distinct_classes": 271,
+        "sample_novel": [
+          "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),Comp(swap01,swap23)))",
+          "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),Comp(swap23,swap12)))",
+          "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap12),swap23))",
+          "Comp(Comp(Comp(doubleMid01,swap12),Comp(doubleMid01,swap12)),Comp(Comp(swap01,swap23),Comp(swap12,swap01)))"
+        ]
+      }
+    ],
+    "sample_rewrites": [
+      {
+        "order": 1,
+        "lhs": "Comp(doubleMid01,doubleMid01)",
+        "rhs_minimal": "doubleMid01"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(doubleMid01,swap01)",
+        "rhs_minimal": "doubleMid01"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap01,doubleMid01)",
+        "rhs_minimal": "doubleMid01"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap01,swap01)",
+        "rhs_minimal": "id"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap12,swap12)",
+        "rhs_minimal": "id"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap23,doubleMid01)",
+        "rhs_minimal": "Comp(doubleMid01,swap23)"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap23,swap01)",
+        "rhs_minimal": "Comp(swap01,swap23)"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap23,swap23)",
+        "rhs_minimal": "id"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(swap23,tripleFace23)",
+        "rhs_minimal": "tripleFace23"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(tripleFace23,doubleMid01)",
+        "rhs_minimal": "tripleFace23"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(tripleFace23,swap01)",
+        "rhs_minimal": "tripleFace23"
+      },
+      {
+        "order": 1,
+        "lhs": "Comp(tripleFace23,swap12)",
+        "rhs_minimal": "tripleFace23"
+      }
+    ]
+  },
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1/order_n_discoveries.lean",
+    "lean_sha256": "1113a683e1d7f0ae0a85a37d2e54b1ade2701eee2301101f8e2f1f57368db529",
+    "bad_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1/cand_bad_order3_probe_collision.lean",
+    "bad_lean_sha256": "5f4a7132ca13460e9b24ee9314d7d4a6ab9262cc20cb7959a2c04bc3c0abca81",
+    "theorems": {
+      "DTBROrderNV1.conj_swap01_tripleFace23_reaches_13_23": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV1.order3_iter_conj_3cycle_eq_id": {
+        "lean_rc": 0,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV1.order3_4cycle_eq_id": {
+        "lean_rc": 0,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV1.doubleMid01_commutes_with_swap01_w0": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "axioms_ok": true
+      }
+    },
+    "bad_order3_control": {
+      "lean_rc": 1,
+      "axioms": [
+        "sorryAx"
+      ],
+      "bad_axioms": [
+        "sorryAx"
+      ],
+      "axioms_ok": false
+    },
+    "all_ok": true
+  },
+  "all_ok": true
+}

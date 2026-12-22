@@ -1,0 +1,4 @@
+.PHONY: verify-all-900
+
+verify-all-900:
+	python3 verify_all_900.py

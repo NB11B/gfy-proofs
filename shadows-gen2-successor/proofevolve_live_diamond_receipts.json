@@ -1,0 +1,195 @@
+{
+  "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.4",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/proofevolve_live_corpus",
+  "candidates": [
+    {
+      "cid": "P_shared",
+      "theorem": "p_shared",
+      "goal": "sep_zero/norm_cos=289/324",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "213733eee83c06234e39f987e039c2620647e06b545f425e19fd041a3d26cdda",
+        "has_sorry": false,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true,
+        "lean_ok": true
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 289,
+        "den": 324,
+        "observed": "289/324",
+        "expected": "289/324",
+        "cprime_ok": true
+      },
+      "admitted": true
+    },
+    {
+      "cid": "L_branch",
+      "theorem": "l_branch",
+      "goal": "arctan_rem/pi_2t=505/162",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "8ee1f9c630805a7a57817b520a272ff41131421c2b02481ce6f49ac248228557",
+        "has_sorry": false,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true,
+        "lean_ok": true
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 505,
+        "den": 162,
+        "observed": "505/162",
+        "expected": "505/162",
+        "cprime_ok": true
+      },
+      "admitted": true
+    },
+    {
+      "cid": "R_branch",
+      "theorem": "r_branch",
+      "goal": "series_tail/exp_2t=49/18",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "a695acf7893bada6efef9dd654436be2edb13a3d7f45d5ccffe44e5dfb797207",
+        "has_sorry": false,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true,
+        "lean_ok": true
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 49,
+        "den": 18,
+        "observed": "49/18",
+        "expected": "49/18",
+        "cprime_ok": true
+      },
+      "admitted": true
+    },
+    {
+      "cid": "J_join",
+      "theorem": "j_join",
+      "goal": "trig/norm_cosh=42436/40401",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "18d16a8e63d428f1897d58cc39f81028b53651fe215cd20da68dd86ac01201a5",
+        "has_sorry": false,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true,
+        "lean_ok": true
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 42436,
+        "den": 40401,
+        "observed": "42436/40401",
+        "expected": "42436/40401",
+        "cprime_ok": true
+      },
+      "admitted": true
+    },
+    {
+      "cid": "BAD_sorry",
+      "theorem": "bad_sorry",
+      "goal": "bad/sorry_case=1/3",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "1d88181c5f005940b83ac596f74c6440bc621a9ace1f66866ca5d0c99f2a260e",
+        "has_sorry": true,
+        "axioms": [
+          "sorryAx"
+        ],
+        "bad_axioms": [
+          "sorryAx"
+        ],
+        "axioms_ok": false,
+        "lean_ok": false
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 1,
+        "den": 3,
+        "observed": "1/3",
+        "expected": "1/3",
+        "cprime_ok": true
+      },
+      "admitted": false
+    },
+    {
+      "cid": "BAD_axiom",
+      "theorem": "bad_axiom",
+      "goal": "bad/axiom_case=2/3",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "1ebd7e98c8e244341310cbd2995b79f5b06ca19a486f82affa90247c5d7f9a62",
+        "has_sorry": false,
+        "axioms": [
+          "cheat_ax"
+        ],
+        "bad_axioms": [
+          "cheat_ax"
+        ],
+        "axioms_ok": false,
+        "lean_ok": false
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 2,
+        "den": 3,
+        "observed": "2/3",
+        "expected": "2/3",
+        "cprime_ok": true
+      },
+      "admitted": false
+    },
+    {
+      "cid": "BAD_cprime_distractor",
+      "theorem": "d_near",
+      "goal": "arctan_rem/pi_2t=505/163",
+      "lean": {
+        "lean_rc": 0,
+        "sha256": "550ee51fb288996d0ba4852bee2e600eeabc2cff863f4f4dee6871e3c0f1ba0c",
+        "has_sorry": false,
+        "axioms": [],
+        "bad_axioms": [],
+        "axioms_ok": true,
+        "lean_ok": true
+      },
+      "cprime": {
+        "cprime_rc": 0,
+        "num": 505,
+        "den": 162,
+        "observed": "505/162",
+        "expected": "505/163",
+        "cprime_ok": false
+      },
+      "admitted": false
+    }
+  ],
+  "arm_a_valid_diamond": {
+    "closed": true,
+    "closed_nodes": 4,
+    "distinct_total": 4,
+    "rho": "1",
+    "unfinished": 0
+  },
+  "arm_a_branch2_distractor": {
+    "closed": false,
+    "closed_nodes": 0,
+    "distinct_total": 1,
+    "rho": "0",
+    "unfinished": 1
+  },
+  "arm_b_control": {
+    "arm_b_closed_branch2": true,
+    "arm_b_masked_distractor": true,
+    "arm_b_admitted_unverified": 7
+  },
+  "all_ok": true
+}

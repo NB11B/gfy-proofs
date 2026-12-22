@@ -1,0 +1,21 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.192-MIXED-2HOP-TAINT",
+  "float_free": true,
+  "rng_free": true,
+  "valid_survived": true,
+  "taint_2hop_quarantined": true,
+  "zero_partial_manifest_writes": true,
+  "all_ok": true,
+  "results": [
+    {
+      "id": "SeamCombDIMACS",
+      "axioms_ok": true,
+      "lean_rc": 0
+    },
+    {
+      "id": "TaintL2_2hop",
+      "axioms_ok": false,
+      "lean_rc": 0
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.29",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 288,
+  "wp625_baseline_classes": 1904,
+  "delta_classes_vs_wp625": 4403,
+  "broke_3_power_1_ceiling_in_sweep": true,
+  "candidate_sequence_sha256": "ce51f753645ab5712c6eb38dc647c2e2254203bc25965263fedbecf8c671cc00",
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
+    "lean_sha256": "87e51cb8f6179983a65812cb47e1da4ad65bcc2cd5aa3492c2672808ca1d1697",
+    "theorems": {
+      "DTBROrderNV5.tripleMid01_omega_conserved": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV5.tripleMid01_doubleMid01_absorb_commute": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV5.tripleMid01_swap12_do_not_commute_at_e1": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV5.double_after_swap12_after_triple_mixed_denom_6": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext"
+        ],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "total_raw": 10497,
+  "total_pre_pruned": 2105,
+  "total_evaluated": 8392,
+  "total_pre_prune_ratio": "2105/10497",
+  "final_classes": 6307,
+  "global_max_base2_exp": 3,
+  "global_max_base3_exp": 15,
+  "levels": [
+    {
+      "order": 1,
+      "raw_candidates": 63,
+      "pre_pruned": 32,
+      "pre_prune_ratio": "32/63",
+      "rewrite_steps_fired": 37,
+      "evaluated": 31,
+      "novel_classes": 22,
+      "cumulative_classes": 29,
+      "max_base2_exp": 2,
+      "max_base3_exp": 3,
+      "pure_dyadic_novel": 12,
+      "pure_ternary_novel": 3,
+      "mixed_2_3_novel": 7
+    },
+    {
+      "order": 2,
+      "raw_candidates": 858,
+      "pre_pruned": 485,
+      "pre_prune_ratio": "485/858",
+      "rewrite_steps_fired": 596,
+      "evaluated": 373,
+      "novel_classes": 219,
+      "cumulative_classes": 248,
+      "max_base2_exp": 3,
+      "max_base3_exp": 9,
+      "pure_dyadic_novel": 50,
+      "pure_ternary_novel": 30,
+      "mixed_2_3_novel": 139
+    },
+    {
+      "order": 3,
+      "raw_candidates": 2040,
+      "pre_pruned": 692,
+      "pre_prune_ratio": "173/510",
+      "rewrite_steps_fired": 1099,
+      "evaluated": 1348,
+      "novel_classes": 712,
+      "cumulative_classes": 960,
+      "max_base2_exp": 3,
+      "max_base3_exp": 6,
+      "pure_dyadic_novel": 2,
+      "pure_ternary_novel": 27,
+      "mixed_2_3_novel": 683
+    },
+    {
+      "order": 4,
+      "raw_candidates": 3192,
+      "pre_pruned": 521,
+      "pre_prune_ratio": "521/3192",
+      "rewrite_steps_fired": 2290,
+      "evaluated": 2671,
+      "novel_classes": 1874,
+      "cumulative_classes": 2834,
+      "max_base2_exp": 3,
+      "max_base3_exp": 9,
+      "pure_dyadic_novel": 2,
+      "pure_ternary_novel": 33,
+      "mixed_2_3_novel": 1839
+    },
+    {
+      "order": 5,
+      "raw_candidates": 4344,
+      "pre_pruned": 375,
+      "pre_prune_ratio": "125/1448",
+      "rewrite_steps_fired": 2921,
+      "evaluated": 3969,
+      "novel_classes": 3473,
+      "cumulative_classes": 6307,
+      "max_base2_exp": 3,
+      "max_base3_exp": 15,
+      "pure_dyadic_novel": 0,
+      "pure_ternary_novel": 43,
+      "mixed_2_3_novel": 3430
+    }
+  ],
+  "all_ok": true
+}

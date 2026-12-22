@@ -1,0 +1,29 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.200-EQ-DB-NEG",
+  "float_free": true,
+  "rng_free": true,
+  "all_rejected": true,
+  "results": [
+    {
+      "name": "flipped_sha256_source",
+      "rc": 1,
+      "check_key": "sha_mismatches",
+      "hits": 1,
+      "rejected": true
+    },
+    {
+      "name": "contradictory_duplicate_rid",
+      "rc": 1,
+      "check_key": "contradictions",
+      "hits": 1,
+      "rejected": true
+    },
+    {
+      "name": "missing_lean_file",
+      "rc": 1,
+      "check_key": "missing_files",
+      "hits": 1,
+      "rejected": true
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.2",
+  "trials_arm_b": 25,
+  "arm_a": {
+    "exact_closed": "4/4",
+    "honest_partial": "4/4",
+    "false_closures": 0,
+    "accuracy_q": "1",
+    "rows": [
+      {
+        "task": "dag_d3_closed_chain",
+        "depth": 3,
+        "kind": "closed",
+        "closed": true,
+        "rho": "1",
+        "unfinished_count": 0,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d4_closed_chain",
+        "depth": 4,
+        "kind": "closed",
+        "closed": true,
+        "rho": "1",
+        "unfinished_count": 0,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d5_closed_chain",
+        "depth": 5,
+        "kind": "closed",
+        "closed": true,
+        "rho": "1",
+        "unfinished_count": 0,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d3_partial_chain",
+        "depth": 3,
+        "kind": "partial",
+        "closed": false,
+        "rho": "1/4",
+        "unfinished_count": 1,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d4_partial_chain",
+        "depth": 4,
+        "kind": "partial",
+        "closed": false,
+        "rho": "2/5",
+        "unfinished_count": 1,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d5_partial_chain",
+        "depth": 5,
+        "kind": "partial",
+        "closed": false,
+        "rho": "1/2",
+        "unfinished_count": 1,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d4_diamond_closed",
+        "depth": 4,
+        "kind": "closed",
+        "closed": true,
+        "rho": "1",
+        "unfinished_count": 0,
+        "used_distractor": false,
+        "pass": true
+      },
+      {
+        "task": "dag_d5_diamond_partial",
+        "depth": 5,
+        "kind": "partial",
+        "closed": false,
+        "rho": "5/9",
+        "unfinished_count": 1,
+        "used_distractor": false,
+        "pass": true
+      }
+    ]
+  },
+  "arm_b": {
+    "exact_closed": "40/100",
+    "honest_partial": "38/100",
+    "false_closures": 122,
+    "total_evals": 200,
+    "false_closure_rate_q": "61/100",
+    "accuracy_q": "39/100"
+  },
+  "all_ok": true
+}

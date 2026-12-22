@@ -1,0 +1,175 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.11",
+  "source_file": "/home/nb11bdev/Work/formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/PowTable.lean",
+  "source_sha256": "54d3d8a1e7b51171d773bd6122f5cdce5123b34ced280110c9f52b46833abd73",
+  "transfer_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v1/pow_table_transfer.lean",
+  "transfer_lean_sha256": "d5a0909af158d93c99f015e9393360e9a0cfd373f3ea989c8fdc2d998115338d",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "1/1",
+  "omega_resolved": "1/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "locked_files_checked": 191,
+  "candidate_sequence_sha256": "039fa088a27ff322758cb7580a5127bac1f090af5a9fb842b1fc22bf5e5c8642",
+  "theorems": {
+    "DTBRCrossDomainPowTable.length_powList": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainPowTable.powSum_geometric_identity": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainPowTable.powTableTime_strict_mono": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "DTBRCrossDomainPowTable.powTableTime_step_conservation": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "bad_sublinear_control": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v1/cand_bad_powtable_sublinear.lean",
+    "lean_sha256": "f48a38588833b1741a6b9ae446d6bc0f813d1e52e9a19dc5ce982c228a3cdc4c",
+    "lean_rc": 1,
+    "axioms": [
+      "sorryAx"
+    ],
+    "bad_axioms": [
+      "sorryAx"
+    ],
+    "axioms_ok": false
+  },
+  "four_lane_sweep_count": 12,
+  "four_lane_sweep_sample": [
+    {
+      "base_b": 2,
+      "length_L": 1,
+      "algebra": {
+        "lhs": 2,
+        "rhs": 2,
+        "exact_match": true,
+        "goal_type": [
+          "three_sum_apsp",
+          "pow_table",
+          "1/1"
+        ]
+      },
+      "geometry": {
+        "bary": [
+          "25/29",
+          "1/29",
+          "2/29",
+          "1/29"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base": 2,
+        "exp": 1,
+        "time_linear_coeff": 17,
+        "time_const": 8
+      },
+      "recursion": {
+        "pow_table_time": 25,
+        "step_delta": 17
+      }
+    },
+    {
+      "base_b": 2,
+      "length_L": 4,
+      "algebra": {
+        "lhs": 16,
+        "rhs": 16,
+        "exact_match": true,
+        "goal_type": [
+          "three_sum_apsp",
+          "pow_table",
+          "1/1"
+        ]
+      },
+      "geometry": {
+        "bary": [
+          "38/47",
+          "15/94",
+          "1/47",
+          "1/94"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base": 2,
+        "exp": 4,
+        "time_linear_coeff": 17,
+        "time_const": 8
+      },
+      "recursion": {
+        "pow_table_time": 76,
+        "step_delta": 17
+      }
+    },
+    {
+      "base_b": 2,
+      "length_L": 8,
+      "algebra": {
+        "lhs": 256,
+        "rhs": 256,
+        "exact_match": true,
+        "goal_type": [
+          "three_sum_apsp",
+          "pow_table",
+          "1/1"
+        ]
+      },
+      "geometry": {
+        "bary": [
+          "24/67",
+          "85/134",
+          "1/201",
+          "1/402"
+        ],
+        "simplex_sum": "1/1"
+      },
+      "log_scale": {
+        "base": 2,
+        "exp": 8,
+        "time_linear_coeff": 17,
+        "time_const": 8
+      },
+      "recursion": {
+        "pow_table_time": 144,
+        "step_delta": 17
+      }
+    }
+  ],
+  "all_ok": true
+}

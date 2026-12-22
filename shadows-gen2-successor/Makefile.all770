@@ -1,0 +1,4 @@
+.PHONY: verify-all-770
+
+verify-all-770:
+	python3 verify_all_770.py

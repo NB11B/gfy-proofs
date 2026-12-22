@@ -1,0 +1,60 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.21",
+  "max_order": 5,
+  "per_order_budget": 24,
+  "float_free": true,
+  "rng_free": true,
+  "order_monotonic": true,
+  "matches_wp619_prefix": true,
+  "ratio_trend_4_to_5": "CONTINUED_EXPANSION",
+  "locked_files_checked": 251,
+  "candidate_sequence_sha256": "e17b06261261f2c87c96eddc4e236cb391c2b63734c4adaba7b03f26cc888dd1",
+  "levels": [
+    {
+      "order": 1,
+      "raw_candidates": 47,
+      "rewrites_to_minimal": 33,
+      "rewrite_compression_ratio": "33/47",
+      "novel_classes_added": 14,
+      "frontier_kept": 14,
+      "cumulative_distinct_classes": 20
+    },
+    {
+      "order": 2,
+      "raw_candidates": 406,
+      "rewrites_to_minimal": 346,
+      "rewrite_compression_ratio": "173/203",
+      "novel_classes_added": 60,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 80
+    },
+    {
+      "order": 3,
+      "raw_candidates": 1608,
+      "rewrites_to_minimal": 1417,
+      "rewrite_compression_ratio": "1417/1608",
+      "novel_classes_added": 191,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 271
+    },
+    {
+      "order": 4,
+      "raw_candidates": 2760,
+      "rewrites_to_minimal": 2309,
+      "rewrite_compression_ratio": "2309/2760",
+      "novel_classes_added": 451,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 722
+    },
+    {
+      "order": 5,
+      "raw_candidates": 3912,
+      "rewrites_to_minimal": 2865,
+      "rewrite_compression_ratio": "955/1304",
+      "novel_classes_added": 1047,
+      "frontier_kept": 24,
+      "cumulative_distinct_classes": 1769
+    }
+  ],
+  "all_ok": true
+}

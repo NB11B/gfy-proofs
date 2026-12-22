@@ -1,0 +1,63 @@
+{
+  "ticket": "SHADOWS-SPACE-001-CPRIME-AUTOPILOT-MVP",
+  "float_free": true,
+  "rng_free": true,
+  "dag_source": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_spine_import_dag_v6.json",
+  "dag_modules": 25,
+  "dag_edges": 91,
+  "max_batch": 2,
+  "all_survived": true,
+  "results": [
+    {
+      "id": "seam_comb_dimacs_php32",
+      "scope": "UNIVERSAL",
+      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
+      "prefilter_ok": true,
+      "axiom_audit": {
+        "ok": true,
+        "rc": 0,
+        "axioms": {
+          "SeamCombDIMACS.php_3_2_implies_no_collision_free": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "SeamCombDIMACS.php_seam_sharp_at_eq_card": []
+        },
+        "warnings": false
+      },
+      "hypothesis_drop": {
+        "name": "pillar8_drop_chebyshev_list_nonneg",
+        "lean_rc": 1,
+        "rejected": true
+      },
+      "status": "SURVIVED"
+    },
+    {
+      "id": "seam_comb_dimacs_drop_php",
+      "scope": "UNIVERSAL",
+      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
+      "prefilter_ok": true,
+      "axiom_audit": {
+        "ok": true,
+        "rc": 0,
+        "axioms": {
+          "SeamCombDIMACS.php_3_2_implies_no_collision_free": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "warnings": false
+      },
+      "hypothesis_drop": {
+        "name": "seam_drop_php_gap_dimacs",
+        "lean_rc": 1,
+        "rejected": true
+      },
+      "status": "SURVIVED"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.104",
+  "float_free": true,
+  "rng_free": true,
+  "m1_range": [
+    2,
+    40
+  ],
+  "m1_solutions": [
+    [
+      2,
+      2,
+      6
+    ],
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      6,
+      2,
+      2
+    ]
+  ],
+  "m1_exact_3_solutions": true,
+  "universal_trace_formula": "n - 2*sum(1/p_i) + sum(1/(p_i * p_{i+1}))",
+  "n_lane_checks": 16,
+  "n_lane_all_ok": true,
+  "n_lane_summary": [
+    {
+      "n_lanes": 3,
+      "tuples_checked": 4,
+      "all_exact": true
+    },
+    {
+      "n_lanes": 4,
+      "tuples_checked": 4,
+      "all_exact": true
+    },
+    {
+      "n_lanes": 5,
+      "tuples_checked": 4,
+      "all_exact": true
+    },
+    {
+      "n_lanes": 6,
+      "tuples_checked": 4,
+      "all_exact": true
+    }
+  ],
+  "all_ok": true
+}

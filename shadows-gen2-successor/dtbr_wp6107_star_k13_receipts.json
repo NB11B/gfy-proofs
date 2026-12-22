@@ -1,0 +1,16 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.107",
+  "float_free": true,
+  "rng_free": true,
+  "k13_triples_checked": 64,
+  "k13_star_formula_all_exact": true,
+  "k13_path_formula_falsified": 64,
+  "universal_k_star_formula": "k + prod(1 - 1/p_i) - sum(1/p_i)",
+  "universal_k_checks": 11,
+  "universal_k_all_exact": true,
+  "witness_222": {
+    "star_k13_trace": "13/8",
+    "path_p4_trace": "3/2"
+  },
+  "all_ok": true
+}

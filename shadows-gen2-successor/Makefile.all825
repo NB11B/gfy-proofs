@@ -1,0 +1,4 @@
+.PHONY: verify-all-825
+
+verify-all-825:
+	python3 verify_all_825.py

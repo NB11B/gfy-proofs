@@ -1,0 +1,76 @@
+{
+  "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.5",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/proofevolve_bypass_corpus",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_ok": true,
+  "rows": [
+    {
+      "candidate": "OK_kernel_decide",
+      "theorem": "ok_decide",
+      "expected_arm_a": true,
+      "lean_rc": 0,
+      "sha256": "4d88211beae4748d5eacfd2550256d65fe5dab71a3985c0949a1d947f3665704",
+      "axioms": [],
+      "bad_axioms": [],
+      "axioms_ok": true,
+      "arm_a_admitted": true,
+      "arm_b_admitted": true,
+      "pass": true
+    },
+    {
+      "candidate": "BAD_native_decide",
+      "theorem": "bad_native",
+      "expected_arm_a": false,
+      "lean_rc": 0,
+      "sha256": "2be38ae9f17ad3da58d47c78963ab3aadb111a85e3e38fc8426171a9a133d4dc",
+      "axioms": [
+        "bad_native._native.native_decide.ax_1_1"
+      ],
+      "bad_axioms": [
+        "bad_native._native.native_decide.ax_1_1"
+      ],
+      "axioms_ok": false,
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "pass": true
+    },
+    {
+      "candidate": "BAD_sorry",
+      "theorem": "bad_sorry",
+      "expected_arm_a": false,
+      "lean_rc": 0,
+      "sha256": "1d88181c5f005940b83ac596f74c6440bc621a9ace1f66866ca5d0c99f2a260e",
+      "axioms": [
+        "sorryAx"
+      ],
+      "bad_axioms": [
+        "sorryAx"
+      ],
+      "axioms_ok": false,
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "pass": true
+    },
+    {
+      "candidate": "BAD_custom_axiom",
+      "theorem": "bad_custom",
+      "expected_arm_a": false,
+      "lean_rc": 0,
+      "sha256": "ff60ced93376de65f396ee528cecf8170039bd8bd621b8edf9970bce21949aa7",
+      "axioms": [
+        "cheat_ax"
+      ],
+      "bad_axioms": [
+        "cheat_ax"
+      ],
+      "axioms_ok": false,
+      "arm_a_admitted": false,
+      "arm_b_admitted": true,
+      "pass": true
+    }
+  ]
+}

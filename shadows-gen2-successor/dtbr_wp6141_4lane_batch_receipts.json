@@ -1,0 +1,147 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.141-4LANE-BATCH",
+  "float_free": true,
+  "rng_free": true,
+  "total_conjectures": 24,
+  "survived": 20,
+  "refuted": 4,
+  "partial": 0,
+  "lanes": {
+    "A_structural_width": [
+      {
+        "id": "A1_strip_2xc_frontier_le_3",
+        "lane": "A",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A2_torus_frontier_ge_grid",
+        "lane": "A",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A3_mcw_frontier_le_minfill_shuffled_grids",
+        "lane": "A",
+        "wins": 12,
+        "total": 12,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A4_grid_4x4_mcw_fw_lt_torus_4x4",
+        "lane": "A",
+        "grid": 4,
+        "torus": 7,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A5_grid_3x3_mcw_fw_le_4",
+        "lane": "A",
+        "val": 3,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A6_torus_3x3_mcw_fw_ge_grid_3x3",
+        "lane": "A",
+        "status": "SURVIVED"
+      }
+    ],
+    "B_nonbinary_exact_arithmetic": [
+      {
+        "id": "B1_nonbinary_all_dens_dvd_suffix_lcm_pow",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B2_nonbinary_unconstrained_wmc_equals_one",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B3_tri_mixed_236_den_dvd_6_pow_n",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B4_naive_nonbinary_den_dvd_2_pow_n",
+        "lane": "B",
+        "ce_den": 9,
+        "status": "REFUTED"
+      },
+      {
+        "id": "B5_shared_table_lcm_6_for_2_3_6",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B6_quad_dyadic_lcm_8",
+        "lane": "B",
+        "status": "SURVIVED"
+      }
+    ],
+    "C_semigroup_reachability": [
+      {
+        "id": "C1_semigroup_preserves_simplex_sum_one",
+        "lane": "C",
+        "states": 20,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C2_semigroup_preserves_nonnegativity",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C3_semigroup_all_denominators_23_smooth",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C4_factor_5_unreachable_in_23_semigroup",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C5_semigroup_noncommutative_witness",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C6_max_den_le_3_pow_word_len",
+        "lane": "C",
+        "status": "SURVIVED"
+      }
+    ],
+    "D_adversarial_counterexamples": [
+      {
+        "id": "D1_naive_linear_width_refuted_n1_w3",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D2_naive_commutativity_refuted_m01_m12",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D3_naive_dyadic_only_refuted_by_m01_3",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D4_five_not_dvd_2a_3b_bounded_check",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D5_grid_3x3_min_fill_exceeds_linear",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D6_mixed_236_lcm_strictly_gt_max_prime",
+        "lane": "D",
+        "status": "SURVIVED"
+      }
+    ]
+  },
+  "all_ok": true
+}

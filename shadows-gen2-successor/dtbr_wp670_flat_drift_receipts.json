@@ -1,0 +1,11 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.70",
+  "float_free": true,
+  "rng_free": true,
+  "clean_rc": 0,
+  "drift_rc": 1,
+  "exact_mismatch_printed": true,
+  "drift_output": "FLAT_SHA256_GATE SCRATCH-MANIFEST.json: FAIL (1/1)\nERRORS: MISMATCH:tracked_sample.txt",
+  "manifest_466_unchanged": true,
+  "all_ok": true
+}

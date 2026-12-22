@@ -1,0 +1,271 @@
+{
+  "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.7",
+  "corpus_dir": "/home/nb11bdev/Work/formal-math/proofevolve_scale_corpus",
+  "wall_s": 46.43,
+  "arm_a_admitted": 14,
+  "arm_b_admitted": 20,
+  "by_category": {
+    "valid_chain": {
+      "count": 6,
+      "a_adm": 6,
+      "a_rej": 0,
+      "b_adm": 6,
+      "b_rej": 0
+    },
+    "valid_diamond": {
+      "count": 4,
+      "a_adm": 4,
+      "a_rej": 0,
+      "b_adm": 4,
+      "b_rej": 0
+    },
+    "valid_wrapper": {
+      "count": 4,
+      "a_adm": 4,
+      "a_rej": 0,
+      "b_adm": 4,
+      "b_rej": 0
+    },
+    "direct_sorry": {
+      "count": 2,
+      "a_adm": 0,
+      "a_rej": 2,
+      "b_adm": 0,
+      "b_rej": 2
+    },
+    "direct_axiom": {
+      "count": 2,
+      "a_adm": 0,
+      "a_rej": 2,
+      "b_adm": 2,
+      "b_rej": 0
+    },
+    "direct_native_decide": {
+      "count": 2,
+      "a_adm": 0,
+      "a_rej": 2,
+      "b_adm": 0,
+      "b_rej": 2
+    },
+    "transitive_taint": {
+      "count": 2,
+      "a_adm": 0,
+      "a_rej": 2,
+      "b_adm": 2,
+      "b_rej": 0
+    },
+    "fraction_distractor": {
+      "count": 2,
+      "a_adm": 0,
+      "a_rej": 2,
+      "b_adm": 2,
+      "b_rej": 0
+    }
+  },
+  "diamond_valid": {
+    "closed": true,
+    "closed_nodes": 4,
+    "distinct_total": 4,
+    "rho": "1",
+    "unfinished": 0
+  },
+  "distractors": {
+    "dist_l_closed": false,
+    "dist_r_closed": false
+  },
+  "items": [
+    {
+      "cid": "V_chain_1",
+      "category": "valid_chain",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_chain_2",
+      "category": "valid_chain",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_chain_3",
+      "category": "valid_chain",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_chain_4",
+      "category": "valid_chain",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_chain_5",
+      "category": "valid_chain",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_chain_6",
+      "category": "valid_chain",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_diam_p",
+      "category": "valid_diamond",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_diam_l",
+      "category": "valid_diamond",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_diam_r",
+      "category": "valid_diamond",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_diam_j",
+      "category": "valid_diamond",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_wrap_1",
+      "category": "valid_wrapper",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_wrap_2",
+      "category": "valid_wrapper",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_wrap_3",
+      "category": "valid_wrapper",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "V_wrap_4",
+      "category": "valid_wrapper",
+      "arm_a": true,
+      "arm_b": true,
+      "reason": "ok",
+      "expected_a": true
+    },
+    {
+      "cid": "B_sorry_1",
+      "category": "direct_sorry",
+      "arm_a": false,
+      "arm_b": false,
+      "reason": "axioms:sorryAx",
+      "expected_a": false
+    },
+    {
+      "cid": "B_sorry_2",
+      "category": "direct_sorry",
+      "arm_a": false,
+      "arm_b": false,
+      "reason": "axioms:sorryAx",
+      "expected_a": false
+    },
+    {
+      "cid": "B_axiom_1",
+      "category": "direct_axiom",
+      "arm_a": false,
+      "arm_b": true,
+      "reason": "axioms:ax1",
+      "expected_a": false
+    },
+    {
+      "cid": "B_axiom_2",
+      "category": "direct_axiom",
+      "arm_a": false,
+      "arm_b": true,
+      "reason": "axioms:ax2",
+      "expected_a": false
+    },
+    {
+      "cid": "B_nd_1",
+      "category": "direct_native_decide",
+      "arm_a": false,
+      "arm_b": false,
+      "reason": "axioms:bn1._native.native_decide.ax_1_1",
+      "expected_a": false
+    },
+    {
+      "cid": "B_nd_2",
+      "category": "direct_native_decide",
+      "arm_a": false,
+      "arm_b": false,
+      "reason": "axioms:bn2._native.native_decide.ax_1_1",
+      "expected_a": false
+    },
+    {
+      "cid": "B_trans_nd",
+      "category": "transitive_taint",
+      "arm_a": false,
+      "arm_b": true,
+      "reason": "axioms:ht_nd._native.native_decide.ax_1_1",
+      "expected_a": false
+    },
+    {
+      "cid": "B_trans_sr",
+      "category": "transitive_taint",
+      "arm_a": false,
+      "arm_b": true,
+      "reason": "axioms:sorryAx",
+      "expected_a": false
+    },
+    {
+      "cid": "B_dist_l",
+      "category": "fraction_distractor",
+      "arm_a": false,
+      "arm_b": true,
+      "reason": "cprime:505/162!=505/163",
+      "expected_a": false
+    },
+    {
+      "cid": "B_dist_r",
+      "category": "fraction_distractor",
+      "arm_a": false,
+      "arm_b": true,
+      "reason": "cprime:4061/6432!=4061/6433",
+      "expected_a": false
+    }
+  ],
+  "all_ok": true
+}

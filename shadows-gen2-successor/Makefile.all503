@@ -1,0 +1,4 @@
+.PHONY: verify-all-503
+
+verify-all-503:
+	python3 verify_all_503.py

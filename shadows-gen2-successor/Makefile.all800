@@ -1,0 +1,4 @@
+.PHONY: verify-all-800
+
+verify-all-800:
+	python3 verify_all_800.py

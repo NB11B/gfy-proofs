@@ -1,0 +1,63 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.17",
+  "target_dir": "/home/nb11bdev/Work/formal-math/zeta23",
+  "read_only_scan": true,
+  "float_free": true,
+  "rng_free": true,
+  "total_lean_files": 326,
+  "standalone_no_mathlib_files": [
+    {
+      "path": "scripts/PrintAxioms/XiPrime.lean",
+      "sha256": "c02f00594f8a10d29956c5f2dd77978f0d267c4c22809fa581c7dd005fcaee4c"
+    },
+    {
+      "path": "scripts/PrintAxioms.lean",
+      "sha256": "8e70c31e8eb0b51452c5ae0c76178e84a6618d4094b8936f027b172f8eba3bf1"
+    }
+  ],
+  "files_mentioning_sorry": [
+    {
+      "path": "Challenge/XiPrime.lean",
+      "sha256": "bdc9e83074a0638c88b6768c55305bb4d7da8267bfed3cc0449edcc7c8fa2dfc",
+      "sorry_line_count": 6,
+      "first_lines": [
+        69,
+        74,
+        83,
+        90,
+        98
+      ]
+    },
+    {
+      "path": "Challenge.lean",
+      "sha256": "6f2a4ba95ab8c5319e541a1cc1b3699c0ae8cef23ea8e68f958e11b07281761e",
+      "sorry_line_count": 19,
+      "first_lines": [
+        10,
+        26,
+        133,
+        138,
+        144
+      ]
+    },
+    {
+      "path": "Zeta23/FromPNTPlus/Mertens.lean",
+      "sha256": "8df79fab65cdc6b9f28c4f2e5f39e0d8d284ac17ac4e06b3cb1f5d4cb8ae3be4",
+      "sorry_line_count": 2,
+      "first_lines": [
+        31,
+        32
+      ]
+    },
+    {
+      "path": "Zeta23/FromPNTPlus/StrongPNTPrefix.lean",
+      "sha256": "ce842f7e65f1764273f3ff331f4218a0ed94688f36e28c7e4b5bf1f05c5af180",
+      "sorry_line_count": 1,
+      "first_lines": [
+        4
+      ]
+    }
+  ],
+  "outcome": "MATHLIB_DEPENDENT_ONLY_NO_STANDALONE_PROOF_TARGET",
+  "note": "All 326 files in zeta23/ except 2 axiom-printer scripts depend on Mathlib/Zeta23 analytic number theory imports; honest UNFINISHED boundary without Mathlib."
+}

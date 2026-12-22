@@ -1,0 +1,33 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.181-6.182-DIMACS-AUTO-TM",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "malformed_dimacs_rejected_both": true,
+  "uf20_det": {
+    "n_vars": 20,
+    "n_clauses": 91,
+    "gpu_val": "0",
+    "cpu_val": "0",
+    "match": true
+  },
+  "auto_tm_php_3_2": {
+    "val": "0",
+    "auto_band_w": 4,
+    "exact_zero": true
+  },
+  "auto_tm_chain_10": {
+    "val": "121440",
+    "auto_band_w": 1,
+    "match_121440": true
+  },
+  "auto_tm_shuffled_chain_n64": {
+    "n_vars": 64,
+    "auto_band_w": 1,
+    "digits": 36,
+    "gpu_crt_val": "137838552136026530253455385560088576",
+    "cpu_exact_val": "137838552136026530253455385560088576",
+    "match": true
+  },
+  "all_ok": true
+}

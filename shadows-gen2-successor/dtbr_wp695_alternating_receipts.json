@@ -1,0 +1,365 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.95",
+  "float_free": true,
+  "rng_free": true,
+  "pairs_tested": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "universal_pq_pow_k_bound_ok": true,
+  "results": [
+    {
+      "p": 2,
+      "q": 2,
+      "regime": "COLLAPSE_22",
+      "k1_to_k6": [
+        {
+          "k": 1,
+          "max_den": 4,
+          "pq_pow_k": 4,
+          "exact_tight": true,
+          "bit_len": 3,
+          "delta_bits": 2
+        },
+        {
+          "k": 2,
+          "max_den": 16,
+          "pq_pow_k": 16,
+          "exact_tight": true,
+          "bit_len": 5,
+          "delta_bits": 2
+        },
+        {
+          "k": 3,
+          "max_den": 64,
+          "pq_pow_k": 64,
+          "exact_tight": true,
+          "bit_len": 7,
+          "delta_bits": 2
+        },
+        {
+          "k": 4,
+          "max_den": 256,
+          "pq_pow_k": 256,
+          "exact_tight": true,
+          "bit_len": 9,
+          "delta_bits": 2
+        },
+        {
+          "k": 5,
+          "max_den": 1024,
+          "pq_pow_k": 1024,
+          "exact_tight": true,
+          "bit_len": 11,
+          "delta_bits": 2
+        },
+        {
+          "k": 6,
+          "max_den": 4096,
+          "pq_pow_k": 4096,
+          "exact_tight": true,
+          "bit_len": 13,
+          "delta_bits": 2
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "q": 3,
+      "regime": "STRICT_CANCEL_OR_MIXED",
+      "k1_to_k6": [
+        {
+          "k": 1,
+          "max_den": 6,
+          "pq_pow_k": 6,
+          "exact_tight": true,
+          "bit_len": 3,
+          "delta_bits": 2
+        },
+        {
+          "k": 2,
+          "max_den": 12,
+          "pq_pow_k": 36,
+          "exact_tight": false,
+          "bit_len": 4,
+          "delta_bits": 1
+        },
+        {
+          "k": 3,
+          "max_den": 24,
+          "pq_pow_k": 216,
+          "exact_tight": false,
+          "bit_len": 5,
+          "delta_bits": 1
+        },
+        {
+          "k": 4,
+          "max_den": 48,
+          "pq_pow_k": 1296,
+          "exact_tight": false,
+          "bit_len": 6,
+          "delta_bits": 1
+        },
+        {
+          "k": 5,
+          "max_den": 96,
+          "pq_pow_k": 7776,
+          "exact_tight": false,
+          "bit_len": 7,
+          "delta_bits": 1
+        },
+        {
+          "k": 6,
+          "max_den": 192,
+          "pq_pow_k": 46656,
+          "exact_tight": false,
+          "bit_len": 8,
+          "delta_bits": 1
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "q": 2,
+      "regime": "STRICT_CANCEL_OR_MIXED",
+      "k1_to_k6": [
+        {
+          "k": 1,
+          "max_den": 6,
+          "pq_pow_k": 6,
+          "exact_tight": true,
+          "bit_len": 3,
+          "delta_bits": 2
+        },
+        {
+          "k": 2,
+          "max_den": 4,
+          "pq_pow_k": 36,
+          "exact_tight": false,
+          "bit_len": 3,
+          "delta_bits": 0
+        },
+        {
+          "k": 3,
+          "max_den": 24,
+          "pq_pow_k": 216,
+          "exact_tight": false,
+          "bit_len": 5,
+          "delta_bits": 2
+        },
+        {
+          "k": 4,
+          "max_den": 16,
+          "pq_pow_k": 1296,
+          "exact_tight": false,
+          "bit_len": 5,
+          "delta_bits": 0
+        },
+        {
+          "k": 5,
+          "max_den": 96,
+          "pq_pow_k": 7776,
+          "exact_tight": false,
+          "bit_len": 7,
+          "delta_bits": 2
+        },
+        {
+          "k": 6,
+          "max_den": 64,
+          "pq_pow_k": 46656,
+          "exact_tight": false,
+          "bit_len": 7,
+          "delta_bits": 0
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "q": 3,
+      "regime": "EXACT_MULT",
+      "k1_to_k6": [
+        {
+          "k": 1,
+          "max_den": 9,
+          "pq_pow_k": 9,
+          "exact_tight": true,
+          "bit_len": 4,
+          "delta_bits": 3
+        },
+        {
+          "k": 2,
+          "max_den": 81,
+          "pq_pow_k": 81,
+          "exact_tight": true,
+          "bit_len": 7,
+          "delta_bits": 3
+        },
+        {
+          "k": 3,
+          "max_den": 729,
+          "pq_pow_k": 729,
+          "exact_tight": true,
+          "bit_len": 10,
+          "delta_bits": 3
+        },
+        {
+          "k": 4,
+          "max_den": 6561,
+          "pq_pow_k": 6561,
+          "exact_tight": true,
+          "bit_len": 13,
+          "delta_bits": 3
+        },
+        {
+          "k": 5,
+          "max_den": 59049,
+          "pq_pow_k": 59049,
+          "exact_tight": true,
+          "bit_len": 16,
+          "delta_bits": 3
+        },
+        {
+          "k": 6,
+          "max_den": 531441,
+          "pq_pow_k": 531441,
+          "exact_tight": true,
+          "bit_len": 20,
+          "delta_bits": 4
+        }
+      ]
+    },
+    {
+      "p": 2,
+      "q": 5,
+      "regime": "EXACT_MULT",
+      "k1_to_k6": [
+        {
+          "k": 1,
+          "max_den": 10,
+          "pq_pow_k": 10,
+          "exact_tight": true,
+          "bit_len": 4,
+          "delta_bits": 3
+        },
+        {
+          "k": 2,
+          "max_den": 100,
+          "pq_pow_k": 100,
+          "exact_tight": true,
+          "bit_len": 7,
+          "delta_bits": 3
+        },
+        {
+          "k": 3,
+          "max_den": 1000,
+          "pq_pow_k": 1000,
+          "exact_tight": true,
+          "bit_len": 10,
+          "delta_bits": 3
+        },
+        {
+          "k": 4,
+          "max_den": 10000,
+          "pq_pow_k": 10000,
+          "exact_tight": true,
+          "bit_len": 14,
+          "delta_bits": 4
+        },
+        {
+          "k": 5,
+          "max_den": 100000,
+          "pq_pow_k": 100000,
+          "exact_tight": true,
+          "bit_len": 17,
+          "delta_bits": 3
+        },
+        {
+          "k": 6,
+          "max_den": 1000000,
+          "pq_pow_k": 1000000,
+          "exact_tight": true,
+          "bit_len": 20,
+          "delta_bits": 3
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "q": 5,
+      "regime": "STRICT_CANCEL_OR_MIXED",
+      "k1_to_k6": [
+        {
+          "k": 1,
+          "max_den": 15,
+          "pq_pow_k": 15,
+          "exact_tight": true,
+          "bit_len": 4,
+          "delta_bits": 3
+        },
+        {
+          "k": 2,
+          "max_den": 15,
+          "pq_pow_k": 225,
+          "exact_tight": false,
+          "bit_len": 4,
+          "delta_bits": 0
+        },
+        {
+          "k": 3,
+          "max_den": 75,
+          "pq_pow_k": 3375,
+          "exact_tight": false,
+          "bit_len": 7,
+          "delta_bits": 3
+        },
+        {
+          "k": 4,
+          "max_den": 75,
+          "pq_pow_k": 50625,
+          "exact_tight": false,
+          "bit_len": 7,
+          "delta_bits": 0
+        },
+        {
+          "k": 5,
+          "max_den": 125,
+          "pq_pow_k": 759375,
+          "exact_tight": false,
+          "bit_len": 7,
+          "delta_bits": 0
+        },
+        {
+          "k": 6,
+          "max_den": 375,
+          "pq_pow_k": 11390625,
+          "exact_tight": false,
+          "bit_len": 9,
+          "delta_bits": 2
+        }
+      ]
+    }
+  ],
+  "all_ok": true
+}

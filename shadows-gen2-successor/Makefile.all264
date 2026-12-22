@@ -1,0 +1,4 @@
+.PHONY: verify-all-264
+
+verify-all-264:
+	python3 verify_all_264.py

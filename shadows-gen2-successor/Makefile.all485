@@ -1,0 +1,4 @@
+.PHONY: verify-all-485
+
+verify-all-485:
+	python3 verify_all_485.py

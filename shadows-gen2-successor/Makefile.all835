@@ -1,0 +1,4 @@
+.PHONY: verify-all-835
+
+verify-all-835:
+	python3 verify_all_835.py

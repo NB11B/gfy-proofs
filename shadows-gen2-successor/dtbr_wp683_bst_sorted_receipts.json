@@ -1,0 +1,56 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.83",
+  "float_free": true,
+  "rng_free": true,
+  "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v42/dtbr_bst_inorder_sorted.lean",
+  "lean_sha256": "757f4ae6b49e2f7becb38c3d58053bf3538a5b791c54df43a07f39779315a619",
+  "theorems": {
+    "DTBROrderNV42BSTSorted.inorder_length_eq_size": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV42BSTSorted.allLt_imp_listAllLt": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV42BSTSorted.allGt_imp_listAllGt": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV42BSTSorted.isSorted_append_pivot": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV42BSTSorted.bst_inorder_isSorted": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_ok": true
+    },
+    "DTBROrderNV42BSTSorted.inverted_bst_inorder_unsorted": {
+      "lean_rc": 0,
+      "axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "all_ok": true
+}

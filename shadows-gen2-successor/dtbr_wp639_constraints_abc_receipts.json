@@ -1,0 +1,197 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.39",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 323,
+  "constraint_a_cauchy_lean": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
+    "lean_sha256": "a964c386d34e4678fb17623c452d664fe66e58a226f9839941d970ddf2a36846",
+    "timeout": "None",
+    "theorems": {
+      "DTBROrderNV12.bracketWidth_strict_mono": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV12.three_not_dvd_pow2_all_k": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV12.mixMid01_diff_contraction_factor": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV12.double_diff_zero_in_1_step": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "constraint_a_negative_control": {
+    "lean_rc": 1,
+    "rejected_as_expected": true
+  },
+  "constraint_b_taxonomy_ok": true,
+  "constraint_c_d4_blind_discovery": {
+    "order_discovered": 8,
+    "exact_d4_order_8": true,
+    "found_r4_eq_id": true,
+    "found_s2_eq_id": true,
+    "found_rsr_eq_s": true,
+    "elements": [
+      [],
+      [
+        "r"
+      ],
+      [
+        "s"
+      ],
+      [
+        "r",
+        "r"
+      ],
+      [
+        "r",
+        "s"
+      ],
+      [
+        "s",
+        "r"
+      ],
+      [
+        "r",
+        "r",
+        "r"
+      ],
+      [
+        "s",
+        "r",
+        "r"
+      ]
+    ],
+    "relations": [
+      {
+        "lhs": [
+          "s",
+          "s"
+        ],
+        "rhs": []
+      },
+      {
+        "lhs": [
+          "r",
+          "s",
+          "r"
+        ],
+        "rhs": [
+          "s"
+        ]
+      },
+      {
+        "lhs": [
+          "s",
+          "s",
+          "r"
+        ],
+        "rhs": [
+          "r"
+        ]
+      },
+      {
+        "lhs": [
+          "r",
+          "r",
+          "r",
+          "r"
+        ],
+        "rhs": []
+      },
+      {
+        "lhs": [
+          "s",
+          "r",
+          "r",
+          "r"
+        ],
+        "rhs": [
+          "r",
+          "s"
+        ]
+      },
+      {
+        "lhs": [
+          "r",
+          "s",
+          "r",
+          "r"
+        ],
+        "rhs": [
+          "s",
+          "r"
+        ]
+      },
+      {
+        "lhs": [
+          "s",
+          "s",
+          "r",
+          "r"
+        ],
+        "rhs": [
+          "r",
+          "r"
+        ]
+      }
+    ]
+  },
+  "constraint_c_d4_lean": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean",
+    "lean_sha256": "ac2a2ff05692d8d2145722ce4967d7c77df909b610f9c6fe9cee60fddec2c79d",
+    "timeout": "None",
+    "theorems": {
+      "DTBROrderNV12D4.d4_r4_eq_id": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV12D4.d4_s2_eq_id": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV12D4.d4_rsr_eq_s": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      },
+      "DTBROrderNV12D4.d4_8_elements_pairwise_distinct": {
+        "lean_rc": 0,
+        "axioms": [],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "candidate_sequence_sha256": "f8e1349b089bef2eb51f7f064a237b91526106732c01795b64166bfb1c66ca6d",
+  "all_ok": true
+}

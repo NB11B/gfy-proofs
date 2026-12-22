@@ -1,0 +1,11 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.77",
+  "float_free": true,
+  "rng_free": true,
+  "clean_rc": 0,
+  "count_rc": 1,
+  "exact_count_fail_printed": true,
+  "count_output": "FLAT_SHA256_GATE SCRATCH-COUNT-BAD.json: FAIL (1/2)",
+  "manifest_490_unchanged": true,
+  "all_ok": true
+}

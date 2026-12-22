@@ -1,0 +1,107 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.153-6.154-RNS16-WORDSEP",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "all_16prime_crt_match_cpu": true,
+  "rns16_tm_results": [
+    {
+      "name": "grid_10x10",
+      "n_vars": 100,
+      "n_states": 144,
+      "digits": 54,
+      "gpu_crt_val": "467550790661769721565963626068755369411262004955447296",
+      "exact_match": true
+    },
+    {
+      "name": "grid_12x12",
+      "n_vars": 144,
+      "n_states": 377,
+      "digits": 77,
+      "gpu_crt_val": "20047316888872117456386969714101803748773389815524394352804744018678327017472",
+      "exact_match": true
+    },
+    {
+      "name": "grid_14x14",
+      "n_vars": 196,
+      "n_states": 987,
+      "digits": 106,
+      "gpu_crt_val": "1157250933771348298946881389187271983768147197582546394732438351854851146674889585038112731460970865491968",
+      "exact_match": true
+    }
+  ],
+  "hardware_ceiling_ladder": [
+    {
+      "cols": 10,
+      "n_vars": 100,
+      "fib_states": 144,
+      "prod_p_bits": 193,
+      "k_31bit_primes_needed": 7,
+      "dense_matrix_mb_u64": 0
+    },
+    {
+      "cols": 12,
+      "n_vars": 144,
+      "fib_states": 377,
+      "prod_p_bits": 278,
+      "k_31bit_primes_needed": 10,
+      "dense_matrix_mb_u64": 1
+    },
+    {
+      "cols": 14,
+      "n_vars": 196,
+      "fib_states": 987,
+      "prod_p_bits": 378,
+      "k_31bit_primes_needed": 13,
+      "dense_matrix_mb_u64": 7
+    },
+    {
+      "cols": 16,
+      "n_vars": 256,
+      "fib_states": 2584,
+      "prod_p_bits": 494,
+      "k_31bit_primes_needed": 17,
+      "dense_matrix_mb_u64": 50
+    },
+    {
+      "cols": 18,
+      "n_vars": 324,
+      "fib_states": 6765,
+      "prod_p_bits": 625,
+      "k_31bit_primes_needed": 21,
+      "dense_matrix_mb_u64": 349
+    },
+    {
+      "cols": 20,
+      "n_vars": 400,
+      "fib_states": 17711,
+      "prod_p_bits": 772,
+      "k_31bit_primes_needed": 26,
+      "dense_matrix_mb_u64": 2393
+    }
+  ],
+  "word_length_separation_depth7": {
+    "total_states_depth_le_7": 80,
+    "separation_found": true,
+    "witness": {
+      "val_sig_v2_v3": [
+        0,
+        2
+      ],
+      "short_len": 2,
+      "short_state": [
+        "5/9",
+        "4/9",
+        "0/1"
+      ],
+      "long_len": 4,
+      "long_state": [
+        "4/9",
+        "1/3",
+        "2/9"
+      ],
+      "gap": 2
+    }
+  },
+  "all_ok": true
+}

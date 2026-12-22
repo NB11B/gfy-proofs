@@ -1,0 +1,4 @@
+.PHONY: verify-all-681
+
+verify-all-681:
+	python3 verify_all_681.py

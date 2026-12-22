@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "GFY Proofs (Go Find Your Proofs): A First-Principles DTBRCore Mathematical Ontology and Verified Equation Ledger"
+message: "If you use this repository, its verified Lean 4 spine, or its visual atlases in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Bocker"
+    given-names: "Nathanael J."
+    alias: "NB11B"
+repository-code: "https://github.com/NB11B/shadows-gen2-successor"
+license: GPL-3.0-only
+version: "1.0.0-manifest-1049"
+date-released: "2026-12-22"
+keywords:
+  - lean4
+  - formal-verification
+  - ontology
+  - constructive-mathematics
+  - deterministic-verification
+  - zero-mathlib
+  - gfy-proofs

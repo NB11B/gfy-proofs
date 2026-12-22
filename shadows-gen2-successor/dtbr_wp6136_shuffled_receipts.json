@@ -1,0 +1,63 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.136",
+  "float_free": true,
+  "rng_free": true,
+  "all_order_parity_4way": true,
+  "all_dens_dvd_suffix": true,
+  "min_cut_width_beats_all_on_shuffled_grids": true,
+  "rows": [
+    {
+      "name": "shuffled_grid_4x4",
+      "n_vars": 16,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "best_heuristic": "min_cut_width",
+      "nodes": {
+        "natural": 373,
+        "min_fill": 246,
+        "min_degree": 242,
+        "min_cut_width": 82
+      }
+    },
+    {
+      "name": "shuffled_grid_5x5",
+      "n_vars": 25,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "best_heuristic": "min_cut_width",
+      "nodes": {
+        "natural": 1916,
+        "min_fill": 642,
+        "min_degree": 1365,
+        "min_cut_width": 83
+      }
+    },
+    {
+      "name": "irregular_3cnf_16",
+      "n_vars": 16,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "best_heuristic": "natural",
+      "nodes": {
+        "natural": 336,
+        "min_fill": 1228,
+        "min_degree": 857,
+        "min_cut_width": 439
+      }
+    },
+    {
+      "name": "irregular_3cnf_20",
+      "n_vars": 20,
+      "order_parity_4way": true,
+      "all_dens_dvd_suffix": true,
+      "best_heuristic": "min_cut_width",
+      "nodes": {
+        "natural": 736,
+        "min_fill": 2989,
+        "min_degree": 3197,
+        "min_cut_width": 671
+      }
+    }
+  ],
+  "all_ok": true
+}

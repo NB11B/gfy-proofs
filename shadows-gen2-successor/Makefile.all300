@@ -1,0 +1,4 @@
+.PHONY: verify-all-300
+
+verify-all-300:
+	python3 verify_all_300.py

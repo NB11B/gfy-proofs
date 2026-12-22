@@ -1,0 +1,143 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.3",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "model": "/home/nb11bdev/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "dtype": "float32",
+  "pairing": "ABBA",
+  "all_ok": true,
+  "llama_cpp_reference": {
+    "status": "skipped: TimeoutExpired"
+  },
+  "rows": [
+    {
+      "arm": "forced_mismatch_len1",
+      "horizon": 64,
+      "parity": true,
+      "zero_accept_ok": true,
+      "accepted_draft_tokens": 0,
+      "accepted_draft_rate": 0.0,
+      "rollbacks": 64,
+      "total_cropped_tokens": 64,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 143.97,
+      "serial_tok_per_s_minmax": [
+        143.76,
+        144.19
+      ],
+      "dtbr_tok_per_s_med": 118.62,
+      "dtbr_tok_per_s_minmax": [
+        118.56,
+        118.68
+      ],
+      "ratio_vs_serial": 0.824,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 65,
+      "peak_vram_delta_mb": 3.16,
+      "omega_conserved": "64/64"
+    },
+    {
+      "arm": "forced_mismatch_len1",
+      "horizon": 256,
+      "parity": true,
+      "zero_accept_ok": true,
+      "accepted_draft_tokens": 0,
+      "accepted_draft_rate": 0.0,
+      "rollbacks": 256,
+      "total_cropped_tokens": 256,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 143.86,
+      "serial_tok_per_s_minmax": [
+        143.47,
+        144.24
+      ],
+      "dtbr_tok_per_s_med": 120.01,
+      "dtbr_tok_per_s_minmax": [
+        119.85,
+        120.17
+      ],
+      "ratio_vs_serial": 0.834,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 257,
+      "peak_vram_delta_mb": 4.19,
+      "omega_conserved": "256/256"
+    },
+    {
+      "arm": "forced_mismatch_len8",
+      "horizon": 64,
+      "parity": true,
+      "zero_accept_ok": true,
+      "accepted_draft_tokens": 0,
+      "accepted_draft_rate": 0.0,
+      "rollbacks": 484,
+      "total_cropped_tokens": 484,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 142.56,
+      "serial_tok_per_s_minmax": [
+        142.48,
+        142.65
+      ],
+      "dtbr_tok_per_s_med": 116.98,
+      "dtbr_tok_per_s_minmax": [
+        116.96,
+        117.0
+      ],
+      "ratio_vs_serial": 0.821,
+      "serial_forward_calls": 64,
+      "dtbr_forward_calls": 65,
+      "peak_vram_delta_mb": 5.8,
+      "omega_conserved": "64/64"
+    },
+    {
+      "arm": "forced_mismatch_len8",
+      "horizon": 256,
+      "parity": true,
+      "zero_accept_ok": true,
+      "accepted_draft_tokens": 0,
+      "accepted_draft_rate": 0.0,
+      "rollbacks": 2020,
+      "total_cropped_tokens": 2020,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 143.46,
+      "serial_tok_per_s_minmax": [
+        143.43,
+        143.49
+      ],
+      "dtbr_tok_per_s_med": 118.4,
+      "dtbr_tok_per_s_minmax": [
+        118.28,
+        118.52
+      ],
+      "ratio_vs_serial": 0.825,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 257,
+      "peak_vram_delta_mb": 6.83,
+      "omega_conserved": "256/256"
+    },
+    {
+      "arm": "organic_nonrepeat",
+      "horizon": 256,
+      "parity": true,
+      "zero_accept_ok": true,
+      "accepted_draft_tokens": 24,
+      "accepted_draft_rate": 0.0938,
+      "rollbacks": 1603,
+      "total_cropped_tokens": 1603,
+      "kv_trim_ok": true,
+      "serial_tok_per_s_med": 143.62,
+      "serial_tok_per_s_minmax": [
+        143.29,
+        143.95
+      ],
+      "dtbr_tok_per_s_med": 145.77,
+      "dtbr_tok_per_s_minmax": [
+        145.74,
+        145.8
+      ],
+      "ratio_vs_serial": 1.015,
+      "serial_forward_calls": 256,
+      "dtbr_forward_calls": 233,
+      "peak_vram_delta_mb": 46.75,
+      "omega_conserved": "256/256"
+    }
+  ]
+}

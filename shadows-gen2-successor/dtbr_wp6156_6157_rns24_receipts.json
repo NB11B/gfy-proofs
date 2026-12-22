@@ -1,0 +1,47 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.156-6.157-RNS24-SUPPORT",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "all_24prime_crt_match_cpu": true,
+  "rns24_tm_results": [
+    {
+      "name": "grid_14x14",
+      "n_vars": 196,
+      "n_states": 987,
+      "digits": 106,
+      "gpu_crt_val": "1157250933771348298946881389187271983768147197582546394732438351854851146674889585038112731460970865491968",
+      "exact_match": true
+    },
+    {
+      "name": "grid_16x16",
+      "n_vars": 256,
+      "n_states": 2584,
+      "digits": 136,
+      "gpu_crt_val": "3055151969429322242574029611921247874386304762671431537985536047847924518320436430955138845152354674864538250314393841554588097881047040",
+      "exact_match": true
+    }
+  ],
+  "support_stratification_depth7": {
+    "total_states_depth_le_7": 80,
+    "by_support_size": {
+      "1": {
+        "count": 1,
+        "min_d": 0,
+        "max_d": 0
+      },
+      "2": {
+        "count": 8,
+        "min_d": 1,
+        "max_d": 7
+      },
+      "3": {
+        "count": 71,
+        "min_d": 2,
+        "max_d": 7
+      }
+    },
+    "strict_min_d_mono_by_support": true
+  },
+  "all_ok": true
+}

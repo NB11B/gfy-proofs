@@ -1,0 +1,18 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.56",
+  "float_free": true,
+  "rng_free": true,
+  "zero_partial_manifest_writes": true,
+  "manifest_401_sha256_unchanged": true,
+  "sorry_control": {
+    "rc": 1,
+    "rejected": true,
+    "mentions_sorryAx": true
+  },
+  "custom_axiom_control": {
+    "rc": 1,
+    "rejected": true,
+    "mentions_custom_axiom": true
+  },
+  "all_ok": true
+}

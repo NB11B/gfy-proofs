@@ -1,0 +1,4 @@
+.PHONY: verify-all-762
+
+verify-all-762:
+	python3 verify_all_762.py

@@ -1,0 +1,322 @@
+{
+  "ticket": "SHADOWS-SPACE-001-DTBR-CORE-SPINE",
+  "float_free": true,
+  "rng_free": true,
+  "mathlib_free": true,
+  "spine_dir": "/home/nb11bdev/Work/formal-math/dtbr_core_spine",
+  "module_count": 23,
+  "real_import_edges": 64,
+  "is_dag": true,
+  "roots": [
+    "DTBRCore"
+  ],
+  "max_depth_edges": 4,
+  "topo_order": [
+    "DTBRCore",
+    "AdapterCategoryDFA",
+    "AdapterCombinatorics",
+    "AdapterFold",
+    "AdapterGroupHom",
+    "AdapterHomology",
+    "AdapterLattice",
+    "AdapterLogicCodes",
+    "AdapterMonoid",
+    "AdapterProbability",
+    "AdapterRNS",
+    "AdapterRealDIMACS",
+    "AdapterReedSolomon",
+    "AdapterSmooth",
+    "AdapterSpectral3x3",
+    "AdapterTetrahedron",
+    "AdapterTotientMobius",
+    "AdapterWeightedDAG",
+    "AdapterChebyshev",
+    "SpineMaster",
+    "TetraSpineMaster",
+    "FullSpineCapstone14",
+    "MonographSpineCapstone22"
+  ],
+  "edges": [
+    [
+      "AdapterCategoryDFA",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterCombinatorics",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterFold",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterFold",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterFold",
+      "SpineMaster"
+    ],
+    [
+      "AdapterFold",
+      "TetraSpineMaster"
+    ],
+    [
+      "AdapterGroupHom",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterHomology",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterLattice",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterLogicCodes",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterLogicCodes",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterLogicCodes",
+      "TetraSpineMaster"
+    ],
+    [
+      "AdapterMonoid",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterMonoid",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterMonoid",
+      "SpineMaster"
+    ],
+    [
+      "AdapterMonoid",
+      "TetraSpineMaster"
+    ],
+    [
+      "AdapterProbability",
+      "AdapterChebyshev"
+    ],
+    [
+      "AdapterProbability",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterRNS",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterRNS",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterRNS",
+      "TetraSpineMaster"
+    ],
+    [
+      "AdapterRealDIMACS",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterReedSolomon",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterReedSolomon",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterSmooth",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterSmooth",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterSmooth",
+      "SpineMaster"
+    ],
+    [
+      "AdapterSmooth",
+      "TetraSpineMaster"
+    ],
+    [
+      "AdapterSpectral3x3",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterSpectral3x3",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterTetrahedron",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterTetrahedron",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterTetrahedron",
+      "TetraSpineMaster"
+    ],
+    [
+      "AdapterTotientMobius",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterTotientMobius",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "AdapterWeightedDAG",
+      "FullSpineCapstone14"
+    ],
+    [
+      "AdapterWeightedDAG",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "DTBRCore",
+      "AdapterCategoryDFA"
+    ],
+    [
+      "DTBRCore",
+      "AdapterChebyshev"
+    ],
+    [
+      "DTBRCore",
+      "AdapterCombinatorics"
+    ],
+    [
+      "DTBRCore",
+      "AdapterFold"
+    ],
+    [
+      "DTBRCore",
+      "AdapterGroupHom"
+    ],
+    [
+      "DTBRCore",
+      "AdapterHomology"
+    ],
+    [
+      "DTBRCore",
+      "AdapterLattice"
+    ],
+    [
+      "DTBRCore",
+      "AdapterLogicCodes"
+    ],
+    [
+      "DTBRCore",
+      "AdapterMonoid"
+    ],
+    [
+      "DTBRCore",
+      "AdapterProbability"
+    ],
+    [
+      "DTBRCore",
+      "AdapterRNS"
+    ],
+    [
+      "DTBRCore",
+      "AdapterRealDIMACS"
+    ],
+    [
+      "DTBRCore",
+      "AdapterReedSolomon"
+    ],
+    [
+      "DTBRCore",
+      "AdapterSmooth"
+    ],
+    [
+      "DTBRCore",
+      "AdapterSpectral3x3"
+    ],
+    [
+      "DTBRCore",
+      "AdapterTetrahedron"
+    ],
+    [
+      "DTBRCore",
+      "AdapterTotientMobius"
+    ],
+    [
+      "DTBRCore",
+      "AdapterWeightedDAG"
+    ],
+    [
+      "DTBRCore",
+      "FullSpineCapstone14"
+    ],
+    [
+      "DTBRCore",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "DTBRCore",
+      "SpineMaster"
+    ],
+    [
+      "DTBRCore",
+      "TetraSpineMaster"
+    ],
+    [
+      "FullSpineCapstone14",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "SpineMaster",
+      "FullSpineCapstone14"
+    ],
+    [
+      "SpineMaster",
+      "MonographSpineCapstone22"
+    ],
+    [
+      "TetraSpineMaster",
+      "FullSpineCapstone14"
+    ],
+    [
+      "TetraSpineMaster",
+      "MonographSpineCapstone22"
+    ]
+  ],
+  "module_sha256": {
+    "AdapterCategoryDFA": "98b8f7dcc98988b8caf03535dba573128b48c4980b14cdada6a7e48ec3bcd510",
+    "AdapterChebyshev": "fb9f5097d36bf7e2aa0661d7fe44bfe28202220332fe8b3855fe03aaa0bb1576",
+    "AdapterCombinatorics": "c1fee820710f703d39bdbc84de39002ca5e292bf6662595247a730443a43293a",
+    "AdapterFold": "9f25d06e18f8b96f01484ba4aebbca7f40730d13b096258b3310b9f50579db5e",
+    "AdapterGroupHom": "30a5e506b85d67609106d0d17dffb244c469ad491156d62e7ae75d9c41665c93",
+    "AdapterHomology": "d2832a5879e680f682ae6bb2765e645096109385f425651b36a6c7e0c29474f9",
+    "AdapterLattice": "d958ed4ace72b617b7c77d6d11dfaae60e5ccb97f6704ef1c0e6675570523749",
+    "AdapterLogicCodes": "bb6bce53cf01e2de1ca161d941019bff9a1acdb0c659e23196133f1f46846e79",
+    "AdapterMonoid": "0a947beb023b9b998797d30edd1272f9e06eeb286a644fe385f36266cb01f4f8",
+    "AdapterProbability": "7e2f524ddbe34ff3c4d3c69637dd9fbe607d88d47748edfedd8ec7c7407f8f6a",
+    "AdapterRNS": "214d67b4360993bf754b2f11a23fccb8ecdaa78e37c1e31efc67464ea94be8f9",
+    "AdapterRealDIMACS": "b8d5677f473dbe48277a9b8d5ca4e549af6cedfdc1027e3c1e7f90b997145703",
+    "AdapterReedSolomon": "6de13779d36e2661b91cce985d46b8d4b326f5e6be7b1d1da5adc7afb49b5aee",
+    "AdapterSmooth": "f292b82cee0565ef3cc6343ca4bfcd242a69499fea268d3b3bfa69ccb2d4257e",
+    "AdapterSpectral3x3": "72b2951798591728cabd9149b1afcc257d73c4854ff21f61ac15cc8c9db931bd",
+    "AdapterTetrahedron": "8f1c5b81adcbb46deeb78cb9d750d28c1fd11433c6043549829d77e686715484",
+    "AdapterTotientMobius": "7371a2209c215d6ff69d3ccb6f5aab30b97826b9982bba13a14807deba9bb6d8",
+    "AdapterWeightedDAG": "968508bd0578868f7a27654dffae94faa13f25d363b25e7a291708e8da992287",
+    "DTBRCore": "84e69bae10e7831bb62b97f76ee37dd3cd65806d205035d8d29dc6b8d2a65ff8",
+    "FullSpineCapstone14": "8fd454d1b5ddbd474ba945b0a486c74d2c295fa55c5ab13617f1f11e682e462b",
+    "MonographSpineCapstone22": "843252a0526326024f01af3b04c46bfc757694093cd8ada93d53b3f1b2a090ba",
+    "SpineMaster": "3c21486d4580b25cf145d8c730e21e9033cc161f29c0e3f2e5cd15b69edb8c97",
+    "TetraSpineMaster": "62d0c7b01bdb8ee96ff0df135cc5ae51606250ad8b1e0cedd1d10b2721ce6e30"
+  }
+}

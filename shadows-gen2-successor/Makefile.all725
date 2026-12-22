@@ -1,0 +1,4 @@
+.PHONY: verify-all-725
+
+verify-all-725:
+	python3 verify_all_725.py

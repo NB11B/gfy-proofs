@@ -1,0 +1,126 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.32",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 303,
+  "wp631_baseline": {
+    "total_raw": 22641,
+    "total_pre_pruned": 7698,
+    "final_classes": 7418
+  },
+  "delta_pre_pruned_vs_wp631": 5442,
+  "delta_classes_vs_wp631": 0,
+  "candidate_sequence_sha256": "684ca3d9fd7dbcc3382d2b9a65c058d46ddbbefe830484856e5b35c7ea386520",
+  "lean_verification": {
+    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
+    "lean_sha256": "e8edd4eb6f7c9d1b2ac1741a598ebfdcf80dcda815a397e5a018584e8ac4f05b",
+    "timeout": "None",
+    "theorems": {
+      "DTBROrderNV7.tripleFace23_comp_omega_conserved": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ],
+        "axioms_ok": true
+      },
+      "DTBROrderNV7.tripleFace23_right_reset_chain": {
+        "lean_rc": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice"
+        ],
+        "axioms_ok": true
+      }
+    },
+    "all_ok": true
+  },
+  "total_raw": 22641,
+  "total_pre_pruned": 13140,
+  "total_evaluated": 9501,
+  "total_rewrite_steps": 343185,
+  "total_pre_prune_ratio": "4380/7547",
+  "final_classes": 7418,
+  "global_max_base2_exp": 729,
+  "global_max_base3_exp": 2187,
+  "levels": [
+    {
+      "order": 1,
+      "raw_candidates": 63,
+      "pre_pruned": 34,
+      "pre_prune_ratio": "34/63",
+      "rewrite_steps_fired": 38,
+      "evaluated": 29,
+      "cumulative_classes": 29,
+      "max_base2_exp": 2,
+      "max_base3_exp": 3
+    },
+    {
+      "order": 2,
+      "raw_candidates": 858,
+      "pre_pruned": 530,
+      "pre_prune_ratio": "265/429",
+      "rewrite_steps_fired": 580,
+      "evaluated": 328,
+      "cumulative_classes": 248,
+      "max_base2_exp": 3,
+      "max_base3_exp": 9
+    },
+    {
+      "order": 3,
+      "raw_candidates": 2040,
+      "pre_pruned": 1044,
+      "pre_prune_ratio": "87/170",
+      "rewrite_steps_fired": 1615,
+      "evaluated": 996,
+      "cumulative_classes": 908,
+      "max_base2_exp": 9,
+      "max_base3_exp": 27
+    },
+    {
+      "order": 4,
+      "raw_candidates": 3192,
+      "pre_pruned": 1722,
+      "pre_prune_ratio": "41/76",
+      "rewrite_steps_fired": 5368,
+      "evaluated": 1470,
+      "cumulative_classes": 2016,
+      "max_base2_exp": 27,
+      "max_base3_exp": 81
+    },
+    {
+      "order": 5,
+      "raw_candidates": 4344,
+      "pre_pruned": 2470,
+      "pre_prune_ratio": "1235/2172",
+      "rewrite_steps_fired": 18709,
+      "evaluated": 1874,
+      "cumulative_classes": 3480,
+      "max_base2_exp": 81,
+      "max_base3_exp": 243
+    },
+    {
+      "order": 6,
+      "raw_candidates": 5496,
+      "pre_pruned": 3269,
+      "pre_prune_ratio": "3269/5496",
+      "rewrite_steps_fired": 69655,
+      "evaluated": 2227,
+      "cumulative_classes": 5289,
+      "max_base2_exp": 243,
+      "max_base3_exp": 729
+    },
+    {
+      "order": 7,
+      "raw_candidates": 6648,
+      "pre_pruned": 4071,
+      "pre_prune_ratio": "1357/2216",
+      "rewrite_steps_fired": 247220,
+      "evaluated": 2577,
+      "cumulative_classes": 7418,
+      "max_base2_exp": 729,
+      "max_base3_exp": 2187
+    }
+  ],
+  "all_ok": true
+}

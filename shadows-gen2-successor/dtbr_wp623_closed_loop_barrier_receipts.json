@@ -1,0 +1,130 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.23",
+  "float_free": true,
+  "rng_free": true,
+  "locked_files_checked": 260,
+  "baseline_unpruned": {
+    "mode": "BASELINE_UNPRUNED",
+    "total_pre_pruned": 0,
+    "total_evaluated": 8733,
+    "rule_hits": {},
+    "levels": [
+      {
+        "order": 1,
+        "raw_before_barrier": 47,
+        "pre_pruned_by_L": 0,
+        "evaluated": 47,
+        "post_rewrites": 33,
+        "novel_added": 14,
+        "cumulative_classes": 20
+      },
+      {
+        "order": 2,
+        "raw_before_barrier": 406,
+        "pre_pruned_by_L": 0,
+        "evaluated": 406,
+        "post_rewrites": 346,
+        "novel_added": 60,
+        "cumulative_classes": 80
+      },
+      {
+        "order": 3,
+        "raw_before_barrier": 1608,
+        "pre_pruned_by_L": 0,
+        "evaluated": 1608,
+        "post_rewrites": 1417,
+        "novel_added": 191,
+        "cumulative_classes": 271
+      },
+      {
+        "order": 4,
+        "raw_before_barrier": 2760,
+        "pre_pruned_by_L": 0,
+        "evaluated": 2760,
+        "post_rewrites": 2309,
+        "novel_added": 451,
+        "cumulative_classes": 722
+      },
+      {
+        "order": 5,
+        "raw_before_barrier": 3912,
+        "pre_pruned_by_L": 0,
+        "evaluated": 3912,
+        "post_rewrites": 2865,
+        "novel_added": 1047,
+        "cumulative_classes": 1769
+      }
+    ],
+    "final_classes": 1769
+  },
+  "closed_loop_pruned": {
+    "mode": "CLOSED_LOOP_PRUNED",
+    "total_pre_pruned": 24,
+    "total_evaluated": 8709,
+    "rule_hits": {
+      "R_DOUBLE_CONJ_CANCEL": 3,
+      "R_SWAP_ITER": 6,
+      "R_SWAP_SELF_INV": 3,
+      "R_WP614_3CYCLE_ORDER3": 1,
+      "R_WP614_COMM_CONJ_CANCEL": 2,
+      "R_WP614_COMM_SWAP01_SWAP23": 1,
+      "R_WP614_DOUBLEMID_IDEM": 3,
+      "R_WP615_TRIPLE_IDEM": 3,
+      "R_WP618_COMM_SWAP01_DOUBLEMID": 1,
+      "R_WP620_SWAP23_TRIPLE": 1
+    },
+    "levels": [
+      {
+        "order": 1,
+        "raw_before_barrier": 47,
+        "pre_pruned_by_L": 20,
+        "evaluated": 27,
+        "post_rewrites": 13,
+        "novel_added": 14,
+        "cumulative_classes": 20
+      },
+      {
+        "order": 2,
+        "raw_before_barrier": 406,
+        "pre_pruned_by_L": 4,
+        "evaluated": 402,
+        "post_rewrites": 342,
+        "novel_added": 60,
+        "cumulative_classes": 80
+      },
+      {
+        "order": 3,
+        "raw_before_barrier": 1608,
+        "pre_pruned_by_L": 0,
+        "evaluated": 1608,
+        "post_rewrites": 1417,
+        "novel_added": 191,
+        "cumulative_classes": 271
+      },
+      {
+        "order": 4,
+        "raw_before_barrier": 2760,
+        "pre_pruned_by_L": 0,
+        "evaluated": 2760,
+        "post_rewrites": 2309,
+        "novel_added": 451,
+        "cumulative_classes": 722
+      },
+      {
+        "order": 5,
+        "raw_before_barrier": 3912,
+        "pre_pruned_by_L": 0,
+        "evaluated": 3912,
+        "post_rewrites": 2865,
+        "novel_added": 1047,
+        "cumulative_classes": 1769
+      }
+    ],
+    "final_classes": 1769
+  },
+  "evaluations_saved_by_L": 24,
+  "evaluations_saved_ratio": "8/2911",
+  "classes_preserved_exact": true,
+  "candidate_sequence_sha256": "eea739d1acd579e6b6c3a8d761ad28e186cd0940b59a7d98ac79ea1bb4e4702c",
+  "all_ok": true
+}

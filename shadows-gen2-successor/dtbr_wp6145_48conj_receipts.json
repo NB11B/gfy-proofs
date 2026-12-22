@@ -1,0 +1,290 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.145-48CONJ-4LANE",
+  "float_free": true,
+  "rng_free": true,
+  "total_conjectures": 48,
+  "survived": 42,
+  "refuted": 6,
+  "partial": 0,
+  "lanes": {
+    "A_3sat_and_ordering": [
+      {
+        "id": "A01_3sat_n12_d20_fw_le_n",
+        "lane": "A",
+        "val": 8,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A02_3sat_n12_d30_fw_le_n",
+        "lane": "A",
+        "val": 9,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A03_3sat_n12_d426_fw_le_n",
+        "lane": "A",
+        "val": 10,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A04_3sat_n12_density_mono_fw",
+        "lane": "A",
+        "vals": [
+          8,
+          9,
+          10
+        ],
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A05_3sat_n16_d20_fw_le_n",
+        "lane": "A",
+        "val": 11,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A06_3sat_n16_d426_ge_d20",
+        "lane": "A",
+        "vals": [
+          11,
+          14
+        ],
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A07_grid_3x3_fw_le_4",
+        "lane": "A",
+        "val": 3,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A08_torus_3x3_ge_grid_3x3",
+        "lane": "A",
+        "vals": [
+          3,
+          5
+        ],
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A09_gadget6_mcw_ge_opt",
+        "lane": "A",
+        "greedy": 2,
+        "opt": 2,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A10_grid2x3_mcw_ge_opt",
+        "lane": "A",
+        "greedy": 2,
+        "opt": 2,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A11_grid2x3_mcw_within_2x_opt",
+        "lane": "A",
+        "greedy": 2,
+        "opt": 2,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "A12_gadget6_mcw_within_2x_opt",
+        "lane": "A",
+        "greedy": 2,
+        "opt": 2,
+        "status": "SURVIVED"
+      }
+    ],
+    "B_nonbinary_D2_to_D6": [
+      {
+        "id": "B01_all_D2_to_D6_in_unit_bracket",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B02_all_D2_to_D6_unconstrained_eq_1",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B03_all_D2_to_D6_dens_dvd_lcm_suffix",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B04_all_D2_to_D6_root_den_dvd_lcm_pow_n",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B05_D5_uniform_lcm_eq_5",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B06_D5_mix_lcm_eq_16",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B07_D6_uniform_lcm_eq_6",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B08_D6_mix_lcm_eq_24",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B09_D5_proper_coloring_gt_D2",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B10_D6_proper_coloring_gt_D5",
+        "lane": "B",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "B11_D5_naive_den_dvd_2_pow_n_refuted",
+        "lane": "B",
+        "status": "REFUTED"
+      },
+      {
+        "id": "B12_D6_exact_fraction_strictly_lt_1",
+        "lane": "B",
+        "status": "SURVIVED"
+      }
+    ],
+    "C_depth6_semigroup": [
+      {
+        "id": "C01_depth6_simplex_sum_one",
+        "lane": "C",
+        "states": 52,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C02_depth6_nonnegativity",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C03_depth6_all_23_smooth",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C04_depth6_factor_5_unreachable",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C05_depth6_factor_7_unreachable",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C06_depth6_max_den_le_3_pow_d",
+        "lane": "C",
+        "max_den_d6": 729,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C07_depth5_frontier_nonempty",
+        "lane": "C",
+        "count": 13,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C08_depth6_frontier_nonempty",
+        "lane": "C",
+        "count": 19,
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C09_depth6_total_gt_depth4",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C10_depth6_strict_noncomm_m01_m12",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C11_m01_2_idempotent_at_depth1",
+        "lane": "C",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "C12_m01_3_not_idempotent",
+        "lane": "C",
+        "status": "SURVIVED"
+      }
+    ],
+    "D_adversarial_counterexamples": [
+      {
+        "id": "D01_naive_linear_width_refuted",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D02_naive_commutativity_refuted",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D03_naive_dyadic_only_refuted",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D04_single_mod_wraparound_refuted",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D05_naive_lcm_eq_max_refuted",
+        "lane": "D",
+        "status": "REFUTED"
+      },
+      {
+        "id": "D06_smooth_235_excludes_7",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D07_smooth_basis_with_7_divides_7",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D08_grid3x3_minfill_gt_linear",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D09_m01_2_fixes_e2",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D10_m01_3_preserves_sum_one",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D11_exp_ratio_2pow_delta_exact",
+        "lane": "D",
+        "status": "SURVIVED"
+      },
+      {
+        "id": "D12_pow2_strict_mono_witness",
+        "lane": "D",
+        "status": "SURVIVED"
+      }
+    ]
+  },
+  "all_ok": true
+}

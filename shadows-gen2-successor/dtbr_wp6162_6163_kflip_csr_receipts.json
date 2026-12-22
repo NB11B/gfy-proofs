@@ -1,0 +1,59 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.162-6.163-KFLIP-CSR",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "float_free": true,
+  "rng_free": true,
+  "grid_18x18_k_flip": {
+    "exact_digits": 174,
+    "k_min_exact": 19,
+    "k_minus_1_aliases": true,
+    "all_k_ge_kmin_exact": true,
+    "prod_kmin_minus_1_bits": 558,
+    "prod_kmin_bits": 589,
+    "exact_val_bits": 577
+  },
+  "four_gen_word_len_gap": {
+    "total_states_depth_le_5": 86,
+    "best_gap": {
+      "val_sig_v2_v3": [
+        0,
+        2
+      ],
+      "gap": 2,
+      "short_len": 2,
+      "short_state": [
+        "2/3",
+        "2/9",
+        "1/9"
+      ],
+      "long_len": 4,
+      "long_state": [
+        "4/9",
+        "1/3",
+        "2/9"
+      ]
+    }
+  },
+  "all_csr_gpu_match_cpu": true,
+  "csr_gpu_results": [
+    {
+      "name": "band3sat_n24_w6",
+      "n_vars": 24,
+      "band_w": 6,
+      "n_clauses": 36,
+      "gpu_crt_val": "2045500409184",
+      "cpu_exact_val": "2045500409184",
+      "exact_match": true
+    },
+    {
+      "name": "band3sat_n30_w6",
+      "n_vars": 30,
+      "band_w": 6,
+      "n_clauses": 48,
+      "gpu_crt_val": "44859146815296",
+      "cpu_exact_val": "44859146815296",
+      "exact_match": true
+    }
+  ],
+  "all_ok": true
+}

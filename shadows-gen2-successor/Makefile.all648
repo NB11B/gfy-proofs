@@ -1,0 +1,4 @@
+.PHONY: verify-all-648
+
+verify-all-648:
+	python3 verify_all_648.py

@@ -1,0 +1,120 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.91",
+  "float_free": true,
+  "rng_free": true,
+  "start_states": [
+    "e0",
+    "e3",
+    "half_02",
+    "third_01",
+    "fifth_full"
+  ],
+  "total_trajectories": 3900,
+  "inactive_steps": 1734,
+  "s1_inactive_is_exact_noop": true,
+  "s2_active_prod_bound_survived": true,
+  "s2_strictly_tightened_trajectories": 2950,
+  "s3_odd_q_exact_2qk_survived": true,
+  "s3_odd_q_samples": [
+    {
+      "q": 3,
+      "k": 1,
+      "den_fwd": 6,
+      "expected_fwd": 6,
+      "den_rev": 2,
+      "ratio": "3:1"
+    },
+    {
+      "q": 3,
+      "k": 3,
+      "den_fwd": 54,
+      "expected_fwd": 54,
+      "den_rev": 2,
+      "ratio": "27:1"
+    },
+    {
+      "q": 3,
+      "k": 6,
+      "den_fwd": 1458,
+      "expected_fwd": 1458,
+      "den_rev": 2,
+      "ratio": "729:1"
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "den_fwd": 10,
+      "expected_fwd": 10,
+      "den_rev": 2,
+      "ratio": "5:1"
+    },
+    {
+      "q": 5,
+      "k": 3,
+      "den_fwd": 250,
+      "expected_fwd": 250,
+      "den_rev": 2,
+      "ratio": "125:1"
+    },
+    {
+      "q": 5,
+      "k": 6,
+      "den_fwd": 31250,
+      "expected_fwd": 31250,
+      "den_rev": 2,
+      "ratio": "15625:1"
+    },
+    {
+      "q": 7,
+      "k": 1,
+      "den_fwd": 14,
+      "expected_fwd": 14,
+      "den_rev": 2,
+      "ratio": "7:1"
+    },
+    {
+      "q": 7,
+      "k": 3,
+      "den_fwd": 686,
+      "expected_fwd": 686,
+      "den_rev": 2,
+      "ratio": "343:1"
+    },
+    {
+      "q": 7,
+      "k": 6,
+      "den_fwd": 235298,
+      "expected_fwd": 235298,
+      "den_rev": 2,
+      "ratio": "117649:1"
+    }
+  ],
+  "s3_q2_collapses_at_4": true,
+  "s3_q2_rows": [
+    {
+      "k": 1,
+      "den_fwd": 4
+    },
+    {
+      "k": 2,
+      "den_fwd": 4
+    },
+    {
+      "k": 3,
+      "den_fwd": 4
+    },
+    {
+      "k": 4,
+      "den_fwd": 4
+    },
+    {
+      "k": 5,
+      "den_fwd": 4
+    },
+    {
+      "k": 6,
+      "den_fwd": 4
+    }
+  ],
+  "all_ok": true
+}

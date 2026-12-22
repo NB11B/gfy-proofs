@@ -1,0 +1,637 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.138",
+  "float_free": true,
+  "rng_free": true,
+  "total_instances": 34,
+  "total_runs": 136,
+  "conjectures": {
+    "C1_exact_shannon_dag_width_bound": {
+      "formula": "nodes <= n * 2^max_frontier + 1",
+      "status": "SURVIVED",
+      "max_ratio": "16/17"
+    },
+    "C2_naive_linear_frontier_bound": {
+      "formula": "nodes <= n * (max_frontier + 1)",
+      "status": "REFUTED",
+      "counterexample": {
+        "instance": "grid_3x3",
+        "heuristic": "min_fill",
+        "n": 9,
+        "max_frontier": 5,
+        "nodes": 55,
+        "linear_bound": 54
+      }
+    },
+    "C3_wmc_suffix_product_divisibility": {
+      "formula": "forall u, u.den | prod_{j>=idx(u)} p_j",
+      "status": "SURVIVED"
+    },
+    "C4_four_way_exact_wmc_parity": {
+      "formula": "WMC(natural) == WMC(min_fill) == WMC(min_degree) == WMC(min_cut_width)",
+      "status": "SURVIVED"
+    },
+    "C5_min_cut_width_strictly_beats_all_on_shuffled_grids": {
+      "wins": 12,
+      "total": 12,
+      "status": "SURVIVED"
+    },
+    "C6_torus_cutwidth_ge_grid_cutwidth": {
+      "status": "SURVIVED",
+      "grid_frontiers": {
+        "2x3": 2,
+        "2x4": 2,
+        "3x3": 3,
+        "3x4": 3,
+        "4x4": 4,
+        "4x5": 4,
+        "5x5": 5
+      },
+      "torus_frontiers": {
+        "3x3": 5,
+        "3x4": 6,
+        "4x4": 7
+      }
+    }
+  },
+  "all_ok": true,
+  "rows": [
+    {
+      "name": "strip_1x3",
+      "family": "strip",
+      "n_vars": 3,
+      "nodes": {
+        "natural": 6,
+        "min_fill": 6,
+        "min_degree": 6,
+        "min_cut_width": 6
+      },
+      "max_frontier": {
+        "natural": 1,
+        "min_fill": 1,
+        "min_degree": 1,
+        "min_cut_width": 1
+      }
+    },
+    {
+      "name": "strip_1x4",
+      "family": "strip",
+      "n_vars": 4,
+      "nodes": {
+        "natural": 8,
+        "min_fill": 8,
+        "min_degree": 8,
+        "min_cut_width": 8
+      },
+      "max_frontier": {
+        "natural": 1,
+        "min_fill": 1,
+        "min_degree": 1,
+        "min_cut_width": 1
+      }
+    },
+    {
+      "name": "strip_1x5",
+      "family": "strip",
+      "n_vars": 5,
+      "nodes": {
+        "natural": 10,
+        "min_fill": 10,
+        "min_degree": 10,
+        "min_cut_width": 10
+      },
+      "max_frontier": {
+        "natural": 1,
+        "min_fill": 1,
+        "min_degree": 1,
+        "min_cut_width": 1
+      }
+    },
+    {
+      "name": "strip_1x6",
+      "family": "strip",
+      "n_vars": 6,
+      "nodes": {
+        "natural": 12,
+        "min_fill": 12,
+        "min_degree": 12,
+        "min_cut_width": 12
+      },
+      "max_frontier": {
+        "natural": 1,
+        "min_fill": 1,
+        "min_degree": 1,
+        "min_cut_width": 1
+      }
+    },
+    {
+      "name": "strip_1x7",
+      "family": "strip",
+      "n_vars": 7,
+      "nodes": {
+        "natural": 14,
+        "min_fill": 14,
+        "min_degree": 14,
+        "min_cut_width": 14
+      },
+      "max_frontier": {
+        "natural": 1,
+        "min_fill": 1,
+        "min_degree": 1,
+        "min_cut_width": 1
+      }
+    },
+    {
+      "name": "strip_1x8",
+      "family": "strip",
+      "n_vars": 8,
+      "nodes": {
+        "natural": 16,
+        "min_fill": 16,
+        "min_degree": 16,
+        "min_cut_width": 16
+      },
+      "max_frontier": {
+        "natural": 1,
+        "min_fill": 1,
+        "min_degree": 1,
+        "min_cut_width": 1
+      }
+    },
+    {
+      "name": "strip_2x3",
+      "family": "strip",
+      "n_vars": 6,
+      "nodes": {
+        "natural": 13,
+        "min_fill": 15,
+        "min_degree": 19,
+        "min_cut_width": 14
+      },
+      "max_frontier": {
+        "natural": 3,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "strip_2x4",
+      "family": "strip",
+      "n_vars": 8,
+      "nodes": {
+        "natural": 17,
+        "min_fill": 18,
+        "min_degree": 28,
+        "min_cut_width": 18
+      },
+      "max_frontier": {
+        "natural": 4,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "strip_2x5",
+      "family": "strip",
+      "n_vars": 10,
+      "nodes": {
+        "natural": 21,
+        "min_fill": 22,
+        "min_degree": 36,
+        "min_cut_width": 22
+      },
+      "max_frontier": {
+        "natural": 5,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "strip_2x6",
+      "family": "strip",
+      "n_vars": 12,
+      "nodes": {
+        "natural": 25,
+        "min_fill": 26,
+        "min_degree": 44,
+        "min_cut_width": 26
+      },
+      "max_frontier": {
+        "natural": 6,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "strip_2x7",
+      "family": "strip",
+      "n_vars": 14,
+      "nodes": {
+        "natural": 29,
+        "min_fill": 30,
+        "min_degree": 52,
+        "min_cut_width": 30
+      },
+      "max_frontier": {
+        "natural": 7,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "strip_2x8",
+      "family": "strip",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 33,
+        "min_fill": 34,
+        "min_degree": 60,
+        "min_cut_width": 34
+      },
+      "max_frontier": {
+        "natural": 8,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "grid_2x3",
+      "family": "grid",
+      "n_vars": 6,
+      "nodes": {
+        "natural": 13,
+        "min_fill": 15,
+        "min_degree": 19,
+        "min_cut_width": 14
+      },
+      "max_frontier": {
+        "natural": 3,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "grid_2x4",
+      "family": "grid",
+      "n_vars": 8,
+      "nodes": {
+        "natural": 17,
+        "min_fill": 18,
+        "min_degree": 28,
+        "min_cut_width": 18
+      },
+      "max_frontier": {
+        "natural": 4,
+        "min_fill": 3,
+        "min_degree": 3,
+        "min_cut_width": 2
+      }
+    },
+    {
+      "name": "grid_3x3",
+      "family": "grid",
+      "n_vars": 9,
+      "nodes": {
+        "natural": 20,
+        "min_fill": 55,
+        "min_degree": 55,
+        "min_cut_width": 21
+      },
+      "max_frontier": {
+        "natural": 3,
+        "min_fill": 5,
+        "min_degree": 5,
+        "min_cut_width": 3
+      }
+    },
+    {
+      "name": "grid_3x4",
+      "family": "grid",
+      "n_vars": 12,
+      "nodes": {
+        "natural": 26,
+        "min_fill": 104,
+        "min_degree": 95,
+        "min_cut_width": 28
+      },
+      "max_frontier": {
+        "natural": 4,
+        "min_fill": 6,
+        "min_degree": 5,
+        "min_cut_width": 3
+      }
+    },
+    {
+      "name": "grid_4x4",
+      "family": "grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 35,
+        "min_fill": 197,
+        "min_degree": 197,
+        "min_cut_width": 39
+      },
+      "max_frontier": {
+        "natural": 4,
+        "min_fill": 7,
+        "min_degree": 7,
+        "min_cut_width": 4
+      }
+    },
+    {
+      "name": "grid_4x5",
+      "family": "grid",
+      "n_vars": 20,
+      "nodes": {
+        "natural": 43,
+        "min_fill": 281,
+        "min_degree": 277,
+        "min_cut_width": 46
+      },
+      "max_frontier": {
+        "natural": 5,
+        "min_fill": 9,
+        "min_degree": 10,
+        "min_cut_width": 4
+      }
+    },
+    {
+      "name": "grid_5x5",
+      "family": "grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 54,
+        "min_fill": 660,
+        "min_degree": 708,
+        "min_cut_width": 63
+      },
+      "max_frontier": {
+        "natural": 5,
+        "min_fill": 13,
+        "min_degree": 13,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "torus_3x3",
+      "family": "torus",
+      "n_vars": 9,
+      "nodes": {
+        "natural": 6,
+        "min_fill": 22,
+        "min_degree": 22,
+        "min_cut_width": 6
+      },
+      "max_frontier": {
+        "natural": 6,
+        "min_fill": 6,
+        "min_degree": 6,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "torus_3x4",
+      "family": "torus",
+      "n_vars": 12,
+      "nodes": {
+        "natural": 25,
+        "min_fill": 65,
+        "min_degree": 65,
+        "min_cut_width": 25
+      },
+      "max_frontier": {
+        "natural": 8,
+        "min_fill": 7,
+        "min_degree": 7,
+        "min_cut_width": 6
+      }
+    },
+    {
+      "name": "torus_4x4",
+      "family": "torus",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 34,
+        "min_fill": 315,
+        "min_degree": 315,
+        "min_cut_width": 36
+      },
+      "max_frontier": {
+        "natural": 8,
+        "min_fill": 8,
+        "min_degree": 8,
+        "min_cut_width": 7
+      }
+    },
+    {
+      "name": "shuf_grid_4x4_a3",
+      "family": "shuffled_grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 114,
+        "min_fill": 241,
+        "min_degree": 241,
+        "min_cut_width": 72
+      },
+      "max_frontier": {
+        "natural": 8,
+        "min_fill": 9,
+        "min_degree": 9,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "shuf_grid_4x4_a7",
+      "family": "shuffled_grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 346,
+        "min_fill": 235,
+        "min_degree": 229,
+        "min_cut_width": 80
+      },
+      "max_frontier": {
+        "natural": 10,
+        "min_fill": 9,
+        "min_degree": 9,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "shuf_grid_4x4_a11",
+      "family": "shuffled_grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 180,
+        "min_fill": 274,
+        "min_degree": 274,
+        "min_cut_width": 45
+      },
+      "max_frontier": {
+        "natural": 9,
+        "min_fill": 8,
+        "min_degree": 8,
+        "min_cut_width": 4
+      }
+    },
+    {
+      "name": "shuf_grid_4x4_a13",
+      "family": "shuffled_grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 69,
+        "min_fill": 278,
+        "min_degree": 278,
+        "min_cut_width": 44
+      },
+      "max_frontier": {
+        "natural": 7,
+        "min_fill": 8,
+        "min_degree": 8,
+        "min_cut_width": 4
+      }
+    },
+    {
+      "name": "shuf_grid_4x4_a17",
+      "family": "shuffled_grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 54,
+        "min_fill": 167,
+        "min_degree": 167,
+        "min_cut_width": 38
+      },
+      "max_frontier": {
+        "natural": 7,
+        "min_fill": 8,
+        "min_degree": 8,
+        "min_cut_width": 4
+      }
+    },
+    {
+      "name": "shuf_grid_4x4_a19",
+      "family": "shuffled_grid",
+      "n_vars": 16,
+      "nodes": {
+        "natural": 114,
+        "min_fill": 241,
+        "min_degree": 241,
+        "min_cut_width": 72
+      },
+      "max_frontier": {
+        "natural": 8,
+        "min_fill": 9,
+        "min_degree": 9,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "shuf_grid_5x5_a3",
+      "family": "shuffled_grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 310,
+        "min_fill": 613,
+        "min_degree": 909,
+        "min_cut_width": 146
+      },
+      "max_frontier": {
+        "natural": 16,
+        "min_fill": 13,
+        "min_degree": 13,
+        "min_cut_width": 8
+      }
+    },
+    {
+      "name": "shuf_grid_5x5_a7",
+      "family": "shuffled_grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 1532,
+        "min_fill": 639,
+        "min_degree": 1254,
+        "min_cut_width": 86
+      },
+      "max_frontier": {
+        "natural": 16,
+        "min_fill": 13,
+        "min_degree": 12,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "shuf_grid_5x5_a11",
+      "family": "shuffled_grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 2029,
+        "min_fill": 620,
+        "min_degree": 1121,
+        "min_cut_width": 70
+      },
+      "max_frontier": {
+        "natural": 15,
+        "min_fill": 13,
+        "min_degree": 13,
+        "min_cut_width": 5
+      }
+    },
+    {
+      "name": "shuf_grid_5x5_a13",
+      "family": "shuffled_grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 5119,
+        "min_fill": 556,
+        "min_degree": 2162,
+        "min_cut_width": 134
+      },
+      "max_frontier": {
+        "natural": 14,
+        "min_fill": 13,
+        "min_degree": 14,
+        "min_cut_width": 6
+      }
+    },
+    {
+      "name": "shuf_grid_5x5_a17",
+      "family": "shuffled_grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 2130,
+        "min_fill": 694,
+        "min_degree": 1315,
+        "min_cut_width": 118
+      },
+      "max_frontier": {
+        "natural": 16,
+        "min_fill": 13,
+        "min_degree": 13,
+        "min_cut_width": 6
+      }
+    },
+    {
+      "name": "shuf_grid_5x5_a19",
+      "family": "shuffled_grid",
+      "n_vars": 25,
+      "nodes": {
+        "natural": 464,
+        "min_fill": 564,
+        "min_degree": 1240,
+        "min_cut_width": 138
+      },
+      "max_frontier": {
+        "natural": 12,
+        "min_fill": 13,
+        "min_degree": 12,
+        "min_cut_width": 6
+      }
+    }
+  ]
+}

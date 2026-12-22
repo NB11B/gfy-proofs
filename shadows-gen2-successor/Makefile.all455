@@ -1,0 +1,4 @@
+.PHONY: verify-all-455
+
+verify-all-455:
+	python3 verify_all_455.py

@@ -1,0 +1,17 @@
+{
+  "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.6",
+  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "max_new_tokens": 256,
+  "pairing": "ABBA",
+  "llamacpp_wp85_ref": {"serial_raw_med_tps": 637.40, "ngram_mod_repeat_tps": 1132.70},
+  "rows": [
+    {"arm": "repeat_pattern", "parity": true, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 680.68, "dtbr_tps": 2643.50, "ratio": 3.884, "fwd_dtbr": 36, "fwd_serial": 256, "accepted_draft": 222, "rollbacks": 26, "cropped_kv": 27},
+    {"arm": "math_thirds", "parity": false, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 680.02, "dtbr_tps": 848.31, "ratio": 1.247, "fwd_dtbr": 109, "fwd_serial": 256, "accepted_draft": 149, "rollbacks": 1277, "cropped_kv": 1278},
+    {"arm": "code_struct", "parity": false, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 678.52, "dtbr_tps": 669.51, "ratio": 0.987, "fwd_dtbr": 187, "fwd_serial": 256, "accepted_draft": 70, "rollbacks": 856, "cropped_kv": 856},
+    {"arm": "factual_short", "parity": false, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 681.09, "dtbr_tps": 722.36, "ratio": 1.061, "fwd_dtbr": 164, "fwd_serial": 256, "accepted_draft": 93, "rollbacks": 1154, "cropped_kv": 1154},
+    {"arm": "organic_nonrepeat", "parity": false, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 678.19, "dtbr_tps": 547.80, "ratio": 0.808, "fwd_dtbr": 237, "fwd_serial": 256, "accepted_draft": 20, "rollbacks": 1267, "cropped_kv": 1267},
+    {"arm": "forced_mismatch_len1", "parity": false, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 679.80, "dtbr_tps": 642.45, "ratio": 0.945, "fwd_dtbr": 255, "fwd_serial": 256, "accepted_draft": 2, "rollbacks": 252, "cropped_kv": 252},
+    {"arm": "forced_mismatch_len8", "parity": false, "kv_trim_ok": true, "omega_ok": true, "serial_tps": 679.27, "dtbr_tps": 335.71, "ratio": 0.494, "fwd_dtbr": 256, "fwd_serial": 256, "accepted_draft": 1, "rollbacks": 2011, "cropped_kv": 2011}
+  ],
+  "all_ok": false
+}

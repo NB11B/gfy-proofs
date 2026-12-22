@@ -1,0 +1,93 @@
+{
+  "ticket": "SHADOWS-SPACE-001-WP6.10",
+  "unified_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
+  "unified_lean_sha256": "b1f568cb5cfb38b2aad3d5a51a734f3a948aa539186b7b286b263963c2073500",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "float_free": true,
+  "rng_free": true,
+  "omega_before": "8/1",
+  "omega_resolved": "8/1",
+  "omega_unfinished": "0/1",
+  "omega_conserved": true,
+  "locked_files_checked": 184,
+  "candidate_sequence_sha256": "cc8560bd274c2e7ee409ff17290c6ad9e51a779e0fd7450a3073fcb2c5278539",
+  "theorems": {
+    "ShadowsSpace001Unified.three_not_dvd_pow2": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.freeze_order_all_depths": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.coupling_separates_all_depths": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.q_TT": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.q_TF": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.q_FT": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.q_FF": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    },
+    "ShadowsSpace001Unified.shadows_space_001_unified": {
+      "lean_rc": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bad_axioms": [],
+      "axioms_ok": true
+    }
+  },
+  "all_ok": true
+}
