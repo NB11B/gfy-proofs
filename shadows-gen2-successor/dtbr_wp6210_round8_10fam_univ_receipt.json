@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberFields / Universal Gaussian Algebra",
+      "drop_rejected": true,
+      "module": "MinedFam51GaussianUniversal",
+      "sha256": "8b7005fc2e60c96d9597b58d7b1819ff45e37f5dfbda726e176326343c40565b"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberFields / Universal Eisenstein Algebra",
+      "drop_rejected": true,
+      "module": "MinedFam52EisensteinUniversal",
+      "sha256": "3f637032b33587baa168b09fc6e4a7322d511710e5c0ac1bfc882a4f20d9c9d7"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Algebras / Universal Hamilton Quaternions",
+      "drop_rejected": true,
+      "module": "MinedFam53QuaternionUniversal",
+      "sha256": "c7d625e3971d28fa4af2eb064487c2c39ff84fa15d4188327b9952cc7cd7ff31"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / Universal 2x2 Cayley-Hamilton",
+      "drop_rejected": true,
+      "module": "MinedFam54SL2ZCayleyUniversal",
+      "sha256": "f438bf00167e732e44491ba6797baa96627d82a3c0d27fa3725c4f8026d94ebe"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Analysis / Universal Dual-Number Calculus",
+      "drop_rejected": true,
+      "module": "MinedFam55DualDerivRules",
+      "sha256": "8cc911a624dd0b6837cfdbc6942ff050b7bc3bb2b455c68abef35f1ee17e1ecc"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Universal Figurate Inductions",
+      "drop_rejected": true,
+      "module": "MinedFam56FigurateInduction",
+      "sha256": "f9011f1e195962768c71c7fc85d965a464d556afcc9800b7b7188f673ae03507"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Universal Binomial Identities",
+      "drop_rejected": true,
+      "module": "MinedFam57BinomialIdentities",
+      "sha256": "06e0726cde670e4286d9e2298d10862ad62379bb42f36f97978c61257b967727"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberTheory / Universal Fibonacci Inductions",
+      "drop_rejected": true,
+      "module": "MinedFam58FibonacciInduction",
+      "sha256": "a8d12a80769cc893430fc0fdd61096698ab024a0011ce5b6899e53346e233fcf"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberTheory / Universal Modular Arithmetic",
+      "drop_rejected": true,
+      "module": "MinedFam59ModArithUniversal",
+      "sha256": "5ced98029ba3e04e46ec549cc22833e03cfb82ae507a56c8b1eb4f260841ea7c"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Foundations / Universal DTBRCore Combinators",
+      "drop_rejected": true,
+      "module": "MinedFam60DTBRCoreAlgebra",
+      "sha256": "27d4988daba7dda02a52dac23682121cf02605de3ca04d50e697591489df0da2"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v10.jsonl",
+  "out_db_sha256": "50826fa350869b86b1dec1879ffa0e1fec8eef5a081e9a88e60e3eaaf01ad80a",
+  "prior_rows": 3769,
+  "rng_free": true,
+  "round8_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v9.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.210-ROUND8-10FAM-UNIV",
+  "total_rows": 3869
+}

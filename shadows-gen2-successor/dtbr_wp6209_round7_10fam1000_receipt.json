@@ -1,0 +1,105 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / High-Prime Modular Inverses",
+      "drop_rejected": true,
+      "module": "MinedFam41ModInvHigh",
+      "sha256": "e82eb726e58030ce59806979f461a1090e7b44cc8f95042953068529f93971cb"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / High-Prime Quadratic Residues",
+      "drop_rejected": true,
+      "module": "MinedFam42QuadResHigh",
+      "sha256": "2abfc5968dcf19de5d4c2db669b5e8c79a9f5fb781c3c575affa83680d0b73d2"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Combinatorics / Triangular & Pentagonal Numbers",
+      "drop_rejected": true,
+      "module": "MinedFam43FigurateNums",
+      "sha256": "73623cd3376a593fcaa7ac36c6bb76c4518a4a2cc3ee5e76215e9e751e235e88"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberFields / Gaussian Norm Multiplicativity",
+      "drop_rejected": true,
+      "module": "MinedFam44GaussianNorms",
+      "sha256": "f1f737f7f576bd500c4aa3e582cd16832e527366a7fa8199b2c2603204dd19c3"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberFields / Eisenstein Norm Multiplicativity",
+      "drop_rejected": true,
+      "module": "MinedFam45EisensteinNorms",
+      "sha256": "bfd72924ab1bf0815b8600c9571be301d86aa6edeb6cff75ada5656f328d2c13"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Analysis / Dual-Number Derivatives",
+      "drop_rejected": true,
+      "module": "MinedFam46DualDerivatives",
+      "sha256": "854cddd1f5eb3339ef7c46683b23fadfebc0179a3afd63b20358163e00d03dc9"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Algebras / Quaternion Norm Multiplicativity",
+      "drop_rejected": true,
+      "module": "MinedFam47QuaternionNorms",
+      "sha256": "ff56dc88766d9cad6e57c8c01a8fac38ceaa3bc08c4a556b0820cd6420b179ad"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "LinearAlgebra / SL(2,Z) Cayley-Hamilton",
+      "drop_rejected": true,
+      "module": "MinedFam48SL2ZCayley",
+      "sha256": "09a4c1ddaa2e56aed1ad658f0dd8328054f813d96777c9e859fdebfce6f15ced"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "NumberTheory / Divisor Sum sigma1",
+      "drop_rejected": true,
+      "module": "MinedFam49DivisorSums",
+      "sha256": "060fbf5e6e670f0e801264f69734ece67a007536f2367edf170c6634ba2cf87d"
+    },
+    {
+      "audited": 100,
+      "axioms_ok": true,
+      "count": 100,
+      "domain": "Complexity / WeightedDAG Wide BitCeilings",
+      "drop_rejected": true,
+      "module": "MinedFam50DAGBitCeilingsWide",
+      "sha256": "82148ee20e98491c5c62bce48afaca51757bb84ff28ba78617d0de255263c165"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 1000,
+  "out_db": "equations_db_v9.jsonl",
+  "out_db_sha256": "b3b9a1dc974aba0522f1b013f4d332e564f57edde9b7d1a6a75ffd94e866052f",
+  "prior_rows": 2769,
+  "rng_free": true,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v8.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.209-ROUND7-10FAM-1000",
+  "total_rows": 3769
+}

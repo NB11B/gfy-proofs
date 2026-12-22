@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "NumberFields / Gaussian VerifiedStratum",
+      "drop_rejected": true,
+      "module": "MinedFam61GaussianStratum",
+      "sha256": "4fe7006e0743350a0b62e5646e0910281e891e270cb7fbe890e8d854697b7bf4"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "NumberFields / Eisenstein VerifiedStratum",
+      "drop_rejected": true,
+      "module": "MinedFam62EisensteinStratum",
+      "sha256": "8e56d5f2b571b248a7c70901ac679c65a08ec601d981108049e812d057b47999"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "Algebras / Quaternion DTBR4 VerifiedStratum",
+      "drop_rejected": true,
+      "module": "MinedFam63QuaternionStratum",
+      "sha256": "988f045900c6dab80648ccd2fac449a1fd37b2cd5d61eeea88b5cc26366d8337"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "LinearAlgebra / SL(2,Z) M2 VerifiedStratum",
+      "drop_rejected": true,
+      "module": "MinedFam64SL2ZStratum",
+      "sha256": "6b121bbc63f337e76661b3fe4f9fd4d62fc15bde89075d56caa798341f0d36e9"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "Analysis / Dual Power & Horner Inductions",
+      "drop_rejected": true,
+      "module": "MinedFam65PolyPowerInduction",
+      "sha256": "b324a2fc7ed65cd98e3e424d37a72a78683d2952d3f45a81d4e6a8b4c027763b"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "LinearAlgebra / Fibonacci Matrix Powers",
+      "drop_rejected": true,
+      "module": "MinedFam66FibMatrixPower",
+      "sha256": "d3fd03b4b2d4b4963879d039afc84a30d77350133039c8670bdb518d98ec099e"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "NumberFields / Universal Pell Recurrence",
+      "drop_rejected": true,
+      "module": "MinedFam67PellRecurrence",
+      "sha256": "95a74367b19a53fc39283396f4805b6f39cb217964a30dc2415e620d02ea20a5"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "NumberFields / Pell-Lucas Doubling Bridge",
+      "drop_rejected": true,
+      "module": "MinedFam68LucasPellBridge",
+      "sha256": "1b53cf90885d4e983b3c3c632032d6fc3e473f51cc6a137fe315e00feef95f03"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "Complexity / WeightedDAG Monotonicity Bounds",
+      "drop_rejected": true,
+      "module": "MinedFam69WeightedDAGBounds",
+      "sha256": "778e7000a25d8baf369c4e43f6f4e62773e6b10411d4976e1d5f898d95e32e11"
+    },
+    {
+      "audited": 5,
+      "axioms_ok": true,
+      "count": 5,
+      "domain": "ModularArithmetic / RNS-CRT Range & Uniqueness",
+      "drop_rejected": true,
+      "module": "MinedFam70RNSCRTBounds",
+      "sha256": "93f60e97547bfd2977882a7ebf7291d9369eaae24ea1cba66a31e2cb02fa777e"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 50,
+  "out_db": "equations_db_v11.jsonl",
+  "out_db_sha256": "7c61ccfd57c83258f15f813b5e59d76a09e1eac49604193f20c02281bf7df0bc",
+  "prior_rows": 3869,
+  "rng_free": true,
+  "round9_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v10.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.211-ROUND9-10FAM-STRATA",
+  "total_rows": 3919
+}

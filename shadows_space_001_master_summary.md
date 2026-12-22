@@ -1,8 +1,11 @@
-# SHADOWS-SPACE-001 — Master Research Summary (`1,040/1,040` Locked)
+# SHADOWS-SPACE-001 — Master Research Summary (`1,194/1,194` Locked)
 
 > [!IMPORTANT]
-> **Baseline Lock:** [GLOBAL-MANIFEST-1040.json](file:///home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-1040.json) (`4423bb56b3a1344241e4560629de33b1aff79e3e5a919dd7582914ef9048cbd6`) — **`FLAT_SHA256_GATE: PASS (1,040/1,040)`**
-> **Rosetta Stone:** [dtbr_rosetta_stone_v96_wp1023.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v96_wp1023.json) (`d758ee3d58cfa04cd1f833240dcf2b4f8711fe4895293e0f2656289d617137a4`) — **`113` canonical entries**
+> **Baseline Lock:** [GLOBAL-MANIFEST-1194.json](file:///home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-1194.json) (`c7d1e0f12915828b5b7b88d12e725bff2091a9d24421e4b265b2a90bbbedc623`) — **`FLAT_SHA256_GATE: PASS (1,194/1,194)`** (prior `GLOBAL-MANIFEST-1176.json` untouched: `PASS (1,176/1,176)`)
+> **Rosetta Stone:** [dtbr_rosetta_stone_v107_wp1034.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_v107_wp1034.json) (`af6e18fd55f97caf99141d10cf159ddf35d7b041a6faee07cb5331e0f968ab89`) — **`124` canonical entries**
+> **Verified Equation Ledger:** [equations_db_v11.jsonl](file:///home/nb11bdev/Work/shadows-gen2-successor/equations_db_v11.jsonl) (`7c61ccfd57c83258f15f813b5e59d76a09e1eac49604193f20c02281bf7df0bc`) — **`3,919 / 3,919` `VERIFIED` & `UNIVERSAL`** (`EQ-0001`–`EQ-3919`, backcheck [dtbr_eq_db_v11_backcheck_receipt.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_eq_db_v11_backcheck_receipt.json): `eea8898f...`)
+> **Total Typed `VerifiedStratum` Instances:** **`33`** (`23` in [MonographSpineCapstone25.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/MonographSpineCapstone25.lean) + `10` in [Round9StrataCapstone.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/mined_families/Round9StrataCapstone.lean))
+> **Public GitHub Releases (`NB11B/gfy-proofs`):** `v1.0.0-manifest-1057` (`0f56d83`) · **`v1.1.0-manifest-1142`** (`dfc45ff`, `latest`)
 > **Unified Kernel Spine Capstone:** [MonographSpineCapstone25.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/MonographSpineCapstone25.lean) (`bc39939a0337c745ce00db25d355109c8aabbdbb7349fb3ab58fd89017223e08`) — **30 real `.olean` modules / 132 edges (`depth=6`), 23 `VerifiedStratum` instances** (+ [AdapterProbabilityList.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/AdapterProbabilityList.lean) = **31** compiled modules)
 > **Unified Verification Matrix:** [test_matrix_unified_wp6196.py](file:///home/nb11bdev/Work/shadows-gen2-successor/test_matrix_unified_wp6196.py) — **`19/19 PASS`** (byte-identical across `PYTHONHASHSEED=11` and `999`)
 > **Poster Suite (Inline SVG + Vector PDF + 5K PNG):** `dtbr_math_map`, `dtbr_ontology_map`, `dtbr_exploded_equations`, `dtbr_pascal_atlas`, `dtbr_unified_genesis_atlas`, and `dtbr_unified_genesis_atlas_v2` (interface-tagged `⊥ + require:`)
@@ -143,7 +146,21 @@
 
 ---
 
-## 6. Open Research Frontiers
+## 6. Public Releases & Mined Equation Ledger (`EQ-0001`–`EQ-3769`)
 
-1. **Next Falsification Check (Depth):** Test `AdapterProbabilityList.variance_nonneg_list` with a negative-weight counterexample in Lean 4 and stress-test the authentic `C'` 32-prime GPU solver on planted high-treewidth expander CNFs where greedy `min_cut_width` diverges from optimal treewidth.
-2. **Next Coverage Expansion Tier (Breadth & Scale):** Roll `AdapterProbabilityList.lean` into `MonographSpineCapstone26.lean` (`31` modules, `24` `VerifiedStratum` instances) with `lakefile_v7.lean` / `dtbr_spine_import_dag_v9.json`, and wire `dtbr_cprime_autopilot_v2.py` to auto-discover new unbridged pairs straight from `dtbr_spine_import_dag_v9.json`.
+* **Public Releases (`https://github.com/NB11B/gfy-proofs`, GPL-3.0-only):**
+  * **`v1.0.0-manifest-1057`** (`main @ 0f56d83`): [SHADOWS-SPACE-001-1057-INSPECTION.zip](file:///home/nb11bdev/Work/SHADOWS-SPACE-001-1057-INSPECTION.zip) (`1876b8ae...`, `14.02 MiB`, `1,057/1,057` read-back verified).
+  * **`v1.1.0-manifest-1142`** (`main @ dfc45ff`, `latest`): [SHADOWS-SPACE-001-1142-INSPECTION.zip](file:///home/nb11bdev/Work/SHADOWS-SPACE-001-1142-INSPECTION.zip) (`4cbac054...`, `15.17 MiB`, `1,142/1,142` read-back verified).
+* **Cumulative Equation Mining Progression (`eq_db_runner.py`):**
+  * Seed (`equations_db.jsonl`, `113` rows, `1049`) + `Batch1MinedEQ` (`119` rows) + Rounds 1–3 (`MinedFam1`–`MinedFam18`, `6×25` each → `269 → 419 → 569`) + Rounds 4–5 (`MinedFam19`–`MinedFam30`, `6×100` each → `1,169 → 1,769`) + Round 6 (`MinedFam31`–`MinedFam40`, `10×100` → `2,769`, locked in `1142`).
+  * **Round 7 (`WP 6.209` / `WP 9.131`, `GLOBAL-MANIFEST-1159.json`, `v105`, `122` entries):** [eq_mine_round7_10fam_1000_wp6209.py](file:///home/nb11bdev/Work/shadows-gen2-successor/eq_mine_round7_10fam_1000_wp6209.py) (`054edf62...`) → `MinedFam41`–`MinedFam50` (`10×100 = 1,000`, `collisions=0`, `DEDUP_RC=2`, `WP6209_DETERMINISM_OK`) → [equations_db_v9.jsonl](file:///home/nb11bdev/Work/shadows-gen2-successor/equations_db_v9.jsonl) (`3,769` rows, `b3b9a1dc...`).
+  * **Round 8 Universal `∀` Tier (`WP 6.210` / `WP 9.132`, `GLOBAL-MANIFEST-1176.json`, `v106`, `123` entries):** [eq_mine_round8_10fam_univ_wp6210.py](file:///home/nb11bdev/Work/shadows-gen2-successor/eq_mine_round8_10fam_univ_wp6210.py) (`0bfedd32...`) → `MinedFam51`–`MinedFam60` (`10×10 = 100` universally quantified parametric theorems, `10/10` paired sign-flip/drop neg controls rejected, `collisions=0`, `round8_overlaps=0`, `DEDUP_RC=2`, `WP6210_DETERMINISM_OK`) → [equations_db_v10.jsonl](file:///home/nb11bdev/Work/shadows-gen2-successor/equations_db_v10.jsonl) (`3,869` rows, `50826fa3...`).
+  * **Round 9 `VerifiedStratum` & Capstone (`WP 6.211` / `WP 9.133`, `GLOBAL-MANIFEST-1194.json`, `v107`, `124` entries):** [eq_mine_round9_10fam_strata_wp6211.py](file:///home/nb11bdev/Work/shadows-gen2-successor/eq_mine_round9_10fam_strata_wp6211.py) (`c5aa0ca7...`) → `MinedFam61`–`MinedFam70` (`10×5 = 50` theorems & structures, `10/10` external `rc ≠ 0` controls, `collisions=0`, `round9_overlaps=0`, `DEDUP_RC=2`, `WP6211_DETERMINISM_OK`) + [Round9StrataCapstone.lean](file:///home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/mined_families/Round9StrataCapstone.lean) (`74388428...`, `ROUND9_CAPSTONE_OK: audited=3/3 zero_warnings=True`, bringing total typed `VerifiedStratum` instances from **23 → 33**).
+  * **Backcheck & Queue Receipt:** `EQ_DB_BACKCHECK: records=3919 verified=3919 missing=0 mismatches=0 not_in_manifest=0 all_ok=True` ([dtbr_eq_db_v11_backcheck_receipt.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_eq_db_v11_backcheck_receipt.json): `eea8898f...`), queue receipt [dtbr_wp9133_queue_receipts.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp9133_queue_receipts.json) (`f9ef32d5...`, `QUEUE_EXHAUSTED`, `0` quarantines), and `BridgeRound7ToRound8` (`BRIDGE_R7_R8_OK: rc=0 audited=7/7 zero_warnings=True`).
+
+---
+
+## 7. Open Research Frontiers
+
+1. **Next Falsification Check (Depth):** Test `∀`-quantified parametric lemmas against intentionally mutated/weakened hypotheses (e.g., wrong sign in Euler 4-square / Eisenstein norm / 2×2 Cayley-Hamilton) to guarantee every universal Round 8 proof rejects dropped invariants at `rc ≠ 0`.
+2. **Next Coverage Expansion Tier (Breadth & Scale):** Design and fire **Round 8 (`MinedFam51`–`MinedFam60`)** focused on **universally quantified (`∀`) Lean 4.37.1 parametric lemmas** (Gaussian/Eisenstein/quaternion norm multiplicativity, 2×2 Cayley-Hamilton, dual-number derivative rules, figurate/divisor inductions), generalizing Rounds 1–7's concrete witness base while staying zero-Mathlib, zero-`sorry`, zero-`native_decide`, zero-float.
