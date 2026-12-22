@@ -1,0 +1,106 @@
+{
+  "all_ok": true,
+  "families": [
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Algebras / Octonion DTBR8 Non-Associativity",
+      "drop_rejected": true,
+      "module": "MinedFam71",
+      "sha256": "0b827a24304590049b5c05be9d980797b6bf04d2080d357ff34f714dbb4a43a3"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberTheory / Bezout & Modular Inverse",
+      "drop_rejected": true,
+      "module": "MinedFam72",
+      "sha256": "b30801547ea4f7abe7ecf159145de3ccf0bb05921dc182509960c56adffd566b"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "LinearAlgebra / 3x3 Trace Det & Cyclic Shift",
+      "drop_rejected": true,
+      "module": "MinedFam73",
+      "sha256": "ee1acf4bbb619ef96c73233b03149c31cbf6462e860fac4483394381d346dffe"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Analysis / Finite Differences & Telescoping",
+      "drop_rejected": true,
+      "module": "MinedFam74",
+      "sha256": "2a37025d6ab824ed5fd1b356527656c9ecf6f00304a7436073870f048714a0da"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Algebra / Polynomial Evaluation Homomorphism",
+      "drop_rejected": true,
+      "module": "MinedFam75",
+      "sha256": "af989c7a9a4ed193e65e58d70e3eb35826739fd64abe7a310f332958b6ae7b9e"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Combinatorics / Hockey-Stick & Vandermonde",
+      "drop_rejected": true,
+      "module": "MinedFam76",
+      "sha256": "4181b2c2b666cdd346f8a7187a31d3584329a61b00f17101c02e47c36765df0f"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberTheory / Continued Fraction Convergents",
+      "drop_rejected": true,
+      "module": "MinedFam77",
+      "sha256": "8bdd047f2c042bf8a8c58c10ae778ec41c92ebbc24108d063ef9b52ea01f8ab8"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "NumberFields / Quadratic Form Equivalence",
+      "drop_rejected": true,
+      "module": "MinedFam78",
+      "sha256": "1d8b9ad6b01a370a61a01597c6095e102db8bc24df6370d414753850ae691e42"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Foundations / Bit-Vector XOR-Affine Group",
+      "drop_rejected": true,
+      "module": "MinedFam79",
+      "sha256": "aff129c58a8b9b941fbf6071f84c3b3fb7602da60ed5b349bf0ff3eb26e406d4"
+    },
+    {
+      "audited": 10,
+      "axioms_ok": true,
+      "count": 10,
+      "domain": "Foundations / Cross-Domain Spine Bridge R8-R10",
+      "drop_rejected": true,
+      "module": "MinedFam80",
+      "sha256": "5c2e5e068346a1c94dc884cfc3713e6935f0ecd79414d415077f9c01466e7889"
+    }
+  ],
+  "float_free": true,
+  "newly_mined": 100,
+  "out_db": "equations_db_v12.jsonl",
+  "out_db_sha256": "eff3a4f926a9102e807dd26d1ea512edb373839c283f9dac5cc9421db4c5cf8b",
+  "prior_rows": 3919,
+  "rng_free": true,
+  "round10_overlaps": 0,
+  "seen_statements_collisions": 0,
+  "source_db": "equations_db_v11.jsonl",
+  "ticket": "SHADOWS-SPACE-001-WP6.212-ROUND10-10FAM-STRATA",
+  "total_rows": 4019
+}
