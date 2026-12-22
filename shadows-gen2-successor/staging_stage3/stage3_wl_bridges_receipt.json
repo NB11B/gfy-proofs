@@ -1,0 +1,42 @@
+{
+  "all_ok": true,
+  "candidates": [
+    {
+      "file_sha256": "e8fcf5b142d6aa2ebfc43d792ba254f881fb21896923c8c2f9ef85b18c57d7be",
+      "id": "STAGE3-WL-DUALFLOW-06",
+      "module": "Stage3WLDualityFlowBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    },
+    {
+      "file_sha256": "55a12852bd0375c57a5d33fb16a31268d751a845274503f6d684823927bcc0da",
+      "id": "STAGE3-WL-ALTZERO-07",
+      "module": "Stage3WLAltZeroSumBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mut_farkas_sign_flip",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_kirchhoff_sign_flip",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_centered_sign_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_euler_sign_drop",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.242-STAGE3-WL-BRIDGES"
+}

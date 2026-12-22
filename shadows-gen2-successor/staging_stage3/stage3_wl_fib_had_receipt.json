@@ -1,0 +1,42 @@
+{
+  "all_ok": true,
+  "candidates": [
+    {
+      "file_sha256": "1e8ffeabe69f2959516f8d9387ee1e8bab5909a60fee45033b34ef77882b1b9c",
+      "id": "STAGE3-WL-FIBMINK-08",
+      "module": "Stage3FibMinkowskiBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 4
+    },
+    {
+      "file_sha256": "a884b2041a74d317956025ba86345b5db771f397182efe329606308d2c508d72",
+      "id": "STAGE3-WL-HADPARSEVAL-09",
+      "module": "Stage3HadamardParsevalBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 5
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mut_lucfib_sign_flip_plus",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_pell5_bad_coeff",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_hadamard_offdiag_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_hadamard_energy_zero_breaks",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.244-STAGE3-WL-FIB-HAD"
+}
