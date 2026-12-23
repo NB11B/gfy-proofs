@@ -26,6 +26,8 @@ env["LEAN_PATH"] = str(olean)
 
 dirs = [
     root / "formal-math" / "dtbr_core_spine",
+    root / "formal-math" / "dtbr_core_spine" / "candidates",
+    root / "formal-math" / "dtbr_core_spine" / "candidates" / "mined_families",
     root / "shadows-gen2-successor" / "staging_post5k_hunt" / "modules",
     root / "shadows-gen2-successor" / "staging_post5k_hunt" / "rr_modules",
     root / "shadows-gen2-successor" / "staging_post5k_hunt" / "msc_modules",
