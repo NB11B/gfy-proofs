@@ -30,7 +30,7 @@ By encoding operators over `DTBR4` and tracking four synchronized lanes—**alge
 
 For example, the WL-color scanner discovered—purely from normalized kernel proof shapes—that:
 
-- **Discrete Maxwell $\operatorname{div}(\operatorname{curl}) = 0$ (`MSC 78`)** is literally an instance of **simplicial chain-complex nilpotency $d^2 = 0$ (`MSC 55`)**.
+- **Discrete Maxwell $\mathrm{div}(\mathrm{curl}) = 0$ (`MSC 78`)** is literally an instance of **simplicial chain-complex nilpotency $d^2 = 0$ (`MSC 55`)**.
 - **2-plaquette Stokes edge cancellation (`MSC 58`)**, **zero-sum sample residuals (`MSC 62`)**, and **Kirchhoff network current conservation (`MSC 76`)** share the exact same zero-sum balance law.
 - **Fibonacci/Lucas recurrences (`MinedFam20`)** sit directly on the discrete **Minkowski Lorentz hyperbola (`MSC 83`)** under a Pell-5 boost ($L^2 - 5F^2 = 4$).
 - **2-point Walsh–Hadamard Parseval energy (`MSC 42`)** and **Cauchy–Schwarz (`MinedFam85`)** unify directly under exact orthogonal energy doubling.
