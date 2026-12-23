@@ -1,0 +1,47 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5IP2TightnessK2.maxMonoRect_area_tight": [
+      "propext",
+      "Classical.choice"
+    ],
+    "Stage5IP2TightnessK2.minCover6_all_valid": [
+      "propext",
+      "Classical.choice"
+    ],
+    "Stage5IP2TightnessK2.minCover6_covers_all_16": [
+      "propext"
+    ],
+    "Stage5IP2TightnessK2.minCover6_lb_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "exact_min_cover_M": 6,
+  "k": 2,
+  "lb_min_M": 4,
+  "max_mono_rect_area": 4,
+  "min_cover_sum_area": 18,
+  "mutations": [
+    {
+      "mutation": "mut_tight_k2_M3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_tight_k2_area_5",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_tight_k2_sumarea_15",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "04d9aa8d6edc979fa0150bbc08d3b3b2dceb3e3fd5b70bedb5676ecee7c98965",
+  "ticket": "SHADOWS-SPACE-001-WP6.265-STAGE5-IP2-TIGHTNESS-K2"
+}

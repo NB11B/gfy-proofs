@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5BoundedErrorCoverLB.ip2_bias_half_sweep_k4_k8_k12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5BoundedErrorCoverLB.ip2_bounded_error_cover_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5BoundedErrorCoverLB.ip2_comm_bits_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5BoundedErrorCoverLB.sum_area_bounded_by_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "min_rectangles": [
+    4,
+    64,
+    1024
+  ],
+  "mutations": [
+    {
+      "mutation": "mut_cover_k4_M3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_cover_k8_M63",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_cover_k12_M1023",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "7809a48cea6e290e900ca3f305b08bf4d523d9282a9a244986d23825681622a5",
+  "sweep_k": [
+    4,
+    8,
+    12
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.264-STAGE5-BOUNDED-ERROR-COVER-LB"
+}
