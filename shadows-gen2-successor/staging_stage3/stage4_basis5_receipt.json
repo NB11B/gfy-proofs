@@ -1,0 +1,13 @@
+{
+  "absorbed_into_5th_monotone_bound": 12,
+  "absorbed_into_existing_4": 5,
+  "all_ok": true,
+  "axioms": "'Stage4CompleteBasis5.completeBasis18_length' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Stage4CompleteBasis5.pythagKey_iter_bound_free' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "explicit_order_preimage_obstruction": 1,
+  "four_interface_sufficient": false,
+  "mut_len17_rc": 1,
+  "mut_nonmono_rc": 1,
+  "obstruction_found": "MonotoneBoundStratum (one-sided inequality under strictly increasing op) + OrderPreimageStratum (Nat -> Prop)",
+  "sha256": "37b69a2b4736695a00ad33c03366d473aae7467bce6a28231a1cb490c94afb41",
+  "ticket": "SHADOWS-SPACE-001-WP6.252-STAGE4-COMPLETE-BASIS-5"
+}

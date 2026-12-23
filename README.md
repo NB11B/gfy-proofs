@@ -41,14 +41,14 @@ Three threads come together at the root of this repository:
 
 ## What the Verified Spine Demonstrates
 
-* **355 / 355** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
+* **358 / 358** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
 * **5,186 / 5,186** verified equations in the canonical ledger (`shadows-gen2-successor/equations_db_v23.jsonl`).
 * **60 / 60** theorem-bearing two-digit MSC 2020 classes (`03`–`94`) unified in `MSC60SuperCapstone.lean` **and** bridged into `DTBRCore.VerifiedStratum` via **`Stage4MetaInterfaces.lean`** + **`Stage4MSC30BridgeSweep.lean`**.
-* **203** total typed `DTBRCore.VerifiedStratum` instances unified in **`SuperGrandCapstone203.lean`** (`143` historical spine strata + **`30`** Stage 3 cross-domain strata across **22** bridge modules + **`30`** Stage 4 MSC 2020 sweep strata).
-* **Formal autonomy controller:** `Stage4ReceiptController.lean` derives routing (`promote | refine | quarantine | stop`) strictly from live 5-gate receipts, with **64 / 64** exhaustive Python↔Lean parity (`2^5 × {0, 1}`).
-* **Zero custom axioms:** every capstone audits strictly to `[propext, Classical.choice, Quot.sound]`.
+* **203** total typed `DTBRCore.VerifiedStratum` instances unified in **`SuperGrandCapstone203.lean`** (`143` historical spine strata + **`30`** Stage 3 cross-domain strata closed **`30 / 30`** on the `5 + 1` basis in **`Stage4Closure30.lean`** + **`30`** Stage 4 MSC 2020 sweep strata).
+* **Formal autonomy & queue scheduler:** `Stage4ReceiptController.lean` (**64 / 64** Python↔Lean parity) and **`Stage4QueueScheduler.lean`** (bounded-budget `List Receipt` scheduler proving `promoted ≤ budget`, zero quarantined promoted, and exact bucket conservation).
+* **Zero custom axioms:** every capstone audits strictly to `[propext, Classical.choice, Quot.sound]`, with `zero_budget_promotes_none` using zero axioms.
 * **Automated structural discovery:** a Lean 4 kernel `Expr` Weisfeiler–Lehman (WL) color proposer mines cross-domain proof shapes directly from compiled `.olean` terms—including a `17 × 17` bridge-to-bridge second-order WL scan.
-* **Latest Release:** [`v4.5.0-stage4-msc60-bridged-1571`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.5.0-stage4-msc60-bridged-1571) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1571.json` (`1,571 / 1,571` SHA-256 verified).
+* **Latest Release:** [`v4.6.0-stage4-closure30-scheduler-1576`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.6.0-stage4-closure30-scheduler-1576) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1576.json` (`1,576 / 1,576` SHA-256 verified).
 
 ---
 
@@ -75,7 +75,8 @@ chmod +x build_all.sh
 | `shadows-gen2-successor/staging_post5k_hunt/MSC60SuperCapstone.lean` | Unified import audit of all **60 / 60** MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/SuperGrandCapstone203.lean` | Single unified audit of **203** `VerifiedStratum` instances (`143` historical + `30` Stage 3 + `30` Stage 4) + all **60 / 60** bridged MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/Stage4MetaInterfaces.lean` | 4 parametric `DTBRCore` meta-interfaces (`ExactCancel`, `LinearBalance`, `QuadNorm`, `ShiftFold`) compressing Stage 3 bridges |
-| `shadows-gen2-successor/staging_stage3/Stage4ReceiptController.lean` | Verified Rev. 04 receipt-driven controller (`64 / 64` Python↔Lean parity) |
+| `shadows-gen2-successor/staging_stage3/Stage4Closure30.lean` | Closed **30 / 30** Stage 3 strata on the `5 + 1` meta-interface basis |
+| `shadows-gen2-successor/staging_stage3/Stage4QueueScheduler.lean` | Bounded-budget `List Receipt` scheduler (soundness, termination, bucket conservation) |
 | `shadows-gen2-successor/staging_stage3/stage3_wl_corpus297_scan.py` | Deterministic `237 × 60` kernel-`Expr` WL-color cross-corpus proposer |
 | `shadows-gen2-successor/staging_post5k_hunt/test_post5k_gates_poisoned.py` | `7 / 7` poisoned-candidate regression suite (axiom taint, alpha-equiv, skeleton clone, weak mutation) |
 | `shadows-gen2-successor/equations_db_v23.jsonl` | Canonical `5,186`-equation verified ledger |

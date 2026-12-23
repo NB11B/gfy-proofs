@@ -1,0 +1,55 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage4Closure30.basis30Closed_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage4QueueScheduler.all_promoted_pass_gates": [
+      "propext"
+    ],
+    "Stage4QueueScheduler.no_hard_fail_in_promoted": [
+      "propext"
+    ],
+    "Stage4QueueScheduler.partition_count_preserved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage4QueueScheduler.promoted_le_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage4QueueScheduler.zero_budget_promotes_none": []
+  },
+  "axioms_clean": true,
+  "basis_total_strata": 30,
+  "closure30_sha256": "2b82e950ce4cd76809fe912295e49fa59d06adb5e494fe2cde4990ffb803656a",
+  "mutations": [
+    {
+      "mutation": "mut_basis30_len_29",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_sched_exceed_budget",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_sched_promote_quarantined",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_sched_zero_budget",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "scheduler_sha256": "4ba2cd51bb1287d6bdc1f504c74bb762b922b4ffc664c1d0c62ed0a05271747f",
+  "ticket": "SHADOWS-SPACE-001-WP6.253-CLOSURE30-AND-QUEUE-SCHEDULER"
+}
