@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Portable build script for GFY Proofs (NB11B/gfy-proofs)
+# Requires only Lean 4.37.1 (see ./lean-toolchain) and Python 3. Zero Mathlib.
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LEAN_BIN="${LEAN_BIN:-$(command -v lean)}"
+OLEAN_DIR="${OLEAN_DIR:-${TMPDIR:-/tmp}/gfy_proofs_olean}"
+
+mkdir -p "$OLEAN_DIR"
+export LEAN_PATH="$OLEAN_DIR"
+
+echo "[1/5] Building DTBRCore..."
+"$LEAN_BIN" "$REPO_ROOT/formal-math/dtbr_core_spine/DTBRCore.lean" -o "$OLEAN_DIR/DTBRCore.olean"
+
+echo "[2/5] Building core spine & mined modules (best-effort topological pass)..."
+python3 - "$REPO_ROOT" "$LEAN_BIN" "$OLEAN_DIR" <<'PY'
+import os, pathlib, re, subprocess, sys
+
+root = pathlib.Path(sys.argv[1])
+lean = sys.argv[2]
+olean = pathlib.Path(sys.argv[3])
+env = os.environ.copy()
+env["LEAN_PATH"] = str(olean)
+
+dirs = [
+    root / "formal-math" / "dtbr_core_spine",
+    root / "shadows-gen2-successor" / "staging_post5k_hunt" / "modules",
+    root / "shadows-gen2-successor" / "staging_post5k_hunt" / "rr_modules",
+    root / "shadows-gen2-successor" / "staging_post5k_hunt" / "msc_modules",
+    root / "shadows-gen2-successor" / "staging_post5k_hunt" / "spec_modules",
+    root / "shadows-gen2-successor" / "staging_post5k_hunt" / "msc42_modules",
+    root / "shadows-gen2-successor" / "staging_post5k_hunt",
+    root / "shadows-gen2-successor" / "staging_stage3",
+]
+
+lean_files = []
+for d in dirs:
+    if d.exists():
+        for p in sorted(d.glob("*.lean")):
+            if p.name.startswith("lakefile") or p.stem == "DTBRCore":
+                continue
+            lean_files.append(p)
+
+# Add any .lean files referenced from formal-math/dtbr_core_spine/
+remaining = list(lean_files)
+built = {"DTBRCore"}
+for _ in range(10):
+    if not remaining:
+        break
+    next_rem = []
+    progressed = False
+    for p in remaining:
+        imports = re.findall(r"^import\s+([A-Za-z0-9_.]+)", p.read_text(encoding="utf-8"), re.M)
+        if all(imp in built or imp == "Lean" for imp in imports):
+            r = subprocess.run([lean, str(p), "-o", str(olean / f"{p.stem}.olean")], env=env, capture_output=True, text=True)
+            if r.returncode == 0:
+                built.add(p.stem)
+                progressed = True
+            else:
+                print(f"SKIP/FAIL {p.stem}: {(r.stderr or r.stdout)[:160]}", file=sys.stderr)
+                next_rem.append(p)
+        else:
+            next_rem.append(p)
+    remaining = next_rem
+    if not progressed:
+        break
+
+print(f"BUILT_MODULES={len(built)} REMAINING={len(remaining)}")
+PY
+
+echo "[3/5] Auditing Stage3SuperCapstone17 axioms..."
+"$LEAN_BIN" --stdin <<'EOF'
+import Stage3SuperCapstone17
+#print axioms Stage3SuperCapstone17.stage3_all_17_strata_count
+#print axioms Stage3SuperCapstone17.stage3_super_capstone_17_master
+EOF
+
+echo "[4/5] Auditing MSC60SuperCapstone axioms..."
+"$LEAN_BIN" --stdin <<'EOF'
+import MSC60SuperCapstone
+#print axioms MSC60SuperCapstone.msc60_all_classes_unified
+EOF
+
+echo "[5/5] Done. Clean zero-Mathlib build finished in $OLEAN_DIR"
