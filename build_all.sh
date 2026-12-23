@@ -72,11 +72,11 @@ for _ in range(10):
 print(f"BUILT_MODULES={len(built)} REMAINING={len(remaining)}")
 PY
 
-echo "[3/5] Auditing Stage3SuperCapstone21 axioms..."
+echo "[3/5] Auditing SuperGrandCapstone168 axioms..."
 "$LEAN_BIN" --stdin <<'EOF'
-import Stage3SuperCapstone21
-#print axioms Stage3SuperCapstone21.stage3_all_21_strata_count
-#print axioms Stage3SuperCapstone21.stage3_super_capstone_21_master
+import SuperGrandCapstone168
+#print axioms SuperGrandCapstone168.grand_all_168_strata_count
+#print axioms SuperGrandCapstone168.super_grand_capstone_168_master
 EOF
 
 echo "[4/5] Auditing MSC60SuperCapstone axioms..."

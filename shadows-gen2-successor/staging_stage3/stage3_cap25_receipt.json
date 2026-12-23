@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "candidates": [
+    {
+      "file_sha256": "ac228652e7ad9b4913863a4e263a771781d439d07317300d6d18518502ef6058",
+      "id": "STAGE3-WL04-LAGBIDISC",
+      "module": "Stage3LagrangeBidiscBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    },
+    {
+      "file_sha256": "383f9265c3fc4acdb743797701a4bc8afa47659120f1e41723085074a554284b",
+      "id": "STAGE3-WL05-POLYBERN",
+      "module": "Stage3PolyBernsteinBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    },
+    {
+      "file_sha256": "3cb76eccc62e16031d150f660c119eab6faffc00a6bbe5b0fdfaf10eb7a67134",
+      "id": "STAGE3-WL06-GRAPHMEAS",
+      "module": "Stage3GraphMeasureBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    },
+    {
+      "file_sha256": "be4bb250c87c996ac62ad69ca18ea68d6eb776d2c9110249c5ddc42b185c58ca",
+      "id": "STAGE3-WL09-LAPVAR",
+      "module": "Stage3LaplacianVarianceBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mut_cap25_len24",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_lagrange_bad_val",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_bernstein_bad_coeff",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_lap_const_nonzero",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.246-STAGE3-CAP25-TOP10-COMPLETE"
+}
