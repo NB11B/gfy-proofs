@@ -1,0 +1,48 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage4FullSpineBasis.dfa_iter_accept_free": [
+      "propext"
+    ],
+    "Stage4FullSpineBasis.fullSpineBasisReps_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage4FullSpineBasis.smooth_iter_mod3_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "combinators": 1,
+  "eighth_primitive_needed": false,
+  "mutations": [
+    {
+      "mutation": "mut_full_basis_len_69",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_bool_accept_dfa_odd_ones",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_bool_accept_smooth_div3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_bool_accept_catalan_even",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "primitive_interfaces": 7,
+  "reps_length": 70,
+  "sha256": "cd460345bf1f30af740889202ac264bf79948325906035035035a83711568627",
+  "ticket": "SHADOWS-SPACE-001-WP6.255-FULL-SPINE-BASIS-7-PLUS-AND"
+}

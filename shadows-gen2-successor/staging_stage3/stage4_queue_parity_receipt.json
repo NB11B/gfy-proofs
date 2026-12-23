@@ -1,0 +1,25 @@
+{
+  "all_ok": true,
+  "budgets": [
+    0,
+    1,
+    2,
+    5
+  ],
+  "cases_checked": 36,
+  "matches": 36,
+  "mismatches": 0,
+  "poisoned_zero_budget_caught": 8,
+  "queues": [
+    "empty",
+    "single_clean",
+    "single_clone",
+    "single_quarantine",
+    "all_quarantined_5",
+    "all_clean_5",
+    "dup_clones_4",
+    "mixed_interleave_7",
+    "mixed_cutoff_6"
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.254-RUNQUEUE-PARITY"
+}
