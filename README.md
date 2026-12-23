@@ -1,51 +1,53 @@
-# GFY Proofs (*Go Find Your Proofs*)
+# GFY Proofs
 
-> A self-contained, machine-checked library of mathematics and exact physics invariants—built from first principles in **Lean 4.37.1** with **zero Mathlib**, **zero approximations**, and **zero hand-waving**.
+**Algebra, geometry, logarithms, and recursive/fractal structures are not separate islands of math—they are built from the same four elementary behaviors.**
+
+This repository formally verifies that idea inside the **Lean 4.37.1** kernel (zero Mathlib, zero `sorry`, reproducible from a clean clone). It starts from four simple local moves on a live graph—**Double (`D`)**, **Triple (`T`)**, **Bond (`B`)**, and **Return (`R`)**—and shows how those same four behaviors generate and connect 60/60 classes of the MSC 2020 mathematical taxonomy and cross-domain bridges across algebra, geometry, discrete calculus, physics, and recursion.
 
 ![DTBR Unified Genesis Atlas v2](shadows-gen2-successor/dtbr_unified_genesis_atlas_v2.png)
 
 ---
 
-## What Is This Repo in Plain English?
+## The Core Idea: Four Behaviors, One Spine
 
-Most formal math libraries import millions of lines of pre-built machinery before proving a single new theorem. **GFY Proofs** does the opposite: it starts from a single tiny 4-coordinate object (`DTBRCore.DTBR4` over exact integers $\mathbb{Z}^4$) and a handful of composition rules (`Comp`, `Iter`, `Conj`, `foldOps`), and builds upward—**one computer-checked proof at a time**.
+Instead of starting with a pocket calculator full of unrelated buttons (`+`, `×`, `log`, `sin`, `√`), this project builds from the ground up using the **four shadow operators**:
 
-Every single claim in this repository has to survive three independent checks before it is accepted:
+| Move | Local Action | What It Builds |
+| :--- | :--- | :--- |
+| **`D` (Double)** | Open a binary fan at a live leaf, recording its fresh children | Binary splitting, doubling, powers of 2 |
+| **`T` (Triple)** | Open a ternary fan at a live leaf, recording its fresh children | Ternary splitting, shortest integer recipes |
+| **`B` (Bond)** | Hold specific live endpoints together under an owner without merging them | Grouping, addition, dependencies, conservation |
+| **`R` (Return)** | Close a recorded fan and release its bonds (only if terminal and unheld) | Exact reversal, unwinding, cancellation, stopping |
 
-1. **Lean 4.37.1 Kernel Verification:** Zero `Mathlib`, zero `sorry`, zero `native_decide`, zero floating-point numbers, and `#print axioms` restricted strictly to Lean's standard core axioms (`propext`, `Classical.choice`, `Quot.sound`).
-2. **Dual-Hash Duplicate & Clone Rejection:** Every theorem is hashed in the Lean kernel as both a **De Bruijn expression** (catching renamed variables and reworded prose) and a **literal-stripped proof skeleton** (catching rescaled template clones).
-3. **Adversarial Mutation Controls (`rc=1`):** Every verified invariant is paired with a deliberately broken version (a flipped sign, a dropped hypothesis, or a leaking conservation law). If Lean *doesn't* reject the broken version, the real theorem is rejected too.
+In `gfy-proofs`, those four behaviors are tracked simultaneously across **four synchronized lanes**:
+1. **Algebra** — sums, products, quotients, groups, Lie brackets, rings
+2. **Geometry** — fans, simplicial chains, curvature defects, Euler characteristics
+3. **Log-Scale / Divisibility** — ratios, primes, CRT/RNS residues, bit-cost bounds
+4. **Recursion / Conservation ($\Omega$)** — exact return, nilpotency ($d^2 = 0$), invariants, fractal self-similarity
 
----
-
-## The Theory Behind It
-
-The core hypothesis is simple: **distant branches of math and physics often share the exact same underlying structural skeleton.**
-
-By encoding operators over `DTBR4` and tracking four synchronized lanes—**algebra**, **geometry**, **log-scale/divisibility**, and **recursion/conservation (`Ω`)**—we can:
-
-- Build the standard foundations of mathematics from scratch inside one dependency graph (`DTBRCore` → adapters → cross-domain seams → capstones).
-- Cover **all 60 theorem-bearing two-digit classes of the MSC 2020 taxonomy (`03`–`94`)**, from mathematical logic and number theory to algebraic topology, symplectic mechanics, discrete Maxwell electromagnetism, Pauli/Clifford quantum algebra, Ising statistical mechanics, and Minkowski relativity.
-- Run a **Weisfeiler–Lehman (WL) kernel `Expr` color proposer** across hundreds of compiled `.olean` modules to surface surprising *structural* bridges automatically—even when two theorems share no domain labels at all.
-
-For example, the WL-color scanner discovered—purely from normalized kernel proof shapes—that:
-
-- **Discrete Maxwell $\mathrm{div}(\mathrm{curl}) = 0$ (`MSC 78`)** is literally an instance of **simplicial chain-complex nilpotency $d^2 = 0$ (`MSC 55`)**.
-- **2-plaquette Stokes edge cancellation (`MSC 58`)**, **zero-sum sample residuals (`MSC 62`)**, and **Kirchhoff network current conservation (`MSC 76`)** share the exact same zero-sum balance law.
-- **Fibonacci/Lucas recurrences (`MinedFam20`)** sit directly on the discrete **Minkowski Lorentz hyperbola (`MSC 83`)** under a Pell-5 boost ($L^2 - 5F^2 = 4$).
-- **2-point Walsh–Hadamard Parseval energy (`MSC 42`)** and **Cauchy–Schwarz (`MinedFam85`)** unify directly under exact orthogonal energy doubling.
+When a proof in **electromagnetism** ($\mathrm{div}(\mathrm{curl}) = 0$, `MSC 78`) and a proof in **algebraic topology** ($d^2 = 0$, `MSC 55`)—or a **Fibonacci/Lucas recurrence** (`MinedFam20`) and a **Minkowski Lorentz boost** (`MSC 83`)—compile down to the same kernel proof shape, the repository locks them together as a verified bridge.
 
 ---
 
-## Current Verified State
+## How This Connects to Recent Work
 
-- **Latest Release Tag:** [`v4.3.0-stage3-cap21-1542`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.3.0-stage3-cap21-1542)
-- **Cold Fresh-Clone Build:** **`338 / 338`** standalone zero-Mathlib Lean 4.37.1 modules compile cleanly from scratch (`REMAINING=0`).
-- **Equation Ledger:** **`5,186 / 5,186`** verified equations (`shadows-gen2-successor/equations_db_v23.jsonl`).
-- **MSC 2020 Coverage:** **`60 / 60`** theorem-bearing classes (`03`–`94`, unified in `MSC60SuperCapstone.lean`).
-- **Stage 3 Cross-Cluster Bridges:** **`13 / 13`** verified bridge modules uniting **`21`** typed `DTBRCore.VerifiedStratum` instances (`Stage3SuperCapstone21.lean`), with **`28 / 28`** sharp mutation controls rejected (`rc=1`).
-- **Immutable Manifest:** `shadows-gen2-successor/GLOBAL-MANIFEST-1542.json` (`1,542 / 1,542` SHA-256 verified).
-- **Hygiene:** Zero local username or dev-environment path references in the working tree; includes `Map.json` and `build_shadow_matrix.py`.
+Three threads come together at the root of this repository:
+
+* **Shadow Operators & First-Principles Ontology (Bocker, 2026):** *An Ontology of Math from First Principles* (Shadow Grammar Project, Revision 04) establishes how `D`, `T`, `B`, and `R` construct signed integers, rational arithmetic, exact input restoration, and certified enclosures for $e$ without assuming arithmetic as a primitive.
+* **All Elementary Functions from One Operator (Odrzywołek, 2026):** In *All elementary functions from a single operator* (`arXiv:2603.21852v2`), Andrzej Odrzywołek showed that a single binary continuous operator—$\mathrm{eml}(x, y) = \exp(x) - \ln(y)$ paired with the constant $1$—reconstructs the entire 36-element scientific-calculator repertoire (arithmetic, roots, constants like $e, \pi, i$, trig, hyperbolic, and inverse functions) as uniform binary trees. That 36-entry repertoire is the benchmark catalog used by the Shadow Grammar Project.
+* **Iterated Theta Lifts / Related Context (Alpöge, 2026):** Levent Alpöge's 2026 note (*Note on the Riemann hypothesis*, discussing iterated theta lifts) is acknowledged as related work in the same spirit of revealing unexpected structural bridges across mathematical domains—not as a logical premise of the proofs verified here.
+
+---
+
+## What the Verified Spine Demonstrates
+
+* **338 / 338** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
+* **5,186 / 5,186** verified equations in the canonical ledger (`shadows-gen2-successor/equations_db_v23.jsonl`).
+* **60 / 60** theorem-bearing two-digit MSC 2020 classes (`03`–`94`) unified in `MSC60SuperCapstone.lean`.
+* **21** typed `DTBRCore.VerifiedStratum` cross-domain bridges (**13** bridge modules, **49** audited theorems, **28 / 28** adversarial mutation controls rejected at `rc=1`) unified in `Stage3SuperCapstone21.lean`.
+* **Zero custom axioms:** every capstone audits strictly to `[propext, Classical.choice, Quot.sound]`.
+* **Automated structural discovery:** a Lean 4 kernel `Expr` Weisfeiler–Lehman (WL) color proposer mines cross-domain proof shapes directly from compiled `.olean` terms—surfacing bridges even when two theorems share zero domain labels.
+* **Latest Release:** [`v4.3.0-stage3-cap21-1542`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.3.0-stage3-cap21-1542) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1542.json` (`1,542 / 1,542` SHA-256 verified).
 
 ---
 
@@ -60,7 +62,7 @@ chmod +x build_all.sh
 ./build_all.sh
 ```
 
-`build_all.sh` compiles `DTBRCore`, all spine/mined/MSC-60/Stage-3 modules from an empty `.olean` directory, and prints the live `#print axioms` audit for both `Stage3SuperCapstone17` and `MSC60SuperCapstone`. See [`BUILD.md`](BUILD.md) for details.
+`build_all.sh` compiles `DTBRCore`, all spine/mined/MSC-60/Stage-3 modules from an empty `.olean` directory, and prints the live `#print axioms` audit for both `Stage3SuperCapstone21` and `MSC60SuperCapstone`. See [`BUILD.md`](BUILD.md) for details.
 
 ---
 
