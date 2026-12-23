@@ -1,0 +1,50 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5ParityOBDDCollision.allAssigns_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Stage5ParityOBDDCollision.evenParity_half_sat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5ParityOBDDCollision.parity_cut_adv_sweep_2_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5ParityOBDDCollision.parity_cut_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_obdd_cut1_n2_injective",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_obdd_cut3_n4_injective",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_obdd_parity_n4_sat_7",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "225b8f457d1d57bc1e2223bdf19a3ece806dd0adfb3e8dee794ff33282cd91ee",
+  "sweep_n": [
+    2,
+    4,
+    8
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.258-STAGE5-PARITY-OBDD-COLLISION"
+}

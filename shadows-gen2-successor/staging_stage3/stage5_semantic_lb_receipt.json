@@ -1,0 +1,59 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5SemanticIndistinguishability.eq_fooling_set_no_decoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SemanticIndistinguishability.eq_half_cut_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SemanticIndistinguishability.eq_half_cut_sweep_1_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SemanticIndistinguishability.parity_no_decoder_of_collision": [
+      "propext"
+    ]
+  },
+  "axioms_clean": true,
+  "half_cut_sweep_k": [
+    1,
+    2,
+    4
+  ],
+  "mutations": [
+    {
+      "mutation": "mut_sem_parity_claim_same",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_sem_eq_fooling_fail",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_sem_eq_k2_w1_solvable",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_sem_eq_k4_w3_not_small",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "sha256": "f45281625f21e22332fca0eab8cbf90c6baf0e3fb3134a027eefad2f2584cf5f",
+  "ticket": "SHADOWS-SPACE-001-WP6.259-STAGE5-SEMANTIC-INDIST-FOOLING-LB",
+  "total_vars_n": [
+    2,
+    4,
+    8
+  ]
+}
