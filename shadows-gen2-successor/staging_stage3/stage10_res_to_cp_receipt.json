@@ -1,0 +1,75 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone12.grand_apex_12_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10ResToCP.clauseToIneq_sat_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10ResToCP.cpP_resolve_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10ResToCP.cpP_weak_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10ResToCP.cpProofP_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10ResToCP.dpll_to_cp_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10ResToCP.resProof_to_cpProofP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10SuperCapstone2.stage10_master_audit_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 8,
+  "file_sha256": {
+    "GrandApexCapstone12.lean": "41286de1cc324fe92b1b408ffb98eabb433ec61117a6c3bd56cf80a3336f88ea",
+    "Stage10ResToCP.lean": "9e845673774e145a728976448cba3563cd716a0d2d28bc2bed05bc441def7049",
+    "Stage10SuperCapstone2.lean": "c7283cd3e98d756c91149c2731e6b2d64856246f83a8b1ee80a12ebed1dc254d"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_empty_clause_sat_ineq",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_neg_lit_sat_when_true",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_cpP_contradicts_empty_sat",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex12_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.287-STAGE10-RES-TO-CP-AND-APEX12"
+}
