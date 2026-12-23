@@ -1,0 +1,23 @@
+{
+  "all_ok": true,
+  "mutations": [
+    {
+      "mutation": "mut_apex_strata_202",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex_basis_69",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex_sched_zero_budget",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "d343342ae306d942915159f107ad4f1d69258956ca50254140d7b84ebbabb57d",
+  "ticket": "SHADOWS-SPACE-001-WP6.269-GRAND-APEX-CAPSTONE"
+}
