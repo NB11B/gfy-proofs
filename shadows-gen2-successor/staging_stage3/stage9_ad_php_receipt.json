@@ -1,0 +1,72 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone8.grand_apex_8_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9AtseriasDalmauPeb2.no_wres_of_sat_filtered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9AtseriasDalmauPeb2.peb2_exact_resolution_width_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9AtseriasDalmauPeb2.peb2_no_width2_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9PigeonholeCNF.php_pow2_unsat_via_stage5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9PigeonholeCNF.php_sweep_1_2_3_4": [],
+    "Stage9SuperCapstone2.stage9_master_audit_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 7,
+  "file_sha256": {
+    "GrandApexCapstone8.lean": "04c94565a5ab7fa04e519fb9e9d101ffe3e94dceb7405d174bc092ca7dd90a94",
+    "Stage9AtseriasDalmauPeb2.lean": "a70f7aeb2eada90563be79e77484ffdcddb5c0591b722b01d0697c880184a274",
+    "Stage9PigeonholeCNF.lean": "cbb9fb7f34e2905e745edf5000061d328044ae11140257d6ce8c828d2c30391f",
+    "Stage9SuperCapstone2.lean": "987039ddcff16373b5a8509ee4ab400d30f11c3ac62a6afa910852305ef1b194"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_peb2_has_w2_ref",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_peb2_w2_witness_breaks_w3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_php2_sat",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_php4_len_lt_45",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex8_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 5,
+  "ticket": "SHADOWS-SPACE-001-WP6.282-STAGE9-AD-PEB2-AND-PHP-CNF"
+}
