@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5SharpSATDAGBounds.allAssigns_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SharpSATDAGBounds.countSat_le_pow2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SharpSATDAGBounds.countSat_or_subadd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SharpSATDAGBounds.countSat_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SharpSATDAGBounds.cut_width_lb_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SharpSATDAGBounds.sharpSat_cut_iter_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_s5_3var_fits_cut2",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s5_partition_off_by_1",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s5_hypercube_1var_ge4",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "e4d5f01dab934c580f711826022070b6c62305361968b177de0b5bbae99cfcb2",
+  "ticket": "SHADOWS-SPACE-001-WP6.256-STAGE5-SHARPSAT-DAG-BOUNDS"
+}

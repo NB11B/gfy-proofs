@@ -1,0 +1,65 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5InclusionPigeonholeShannon.concrete_cut2_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5InclusionPigeonholeShannon.countSat_incl_excl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5InclusionPigeonholeShannon.encoder_collision_of_gt_keyVol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5InclusionPigeonholeShannon.shannon_cut_exceeds_prev_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5InclusionPigeonholeShannon.shannon_expansion": [
+      "propext"
+    ],
+    "Stage5InclusionPigeonholeShannon.shannon_sweep_1_2_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_s5_incl_excl_drop_and",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s5_cut2_injective_5",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s5_shannon_n8_wrong",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s5_shannon_n4_fits_cut3",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "sha256": "3cd6e62aae97b48cca864b24fb81d31dc15c95bec0fc4cbe967153f3f9cabf92",
+  "shannon_sweep_n": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.257-STAGE5-INCL-PIGEON-SHANNON"
+}
