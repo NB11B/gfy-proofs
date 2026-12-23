@@ -1,0 +1,45 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage7Nechiporuk2BlockWitness.two_block_ip2_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7Nechiporuk2BlockWitness.two_block_ip2_witness_k2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7Nechiporuk2BlockWitness.two_block_ip2_witness_k4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_2block_k2_e1_injective",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_2block_k4_e2_injective",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_2block_k2_sum_ge_4",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "d5cbadb5e02caebe97a42e732842bfde306bd72f68a0572c4603cd4f7d37ccd0",
+  "sweep_k": [
+    2,
+    4
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.272-STAGE7-NECHIPORUK-2BLOCK-WITNESS"
+}
