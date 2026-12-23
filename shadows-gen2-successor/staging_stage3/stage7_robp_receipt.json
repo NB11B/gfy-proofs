@@ -1,0 +1,61 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage7ROBPReduction.robp_space_ge_k_ip2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7ROBPReduction.robp_sweep_2_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7ROBPReduction.robp_width_lb_disj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7ROBPReduction.robp_width_lb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7ROBPReduction.robp_width_lb_ip2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_robp_k4_W8_fits_2pow3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_robp_k8_W128_fits_2pow7",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_robp_k2_w1_solves_ip2",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "15f7e5b78af93db4fc591b33899afb1c8a5ce86ca1cc37caf9ab2dfa5bd60f61",
+  "sweep_k": [
+    2,
+    4,
+    8
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.270-STAGE7-ROBP-REDUCTION",
+  "widths_refuted": [
+    2,
+    8,
+    128
+  ]
+}

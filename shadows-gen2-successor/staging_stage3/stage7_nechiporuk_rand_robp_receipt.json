@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage7NechiporukAndRandROBP.nechiporuk_block_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7NechiporukAndRandROBP.nechiporuk_block_prod_le_pow2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7NechiporukAndRandROBP.nechiporuk_sweep_2_4": [],
+    "Stage7NechiporukAndRandROBP.yao_robp_bounded_error_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage7NechiporukAndRandROBP.yao_robp_ip2_width_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_nech_k2_size3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_nech_k4_size7",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_nech_prod_off_by_1",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rand_robp_k4_W8_ok",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "sha256": "5e2c69168c75d182621133a64d63ae62d3b23699750553d76b16219d0da0ac4c",
+  "sweep_k": [
+    2,
+    4
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.271-STAGE7-NECHIPORUK-AND-RAND-ROBP"
+}

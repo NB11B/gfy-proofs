@@ -41,8 +41,9 @@ Three threads come together at the root of this repository:
 
 ## What the Verified Spine Demonstrates
 
-* **376 / 376** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
+* **378 / 378** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
 * **Single root-to-apex entry point:** **`GrandApexCapstone.lean`** unifies `SuperGrandCapstone203` (`203` strata), `MSC60SuperCapstone` (`60/60` MSC 2020), `Stage4FullSpineBasis` (`7 + AndStratum` basis), `Stage4QueueScheduler` (bounded-budget soundness), and `Stage6SuperCapstone` (Stage 5 `#SAT`/`IP2_k`/Lindsey + Stage 6 Yao's Minimax/`DISJ_k`) in one live `#print axioms` audit.
+* **Stage 7 (ROBP, Nechiporuk, & Randomized ROBP):** **`Stage7ROBPReduction.lean`** (inherits `EQ_k`, `IP2_k`, `DISJ_k` lower bounds for `SplitROBP k W`, exact `k ≤ w` log-space bound across `k ∈ {2, 4, 8}`) and **`Stage7NechiporukAndRandROBP.lean`** (pure-`Nat` Nechiporuk product bound `∏ c_i ≤ 2^(∑ s_i)` + Yao randomized ROBP width & bounded-error lower bounds).
 * **5,186 / 5,186** verified equations in the canonical ledger (`shadows-gen2-successor/equations_db_v23.jsonl`).
 * **60 / 60** theorem-bearing two-digit MSC 2020 classes (`03`–`94`) unified in `MSC60SuperCapstone.lean` **and** bridged into `DTBRCore.VerifiedStratum` via **`Stage4MetaInterfaces.lean`** + **`Stage4MSC30BridgeSweep.lean`**.
 * **203** total typed `DTBRCore.VerifiedStratum` instances unified in **`SuperGrandCapstone203.lean`** (`143` historical spine strata + **`30`** Stage 3 cross-domain strata + **`30`** Stage 4 MSC 2020 sweep strata), closed on the **7 primitive interfaces + 1 `AndStratum` combinator** (`Stage4FullSpineBasis.lean`, zero 8th primitive needed).
@@ -51,7 +52,7 @@ Three threads come together at the root of this repository:
 * **Formal autonomy & queue scheduler:** `Stage4ReceiptController.lean` (**64 / 64** Python↔Lean parity) and **`Stage4QueueScheduler.lean`** (**36 / 36** multi-step parity, bounded-budget `List Receipt` scheduler proving `promoted ≤ budget`, zero quarantined promoted, and exact bucket conservation).
 * **Zero custom axioms:** all **7** live capstone audits in `./build_all.sh` resolve strictly to `[propext, Classical.choice, Quot.sound]`, with `zero_budget_promotes_none` using zero axioms.
 * **Automated structural discovery:** a Lean 4 kernel `Expr` Weisfeiler–Lehman (WL) color proposer mines cross-domain proof shapes directly from compiled `.olean` terms—including a `17 × 17` bridge-to-bridge second-order WL scan.
-* **Latest Release:** [`v6.1.0-stage6-apex-1611`](https://github.com/NB11B/gfy-proofs/releases/tag/v6.1.0-stage6-apex-1611) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1611.json` (`1,611 / 1,611` SHA-256 verified).
+* **Latest Release:** [`v7.0.0-stage7-robp-nechiporuk-1615`](https://github.com/NB11B/gfy-proofs/releases/tag/v7.0.0-stage7-robp-nechiporuk-1615) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1615.json` (`1,615 / 1,615` SHA-256 verified).
 
 ---
 
@@ -78,6 +79,8 @@ chmod +x build_all.sh
 | `shadows-gen2-successor/staging_post5k_hunt/MSC60SuperCapstone.lean` | Unified import audit of all **60 / 60** MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/SuperGrandCapstone203.lean` | Single unified audit of **203** `VerifiedStratum` instances (`143` historical + `30` Stage 3 + `30` Stage 4) + all **60 / 60** bridged MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/Stage4MetaInterfaces.lean` | 4 parametric `DTBRCore` meta-interfaces (`ExactCancel`, `LinearBalance`, `QuadNorm`, `ShiftFold`) compressing Stage 3 bridges |
+| `shadows-gen2-successor/staging_stage3/Stage7ROBPReduction.lean` | ROBP communication-to-space reduction (`EQ_k`, `IP2_k`, `DISJ_k`, `k ≤ w` across `k ∈ {2, 4, 8}`) |
+| `shadows-gen2-successor/staging_stage3/Stage7NechiporukAndRandROBP.lean` | Pure-`Nat` Nechiporuk product bound (`∏ c_i ≤ 2^(∑ s_i)`) & randomized ROBP width LBs |
 | `shadows-gen2-successor/staging_stage3/GrandApexCapstone.lean` | Single root-to-apex audit unifying Stages 1–6 (`203` strata, `60/60` MSC, `7+And` basis, queue scheduler, `#SAT`/`IP2_k`/Yao/`DISJ_k`) |
 | `shadows-gen2-successor/staging_stage3/Stage6SuperCapstone.lean` | Unified Stage 5 + Stage 6 audit (`Stage5SuperCapstone10`, `Stage6YaoMinimax`, `Stage6SetDisjointness`) |
 | `shadows-gen2-successor/staging_stage3/Stage6YaoMinimax.lean` | Pure-`Int` Yao's Minimax distributional averaging lemma & randomized `IP2_k` lower bound |
