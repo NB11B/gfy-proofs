@@ -1,0 +1,71 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone5.grand_apex_5_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ReversibleExactAndPyramidSep.bennettLineTrace_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ReversibleExactAndPyramidSep.bennettLineTrace_realSteps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ReversibleExactAndPyramidSep.bennett_pyramid_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ReversibleExactAndPyramidSep.rev_pyramid_space_sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ReversibleExactAndPyramidSep.rev_pyramid_sweep_2_4_8_16": [],
+    "Stage8SuperCapstone3.stage8_master_audit_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 7,
+  "file_sha256": {
+    "GrandApexCapstone5.lean": "ecab3b4e11a097d39abed671a80cbb8a1ce51d9b704a61df918aeaebbf14ee08",
+    "Stage8ReversibleExactAndPyramidSep.lean": "115fcb54b115b75af1340724e6ca6254f10265112b18d7e3718498bb1174586d",
+    "Stage8SuperCapstone3.lean": "3f2eed2228f62df364a22baae50b31d477e4e6bff37fe6f9569dd42db776f57b"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_bennett_steps_lt_81",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rev_pyr_space_eq_std",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rev_pyr_steps_lt_341",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rev_uncompute_no_pred_pyr",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex5_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 5,
+  "ticket": "SHADOWS-SPACE-001-WP6.278-STAGE8-REV-EXACT-AND-PYR-SEP"
+}
