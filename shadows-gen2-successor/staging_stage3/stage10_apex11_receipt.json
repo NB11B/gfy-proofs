@@ -1,0 +1,68 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone11.grand_apex_11_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10CPConstructive.cpProofE_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10CPConstructive.cp_divRound_2x_ge_1": [
+      "propext"
+    ],
+    "Stage10CPConstructive.divRound_2x_ge_1_forces_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10CPConstructive.php_cp_constructive_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10CPConstructive.php_cp_unsat_constructive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10SuperCapstone.stage10_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 7,
+  "file_sha256": {
+    "GrandApexCapstone11.lean": "83114d7f8bd2db571d3e6c49bf0fd1129573cb8350afcb117ef0d8cd5fa7e53b",
+    "Stage10CPConstructive.lean": "d909e0e5e082c2b1ae4f08ff2521ae585c86531f8e2e417c113ba0fe79cfb30d",
+    "Stage10SuperCapstone.lean": "ee7ceb3a332708ad8b28929ef0ba8567daea9941a634fb98b9234ca2477a996e"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_divRound_2x1_to_x2",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_divRound_d0",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_cpE_empty_contradiction",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex11_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.286-STAGE10-CP-CONSTR-AND-APEX11"
+}

@@ -1,0 +1,75 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage10CuttingPlanesPHP.cp_contradiction_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10CuttingPlanesPHP.cp_proof_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10CuttingPlanesPHP.php_cp_sweep_2_4_8_16": [],
+    "Stage10CuttingPlanesPHP.php_cp_unsat_all_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10DPLLTreeEquiv.dpll_implies_resProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10DPLLTreeEquiv.dpll_refut_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10DPLLTreeEquiv.evalCNF_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10DPLLTreeEquiv.peb1_has_dpll_refut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage10DPLLTreeEquiv.peb1_unsat_via_dpll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 9,
+  "file_sha256": {
+    "Stage10CuttingPlanesPHP.lean": "a8a4362e2544e69d7d1db72689472ccedf00f76d0abda5f0decb6c941d396ed4",
+    "Stage10DPLLTreeEquiv.lean": "96611fa7cdd2bfbd33015c8f6f22542eca083d0ebd636b5593a60dafa2dbef35"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_dpll_refutes_sat",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_dpll_peb1_sat",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_cp_0_ge_1",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_cp_php16_lt_33",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.285-STAGE10-DPLL-AND-CP-PHP"
+}
