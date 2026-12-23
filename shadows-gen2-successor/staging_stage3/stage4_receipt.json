@@ -1,0 +1,95 @@
+{
+  "all_ok": true,
+  "compressed_stage3_strata": 8,
+  "meta_interfaces": 4,
+  "modules": {
+    "Stage4MetaInterfaces": {
+      "axioms": {
+        "checked": 8,
+        "clean": true,
+        "found": {
+          "Stage4MetaInterfaces.baryEuler_iter_preserves_free": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Stage4MetaInterfaces.fibMink_iter_preserves_free": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Stage4MetaInterfaces.maxwell_iter_zero_free": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Stage4MetaInterfaces.stage4CompressedStrata_length": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "sha256": "65e83a2444041a2a89638a27d4840518753ec0c6616240954d55c527fabe9a53"
+    },
+    "Stage4ReceiptController": {
+      "axioms": {
+        "checked": 6,
+        "clean": true,
+        "found": {
+          "Stage4ReceiptController.clone_routes_to_refine": [
+            "propext"
+          ],
+          "Stage4ReceiptController.hard_fail_never_promotes": [
+            "propext"
+          ],
+          "Stage4ReceiptController.promoted_inc_only_on_all_gates": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Stage4ReceiptController.stepLoop_decreases_budget": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      },
+      "sha256": "b22a62a603394a55460e58ea44f356e415fece39a2232e0292df2915c52957f3"
+    }
+  },
+  "mutations": [
+    {
+      "mutation": "mut_s4_compressed_len_7",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s4_bad_exact_cancel",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s4_bad_quad_target",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rc_promote_mut_failed",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rc_promote_clone",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rc_zero_budget_promote",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 6,
+  "ticket": "SHADOWS-SPACE-001-WP6.248-STAGE4-META-AND-CONTROLLER"
+}

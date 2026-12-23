@@ -1,0 +1,54 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "SuperGrandCapstone203.grandAllStrata203_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuperGrandCapstone203.super_grand_capstone_203_master": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "breakdown": {
+    "historical": 143,
+    "stage3_bridges": 30,
+    "stage4_msc30_sweep": 30
+  },
+  "grand_strata_total": 203,
+  "module": "SuperGrandCapstone203",
+  "msc_bridged": 60,
+  "mutations": [
+    {
+      "mutation": "mut_grand203_length_202",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_exact_cancel_msc74_sign_flip",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_linear_bal_msc11_mod_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_quad_norm_msc70_shear_sign",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_shift_fold_msc82_ising_bad_target",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 5,
+  "sha256": "c8f32230f8e93ce78e99b7e23e7c7df82615883b894e3b239598b98b571af3f1",
+  "ticket": "SHADOWS-SPACE-001-WP6.251-SUPER-GRAND-CAPSTONE-203"
+}

@@ -1,0 +1,14 @@
+{
+  "action_distribution": {
+    "promote": 1,
+    "quarantine": 28,
+    "refine": 3,
+    "stop": 32
+  },
+  "all_ok": true,
+  "cases_checked": 64,
+  "matches": 64,
+  "mismatches": 0,
+  "poisoned_drift_caught_cases": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.249-CONTROLLER-PARITY-64"
+}

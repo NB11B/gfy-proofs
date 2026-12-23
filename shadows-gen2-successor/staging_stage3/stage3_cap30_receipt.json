@@ -1,0 +1,155 @@
+{
+  "all_ok": true,
+  "bridge_results": [
+    {
+      "axioms_clean": true,
+      "dbj_overlap_count": 0,
+      "debruijn_count": 3,
+      "debruijn_hashes": {
+        "binom_eq_msc05": "df054342045d79a4af424aeb213c1b518f6d1f6407b7c77cc1b9aebd85b47abd",
+        "msc05_col_sum_pascal_step": "9c9315841a3bdc1a151b54b47ad41d1dbc629887c417c48c88a2e191f5a3be2e",
+        "pascal_diag_and_col_sum": "81a8bd7890ddf435700fc3966ebec5eb4c69b3777f28fdc8472e1fb55074bbda"
+      },
+      "id": "STAGE3-WL11-PASCALCOL",
+      "module": "Stage3PascalColSumBridge",
+      "mutation": {
+        "mutation": "mut_wl11_pascal_off_by_one",
+        "rc": 1,
+        "rejected": true
+      },
+      "sha256": "2b57483b1da83e0ef9e5eb1c26b39433bb95ae0c107c7acfa2f3924295acb556",
+      "skeleton_count": 3,
+      "skeleton_hashes": {
+        "binom_eq_msc05": "df054342045d79a4af424aeb213c1b518f6d1f6407b7c77cc1b9aebd85b47abd",
+        "msc05_col_sum_pascal_step": "457e3fe51be104c2f30ef31ac1e252cb5d341d6c17ee0a81bd9aa6cd8e05caed",
+        "pascal_diag_and_col_sum": "ec742bc5e0ddbac8693d439ed98d788758bfdee321bc10395086875bb05b4b51"
+      },
+      "theorems": 3
+    },
+    {
+      "axioms_clean": true,
+      "dbj_overlap_count": 0,
+      "debruijn_count": 3,
+      "debruijn_hashes": {
+        "dirichlet_excess_eq_midpoint_sq": "056fda2d40277060d8b5364e6daba67e37eefbe6d99d01c0ce3d2a1d8f0e85eb",
+        "dirichlet_ge_vieta_disc": "8be2ce96b4209235fb841852f0d4b75347738ff7b405168106f6e2518daa8a0d",
+        "dirichlet_shift_invariant": "56762ab15de8829e4eb922711a1587f68af2ad9aef6be033a414d767bcf3dfd8"
+      },
+      "id": "STAGE3-WL12-VIETADIR",
+      "module": "Stage3VietaDirichletBridge",
+      "mutation": {
+        "mutation": "mut_wl12_dirichlet_strict_flip",
+        "rc": 1,
+        "rejected": true
+      },
+      "sha256": "e1fe36b03105838a7ac744c31881f2f6f0156cf0353fb61ad32b2d4321cbda37",
+      "skeleton_count": 3,
+      "skeleton_hashes": {
+        "dirichlet_excess_eq_midpoint_sq": "eb98ddee328c96c0a939eb76fa7c541aba79a6bbd5cdee78c4523c50a65f5512",
+        "dirichlet_ge_vieta_disc": "d598a6ccafe225d1e50266e58a0d207a52e6e774048c993f869a6840aa917bea",
+        "dirichlet_shift_invariant": "56762ab15de8829e4eb922711a1587f68af2ad9aef6be033a414d767bcf3dfd8"
+      },
+      "theorems": 3
+    },
+    {
+      "axioms_clean": true,
+      "dbj_overlap_count": 0,
+      "debruijn_count": 3,
+      "debruijn_hashes": {
+        "baryStep4_isometry": "8d913b1dd855d12c97547e8867264c8d2343b77f63049736e1c869758c64cb29",
+        "baryStep4_l1_eq_24": "8248b32d5e6bb6c984b3199d5b99ce53bf4cfc1b351710926f10533cf083040f",
+        "baryStep4_preserves_euler": "c80336b5f37b08bbc61ba362d24d3cf4848a88af3bd6acf2e85d9a415017858f"
+      },
+      "id": "STAGE3-WL13-MANHEUL",
+      "module": "Stage3ManhattanEulerBridge",
+      "mutation": {
+        "mutation": "mut_wl13_bary_l1_wrong_dist",
+        "rc": 1,
+        "rejected": true
+      },
+      "sha256": "1d1ea98cb0b9fa9f9c54f29170d629190c46c44eb28186426703e11afaff2098",
+      "skeleton_count": 3,
+      "skeleton_hashes": {
+        "baryStep4_isometry": "8d913b1dd855d12c97547e8867264c8d2343b77f63049736e1c869758c64cb29",
+        "baryStep4_l1_eq_24": "2f528593c40c133dbf422b990373aeaa4d5344eccccee3fc9fd2df68805430f7",
+        "baryStep4_preserves_euler": "c80336b5f37b08bbc61ba362d24d3cf4848a88af3bd6acf2e85d9a415017858f"
+      },
+      "theorems": 3
+    },
+    {
+      "axioms_clean": true,
+      "dbj_overlap_count": 0,
+      "debruijn_count": 3,
+      "debruijn_hashes": {
+        "coriolis_mat_det_sq": "3528d13aa49f1838867a5b051225b92e559e2e1850c94d8fe50ed3e029ea0e58",
+        "coriolis_mat_zero_work": "871a9db6595341b2a2dffd5354dab7c79b4fd6285fa1b4ff77f7d7427925a315",
+        "rotation_preserves_coriolis_det": "b0a5b4d379d903fb672ab24f3233f60cb3140946bbaad3853dd807d53cb5a392"
+      },
+      "id": "STAGE3-WL14-CORIOLIS",
+      "module": "Stage3CoriolisMonoidBridge",
+      "mutation": {
+        "mutation": "mut_wl14_coriolis_sign_flip_nonzero",
+        "rc": 1,
+        "rejected": true
+      },
+      "sha256": "c085ae4eaabde8cefec6665d7bfea849e7007fc01620b1aff5933a2f774b1a52",
+      "skeleton_count": 3,
+      "skeleton_hashes": {
+        "coriolis_mat_det_sq": "3528d13aa49f1838867a5b051225b92e559e2e1850c94d8fe50ed3e029ea0e58",
+        "coriolis_mat_zero_work": "db79be470e8dacae063ce3050c5244da73a887bf3ccc9b07c7e301837b168060",
+        "rotation_preserves_coriolis_det": "c10881bea7d555de5552635e5c7f782f8fba0f6ec6ff96f4c007c324ecc81b11"
+      },
+      "theorems": 3
+    },
+    {
+      "axioms_clean": true,
+      "dbj_overlap_count": 0,
+      "debruijn_count": 3,
+      "debruijn_hashes": {
+        "detailed_balance_hadamard": "06380affaa8a48e428f03de4f4e287c3f079d6b2fc1206817ad6a3b855ce8515",
+        "detailed_balance_hadamard_exact": "41a009e55b927eb5be91d8ce7b82be79331521a4c93775dc09fc2060a7e9f5f1",
+        "fluxMat_det_zero": "7eadc224d6e41d2fcc05f10b85d9517e1b6cf29ae3b0a51c5fb2d18b25e260e5"
+      },
+      "id": "STAGE3-WL15-HADBAL",
+      "module": "Stage3HadamardBalanceBridge",
+      "mutation": {
+        "mutation": "mut_wl15_hadamard_drop_det_zero",
+        "rc": 1,
+        "rejected": true
+      },
+      "sha256": "530f30facb95163e899f6eb273efda605328ef67468dd99560c9e317e004a66a",
+      "skeleton_count": 3,
+      "skeleton_hashes": {
+        "detailed_balance_hadamard": "4a7a485555d092af6ba8889da1b930c64d80fd8361aebb2fa83ecd9f43426a3f",
+        "detailed_balance_hadamard_exact": "41a009e55b927eb5be91d8ce7b82be79331521a4c93775dc09fc2060a7e9f5f1",
+        "fluxMat_det_zero": "6a1b2f2bb9b9a881a25b0e290c0314dca196ec8fdb0182970880e361f45f6f82"
+      },
+      "theorems": 3
+    }
+  ],
+  "bridges_added": 5,
+  "cap30": {
+    "axioms_clean": true,
+    "mutation": {
+      "mutation": "mut_cap30_length_29",
+      "rc": 1,
+      "rejected": true
+    },
+    "sha256": "b1d3340e9c3418de48d2524748027e03f87c06600df41d943146e0079e090639"
+  },
+  "grand173": {
+    "axioms_clean": true,
+    "mutation": {
+      "mutation": "mut_grand173_length_172",
+      "rc": 1,
+      "rejected": true
+    },
+    "sha256": "148c6c6483786c84b1ed82a09c74467c0964aa2c5261b6708039317512c72ab5"
+  },
+  "mutations_rejected": 7,
+  "new_theorems_audited": 15,
+  "ticket": "SHADOWS-SPACE-001-WP6.247-STAGE3-CAP30-GRAND173",
+  "total_grand_strata": 173,
+  "total_stage3_bridges": 22,
+  "total_stage3_strata": 30
+}

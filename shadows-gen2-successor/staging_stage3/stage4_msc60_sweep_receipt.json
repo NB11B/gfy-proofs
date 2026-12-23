@@ -1,0 +1,10 @@
+{
+  "all_ok": true,
+  "axioms_output": "'Stage4MSC30BridgeSweep.msc30SweepStrata_length' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "msc_bridged": 60,
+  "msc_total": 60,
+  "mut_len29_rc": 1,
+  "sweep_sha256": "8d769278d0605593f2e73aba4922f3e698c9be9294f80ef23022d904a579fbe4",
+  "sweep_strata": 30,
+  "ticket": "SHADOWS-SPACE-001-WP6.250-STAGE4-MSC60-BRIDGED"
+}

@@ -1,0 +1,498 @@
+{
+  "bridge17_color_counts": {
+    "Stage3ConservationFoldBridge": 64,
+    "Stage3FarkasDualBridge": 64,
+    "Stage3FibCassiniBridge": 64,
+    "Stage3FibMinkowskiBridge": 64,
+    "Stage3FigurateGaussBonnetBridge": 64,
+    "Stage3FunctorialBridge": 64,
+    "Stage3GraphMeasureBridge": 64,
+    "Stage3HadamardParsevalBridge": 64,
+    "Stage3LagrangeBidiscBridge": 64,
+    "Stage3LaplacianVarianceBridge": 64,
+    "Stage3LinLieOperatorBridge": 64,
+    "Stage3OrderContinuityBridge": 64,
+    "Stage3PolyBernsteinBridge": 64,
+    "Stage3PythagKeyBoundBridge": 64,
+    "Stage3WLAltZeroSumBridge": 64,
+    "Stage3WLDualityFlowBridge": 64,
+    "Stage3ZeroSumBridge": 64
+  },
+  "bridge17_jacc_range_milli": [
+    40,
+    391
+  ],
+  "bridge17_modules_indexed": 17,
+  "bridge17_modules_total": 17,
+  "bridge17_pairs_total": 136,
+  "bridge17_top_20_pairs": [
+    {
+      "bridge_a": "Stage3FibCassiniBridge",
+      "bridge_b": "Stage3GraphMeasureBridge",
+      "shared_wl_colors": 36,
+      "union_wl_colors": 92,
+      "wl_jaccard_milli": 391
+    },
+    {
+      "bridge_a": "Stage3FarkasDualBridge",
+      "bridge_b": "Stage3GraphMeasureBridge",
+      "shared_wl_colors": 30,
+      "union_wl_colors": 98,
+      "wl_jaccard_milli": 306
+    },
+    {
+      "bridge_a": "Stage3FarkasDualBridge",
+      "bridge_b": "Stage3FibCassiniBridge",
+      "shared_wl_colors": 25,
+      "union_wl_colors": 103,
+      "wl_jaccard_milli": 242
+    },
+    {
+      "bridge_a": "Stage3LaplacianVarianceBridge",
+      "bridge_b": "Stage3PolyBernsteinBridge",
+      "shared_wl_colors": 25,
+      "union_wl_colors": 103,
+      "wl_jaccard_milli": 242
+    },
+    {
+      "bridge_a": "Stage3ConservationFoldBridge",
+      "bridge_b": "Stage3LaplacianVarianceBridge",
+      "shared_wl_colors": 24,
+      "union_wl_colors": 104,
+      "wl_jaccard_milli": 230
+    },
+    {
+      "bridge_a": "Stage3GraphMeasureBridge",
+      "bridge_b": "Stage3WLDualityFlowBridge",
+      "shared_wl_colors": 24,
+      "union_wl_colors": 104,
+      "wl_jaccard_milli": 230
+    },
+    {
+      "bridge_a": "Stage3HadamardParsevalBridge",
+      "bridge_b": "Stage3PolyBernsteinBridge",
+      "shared_wl_colors": 24,
+      "union_wl_colors": 104,
+      "wl_jaccard_milli": 230
+    },
+    {
+      "bridge_a": "Stage3ConservationFoldBridge",
+      "bridge_b": "Stage3LinLieOperatorBridge",
+      "shared_wl_colors": 23,
+      "union_wl_colors": 105,
+      "wl_jaccard_milli": 219
+    },
+    {
+      "bridge_a": "Stage3FigurateGaussBonnetBridge",
+      "bridge_b": "Stage3OrderContinuityBridge",
+      "shared_wl_colors": 23,
+      "union_wl_colors": 105,
+      "wl_jaccard_milli": 219
+    },
+    {
+      "bridge_a": "Stage3GraphMeasureBridge",
+      "bridge_b": "Stage3HadamardParsevalBridge",
+      "shared_wl_colors": 23,
+      "union_wl_colors": 105,
+      "wl_jaccard_milli": 219
+    },
+    {
+      "bridge_a": "Stage3FarkasDualBridge",
+      "bridge_b": "Stage3WLDualityFlowBridge",
+      "shared_wl_colors": 22,
+      "union_wl_colors": 106,
+      "wl_jaccard_milli": 207
+    },
+    {
+      "bridge_a": "Stage3PolyBernsteinBridge",
+      "bridge_b": "Stage3WLAltZeroSumBridge",
+      "shared_wl_colors": 22,
+      "union_wl_colors": 106,
+      "wl_jaccard_milli": 207
+    },
+    {
+      "bridge_a": "Stage3WLAltZeroSumBridge",
+      "bridge_b": "Stage3WLDualityFlowBridge",
+      "shared_wl_colors": 22,
+      "union_wl_colors": 106,
+      "wl_jaccard_milli": 207
+    },
+    {
+      "bridge_a": "Stage3ConservationFoldBridge",
+      "bridge_b": "Stage3HadamardParsevalBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    },
+    {
+      "bridge_a": "Stage3ConservationFoldBridge",
+      "bridge_b": "Stage3PolyBernsteinBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    },
+    {
+      "bridge_a": "Stage3ConservationFoldBridge",
+      "bridge_b": "Stage3ZeroSumBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    },
+    {
+      "bridge_a": "Stage3FibCassiniBridge",
+      "bridge_b": "Stage3HadamardParsevalBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    },
+    {
+      "bridge_a": "Stage3GraphMeasureBridge",
+      "bridge_b": "Stage3WLAltZeroSumBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    },
+    {
+      "bridge_a": "Stage3HadamardParsevalBridge",
+      "bridge_b": "Stage3WLAltZeroSumBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    },
+    {
+      "bridge_a": "Stage3LaplacianVarianceBridge",
+      "bridge_b": "Stage3WLAltZeroSumBridge",
+      "shared_wl_colors": 21,
+      "union_wl_colors": 107,
+      "wl_jaccard_milli": 196
+    }
+  ],
+  "failed_batches": 0,
+  "float_free": true,
+  "historical_modules_indexed": 237,
+  "historical_modules_total": 237,
+  "msc_modules_indexed": 60,
+  "msc_modules_total": 60,
+  "qualifying_254x60_pairs_ge8": 7594,
+  "rng_free": true,
+  "ticket": "SHADOWS-SPACE-001-WP6.246-WL-BRIDGE17-AND-254x60-SCAN",
+  "top_15_bridge17_x_msc": [
+    {
+      "msc": "42",
+      "msc_module": "MSC42_HadamardParseval",
+      "shared_wl_colors": 33,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3LaplacianVarianceBridge",
+      "union_wl_colors": 92,
+      "wl_jaccard_milli": 358
+    },
+    {
+      "msc": "46",
+      "msc_module": "MSC46_LinfTriangle",
+      "shared_wl_colors": 33,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3FarkasDualBridge",
+      "union_wl_colors": 95,
+      "wl_jaccard_milli": 347
+    },
+    {
+      "msc": "32",
+      "msc_module": "MSC32_BivarMeanVal",
+      "shared_wl_colors": 30,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3LaplacianVarianceBridge",
+      "union_wl_colors": 98,
+      "wl_jaccard_milli": 306
+    },
+    {
+      "msc": "32",
+      "msc_module": "MSC32_BivarMeanVal",
+      "shared_wl_colors": 30,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3PolyBernsteinBridge",
+      "union_wl_colors": 98,
+      "wl_jaccard_milli": 306
+    },
+    {
+      "msc": "41",
+      "msc_module": "MSC41_BernsteinUnity",
+      "shared_wl_colors": 26,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3LaplacianVarianceBridge",
+      "union_wl_colors": 85,
+      "wl_jaccard_milli": 305
+    },
+    {
+      "msc": "57",
+      "msc_module": "MSC57_BarySubdivEuler",
+      "shared_wl_colors": 27,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3LaplacianVarianceBridge",
+      "union_wl_colors": 94,
+      "wl_jaccard_milli": 287
+    },
+    {
+      "msc": "90",
+      "msc_module": "MSC90_FarkasCert",
+      "shared_wl_colors": 24,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3WLDualityFlowBridge",
+      "union_wl_colors": 84,
+      "wl_jaccard_milli": 285
+    },
+    {
+      "msc": "62",
+      "msc_module": "MSC62_SampleCenteredSum",
+      "shared_wl_colors": 25,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3WLAltZeroSumBridge",
+      "union_wl_colors": 94,
+      "wl_jaccard_milli": 265
+    },
+    {
+      "msc": "41",
+      "msc_module": "MSC41_BernsteinUnity",
+      "shared_wl_colors": 23,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3ConservationFoldBridge",
+      "union_wl_colors": 88,
+      "wl_jaccard_milli": 261
+    },
+    {
+      "msc": "41",
+      "msc_module": "MSC41_BernsteinUnity",
+      "shared_wl_colors": 23,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3PolyBernsteinBridge",
+      "union_wl_colors": 88,
+      "wl_jaccard_milli": 261
+    },
+    {
+      "msc": "28",
+      "msc_module": "MSC28_FiniteMeasure",
+      "shared_wl_colors": 24,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3WLDualityFlowBridge",
+      "union_wl_colors": 92,
+      "wl_jaccard_milli": 260
+    },
+    {
+      "msc": "46",
+      "msc_module": "MSC46_LinfTriangle",
+      "shared_wl_colors": 26,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3GraphMeasureBridge",
+      "union_wl_colors": 102,
+      "wl_jaccard_milli": 254
+    },
+    {
+      "msc": "49",
+      "msc_module": "MSC49_DiscreteEulerLagrange",
+      "shared_wl_colors": 26,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3PolyBernsteinBridge",
+      "union_wl_colors": 102,
+      "wl_jaccard_milli": 254
+    },
+    {
+      "msc": "62",
+      "msc_module": "MSC62_SampleCenteredSum",
+      "shared_wl_colors": 24,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3ConservationFoldBridge",
+      "union_wl_colors": 95,
+      "wl_jaccard_milli": 252
+    },
+    {
+      "msc": "62",
+      "msc_module": "MSC62_SampleCenteredSum",
+      "shared_wl_colors": 24,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3LaplacianVarianceBridge",
+      "union_wl_colors": 95,
+      "wl_jaccard_milli": 252
+    }
+  ],
+  "top_20_diverse_254x60": [
+    {
+      "msc": "53",
+      "msc_module": "MSC53_DiscreteGaussBonnet",
+      "shared_wl_colors": 36,
+      "source_kind": "historical",
+      "source_module": "MinedFam43FigurateNums",
+      "union_wl_colors": 71,
+      "wl_jaccard_milli": 507
+    },
+    {
+      "msc": "68",
+      "msc_module": "MSC68_DAGKeyBound",
+      "shared_wl_colors": 27,
+      "source_kind": "historical",
+      "source_module": "MinedFam33PythagoreanTriples",
+      "union_wl_colors": 61,
+      "wl_jaccard_milli": 442
+    },
+    {
+      "msc": "42",
+      "msc_module": "MSC42_HadamardParseval",
+      "shared_wl_colors": 35,
+      "source_kind": "historical",
+      "source_module": "MinedFam85",
+      "union_wl_colors": 90,
+      "wl_jaccard_milli": 388
+    },
+    {
+      "msc": "32",
+      "msc_module": "MSC32_BivarMeanVal",
+      "shared_wl_colors": 35,
+      "source_kind": "historical",
+      "source_module": "MinedFam112",
+      "union_wl_colors": 93,
+      "wl_jaccard_milli": 376
+    },
+    {
+      "msc": "41",
+      "msc_module": "MSC41_BernsteinUnity",
+      "shared_wl_colors": 30,
+      "source_kind": "historical",
+      "source_module": "MinedFam111",
+      "union_wl_colors": 81,
+      "wl_jaccard_milli": 370
+    },
+    {
+      "msc": "28",
+      "msc_module": "MSC28_FiniteMeasure",
+      "shared_wl_colors": 30,
+      "source_kind": "historical",
+      "source_module": "MinedFam141",
+      "union_wl_colors": 86,
+      "wl_jaccard_milli": 348
+    },
+    {
+      "msc": "46",
+      "msc_module": "MSC46_LinfTriangle",
+      "shared_wl_colors": 33,
+      "source_kind": "stage3_bridge",
+      "source_module": "Stage3FarkasDualBridge",
+      "union_wl_colors": 95,
+      "wl_jaccard_milli": 347
+    },
+    {
+      "msc": "90",
+      "msc_module": "MSC90_FarkasCert",
+      "shared_wl_colors": 27,
+      "source_kind": "historical",
+      "source_module": "MinedFam146",
+      "union_wl_colors": 81,
+      "wl_jaccard_milli": 333
+    },
+    {
+      "msc": "83",
+      "msc_module": "MSC83_MinkowskiBoost",
+      "shared_wl_colors": 31,
+      "source_kind": "historical",
+      "source_module": "MinedFam20FibonacciLucas",
+      "union_wl_colors": 97,
+      "wl_jaccard_milli": 319
+    },
+    {
+      "msc": "62",
+      "msc_module": "MSC62_SampleCenteredSum",
+      "shared_wl_colors": 28,
+      "source_kind": "historical",
+      "source_module": "MinedFam82",
+      "union_wl_colors": 91,
+      "wl_jaccard_milli": 307
+    },
+    {
+      "msc": "39",
+      "msc_module": "MSC39_FibCassini",
+      "shared_wl_colors": 29,
+      "source_kind": "historical",
+      "source_module": "MinedFam143",
+      "union_wl_colors": 99,
+      "wl_jaccard_milli": 292
+    },
+    {
+      "msc": "05",
+      "msc_module": "MSC05_PascalRule",
+      "shared_wl_colors": 29,
+      "source_kind": "historical",
+      "source_module": "MinedFam76",
+      "union_wl_colors": 99,
+      "wl_jaccard_milli": 292
+    },
+    {
+      "msc": "49",
+      "msc_module": "MSC49_DiscreteEulerLagrange",
+      "shared_wl_colors": 29,
+      "source_kind": "historical",
+      "source_module": "MinedFam86",
+      "union_wl_colors": 99,
+      "wl_jaccard_milli": 292
+    },
+    {
+      "msc": "57",
+      "msc_module": "MSC57_BarySubdivEuler",
+      "shared_wl_colors": 27,
+      "source_kind": "historical",
+      "source_module": "MinedFam87",
+      "union_wl_colors": 94,
+      "wl_jaccard_milli": 287
+    },
+    {
+      "msc": "86",
+      "msc_module": "MSC86_CoriolisZeroWork",
+      "shared_wl_colors": 23,
+      "source_kind": "historical",
+      "source_module": "AdapterMonoid",
+      "union_wl_colors": 80,
+      "wl_jaccard_milli": 287
+    },
+    {
+      "msc": "80",
+      "msc_module": "MSC80_DetailedBalance",
+      "shared_wl_colors": 28,
+      "source_kind": "historical",
+      "source_module": "MinedFam98",
+      "union_wl_colors": 100,
+      "wl_jaccard_milli": 280
+    },
+    {
+      "msc": "44",
+      "msc_module": "MSC44_DiscreteRadon",
+      "shared_wl_colors": 23,
+      "source_kind": "historical",
+      "source_module": "MinedFam54SL2ZCayleyUniversal",
+      "union_wl_colors": 83,
+      "wl_jaccard_milli": 277
+    },
+    {
+      "msc": "78",
+      "msc_module": "MSC78_DiscreteMaxwell",
+      "shared_wl_colors": 27,
+      "source_kind": "historical",
+      "source_module": "MinedFam92",
+      "union_wl_colors": 101,
+      "wl_jaccard_milli": 267
+    },
+    {
+      "msc": "76",
+      "msc_module": "MSC76_KirchhoffFlux",
+      "shared_wl_colors": 22,
+      "source_kind": "historical",
+      "source_module": "MinedFam155",
+      "union_wl_colors": 89,
+      "wl_jaccard_milli": 247
+    },
+    {
+      "msc": "93",
+      "msc_module": "MSC93_DiscreteLyapunov",
+      "shared_wl_colors": 20,
+      "source_kind": "historical",
+      "source_module": "MinedFam101",
+      "union_wl_colors": 81,
+      "wl_jaccard_milli": 246
+    }
+  ]
+}
