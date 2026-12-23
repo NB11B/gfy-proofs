@@ -79,10 +79,16 @@ import SuperGrandCapstone203
 #print axioms SuperGrandCapstone203.super_grand_capstone_203_master
 EOF
 
-echo "[4/5] Auditing MSC60SuperCapstone axioms..."
+echo "[4/5] Auditing MSC60SuperCapstone, Stage5SuperCapstone10, Stage6SetDisjointness, Stage6SuperCapstone axioms..."
 "$LEAN_BIN" --stdin <<'EOF'
 import MSC60SuperCapstone
+import Stage5SuperCapstone10
+import Stage6SetDisjointness
+import Stage6SuperCapstone
 #print axioms MSC60SuperCapstone.msc60_all_classes_unified
+#print axioms Stage5SuperCapstone10.stage5_master_audit_10
+#print axioms Stage6SetDisjointness.disj_fooling_set_sweep_2_4_8
+#print axioms Stage6SuperCapstone.stage6_master_audit
 EOF
 
 echo "[5/5] Done. Clean zero-Mathlib build finished in $OLEAN_DIR"
