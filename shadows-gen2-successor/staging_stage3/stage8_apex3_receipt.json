@@ -1,0 +1,24 @@
+{
+  "all_ok": true,
+  "apex3_sha256": "e7cd677d3c873318d57c356b2c2007f71fb0e425597467329490f2166c06fd54",
+  "mutations": [
+    {
+      "mutation": "mut_apex3_strata_202",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex3_pyr8_in_8",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_s8cap_line_1peb",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "s8cap_sha256": "a37c1c7057c9b7c3f12096fabf1e274e39a322b61c22c91d85722876eceef037",
+  "ticket": "SHADOWS-SPACE-001-WP6.276-STAGE8-CAP-AND-GRAND-APEX-3"
+}

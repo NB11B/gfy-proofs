@@ -41,8 +41,9 @@ Three threads come together at the root of this repository:
 
 ## What the Verified Spine Demonstrates
 
-* **381 / 381** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
-* **Single root-to-apex entry point (Stages 1–7):** **`GrandApexCapstone2.lean`** unifies `GrandApexCapstone` (Stages 1–6) + **`Stage7SuperCapstone`** (ROBP reduction, pure-`Nat` Nechiporuk, randomized ROBP, 2-block `IP2_k` witness), with **9/9** live `#print axioms` checks in `./build_all.sh`.
+* **385 / 385** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
+* **Single root-to-apex entry point (Stages 1–8):** **`GrandApexCapstone3.lean`** unifies `GrandApexCapstone2` (Stages 1–7) + **`Stage8SuperCapstone`** (DAG pebbling, 2-pebble line DAG, height-`h` pyramid `h + 1`, cubic `S · T` tradeoff), with **11/11** live `#print axioms` checks in `./build_all.sh`.
+* **Stage 8 (DAG Pebbling & Space-Time Tradeoffs — `Stage8SuperCapstone.lean`):** **`Stage8DAGPebbling.lean`** (`step_space_ge_fanin`, `pebble_keyVol_lb`, pyramid-2 valid 3-pebble trace, fanin 2/3/4 sweep) and **`Stage8PyramidBounds.lean`** (parametric 2-pebble line DAG upper bound, height-`h` pyramid `h + 1` lower bound across `h ∈ {0, 1, 2, 4, 8}`, pure-`Nat` cubic `(h + 1)²(h + 2) ≤ 2 · S · T`).
 * **Stage 7 (ROBP, Nechiporuk, & Randomized ROBP — `Stage7SuperCapstone.lean`):** **`Stage7ROBPReduction.lean`** (inherits `EQ_k`, `IP2_k`, `DISJ_k` lower bounds for `SplitROBP k W`, exact `k ≤ w` log-space bound across `k ∈ {2, 4, 8}`), **`Stage7NechiporukAndRandROBP.lean`** (pure-`Nat` Nechiporuk product bound `∏ c_i ≤ 2^(∑ s_i)` + Yao randomized ROBP width & bounded-error lower bounds), and **`Stage7Nechiporuk2BlockWitness.lean`** (concrete 2-block `IP2_k` collision witness for `k ∈ {2, 4}`).
 * **5,186 / 5,186** verified equations in the canonical ledger (`shadows-gen2-successor/equations_db_v23.jsonl`).
 * **60 / 60** theorem-bearing two-digit MSC 2020 classes (`03`–`94`) unified in `MSC60SuperCapstone.lean` **and** bridged into `DTBRCore.VerifiedStratum` via **`Stage4MetaInterfaces.lean`** + **`Stage4MSC30BridgeSweep.lean`**.
@@ -50,9 +51,9 @@ Three threads come together at the root of this repository:
 * **Stage 5 (`#SAT` & Randomized `IP2_k` Lower Bounds — `Stage5SuperCapstone10.lean`):** unifies all **10 modules** — exact `#SAT` conservation & inclusion-exclusion, general encoder pigeonhole collision, Shannon expansion (`n ∈ {1, 2, 4, 8}`), parity-cut OBDD collision, semantic `EQ_k` & `IP2_k` lower bounds, exact integer Lindsey's Lemma, monochromatic & $\varepsilon$-biased rectangle bounds, bounded-error $\Omega(k)$ cover lower bound (`k ∈ {4, 8, 12}`), and exact `k = 2` tightness (`area = 4 = 2^2`, `M* = 6`).
 * **Stage 6 (Distributional Lower-Bound Harness — `Stage6SuperCapstone.lean`):** pure-`Int` **Yao's Minimax** (`Stage6YaoMinimax.lean`: `yao_ip2_randomized_lb`) and **Set Disjointness `DISJ_k`** (`Stage6SetDisjointness.lean`: fooling-set lower bound across **`k ∈ {2, 4, 8}`**, `n ∈ {4, 8, 16}`).
 * **Formal autonomy & queue scheduler:** `Stage4ReceiptController.lean` (**64 / 64** Python↔Lean parity) and **`Stage4QueueScheduler.lean`** (**36 / 36** multi-step parity, bounded-budget `List Receipt` scheduler proving `promoted ≤ budget`, zero quarantined promoted, and exact bucket conservation).
-* **Zero custom axioms:** all **9** live capstone audits in `./build_all.sh` resolve strictly to `[propext, Classical.choice, Quot.sound]`, with `zero_budget_promotes_none` using zero axioms.
+* **Zero custom axioms:** all **11** live capstone audits in `./build_all.sh` resolve strictly to `[propext, Classical.choice, Quot.sound]`, with `zero_budget_promotes_none` using zero axioms.
 * **Automated structural discovery:** a Lean 4 kernel `Expr` Weisfeiler–Lehman (WL) color proposer mines cross-domain proof shapes directly from compiled `.olean` terms—including a `17 × 17` bridge-to-bridge second-order WL scan.
-* **Latest Release:** [`v7.1.0-stage7-apex2-1620`](https://github.com/NB11B/gfy-proofs/releases/tag/v7.1.0-stage7-apex2-1620) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1620.json` (`1,620 / 1,620` SHA-256 verified).
+* **Latest Release:** [`v8.0.0-stage8-pebbling-1627`](https://github.com/NB11B/gfy-proofs/releases/tag/v8.0.0-stage8-pebbling-1627) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1627.json` (`1,627 / 1,627` SHA-256 verified).
 
 ---
 
@@ -79,6 +80,8 @@ chmod +x build_all.sh
 | `shadows-gen2-successor/staging_post5k_hunt/MSC60SuperCapstone.lean` | Unified import audit of all **60 / 60** MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/SuperGrandCapstone203.lean` | Single unified audit of **203** `VerifiedStratum` instances (`143` historical + `30` Stage 3 + `30` Stage 4) + all **60 / 60** bridged MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/Stage4MetaInterfaces.lean` | 4 parametric `DTBRCore` meta-interfaces (`ExactCancel`, `LinearBalance`, `QuadNorm`, `ShiftFold`) compressing Stage 3 bridges |
+| `shadows-gen2-successor/staging_stage3/GrandApexCapstone3.lean` | Manifest-safe root-to-apex audit unifying **Stages 1–8** (`GrandApexCapstone2` + `Stage8SuperCapstone`) |
+| `shadows-gen2-successor/staging_stage3/Stage8SuperCapstone.lean` | Unified audit of **Stage 8** (DAG pebbling, 2-pebble line DAG, pyramid `h + 1`, cubic `S · T`) |
 | `shadows-gen2-successor/staging_stage3/GrandApexCapstone2.lean` | Manifest-safe root-to-apex audit unifying **Stages 1–7** (`GrandApexCapstone` + `Stage7SuperCapstone`) |
 | `shadows-gen2-successor/staging_stage3/Stage7SuperCapstone.lean` | Unified audit of all **3 Stage 7** modules (ROBP, Nechiporuk, randomized ROBP, 2-block `IP2_k`) |
 | `shadows-gen2-successor/staging_stage3/Stage7ROBPReduction.lean` | ROBP communication-to-space reduction (`EQ_k`, `IP2_k`, `DISJ_k`, `k ≤ w` across `k ∈ {2, 4, 8}`) |

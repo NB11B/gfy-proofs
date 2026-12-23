@@ -1,0 +1,57 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage8PyramidBounds.line_dag_valid_2pebbles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8PyramidBounds.pyramid_h2_matches_concrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8PyramidBounds.pyramid_h_strictly_exceeds_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8PyramidBounds.pyramid_spacetime_cubic_lb": [
+      "propext"
+    ],
+    "Stage8PyramidBounds.pyramid_sweep_0_1_2_4_8": []
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_pyr_h4_in_4",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_pyr_h8_in_8",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_line_1pebble",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_pyr_h2_ST_wrong",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "pyramid_sweep_h": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "sha256": "f0f272894ae62429537945a7a462ccad05ad64f5f413b6850324ea1cf90cc2e5",
+  "ticket": "SHADOWS-SPACE-001-WP6.275-STAGE8-PYRAMID-AND-LINE"
+}

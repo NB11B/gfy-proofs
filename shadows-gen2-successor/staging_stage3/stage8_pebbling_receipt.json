@@ -1,0 +1,52 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage8DAGPebbling.fanin_sweep_2_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8DAGPebbling.pebble_keyVol_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8DAGPebbling.pyramid2_trace_valid_3pebbles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8DAGPebbling.step_space_ge_fanin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "fanin_sweep": [
+    2,
+    3,
+    4
+  ],
+  "mutations": [
+    {
+      "mutation": "mut_peb_pyramid_2pebbles",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_peb_fanin3_from_2",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_peb_apex5_missing_pred",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "pyramid2_peak_pebbles": 3,
+  "sha256": "4612474ed84669fb539bd3dd6d994df178d64911fd5ef1cffe56cac2db7d799a",
+  "ticket": "SHADOWS-SPACE-001-WP6.274-STAGE8-DAG-PEBBLING"
+}
