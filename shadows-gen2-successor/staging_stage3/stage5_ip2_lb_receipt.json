@@ -1,0 +1,49 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5IP2HalfCutLB.ip2_half_cut_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5IP2HalfCutLB.ip2_half_cut_sweep_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5IP2HalfCutLB.ip2_separates_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "half_cut_sweep_k": [
+    2,
+    4
+  ],
+  "mutations": [
+    {
+      "mutation": "mut_ip2_basis_no_sep",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_ip2_all_false_true",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_ip2_k4_w3_not_small",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "f69ef8135d72fd1873229266aa41fd146454b1370ba4ed4695468d4d6b934239",
+  "ticket": "SHADOWS-SPACE-001-WP6.260-STAGE5-IP2-HALFCUT-LB",
+  "total_vars_n": [
+    4,
+    8
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5IP2Orthogonality.ip2_orthogonality_sweep_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5IP2Orthogonality.walshSum_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5IP2Orthogonality.walshSum_offdiag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SuperCapstone.stage5_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "capstone_sha256": "8cd14f404d521279cb8c0488e8ddd666e8bb8e4d6f7925a2c7a139efccdcb07d",
+  "mutations": [
+    {
+      "mutation": "mut_orth_diag_k2_wrong",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_orth_offdiag_k2_nonzero",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_orth_diag_k4_15",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "orth_sha256": "48a754989dd1c66618e99f9e96b5a553cd0b11845366a459e56dbf5442297e36",
+  "ticket": "SHADOWS-SPACE-001-WP6.261-STAGE5-IP2-ORTH-AND-CAPSTONE"
+}

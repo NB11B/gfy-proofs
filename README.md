@@ -41,15 +41,15 @@ Three threads come together at the root of this repository:
 
 ## What the Verified Spine Demonstrates
 
-* **363 / 363** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
+* **366 / 366** Lean 4.37.1 modules build cold from an empty directory (`./build_all.sh`, zero Mathlib, `REMAINING=0`).
 * **5,186 / 5,186** verified equations in the canonical ledger (`shadows-gen2-successor/equations_db_v23.jsonl`).
 * **60 / 60** theorem-bearing two-digit MSC 2020 classes (`03`–`94`) unified in `MSC60SuperCapstone.lean` **and** bridged into `DTBRCore.VerifiedStratum` via **`Stage4MetaInterfaces.lean`** + **`Stage4MSC30BridgeSweep.lean`**.
 * **203** total typed `DTBRCore.VerifiedStratum` instances unified in **`SuperGrandCapstone203.lean`** (`143` historical spine strata + **`30`** Stage 3 cross-domain strata + **`30`** Stage 4 MSC 2020 sweep strata), closed on the **7 primitive interfaces + 1 `AndStratum` combinator** (`Stage4FullSpineBasis.lean`, zero 8th primitive needed).
-* **Stage 5 (`#SAT` & DAG Routing Lower Bounds):** exact `#SAT` conservation & inclusion-exclusion, general arbitrary-encoder pigeonhole collision theorem, Shannon expansion (`n ∈ {1, 2, 4, 8}`), parity-cut OBDD collision (`n ∈ {2, 4, 8}`), and full **semantic impossibility / `EQ_k` fooling-set lower bound** across half-cuts `k ∈ {1, 2, 4}` (`Stage5SemanticIndistinguishability.lean`).
+* **Stage 5 (`#SAT` & DAG Routing Lower Bounds — `Stage5SuperCapstone.lean`):** unifies all **6 modules** — exact `#SAT` conservation & inclusion-exclusion, general arbitrary-encoder pigeonhole collision, Shannon expansion (`n ∈ {1, 2, 4, 8}`), parity-cut OBDD collision (`n ∈ {2, 4, 8}`), semantic `EQ_k` fooling-set lower bound (`k ∈ {1, 2, 4}`), full $\mathbb{F}_2$-rank `IP2_k` lower bound (`k ∈ {2, 4}`), and exact integer Hadamard/Lindsey sign-matrix orthogonality (`walshSum_diag`, `walshSum_offdiag`).
 * **Formal autonomy & queue scheduler:** `Stage4ReceiptController.lean` (**64 / 64** Python↔Lean parity) and **`Stage4QueueScheduler.lean`** (**36 / 36** multi-step parity, bounded-budget `List Receipt` scheduler proving `promoted ≤ budget`, zero quarantined promoted, and exact bucket conservation).
 * **Zero custom axioms:** every capstone audits strictly to `[propext, Classical.choice, Quot.sound]`, with `zero_budget_promotes_none` using zero axioms.
 * **Automated structural discovery:** a Lean 4 kernel `Expr` Weisfeiler–Lehman (WL) color proposer mines cross-domain proof shapes directly from compiled `.olean` terms—including a `17 × 17` bridge-to-bridge second-order WL scan.
-* **Latest Release:** [`v4.9.0-stage5-semantic-lb-1588`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.9.0-stage5-semantic-lb-1588) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1588.json` (`1,588 / 1,588` SHA-256 verified).
+* **Latest Release:** [`v5.0.0-stage5-capstone-1593`](https://github.com/NB11B/gfy-proofs/releases/tag/v5.0.0-stage5-capstone-1593) · Manifest: `shadows-gen2-successor/GLOBAL-MANIFEST-1593.json` (`1,593 / 1,593` SHA-256 verified).
 
 ---
 
@@ -76,6 +76,7 @@ chmod +x build_all.sh
 | `shadows-gen2-successor/staging_post5k_hunt/MSC60SuperCapstone.lean` | Unified import audit of all **60 / 60** MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/SuperGrandCapstone203.lean` | Single unified audit of **203** `VerifiedStratum` instances (`143` historical + `30` Stage 3 + `30` Stage 4) + all **60 / 60** bridged MSC 2020 classes |
 | `shadows-gen2-successor/staging_stage3/Stage4MetaInterfaces.lean` | 4 parametric `DTBRCore` meta-interfaces (`ExactCancel`, `LinearBalance`, `QuadNorm`, `ShiftFold`) compressing Stage 3 bridges |
+| `shadows-gen2-successor/staging_stage3/Stage5SuperCapstone.lean` | Unified audit of all **6 Stage 5** `#SAT` / pigeonhole / Shannon / `EQ_k` / `IP2_k` / orthogonality modules |
 | `shadows-gen2-successor/staging_stage3/Stage5SemanticIndistinguishability.lean` | Parity semantic impossibility & half-cut `EQ_k` fooling-set lower bound (`k ∈ {1, 2, 4}`) |
 | `shadows-gen2-successor/staging_stage3/Stage5InclusionPigeonholeShannon.lean` | Exact `#SAT` inclusion-exclusion, general encoder pigeonhole collision, Shannon expansion (`n ∈ {1, 2, 4, 8}`) |
 | `shadows-gen2-successor/staging_stage3/Stage4FullSpineBasis.lean` | Final **7 primitive + `AndStratum`** full-spine basis (`fullSpineBasisReps.length = 70`, zero 8th primitive) |
