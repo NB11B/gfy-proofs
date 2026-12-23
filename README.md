@@ -39,12 +39,12 @@ For example, the WL-color scanner discovered—purely from normalized kernel pro
 
 ## Current Verified State
 
-- **Latest Release Tag:** [`v4.2.0-stage3-cross-corpus-1536`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.2.0-stage3-cross-corpus-1536)
-- **Cold Fresh-Clone Build:** **`333 / 333`** standalone zero-Mathlib Lean 4.37.1 modules compile cleanly from scratch in ~46 seconds (`REMAINING=0`).
+- **Latest Release Tag:** [`v4.3.0-stage3-cap21-1542`](https://github.com/NB11B/gfy-proofs/releases/tag/v4.3.0-stage3-cap21-1542)
+- **Cold Fresh-Clone Build:** **`338 / 338`** standalone zero-Mathlib Lean 4.37.1 modules compile cleanly from scratch (`REMAINING=0`).
 - **Equation Ledger:** **`5,186 / 5,186`** verified equations (`shadows-gen2-successor/equations_db_v23.jsonl`).
 - **MSC 2020 Coverage:** **`60 / 60`** theorem-bearing classes (`03`–`94`, unified in `MSC60SuperCapstone.lean`).
-- **Stage 3 Cross-Cluster Bridges:** **`9 / 9`** verified bridge modules uniting **`17`** typed `DTBRCore.VerifiedStratum` instances (`Stage3SuperCapstone17.lean`), with **`20 / 20`** sharp mutation controls rejected (`rc=1`).
-- **Immutable Manifest:** `shadows-gen2-successor/GLOBAL-MANIFEST-1536.json` (`1,536 / 1,536` SHA-256 verified).
+- **Stage 3 Cross-Cluster Bridges:** **`13 / 13`** verified bridge modules uniting **`21`** typed `DTBRCore.VerifiedStratum` instances (`Stage3SuperCapstone21.lean`), with **`28 / 28`** sharp mutation controls rejected (`rc=1`).
+- **Immutable Manifest:** `shadows-gen2-successor/GLOBAL-MANIFEST-1542.json` (`1,542 / 1,542` SHA-256 verified).
 - **Hygiene:** Zero local username or dev-environment path references in the working tree; includes `Map.json` and `build_shadow_matrix.py`.
 
 ---
@@ -70,7 +70,7 @@ chmod +x build_all.sh
 | :--- | :--- |
 | `formal-math/dtbr_core_spine/DTBRCore.lean` | Single zero-Mathlib root kernel (`DTBR4`, `Comp`, `Iter`, `Conj`, `VerifiedStratum`) |
 | `shadows-gen2-successor/staging_post5k_hunt/MSC60SuperCapstone.lean` | Unified import audit of all **60 / 60** MSC 2020 classes |
-| `shadows-gen2-successor/staging_stage3/Stage3SuperCapstone17.lean` | Unified capstone of **9** cross-cluster bridges (**17** `VerifiedStratum` instances) |
+| `shadows-gen2-successor/staging_stage3/Stage3SuperCapstone21.lean` | Unified capstone of **13** cross-cluster bridges (**21** `VerifiedStratum` instances) |
 | `shadows-gen2-successor/staging_stage3/stage3_wl_corpus297_scan.py` | Deterministic `237 × 60` kernel-`Expr` WL-color cross-corpus proposer |
 | `shadows-gen2-successor/staging_post5k_hunt/test_post5k_gates_poisoned.py` | `7 / 7` poisoned-candidate regression suite (axiom taint, alpha-equiv, skeleton clone, weak mutation) |
 | `shadows-gen2-successor/equations_db_v23.jsonl` | Canonical `5,186`-equation verified ledger |

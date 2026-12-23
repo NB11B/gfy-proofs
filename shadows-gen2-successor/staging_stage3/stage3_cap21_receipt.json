@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "candidates": [
+    {
+      "file_sha256": "4c38f60d554a0bac0f6f10f127b161c734fa48de35c4be2e0334e8f7572cc462",
+      "id": "STAGE3-WL01-FIGGB",
+      "module": "Stage3FigurateGaussBonnetBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    },
+    {
+      "file_sha256": "b4db26139d394d7bfbbccc3ef2bca7eb57ba559a50b644e4f967c00a2d1bc293",
+      "id": "STAGE3-WL02-PYTHKEY",
+      "module": "Stage3PythagKeyBoundBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 4
+    },
+    {
+      "file_sha256": "b972194e45fc5047bfb310c1eb84bf2eb2fac6af242980a0046c5ceec90dc823",
+      "id": "STAGE3-WL07-FARKAS",
+      "module": "Stage3FarkasDualBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    },
+    {
+      "file_sha256": "3a5d16b9f9bc6a093ccefc2bcadb5c88a460c3962ff35c52acf19c70bc458062",
+      "id": "STAGE3-WL10-FIBCASSINI",
+      "module": "Stage3FibCassiniBridge",
+      "mutation_rc": 1,
+      "theorems_audited": 3
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mut_cap21_len20",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_defect_sign_flip",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_pyth_bad_coeff",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "name": "mut_farkas_sep_flip",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.245-STAGE3-CAP21"
+}
