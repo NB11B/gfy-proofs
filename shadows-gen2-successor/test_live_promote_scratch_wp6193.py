@@ -25,8 +25,8 @@ import subprocess
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-LEAN = "/home/nb11bdev/.elan/bin/lean"
-VALID_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean")
+LEAN = "lean"
+VALID_LEAN = pathlib.Path("formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean")
 
 
 def main() -> int:

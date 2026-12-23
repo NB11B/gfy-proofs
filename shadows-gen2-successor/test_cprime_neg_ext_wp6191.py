@@ -29,7 +29,7 @@ sys.path.insert(0, str(HERE))
 import dtbr_cprime_autopilot as ap  # noqa: E402
 
 NVCC = "/opt/cuda/bin/nvcc"
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+LEAN = "lean"
 SRC_CPRIME = HERE / "dtbr_gpu_dimacs_cprime_wp6189.cu"
 
 

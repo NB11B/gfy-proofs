@@ -19,10 +19,10 @@ from fractions import Fraction as Q
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_PATH = HERE / "GLOBAL-MANIFEST-54.json"
-CORPUS_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/proofevolve_live_corpus")
+CORPUS_DIR = pathlib.Path("formal-math/proofevolve_live_corpus")
 RECEIPTS_OUT = HERE / "proofevolve_live_diamond_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
-CPRIME_BIN = pathlib.Path("/home/nb11bdev/Work/cprime-standalone/cprime")
+LEAN_BIN = pathlib.Path("lean")
+CPRIME_BIN = pathlib.Path("cprime-standalone/cprime")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 

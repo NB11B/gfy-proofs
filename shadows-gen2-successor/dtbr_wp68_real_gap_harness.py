@@ -34,11 +34,11 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_149_PATH = HERE / "GLOBAL-MANIFEST-149.json"
-THIRDS_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/ShadowsSpace001Thirds.lean")
-FREEZE_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/ShadowsSpace001FreezeOrder.lean")
-CORPUS_REAL_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1")
+THIRDS_LEAN = pathlib.Path("formal-math/ShadowsSpace001Thirds.lean")
+FREEZE_LEAN = pathlib.Path("formal-math/ShadowsSpace001FreezeOrder.lean")
+CORPUS_REAL_DIR = pathlib.Path("formal-math/dtbr_real_gap_v1")
 RECEIPTS_OUT = HERE / "dtbr_wp68_real_gap_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP97_FILES = ("GLOBAL-MANIFEST-149.json", "verify_all_149.py", "Makefile.all149")

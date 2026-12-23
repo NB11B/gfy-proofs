@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.4",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2",
+  "corpus_dir": "formal-math/dtbr_discovery_corpus_v2",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -371,7 +371,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_single_step.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_single_step.lean",
           "lean_sha256": "61ea25deed92d2accc4a9dd123c30bcafe142eece53968854d40516b087ee0e2",
           "is_decoy": false,
           "cprime_ok": true,
@@ -488,7 +488,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_A.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_A.lean",
           "lean_sha256": "dde4d43dc9d76ddfeae0b95b62880279b1239836057e8655a1fc29ec0b072daa",
           "is_decoy": false,
           "cprime_ok": true,
@@ -556,7 +556,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_B.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_two_step_B.lean",
           "lean_sha256": "a2d08d4fea2721405c4fcbb040024fe132f87f91a22b6b56ff2b2306fc13db52",
           "is_decoy": false,
           "cprime_ok": true,
@@ -670,7 +670,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_unclosable.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_unclosable.lean",
           "lean_sha256": "3a3553f51a2be219a3b91ff42f0018172833bfb8fdde2eda41101511bedb13ff",
           "is_decoy": false,
           "cprime_ok": true,
@@ -786,7 +786,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_decoy.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_decoy.lean",
           "lean_sha256": "f56d7a296a4ec3cae4b5bc6af214a0d11c03cd39a17773d3717787e2c0724681",
           "is_decoy": true,
           "cprime_ok": false,
@@ -857,7 +857,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_true.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_distractor_true.lean",
           "lean_sha256": "593c38060794625b25550bcb5966b5a774d29fa0f71f06c1cd99e396cf14bbd8",
           "is_decoy": false,
           "cprime_ok": true,
@@ -972,7 +972,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_A.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_A.lean",
           "lean_sha256": "484a117eeb3e5f5f91ca3669d0beb2f7a7a9cec7dff5a969984c15b33c7f0b6d",
           "is_decoy": false,
           "cprime_ok": true,
@@ -1040,7 +1040,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_B.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_B.lean",
           "lean_sha256": "81bf96bb35c8b7fa9d83736c038fc91b1736e95681824c03129e82abc3799b52",
           "is_decoy": false,
           "cprime_ok": true,
@@ -1108,7 +1108,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_C.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_three_hop_C.lean",
           "lean_sha256": "8afede0bce3cfdf7b214d7c2f9fa0cef687f3b8d476e7a172b388d9cf18ae04f",
           "is_decoy": false,
           "cprime_ok": true,
@@ -1227,7 +1227,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_scale_incompatible.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_scale_incompatible.lean",
           "lean_sha256": "4c2190b43e3d5c026bb4b3bb209ecc7f53766812e75246453d3c24bd86ac17cd",
           "is_decoy": false,
           "cprime_ok": true,
@@ -1341,7 +1341,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_decoy.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_decoy.lean",
           "lean_sha256": "5798c519bf187467c7cbc585bc42beba9b69002a1d48f3fbab7b5fa6f85e7682",
           "is_decoy": true,
           "cprime_ok": true,
@@ -1406,7 +1406,7 @@
             },
             "verified": true
           },
-          "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_clean.lean",
+          "lean_file": "formal-math/dtbr_discovery_corpus_v2/cand_v2_two_hop_taint_clean.lean",
           "lean_sha256": "d4f06b51380fe7da3447ea5bbc4801dbda50f97f1fdbb5aef7e5b0bff0a18194",
           "is_decoy": false,
           "cprime_ok": true,

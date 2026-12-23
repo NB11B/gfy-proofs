@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.14",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1",
+  "corpus_dir": "formal-math/dtbr_auto_meta_v1",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -484,7 +484,7 @@
     }
   },
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1/discovered_order2_identities.lean",
+    "lean_file": "formal-math/dtbr_auto_meta_v1/discovered_order2_identities.lean",
     "lean_sha256": "0e4f1181aa59b6abffe2376d4b1528be38616cfe27d8b7add3b7f06690577afd",
     "lean_rc": 0,
     "stderr": "",

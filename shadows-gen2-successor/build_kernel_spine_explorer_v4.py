@@ -7,9 +7,9 @@ import hashlib
 import json
 import pathlib
 
-SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")
-DAG_JSON = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor/dtbr_spine_import_dag_v6.json")
-OUT_HTML = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor/KernelSpineExplorer_v4.html")
+SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")
+DAG_JSON = pathlib.Path("shadows-gen2-successor/dtbr_spine_import_dag_v6.json")
+OUT_HTML = pathlib.Path("shadows-gen2-successor/KernelSpineExplorer_v4.html")
 
 
 def main() -> int:

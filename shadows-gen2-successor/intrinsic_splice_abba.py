@@ -24,13 +24,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_PATH = HERE / "SHADOWS-SPACE-001-manifest.json"
 RECEIPTS_OUT = HERE / "intrinsic_splice_abba_receipts.json"
 MODEL_PATH = pathlib.Path(
-    "/home/nb11bdev/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac"
+    "$HOME/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac"
 )
 
 LOCKED_EXTRA: dict[pathlib.Path, str] = {
-    pathlib.Path("/home/nb11bdev/Work/formal-math/ShadowsSpace001Coupling.lean"): "a7228cb4ff2badd039e8e3d5254ecc5c0a7d4c42b6f238ba48a90f913f9913e6",
+    pathlib.Path("formal-math/ShadowsSpace001Coupling.lean"): "a7228cb4ff2badd039e8e3d5254ecc5c0a7d4c42b6f238ba48a90f913f9913e6",
     HERE / "proofevolve_receipt_harness.py": "15438a2f1e24f1d613efebda340c18afa94b9d709cc9b7c6bcb33e05cf1cfeab",
-    pathlib.Path("/home/nb11bdev/Work/formal-math/ProofEvolveReceipt.lean"): "98b297f5e32caa3663d76506fc75005e13eb3f38ec8abf3b207af9949df133da",
+    pathlib.Path("formal-math/ProofEvolveReceipt.lean"): "98b297f5e32caa3663d76506fc75005e13eb3f38ec8abf3b207af9949df133da",
     HERE / "PROOFEVOLVE-RECEIPT-001-spec.md": "cee3dcf0a1edb568db86b14c8d31b831bc3ad486c99aaead907a7785c922817a",
     HERE / "intrinsic_splice_harness.py": "bac4955dba1cb82f20562869d68314d6fa8746a273caf04b035a1c19f9893ba0",
     HERE / "intrinsic_splice_receipts.json": "dda4fb018ca9e2b2065ecce3797a05ba62b947736d0f4dfd3a9beecf18621e2d",

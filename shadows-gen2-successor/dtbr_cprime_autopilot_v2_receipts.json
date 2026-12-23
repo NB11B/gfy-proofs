@@ -10,7 +10,7 @@
   "results": [
     {
       "id": "seam_comb_dimacs_php32",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_file": "formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
       "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
       "theorems": [
         "SeamCombDIMACS.php_3_2_implies_no_collision_free",
@@ -22,7 +22,7 @@
     },
     {
       "id": "seam_comb_dimacs_drop_php",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_file": "formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
       "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
       "theorems": [
         "SeamCombDIMACS.php_3_2_implies_no_collision_free"

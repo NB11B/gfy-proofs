@@ -26,8 +26,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 # Explicit immutable-metadata path aliases (never mutates locked Rosetta Stone v1-v70!)
 LEGACY_LEAN_ALIASES = {
-    "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/odometer_mod_carry.lean":
-        "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/odometer_carry_semantics.lean",
+    "formal-math/dtbr_cross_domain_v3/odometer_mod_carry.lean":
+        "formal-math/dtbr_cross_domain_v3/odometer_carry_semantics.lean",
 }
 
 
@@ -609,7 +609,7 @@ def build_wikimaths(manifest_path: pathlib.Path, rosetta_path: pathlib.Path, out
 
         lean_sha = locked_sha or actual_sha
         try:
-            lean_rel = str(lean_path.relative_to(pathlib.Path("/home/nb11bdev/Work")))
+            lean_rel = str(lean_path.relative_to(pathlib.Path("$HOME/Work")))
         except ValueError:
             lean_rel = str(lean_path)
 

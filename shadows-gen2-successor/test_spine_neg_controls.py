@@ -16,10 +16,10 @@ EXTRACTOR = HERE / "extract_lean_import_dag.py"
 def run_on_dir(tmp_dir: pathlib.Path, out_json: pathlib.Path) -> subprocess.CompletedProcess:
     src = EXTRACTOR.read_text(encoding="utf-8")
     patched = src.replace(
-        'SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")',
+        'SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")',
         f'SPINE_DIR = pathlib.Path("{tmp_dir}")',
     ).replace(
-        'OUT_JSON = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor/dtbr_spine_import_dag.json")',
+        'OUT_JSON = pathlib.Path("shadows-gen2-successor/dtbr_spine_import_dag.json")',
         f'OUT_JSON = pathlib.Path("{out_json}")',
     )
     script = tmp_dir / "_run_ext.py"

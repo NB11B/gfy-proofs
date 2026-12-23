@@ -17,9 +17,9 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_PATH = HERE / "GLOBAL-MANIFEST-54.json"
-CORPUS_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/proofevolve_transitive_corpus")
+CORPUS_DIR = pathlib.Path("formal-math/proofevolve_transitive_corpus")
 RECEIPTS_OUT = HERE / "proofevolve_transitive_bypass_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 

@@ -20,7 +20,7 @@ import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 AXIOMS_RE = re.compile(r"depends on axioms:\s*\[([^\]]*)\]")
 NO_AXIOMS_RE = re.compile(r"does not depend on any axioms")

@@ -2,7 +2,7 @@
   "ticket": "SHADOWS-SPACE-001-WP6.81",
   "float_free": true,
   "rng_free": true,
-  "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v41/dtbr_bst_lookup_exact.lean",
+  "lean_file": "formal-math/dtbr_order_n_v41/dtbr_bst_lookup_exact.lean",
   "lean_sha256": "7d9eb9c2f8dd2aff3bbaa594d57ecbea31e21f45af8f631d6834b9d33d48dad3",
   "theorems": {
     "DTBROrderNV41BSTExact.memBST_insert_exact": {

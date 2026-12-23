@@ -2,7 +2,7 @@
 
 > **Harness:** `Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ref.py`
 > **Receipts JSON:** `Work/shadows-gen2-successor/intrinsic_splice_llamacpp_receipts.json`
-> **Binary / Model:** `/home/nb11bdev/.local/bin/llama-cli` (`b10066-86a9c79f8`) | `/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf` (`Q8_0` KV)
+> **Binary / Model:** `$HOME/.local/bin/llama-cli` (`b10066-86a9c79f8`) | `$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf` (`Q8_0` KV)
 > **Precision boundary:** `Q4_K_M / Q8_0 KV` external native throughput reference — **NOT** an `fp32` token-ID parity comparator against PyTorch.
 > **Flags:** `-st --simple-io --temp 0 -n 256` with `stdin=subprocess.DEVNULL`
 > - `llamacpp_serial`: `--spec-type none`

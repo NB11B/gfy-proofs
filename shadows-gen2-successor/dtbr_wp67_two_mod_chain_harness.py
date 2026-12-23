@@ -24,9 +24,9 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_149_PATH = HERE / "GLOBAL-MANIFEST-149.json"
-CORPUS_V5_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v5")
+CORPUS_V5_DIR = pathlib.Path("formal-math/dtbr_discovery_corpus_v5")
 RECEIPTS_OUT = HERE / "dtbr_wp67_two_mod_chain_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP97_FILES = ("GLOBAL-MANIFEST-149.json", "verify_all_149.py", "Makefile.all149")

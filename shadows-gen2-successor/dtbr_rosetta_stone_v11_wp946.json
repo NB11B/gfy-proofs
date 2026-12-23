@@ -12,7 +12,7 @@
         "WP 6.14",
         "WP 6.25"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
+      "lean_file": "formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
       "lean_theorems": [
         "DTBROrderNV3.braid_01_12",
         "DTBROrderNV3.braid_12_23",
@@ -35,7 +35,7 @@
         "WP 6.31",
         "WP 6.32"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
+      "lean_file": "formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
       "lean_theorems": [
         "DTBROrderNV7.tripleFace23_comp_omega_conserved",
         "DTBROrderNV7.tripleFace23_right_reset_chain"
@@ -57,7 +57,7 @@
         "WP 6.27",
         "WP 6.30"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
+      "lean_file": "formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
       "lean_theorems": [
         "DTBROrderNV6.tripleMid01_denom_exact",
         "DTBROrderNV6.ternary_iter_pow3_bound",
@@ -81,7 +81,7 @@
         "WP 6.31",
         "WP 6.32"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
+      "lean_file": "formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
       "lean_theorems": [
         "DTBROrderNV6.ternary_iter_pow3_bound",
         "DTBROrderNV6.mixed_iter_2_3_bound"
@@ -102,7 +102,7 @@
       "work_packages": [
         "WP 6.28"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
+      "lean_file": "formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
       "lean_theorems": [
         "DTBROrderNV5.tripleMid01_omega_conserved",
         "DTBROrderNV5.tripleMid01_doubleMid01_absorb_commute",
@@ -126,7 +126,7 @@
         "WP 6.14",
         "WP 6.15"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
+      "lean_file": "formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
       "lean_theorems": [
         "three_not_dvd_pow2"
       ],
@@ -146,7 +146,7 @@
       "work_packages": [
         "WP 6.15"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2/probe_collision_and_triple_face.lean",
+      "lean_file": "formal-math/dtbr_auto_meta_v2/probe_collision_and_triple_face.lean",
       "lean_theorems": [
         "vertex_id_ne_id_at_centroid"
       ],
@@ -167,7 +167,7 @@
         "WP 6.11",
         "WP 6.12"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v1/pow_table_transfer.lean",
+      "lean_file": "formal-math/dtbr_cross_domain_v1/pow_table_transfer.lean",
       "lean_theorems": [
         "length_powList",
         "powSum_geom_identity",
@@ -191,7 +191,7 @@
         "WP 6.12",
         "WP 6.13"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/odometer_mod_carry.lean",
+      "lean_file": "formal-math/dtbr_cross_domain_v3/odometer_mod_carry.lean",
       "lean_theorems": [
         "val_lt_pow",
         "val_incDigits_mod",
@@ -213,7 +213,7 @@
       "work_packages": [
         "WP 6.16"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/logs_transfer.lean",
+      "lean_file": "formal-math/dtbr_cross_domain_v4/logs_transfer.lean",
       "lean_theorems": [
         "cbrt_succ_cube_le_8n",
         "halfCeil_bounds",
@@ -235,7 +235,7 @@
       "work_packages": [
         "WP 6.35"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v9/quint_mid_and_p_generalization.lean",
+      "lean_file": "formal-math/dtbr_order_n_v9/quint_mid_and_p_generalization.lean",
       "lean_theorems": [
         "DTBROrderNV9.quintMid01_denom_exact",
         "DTBROrderNV9.quint_iter_pow5_bound",
@@ -260,7 +260,7 @@
         "WP 6.36",
         "WP 6.37"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v10/mix_mid_universal_p.lean",
+      "lean_file": "formal-math/dtbr_order_n_v10/mix_mid_universal_p.lean",
       "lean_theorems": [
         "DTBROrderNV10.mixMid01_denom_exact",
         "DTBROrderNV10.iterMulP_pow_bound",
@@ -289,7 +289,7 @@
       "work_packages": [
         "WP 6.39"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean",
+      "lean_file": "formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean",
       "lean_theorems": [
         "DTBROrderNV12D4.d4_r4_eq_id",
         "DTBROrderNV12D4.d4_s2_eq_id",
@@ -312,7 +312,7 @@
       "work_packages": [
         "WP 6.38"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
+      "lean_file": "formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
       "lean_theorems": [
         "DTBROrderNV12.bracketWidth_strict_mono",
         "DTBROrderNV12.three_not_dvd_pow2_all_k",
@@ -335,7 +335,7 @@
       "work_packages": [
         "WP 6.40"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean",
+      "lean_file": "formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean",
       "lean_theorems": [
         "DTBROrderNV13.euclid_step_gcd_conserved",
         "DTBROrderNV13.euclid_step_strict_descent",
@@ -357,7 +357,7 @@
       "work_packages": [
         "WP 6.42"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v15/dtbr_euclid_and_sqrt2.lean",
+      "lean_file": "formal-math/dtbr_order_n_v15/dtbr_euclid_and_sqrt2.lean",
       "lean_theorems": [
         "DTBROrderNV15.euclidDTBR_gcd_conserved",
         "DTBROrderNV15.pell_norm_negates",
@@ -382,7 +382,7 @@
         "WP 6.45",
         "WP 6.46"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v18/dtbr_brahmagupta_pell_universal.lean",
+      "lean_file": "formal-math/dtbr_order_n_v18/dtbr_brahmagupta_pell_universal.lean",
       "lean_theorems": [
         "DTBROrderNV18.brahmagupta_norm_multiplicative",
         "DTBROrderNV18.pellDTBR_norm_sq_conserved",
@@ -410,7 +410,7 @@
         "WP 6.52",
         "WP 6.53"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v25/dtbr_cubic_norm_diag_gaussian.lean",
+      "lean_file": "formal-math/dtbr_order_n_v25/dtbr_cubic_norm_diag_gaussian.lean",
       "lean_theorems": [
         "DTBROrderNV24.cubic_unit_norm_one",
         "DTBROrderNV24.cubicUnit_inv_left",
@@ -435,7 +435,7 @@
       "work_packages": [
         "WP 6.51"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v24/dtbr_cubic_e_cf_and_dual.lean",
+      "lean_file": "formal-math/dtbr_order_n_v24/dtbr_cubic_e_cf_and_dual.lean",
       "lean_theorems": [
         "DTBROrderNV24.cf_det_flips",
         "DTBROrderNV24.cf_det_sq_conserved",
@@ -458,7 +458,7 @@
       "work_packages": [
         "WP 6.51"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v24/dtbr_cubic_e_cf_and_dual.lean",
+      "lean_file": "formal-math/dtbr_order_n_v24/dtbr_cubic_e_cf_and_dual.lean",
       "lean_theorems": [
         "DTBROrderNV24.dual_product_rule_comm"
       ],
@@ -479,7 +479,7 @@
         "WP 6.52",
         "WP 6.53"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v25/dtbr_cubic_norm_diag_gaussian.lean",
+      "lean_file": "formal-math/dtbr_order_n_v25/dtbr_cubic_norm_diag_gaussian.lean",
       "lean_theorems": [
         "DTBROrderNV25.cantor_diag_not_surjective",
         "DTBROrderNV26.finite_list_cannot_capture_all_bool_fns",
@@ -503,7 +503,7 @@
       "work_packages": [
         "WP 6.54"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v27/dtbr_dual_chain_and_pi_gcf.lean",
+      "lean_file": "formal-math/dtbr_order_n_v27/dtbr_dual_chain_and_pi_gcf.lean",
       "lean_theorems": [
         "DTBROrderNV27.dual_chain_rule_sq_eq_product",
         "DTBROrderNV27.dual_chain_rule_assoc"
@@ -525,7 +525,7 @@
         "WP 6.54",
         "WP 6.55"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v28/dtbr_gcf_prod_rule.lean",
+      "lean_file": "formal-math/dtbr_order_n_v28/dtbr_gcf_prod_rule.lean",
       "lean_theorems": [
         "DTBROrderNV27.gcf_det_scales_by_neg_b",
         "DTBROrderNV27.brouncker_pi_prefix_det",
@@ -548,7 +548,7 @@
       "work_packages": [
         "WP 6.58"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v29/dtbr_eisenstein_c6.lean",
+      "lean_file": "formal-math/dtbr_order_n_v29/dtbr_eisenstein_c6.lean",
       "lean_theorems": [
         "DTBROrderNV29.eisenstein_norm_mulOmega_preserved",
         "DTBROrderNV29.mulOmega_order3",
@@ -571,7 +571,7 @@
       "work_packages": [
         "WP 6.59"
       ],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v30/dtbr_quaternions_and_eis_boundary.lean",
+      "lean_file": "formal-math/dtbr_order_n_v30/dtbr_quaternions_and_eis_boundary.lean",
       "lean_theorems": [
         "DTBROrderNV30.eisNorm_mulUnit6_preserved",
         "DTBROrderNV30.eis_nonunit_scale2_breaks_norm_one",

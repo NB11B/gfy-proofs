@@ -19,9 +19,9 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_278_PATH = HERE / "GLOBAL-MANIFEST-278.json"
-LEAN_FILE = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean")
+LEAN_FILE = pathlib.Path("formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean")
 RECEIPTS_OUT = HERE / "dtbr_wp627_break_3ceiling_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP921_FILES = ("GLOBAL-MANIFEST-278.json", "verify_all_278.py", "Makefile.all278")

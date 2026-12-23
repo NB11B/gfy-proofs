@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.12",
-  "main_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v2/odometer_and_powtable_boundary.lean",
+  "main_lean_file": "formal-math/dtbr_cross_domain_v2/odometer_and_powtable_boundary.lean",
   "main_lean_sha256": "e372fd2ea55cb68b3632caf588a67c6e00e158edaa8abd0205787c6f8364f204",
   "allowed_axioms": [
     "Classical.choice",
@@ -51,7 +51,7 @@
     }
   },
   "bad_no_guard_control": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v2/cand_bad_powsum_no_guard.lean",
+    "lean_file": "formal-math/dtbr_cross_domain_v2/cand_bad_powsum_no_guard.lean",
     "lean_sha256": "e9c1b2286369b79145a74f840a3cf1977751fdc9a2c887aaec835a99a7618dde",
     "lean_rc": 1,
     "axioms": [

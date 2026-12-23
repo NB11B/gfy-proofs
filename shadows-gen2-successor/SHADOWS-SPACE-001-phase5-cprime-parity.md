@@ -6,8 +6,8 @@
 
 This note records a read-only parity cross-check compiling and executing `.cprime` programs through **both** `C′` entrypoints on this machine:
 
-1. **Frozen standalone `C′`:** `/home/nb11bdev/Work/cprime-standalone/cprime` (`cprime-language-0b2-draft-3`, `fraction_profile="retained"`).
-2. **Live `C′` compiler:** `/home/nb11bdev/Work/cprime/cprime.py` (exact fractional dialect, Phase 1 → GNU C11 with `-I/home/nb11bdev/Work/cprime/src/cprime/runtime -lgmp`).
+1. **Frozen standalone `C′`:** `cprime-standalone/cprime` (`cprime-language-0b2-draft-3`, `fraction_profile="retained"`).
+2. **Live `C′` compiler:** `cprime/cprime.py` (exact fractional dialect, Phase 1 → GNU C11 with `-Icprime/src/cprime/runtime -lgmp`).
 
 No Phase 1–4 document, index, locked vector, or prior Phase 5 artifact was modified (13/13 SHA-256 hashes matched pre == post).
 

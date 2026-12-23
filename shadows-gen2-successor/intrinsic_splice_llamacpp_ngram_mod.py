@@ -23,8 +23,8 @@ from typing import Any
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_PATH = HERE / "GLOBAL-MANIFEST-45.json"
 RECEIPTS_OUT = HERE / "intrinsic_splice_llamacpp_ngram_mod_receipts.json"
-LLAMA_CLI = pathlib.Path("/home/nb11bdev/.local/bin/llama-cli")
-SMOL_GGUF = pathlib.Path("/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf")
+LLAMA_CLI = pathlib.Path("$HOME/.local/bin/llama-cli")
+SMOL_GGUF = pathlib.Path("$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf")
 
 LOCKED_EXTRA: dict[pathlib.Path, str] = {
     HERE / "GLOBAL-MANIFEST-45.json": "a7c5e00132b2a782928aa5b1b867b6415a5c6f05220cf3e81a5f2ea8b1e10aa4",

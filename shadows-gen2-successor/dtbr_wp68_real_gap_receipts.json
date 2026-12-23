@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.8",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1",
+  "corpus_dir": "formal-math/dtbr_real_gap_v1",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -14,7 +14,7 @@
     "gap_kind": "unbridged_structural_implication",
     "secondary_scan_note": "Work/formal-math/3sum-apsp/Challenge/PaperStatements.lean contains Mathlib-dependent `by sorry` challenge stubs; selected the self-contained Mathlib-free unbridged gap directly linking ShadowsSpace001Thirds.lean and ShadowsSpace001FreezeOrder.lean.",
     "source_a": {
-      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001Thirds.lean",
+      "path": "formal-math/ShadowsSpace001Thirds.lean",
       "sha256": "cd273f883f58b7700fa4a0f0ae4151d50140e9591b1db09c42ddd7ad01b5d547",
       "line_range": "36-166",
       "lemmas": [
@@ -26,7 +26,7 @@
       ]
     },
     "source_b": {
-      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001FreezeOrder.lean",
+      "path": "formal-math/ShadowsSpace001FreezeOrder.lean",
       "sha256": "18a7abfdd967e11833308557eaf753522ba053909c5d036f8b41af67ec354913",
       "line_range": "95-162",
       "lemmas": [
@@ -145,7 +145,7 @@
     }
   },
   "stage1b_operator_scan": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/higher_order_dtbr_ops.lean",
+    "lean_file": "formal-math/dtbr_real_gap_v1/higher_order_dtbr_ops.lean",
     "lean_sha256": "6b870cfd2ad4f931fa79b3be1579098f8c1278df4010838a62bd2afe992eaeaf",
     "proof_obligations": {
       "DTBRHigherOrder.Q.eqv_trans": {
@@ -230,7 +230,7 @@
     ]
   },
   "verification": {
-    "context_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/context_thirds_freeze_mirror.lean",
+    "context_file": "formal-math/dtbr_real_gap_v1/context_thirds_freeze_mirror.lean",
     "context_sha256": "fd7f32afb4386d025ac6c837e379b3e3b9838c8bbd8fe7ec6c7baff801983a01",
     "candidates": [
       {
@@ -239,7 +239,7 @@
           "Double",
           "Return"
         ],
-        "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/cand_false_bridge_collapse.lean",
+        "lean_file": "formal-math/dtbr_real_gap_v1/cand_false_bridge_collapse.lean",
         "lean_sha256": "b1f1f6b163e4d76878ce9df0f3a87c6373f6e750e5c3831e2af396c384cb1f22",
         "cprime_ok": true,
         "log_scale_ok": false,
@@ -261,7 +261,7 @@
           "Bond",
           "Return"
         ],
-        "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v1/cand_bridge_all_depths.lean",
+        "lean_file": "formal-math/dtbr_real_gap_v1/cand_bridge_all_depths.lean",
         "lean_sha256": "413caef6140d056ed944fe8022127f5ebc1828176aa05aeb6b3ca7844b415bfb",
         "cprime_ok": true,
         "log_scale_ok": true,

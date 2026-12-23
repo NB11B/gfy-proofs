@@ -4,7 +4,7 @@
 
 - **Ticket:** `SHADOWS-INTRINSIC-SPLICE-001-WP8.10`
 - **GPU:** NVIDIA GeForce RTX 5070 Laptop GPU (`sm_120`, 7767 MiB VRAM)
-- **Model GGUF:** `/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf` (inspected on disk: `211` `Q8_0` tensors + `61` `F32` RMSNorm tensors; `30` layers, `D=576`, `D_FF=1536`, `H=9`, `KV_H=3`, `HEAD_DIM=64`, `V=49152`)
+- **Model GGUF:** `$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf` (inspected on disk: `211` `Q8_0` tensors + `61` `F32` RMSNorm tensors; `30` layers, `D=576`, `D_FF=1536`, `H=9`, `KV_H=3`, `HEAD_DIM=64`, `V=49152`)
 - **Tokenizer:** `libllama.so` (`vocab_only=true`) for identical prompt tokenization to WP 8.6–8.8
 - **Read-only guarantee:** Zero modifications to any of the `91` locked files in `GLOBAL-MANIFEST-91.json` or the `3` WP 9.5 runner files.
 
@@ -41,5 +41,5 @@ A self-contained 30-layer CUDA inference engine (`dtbr_splice_e2e_fixedred.cu`) 
 
 ## Honest Caveats
 
-- Because this standalone CUDA engine avoids `ggml-cuda`'s fused/tensor-core kernels to preserve strict fixed-reduction invariance without modifying `/home/nb11bdev/FemtoChat/app/llama/`, its single-token serial baseline is `~256–280 t/s` vs. `llama.cpp`'s `~680 t/s`, and high-rollback arms (`math_thirds`, `organic_nonrepeat`, `forced_mismatch_len1/len8`) execute more sequential inner-loop work per draft token (`0.268x`–`0.697x` vs. standalone serial).
+- Because this standalone CUDA engine avoids `ggml-cuda`'s fused/tensor-core kernels to preserve strict fixed-reduction invariance without modifying `$HOME/FemtoChat/app/llama/`, its single-token serial baseline is `~256–280 t/s` vs. `llama.cpp`'s `~680 t/s`, and high-rollback arms (`math_thirds`, `organic_nonrepeat`, `forced_mismatch_len1/len8`) execute more sequential inner-loop work per draft token (`0.268x`–`0.697x` vs. standalone serial).
 - Achieving both `>2,000 t/s` peak and a `>=0.82x` worst-case floor will require integrating this fixed-reduction matmul/attention schedule directly into optimized fused `ggml-cuda` kernels (with `n_tokens == 1`-equivalent per-row reduction trees).

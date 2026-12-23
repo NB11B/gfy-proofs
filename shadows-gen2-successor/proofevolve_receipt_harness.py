@@ -27,10 +27,10 @@ from typing import Any
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_PATH = HERE / "SHADOWS-SPACE-001-manifest.json"
-COUPLING_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/ShadowsSpace001Coupling.lean")
+COUPLING_LEAN = pathlib.Path("formal-math/ShadowsSpace001Coupling.lean")
 COUPLING_SHA256 = "a7228cb4ff2badd039e8e3d5254ecc5c0a7d4c42b6f238ba48a90f913f9913e6"
-PROOFEVOLVE_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/ProofEvolveReceipt.lean")
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+PROOFEVOLVE_LEAN = pathlib.Path("formal-math/ProofEvolveReceipt.lean")
+LEAN_BIN = pathlib.Path("lean")
 
 
 @dataclass(frozen=True)

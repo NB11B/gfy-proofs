@@ -25,8 +25,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import dtbr_cprime_autopilot as ap  # noqa: E402
 
-LEAN = "/home/nb11bdev/.elan/bin/lean"
-VALID_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean")
+LEAN = "lean"
+VALID_LEAN = pathlib.Path("formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean")
 
 
 def main() -> int:

@@ -9,7 +9,7 @@
   "max_descent_steps": 18,
   "candidate_sequence_sha256": "15b6c9a53a4bb5d5f0722aaaacef4099d4bc23778cefe6c1dc54bcf6f5fc642d",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean",
+    "lean_file": "formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean",
     "lean_sha256": "168dc78d92a0504f9336b80db27eb313ef8369dee282226160bb2b4cce12723f",
     "timeout": "None",
     "theorems": {

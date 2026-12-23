@@ -22,9 +22,9 @@ from typing import Callable
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_270_PATH = HERE / "GLOBAL-MANIFEST-270.json"
-RULES_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean")
+RULES_LEAN = pathlib.Path("formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean")
 RECEIPTS_OUT = HERE / "dtbr_wp625_order5_rules_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP920_FILES = ("GLOBAL-MANIFEST-270.json", "verify_all_270.py", "Makefile.all270")

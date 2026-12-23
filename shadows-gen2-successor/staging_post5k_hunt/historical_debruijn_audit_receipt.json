@@ -2,7 +2,7 @@
   "clean_zero_staged_overlaps": true,
   "failed_batch_details": [],
   "failed_batches": 0,
-  "historical_hashes_file": "/home/nb11bdev/Work/shadows-gen2-successor/staging_post5k_hunt/historical_debruijn_hashes.json",
+  "historical_hashes_file": "shadows-gen2-successor/staging_post5k_hunt/historical_debruijn_hashes.json",
   "historical_hashes_sha256": "28e2b522c4d4c167c19851fff9844de210aad253b3033db5193d9340430013a9",
   "historical_modules_scanned": 237,
   "historical_theorems_indexed": 7178,

@@ -20,10 +20,10 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_204_PATH = HERE / "GLOBAL-MANIFEST-204.json"
-CORPUS_V3_XD = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3")
+CORPUS_V3_XD = pathlib.Path("formal-math/dtbr_cross_domain_v3")
 MAIN_LEAN = CORPUS_V3_XD / "odometer_carry_semantics.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp613_odometer_mod_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP912_FILES = ("GLOBAL-MANIFEST-204.json", "verify_all_204.py", "Makefile.all204")

@@ -28,9 +28,9 @@ from typing import Callable
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_292_PATH = HERE / "GLOBAL-MANIFEST-292.json"
-V6_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean")
+V6_LEAN = pathlib.Path("formal-math/dtbr_order_n_v6/ternary_iter_bound.lean")
 RECEIPTS_OUT = HERE / "dtbr_wp630_target_ablation_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP923_FILES = ("GLOBAL-MANIFEST-292.json", "verify_all_292.py", "Makefile.all292")

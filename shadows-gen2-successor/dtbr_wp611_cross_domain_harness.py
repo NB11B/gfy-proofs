@@ -23,11 +23,11 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_188_PATH = HERE / "GLOBAL-MANIFEST-188.json"
-SOURCE_POWTABLE = pathlib.Path("/home/nb11bdev/Work/formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/PowTable.lean")
-CORPUS_XD = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v1")
+SOURCE_POWTABLE = pathlib.Path("formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/PowTable.lean")
+CORPUS_XD = pathlib.Path("formal-math/dtbr_cross_domain_v1")
 TRANSFER_LEAN = CORPUS_XD / "pow_table_transfer.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp611_cross_domain_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP910_FILES = ("GLOBAL-MANIFEST-188.json", "verify_all_188.py", "Makefile.all188")

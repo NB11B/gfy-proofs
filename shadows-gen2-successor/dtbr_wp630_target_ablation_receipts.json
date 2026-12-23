@@ -7,7 +7,7 @@
   "max_b2_was_budget_artifact": true,
   "candidate_sequence_sha256": "125cc4a3c8164258729f9a1910414984b11dedf99681f3a17d0cc94d2085b9a1",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
+    "lean_file": "formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
     "lean_sha256": "5fded3d0c4c7c6bbe44ced659ac8cda2b3daca3dd4d2dd5fc387583e9d49d6ef",
     "theorems": {
       "DTBROrderNV6.tripleMid01_denom_exact": {

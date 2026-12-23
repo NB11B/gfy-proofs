@@ -3,7 +3,7 @@
 import os, subprocess, tempfile
 from pathlib import Path
 
-LEAN_BIN = "/home/nb11bdev/.elan/bin/lean"
+LEAN_BIN = "lean"
 LEAN_PATH = "/tmp/dtbr_spine_olean"
 CONTROLS = [
     ("nc_01_vand_off", "import MinedFam101\nimport MinedFam57BinomialIdentities\ntheorem bad : (List.range 2).foldl (fun acc k => acc + MinedFam57BinomialIdentities.binom 2 k * MinedFam57BinomialIdentities.binom 2 (2 - k)) 0 = MinedFam57BinomialIdentities.binom 4 2 := by decide\n"),

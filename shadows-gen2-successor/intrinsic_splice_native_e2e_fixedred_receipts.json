@@ -1,7 +1,7 @@
 {
   "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.10",
   "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
-  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "model_gguf": "$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
   "quantization": "Q8_0/F32",
   "max_new_tokens": 256,
   "pairing": "ABBA",

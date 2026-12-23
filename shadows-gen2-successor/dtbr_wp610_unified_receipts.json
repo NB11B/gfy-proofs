@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.10",
-  "unified_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
+  "unified_lean_file": "formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
   "unified_lean_sha256": "b1f568cb5cfb38b2aad3d5a51a734f3a948aa539186b7b286b263963c2073500",
   "allowed_axioms": [
     "Classical.choice",

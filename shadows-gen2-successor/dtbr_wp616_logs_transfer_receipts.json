@@ -1,8 +1,8 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.16",
-  "source_file": "/home/nb11bdev/Work/formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/Logs.lean",
+  "source_file": "formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/Logs.lean",
   "source_sha256": "f6dd6e11b4ed080c40e938dfa7b25ffb4a3f37f6dbff2b33516abc4fcd7a9300",
-  "main_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/logs_transfer.lean",
+  "main_lean_file": "formal-math/dtbr_cross_domain_v4/logs_transfer.lean",
   "main_lean_sha256": "031f1098816be9fc8b2280e80dc8f0d1c4a9660d39599b4a2f583ac8fd2efe38",
   "allowed_axioms": [
     "Classical.choice",
@@ -80,7 +80,7 @@
     }
   },
   "bad_halfceil_control": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4/cand_bad_halfceil_underbound.lean",
+    "lean_file": "formal-math/dtbr_cross_domain_v4/cand_bad_halfceil_underbound.lean",
     "lean_sha256": "1659923641ec6deaf89e8352c447cba9aa4da302688971ea79b32722fcf86e93",
     "lean_rc": 1,
     "axioms": [

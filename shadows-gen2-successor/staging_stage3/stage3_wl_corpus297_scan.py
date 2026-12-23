@@ -19,7 +19,7 @@ import os
 import pathlib
 import sys
 
-HERE = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor")
+HERE = pathlib.Path("shadows-gen2-successor")
 STAGE = HERE / "staging_post5k_hunt"
 S3 = HERE / "staging_stage3"
 sys.path.insert(0, str(S3))

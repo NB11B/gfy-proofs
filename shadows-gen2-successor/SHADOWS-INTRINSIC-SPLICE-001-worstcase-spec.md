@@ -25,7 +25,7 @@
   - Worst-case 0% accept floor: **`0.82x`–`0.83x`** (~17–18% overhead, flat from `len1` to `len8` and `64` to `256`).
   - Organic low-repetition (`9.4%` accepted): **`1.01x`** (break-even).
   - Structured/repetitive (WP 8.2): **`1.10x`–`7.30x`**.
-- **`llama.cpp` external reference probe:** `/home/nb11bdev/.local/bin/llama-cli` (`b10066-86a9c79f8`) loaded `/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf` (`Q8_0` KV) and printed `Prompt: 2666.2 t/s | Generation: 633.5 t/s` before blocking on interactive stdin (logged as `skipped: TimeoutExpired` in JSON; not an `fp32` parity comparator). This reinforces `neuralsplice-shadows-review.md` promotion rule #5: compare intrinsic `DTBR` directly inside a native C++/CUDA engine before claiming production speedup over `llama.cpp`.
+- **`llama.cpp` external reference probe:** `$HOME/.local/bin/llama-cli` (`b10066-86a9c79f8`) loaded `$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf` (`Q8_0` KV) and printed `Prompt: 2666.2 t/s | Generation: 633.5 t/s` before blocking on interactive stdin (logged as `skipped: TimeoutExpired` in JSON; not an `fp32` parity comparator). This reinforces `neuralsplice-shadows-review.md` promotion rule #5: compare intrinsic `DTBR` directly inside a native C++/CUDA engine before claiming production speedup over `llama.cpp`.
 
 ## 3. Immutability Verification
 

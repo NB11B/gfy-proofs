@@ -1,7 +1,7 @@
 {
   "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.3",
   "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
-  "model": "/home/nb11bdev/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "model": "$HOME/.cache/huggingface/hub/models--HuggingFaceTB--SmolLM2-135M-Instruct/snapshots/12fd25f77366fa6b3b4b768ec3050bf629380bac",
   "dtype": "float32",
   "pairing": "ABBA",
   "all_ok": true,

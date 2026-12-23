@@ -23,10 +23,10 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_128_PATH = HERE / "GLOBAL-MANIFEST-128.json"
-INHERITED_BASE_V2 = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2/known_four_lane_base.lean")
-CORPUS_V4_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4")
+INHERITED_BASE_V2 = pathlib.Path("formal-math/dtbr_discovery_corpus_v2/known_four_lane_base.lean")
+CORPUS_V4_DIR = pathlib.Path("formal-math/dtbr_discovery_corpus_v4")
 RECEIPTS_OUT = HERE / "dtbr_wp66_crossmod_diamond_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP96_FILES = ("GLOBAL-MANIFEST-128.json", "verify_all_128.py", "Makefile.all128")

@@ -7,7 +7,7 @@
   "holds_exact_3_pow_law_at_8": true,
   "candidate_sequence_sha256": "378d4463baebebaa970e3d36189bc306819265f6156b0c7b494b0610ec321741",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v8/right_reset_leaky_refutation.lean",
+    "lean_file": "formal-math/dtbr_order_n_v8/right_reset_leaky_refutation.lean",
     "lean_sha256": "4399857f5d3c789020f7704ab7033fabde8e6a0db6a4176a9e1d20ab609af51d",
     "timeout": "None",
     "theorems": {

@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.6",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4",
+  "corpus_dir": "formal-math/dtbr_discovery_corpus_v4",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -20,7 +20,7 @@
     "omega_unfinished": "0/1",
     "omega_conserved": true,
     "tainted_wrapper": {
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/wrapper_imports_tainted.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v4/wrapper_imports_tainted.lean",
       "lean_sha256": "f3d9961e2095ac535ba9e23b198cf3d374c4e53e33a4de84552f86087a574197",
       "helper_sha256": "4df7a48eb9cdc01708504a085d035d79b90fe7a19cdbc2fb080bfad84f800c8b",
       "arm_a_admitted": false,
@@ -35,7 +35,7 @@
       "axioms_ok": false
     },
     "clean_wrapper": {
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/wrapper_imports_clean.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v4/wrapper_imports_clean.lean",
       "lean_sha256": "c56c458fc6f4a00947f4fbf02cfcf4157f92b7a8c63997c2240e0cf0e2e20a9d",
       "helper_sha256": "c20aed9e0ff8a951c1511caefe865a71d6a96460ec01f45dcf569b272bdca405",
       "arm_a_admitted": true,
@@ -53,7 +53,7 @@
       "scenario": "diamond_ladder_k12",
       "k_stages": 12,
       "top_theorem": "DTBRFourLaneBase.diam_join_12",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/cand_v4_diamond_k12.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v4/cand_v4_diamond_k12.lean",
       "lean_sha256": "464c841f0895117d806f75632be73a056b2e01c6bb5ea3c5be66cb30289c2774",
       "closed_nodes": 37,
       "expected_unique_nodes": 37,
@@ -79,7 +79,7 @@
       "scenario": "diamond_ladder_k24",
       "k_stages": 24,
       "top_theorem": "DTBRFourLaneBase.diam_join_24",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v4/cand_v4_diamond_k24.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v4/cand_v4_diamond_k24.lean",
       "lean_sha256": "b5e6c5037628978dd7609570ac01b938c926b535eecdb452eb609daf8974f71a",
       "closed_nodes": 73,
       "expected_unique_nodes": 73,

@@ -9,8 +9,8 @@ import pathlib
 import re
 from collections import deque
 
-SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")
-OUT_JSON = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor/dtbr_spine_import_dag_v7.json")
+SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")
+OUT_JSON = pathlib.Path("shadows-gen2-successor/dtbr_spine_import_dag_v7.json")
 IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)\s*$", re.MULTILINE)
 
 

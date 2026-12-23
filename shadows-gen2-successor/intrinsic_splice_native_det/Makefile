@@ -1,6 +1,6 @@
-LLAMA_INC := /home/nb11bdev/femto-mini/llama.cpp/include
-GGML_INC  := /home/nb11bdev/femto-mini/llama.cpp/ggml/include
-LLAMA_LIB := /home/nb11bdev/FemtoChat/app/llama
+LLAMA_INC := $HOME/femto-mini/llama.cpp/include
+GGML_INC  := $HOME/femto-mini/llama.cpp/ggml/include
+LLAMA_LIB := $HOME/FemtoChat/app/llama
 NVCC      := /opt/cuda/bin/nvcc
 
 .PHONY: all clean

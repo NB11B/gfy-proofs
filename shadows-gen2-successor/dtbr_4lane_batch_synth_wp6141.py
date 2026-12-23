@@ -22,7 +22,7 @@ from collections import deque
 from fractions import Fraction
 
 HERE = pathlib.Path(__file__).resolve().parent
-AUTO_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v69/dtbr_auto_batch_obligations.lean")
+AUTO_LEAN = pathlib.Path("formal-math/dtbr_order_n_v69/dtbr_auto_batch_obligations.lean")
 PRIMES = (2, 3, 5, 7)
 
 

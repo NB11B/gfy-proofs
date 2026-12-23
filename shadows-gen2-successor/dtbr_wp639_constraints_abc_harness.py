@@ -27,11 +27,11 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_320_PATH = HERE / "GLOBAL-MANIFEST-320.json"
-CAUCHY_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean")
-D4_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean")
+CAUCHY_LEAN = pathlib.Path("formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean")
+D4_LEAN = pathlib.Path("formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean")
 TAXONOMY_JSON = HERE / "dtbr_unfinished_taxonomy_wp638.json"
 RECEIPTS_OUT = HERE / "dtbr_wp639_constraints_abc_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP927_FILES = ("GLOBAL-MANIFEST-320.json", "verify_all_320.py", "Makefile.all320")

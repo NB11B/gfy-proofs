@@ -700,7 +700,7 @@ static int first_diverge(const std::vector<int32_t> &a, const std::vector<int32_
 }
 
 int main() {
-    const char *model_path = "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf";
+    const char *model_path = "$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf";
     const int max_new = 256;
 
     cudaDeviceProp prop{};

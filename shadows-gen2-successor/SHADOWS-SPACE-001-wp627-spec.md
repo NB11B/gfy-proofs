@@ -6,10 +6,10 @@
 2. **Break the `max_base_3_exp = 1` ceiling** diagnosed in WP 6.22 / WP 6.26 by introducing the non-collapsing ternary mixer `tripleMid01(w0, w1, w2, w3) = ((2*w0 + w1)/3, (w0 + 2*w1)/3, w2, w3)` and verifying exact ternary denominator progression `3^1 → 3^2 → 3^3 → 3^4 → 3^5` (`3, 9, 27, 81, 243`) with exact `Ω = 1` conservation.
 
 ### Artifacts
-- `/home/nb11bdev/Work/formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean`
-- `/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp627_break_3ceiling_harness.py`
-- `/home/nb11bdev/Work/shadows-gen2-successor/dtbr_wp627_break_3ceiling_receipts.json`
-- `/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-wp627-spec.md`
+- `formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean`
+- `shadows-gen2-successor/dtbr_wp627_break_3ceiling_harness.py`
+- `shadows-gen2-successor/dtbr_wp627_break_3ceiling_receipts.json`
+- `shadows-gen2-successor/SHADOWS-SPACE-001-wp627-spec.md`
 
 ### Lean 4.37.1 Verification Summary
 - Strict `#print axioms` allowlist: `{propext, Classical.choice, Quot.sound}` or empty (zero Mathlib, zero `sorry`, zero `native_decide`).

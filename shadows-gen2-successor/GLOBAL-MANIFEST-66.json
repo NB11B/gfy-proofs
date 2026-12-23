@@ -3,267 +3,267 @@
   "count": 66,
   "files": [
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-index.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-index.md",
       "sha256": "657efcd8b65bb8608aeb518279c62406e55f9f47767b90b17acd889f13c3492a"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase1-rational.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase1-rational.md",
       "sha256": "5de2a13019b1dca7c8596c173131f11c3104d5f78a33041546a0c675428d2ff5"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase2-composition.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase2-composition.md",
       "sha256": "8464d59b03529b9c7ee5aeb7afc0c4e6a338cd2b9484b4da89229999a62a0c59"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase3-analytic.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase3-analytic.md",
       "sha256": "ab3ba72745285bb0449e459444910696f8ed097edc6050c64f4136d04371a8e8"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase4-regimes.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase4-regimes.md",
       "sha256": "608a7294f480736c88eb8184b5afcaacae93083884a2872a46677d4af5bd922d"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-sep-zero.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-sep-zero.md",
       "sha256": "d7ddfc7a5c46f7d562f52b6dfae0b0487953f5825984eeb793d2a3eeee6d588e"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_sep_zero_test.py",
+      "path": "shadows-gen2-successor/ext_sep_zero_test.py",
       "sha256": "ee7bf8952e5683c121d19bf30a8128ac2ccb9707cb3e74502c8b17ebcdeb0009"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-composition-ext.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-composition-ext.md",
       "sha256": "4f25028858a4cf39888cea58f26db21276dba36c1213e253fe82d5e4d27be3e9"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_composition_test.py",
+      "path": "shadows-gen2-successor/ext_composition_test.py",
       "sha256": "430a2fd5dc2ccdbe08258e56c6d18e74183477c91c67733bfa02b59bdc558e9e"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-series-tail.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-series-tail.md",
       "sha256": "c9d71ff724b9d9670b01e099853281137c7ffd4c8d11e132b0657acd9de33fbe"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_series_tail_test.py",
+      "path": "shadows-gen2-successor/ext_series_tail_test.py",
       "sha256": "5794440b72d1ef8b8797634f8e20ae33b8bed1cd34918b8992bce1e5a8c68c94"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-arctan-rem.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-arctan-rem.md",
       "sha256": "6b31de2940d72528429815ff31774931df117ff72674b47bf434d0cbdab6c266"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_arctan_rem_test.py",
+      "path": "shadows-gen2-successor/ext_arctan_rem_test.py",
       "sha256": "960a2ecb9b841a79a3e2bce8073c5a59f0b76e67b84e9d5f0f334e4c41ee4587"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-cprime-parity.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-cprime-parity.md",
       "sha256": "f532b37ea58c13dcccbe04b610ac888d214c10a10333e1881eca23efcc595b40"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_cprime_parity_test.py",
+      "path": "shadows-gen2-successor/ext_cprime_parity_test.py",
       "sha256": "9cd5a59cc883ba439b575b2ab1d057e7486fc891a9e89aad0a2cf1c51201bbf0"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-branch-bit.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-branch-bit.md",
       "sha256": "3269b7f6702b6b793cb7f31bd1e6f545043d2a05dc3d074cd999a6fab464162f"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_branch_bit_test.py",
+      "path": "shadows-gen2-successor/ext_branch_bit_test.py",
       "sha256": "7e2171f671cb72b6fce0eae2dedcddf33672d633dfda7c6b10ca1db4e9ef20e7"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-phase5-trig-certs.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-phase5-trig-certs.md",
       "sha256": "c721d1977cc1d2923cc8e68e023526ae35215df61718ee4e0bd4b4edd6371a3e"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_trig_certs_test.py",
+      "path": "shadows-gen2-successor/ext_trig_certs_test.py",
       "sha256": "34f641c0f47f06d7b4e8155233dd8d11ddeb117e2b02aa244d237ca77edcdb39"
     },
     {
-      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001Thirds.lean",
+      "path": "formal-math/ShadowsSpace001Thirds.lean",
       "sha256": "cd273f883f58b7700fa4a0f0ae4151d50140e9591b1db09c42ddd7ad01b5d547"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-thirds-report.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-thirds-report.md",
       "sha256": "c98af9881058c9484c6ffbbe06c1ae5cd72b7d8081f2881bba428a02910b5851"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_thirds_check.py",
+      "path": "shadows-gen2-successor/ext_thirds_check.py",
       "sha256": "59e78ba76bbe4f0e72d1b73d711612e3d1997026dd186340e05db970d83048eb"
     },
     {
-      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001FreezeOrder.lean",
+      "path": "formal-math/ShadowsSpace001FreezeOrder.lean",
       "sha256": "18a7abfdd967e11833308557eaf753522ba053909c5d036f8b41af67ec354913"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-SPACE-001-freeze-order-report.md",
+      "path": "shadows-gen2-successor/SHADOWS-SPACE-001-freeze-order-report.md",
       "sha256": "7e57752ca42a25bbf27ce6e2dcaf9912e45810d7b0d2ecaac7f0199803817147"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/ext_freeze_order_check.py",
+      "path": "shadows-gen2-successor/ext_freeze_order_check.py",
       "sha256": "f0ca8f044d9e6f80519b4205363804351a40a9a3204e4e79b98488db51dcd7f7"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/WHITEPAPER-REV03-ADDENDUM.md",
+      "path": "shadows-gen2-successor/WHITEPAPER-REV03-ADDENDUM.md",
       "sha256": "2887d468950bec00c27c16c75eef6f99a8a96d123cf87f977eb8abf356f9ed69"
     },
     {
-      "path": "/home/nb11bdev/Work/formal-math/ShadowsSpace001Coupling.lean",
+      "path": "formal-math/ShadowsSpace001Coupling.lean",
       "sha256": "a7228cb4ff2badd039e8e3d5254ecc5c0a7d4c42b6f238ba48a90f913f9913e6"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_receipt_harness.py",
+      "path": "shadows-gen2-successor/proofevolve_receipt_harness.py",
       "sha256": "15438a2f1e24f1d613efebda340c18afa94b9d709cc9b7c6bcb33e05cf1cfeab"
     },
     {
-      "path": "/home/nb11bdev/Work/formal-math/ProofEvolveReceipt.lean",
+      "path": "formal-math/ProofEvolveReceipt.lean",
       "sha256": "98b297f5e32caa3663d76506fc75005e13eb3f38ec8abf3b207af9949df133da"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-spec.md",
+      "path": "shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-spec.md",
       "sha256": "cee3dcf0a1edb568db86b14c8d31b831bc3ad486c99aaead907a7785c922817a"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_dag_harness.py",
+      "path": "shadows-gen2-successor/proofevolve_dag_harness.py",
       "sha256": "f1168ac7d06b23a89a8725775302876a065b6e7545f0c98e002fc965072dedf7"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_dag_receipts.json",
+      "path": "shadows-gen2-successor/proofevolve_dag_receipts.json",
       "sha256": "b56009838272082df0fc58f65b57a40cf3cd2fc377716f5326186f3dbe1e5202"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-dag-spec.md",
+      "path": "shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-dag-spec.md",
       "sha256": "16b555b455397df9cafbd5d85a6b6cebd49b27e19a033620b7eb9de0bd02e736"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_harness.py",
+      "path": "shadows-gen2-successor/intrinsic_splice_harness.py",
       "sha256": "bac4955dba1cb82f20562869d68314d6fa8746a273caf04b035a1c19f9893ba0"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_receipts.json",
+      "path": "shadows-gen2-successor/intrinsic_splice_receipts.json",
       "sha256": "dda4fb018ca9e2b2065ecce3797a05ba62b947736d0f4dfd3a9beecf18621e2d"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-spec.md",
+      "path": "shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-spec.md",
       "sha256": "3e211102a6f2dc9db221fe9e3ef170380f0637ccc12c417f0fd83c605d4148cc"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_abba.py",
+      "path": "shadows-gen2-successor/intrinsic_splice_abba.py",
       "sha256": "4795bc04a612a92b1cf5430c1c0c7c43ccb3940c8e87f6ad2febfd3334db841f"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_abba_receipts.json",
+      "path": "shadows-gen2-successor/intrinsic_splice_abba_receipts.json",
       "sha256": "85e6cf1b2b066a1a20f3a108201bbf55f073548966b1f5f811cfbb080d320377"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-abba-spec.md",
+      "path": "shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-abba-spec.md",
       "sha256": "cb8a3a26f71cc776d09ec92dd27560b779e9023b05c3d50ebca39a790f81d9df"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_worstcase.py",
+      "path": "shadows-gen2-successor/intrinsic_splice_worstcase.py",
       "sha256": "ae5aaea1f3e35f7cb08c25171b4c7923d058a5a2611e24f9c9fb4c74839d205b"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_worstcase_receipts.json",
+      "path": "shadows-gen2-successor/intrinsic_splice_worstcase_receipts.json",
       "sha256": "29eb27cb763d3c3aa64cf5376aa5d332420fad2362c693729139da3f70aba35f"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-worstcase-spec.md",
+      "path": "shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-worstcase-spec.md",
       "sha256": "e01d77e709e4c763733f8aa38b397feb1bb722b686a1e32e2d383ca034993b9f"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ref.py",
+      "path": "shadows-gen2-successor/intrinsic_splice_llamacpp_ref.py",
       "sha256": "807ece1c152dcfd0b59d5ddd5ae7276be5bde6e75973fe33c204aaef5b0fdeff"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_receipts.json",
+      "path": "shadows-gen2-successor/intrinsic_splice_llamacpp_receipts.json",
       "sha256": "5f427d5f5193f168ac4507f5849fac0c51b566aee6adc439eaafce4045af6abd"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-llamacpp-spec.md",
+      "path": "shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-llamacpp-spec.md",
       "sha256": "22a96d45013a88155c57fdd5bfed2a8ac5495bd0f80edca3ecf5b52c70c181ab"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-45.json",
+      "path": "shadows-gen2-successor/GLOBAL-MANIFEST-45.json",
       "sha256": "a7c5e00132b2a782928aa5b1b867b6415a5c6f05220cf3e81a5f2ea8b1e10aa4"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all.py",
+      "path": "shadows-gen2-successor/verify_all.py",
       "sha256": "0e26822ef0dd13486d9c48e9fdac048b6567f98c2115c044eabbfc2d67640c3e"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all",
+      "path": "shadows-gen2-successor/Makefile.all",
       "sha256": "788b28c8918b69e27826cfb9a552530707b4398b84b630e25493b5de2b41dce2"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_diamond_memo_harness.py",
+      "path": "shadows-gen2-successor/proofevolve_diamond_memo_harness.py",
       "sha256": "711db4041de692bf0584a424057f7efdae12941cbbe62eb7390409f36efaf4bc"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_diamond_memo_receipts.json",
+      "path": "shadows-gen2-successor/proofevolve_diamond_memo_receipts.json",
       "sha256": "8f60aa412c6710d52f8d97ac3645f34ac5a3a38a015d8d1564b1f98b768a774f"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-diamond-memo-spec.md",
+      "path": "shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-diamond-memo-spec.md",
       "sha256": "7abb8ae4b902ea58da4e08bfdeca0ef8c542ea586b2b4ea9636a39ac6bae5fa0"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ngram_mod.py",
+      "path": "shadows-gen2-successor/intrinsic_splice_llamacpp_ngram_mod.py",
       "sha256": "76b756bac6ec137a3e687d22d0a9d04fca41022c2e9f574857e81f3a638f5670"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/intrinsic_splice_llamacpp_ngram_mod_receipts.json",
+      "path": "shadows-gen2-successor/intrinsic_splice_llamacpp_ngram_mod_receipts.json",
       "sha256": "8a1a0d60a4e85dd4ffda4c4c482883f863e391b15968f126ecfd0f32b74e5983"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-ngram-mod-spec.md",
+      "path": "shadows-gen2-successor/SHADOWS-INTRINSIC-SPLICE-001-ngram-mod-spec.md",
       "sha256": "003a5f0f0a3b379228a4fb863dc3a32097cf78ee1d8fe64ad249b6348fa49f13"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/GLOBAL-MANIFEST-54.json",
+      "path": "shadows-gen2-successor/GLOBAL-MANIFEST-54.json",
       "sha256": "a0af771ca7c40065f58ba2387e406bad1c7360dddac23390c1cd36754a37fee5"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/verify_all_54.py",
+      "path": "shadows-gen2-successor/verify_all_54.py",
       "sha256": "5cc2bc350825395133fc3c1c7e411659d1bfb4d57ec6d5fb4ab0fbc0cab651b1"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/Makefile.all54",
+      "path": "shadows-gen2-successor/Makefile.all54",
       "sha256": "8d913a863ccb7acf0b1c64fe9edcc145cf431b63d1cf82354c128ce41ff97a64"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_live_diamond_harness.py",
+      "path": "shadows-gen2-successor/proofevolve_live_diamond_harness.py",
       "sha256": "eb6535370db8e23abb0c7bd8396481183f7050304b5472e42a5d513d61e40f34"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_live_diamond_receipts.json",
+      "path": "shadows-gen2-successor/proofevolve_live_diamond_receipts.json",
       "sha256": "b2da0c84d2e7e323fa041ce0883c6aae061c5ad08520b70486b041d44efe91dc"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-live-diamond-spec.md",
+      "path": "shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-live-diamond-spec.md",
       "sha256": "21e2067ed57504ed231ef1dba0be3af71d5c1c44a5f3f78bebdc9163f0b5c755"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_kernel_bypass_harness.py",
+      "path": "shadows-gen2-successor/proofevolve_kernel_bypass_harness.py",
       "sha256": "ea3bf09708a428406723ba2c88e96e542efaca612e1c00e85ca8a3ac637e5c0a"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_kernel_bypass_receipts.json",
+      "path": "shadows-gen2-successor/proofevolve_kernel_bypass_receipts.json",
       "sha256": "d19225e5cc105d5225c07d23227b40d892e120243b1fe18de65e91117d05eca8"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-kernel-bypass-spec.md",
+      "path": "shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-kernel-bypass-spec.md",
       "sha256": "696669338b1044e72d3c00a8a94c56e3886a38689eadece0b853617ba86567f6"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_transitive_bypass_harness.py",
+      "path": "shadows-gen2-successor/proofevolve_transitive_bypass_harness.py",
       "sha256": "f803f82b5e883d42b2b7d837c7c26dedea3279aea2dd1f31d511819080ab5103"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/proofevolve_transitive_bypass_receipts.json",
+      "path": "shadows-gen2-successor/proofevolve_transitive_bypass_receipts.json",
       "sha256": "b442653c808fc5649c0b8f36abe2539aa867cea232c7f92601f6bcc128f0f5bb"
     },
     {
-      "path": "/home/nb11bdev/Work/shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-transitive-bypass-spec.md",
+      "path": "shadows-gen2-successor/PROOFEVOLVE-RECEIPT-001-transitive-bypass-spec.md",
       "sha256": "678bed0b001945988e9ec16778a5564e2f6e2bc1c9d3a3e362a2fd272e449641"
     }
   ]

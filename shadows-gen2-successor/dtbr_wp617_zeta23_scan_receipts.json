@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.17",
-  "target_dir": "/home/nb11bdev/Work/formal-math/zeta23",
+  "target_dir": "formal-math/zeta23",
   "read_only_scan": true,
   "float_free": true,
   "rng_free": true,

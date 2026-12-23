@@ -23,11 +23,11 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_PATH = HERE / "GLOBAL-MANIFEST-45.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 LEAN_FILES = (
-    pathlib.Path("/home/nb11bdev/Work/formal-math/ShadowsSpace001Coupling.lean"),
-    pathlib.Path("/home/nb11bdev/Work/formal-math/ProofEvolveReceipt.lean"),
+    pathlib.Path("formal-math/ShadowsSpace001Coupling.lean"),
+    pathlib.Path("formal-math/ProofEvolveReceipt.lean"),
 )
 
 PROOFEVOLVE_SCRIPTS = (

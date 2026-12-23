@@ -274,7 +274,7 @@ static DtbrRun run_dtbr(llama_context *ctx, const llama_vocab *vocab,
 }
 
 int main() {
-    const char *model_path = "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf";
+    const char *model_path = "$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf";
     const int max_new = 256;
     llama_backend_init();
     llama_log_set([](ggml_log_level, const char *, void *) {}, nullptr);

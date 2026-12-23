@@ -15,7 +15,7 @@ import subprocess
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+LEAN = "lean"
 OLEAN = "/tmp/dtbr_spine_olean"
 
 BAD_CLAIMS = [

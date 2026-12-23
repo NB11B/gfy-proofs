@@ -3,7 +3,7 @@
 > **Harness:** `Work/shadows-gen2-successor/intrinsic_splice_harness.py`
 > **Receipts JSON:** `Work/shadows-gen2-successor/intrinsic_splice_receipts.json`
 > **Hardware / Model:** NVIDIA GeForce RTX 5070 Laptop GPU | `SmolLM2-135M-Instruct` (`float32`, local offline snapshot `12fd25f77366fa6b3b4b768ec3050bf629380bac`)
-> **Python runtime:** `/home/nb11bdev/Work/uow-geo-imprint-001/.venv/bin/python` (`torch 2.15.0+cu132`, `cuda=True`)
+> **Python runtime:** `uow-geo-imprint-001/.venv/bin/python` (`torch 2.15.0+cu132`, `cuda=True`)
 > **Reference (read-only):** `~/Documents/neuralsplice-shadows-review.md`
 
 ## 1. Execution Protocol & Gate Compliance

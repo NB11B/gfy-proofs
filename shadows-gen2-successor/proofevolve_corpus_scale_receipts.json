@@ -1,6 +1,6 @@
 {
   "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.7",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/proofevolve_scale_corpus",
+  "corpus_dir": "formal-math/proofevolve_scale_corpus",
   "wall_s": 46.43,
   "arm_a_admitted": 14,
   "arm_b_admitted": 20,

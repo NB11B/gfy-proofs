@@ -2,7 +2,7 @@
   "ticket": "SHADOWS-SPACE-001-WP6.83",
   "float_free": true,
   "rng_free": true,
-  "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v42/dtbr_bst_inorder_sorted.lean",
+  "lean_file": "formal-math/dtbr_order_n_v42/dtbr_bst_inorder_sorted.lean",
   "lean_sha256": "757f4ae6b49e2f7becb38c3d58053bf3538a5b791c54df43a07f39779315a619",
   "theorems": {
     "DTBROrderNV42BSTSorted.inorder_length_eq_size": {

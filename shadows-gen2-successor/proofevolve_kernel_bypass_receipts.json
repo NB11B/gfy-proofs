@@ -1,6 +1,6 @@
 {
   "ticket": "PROOFEVOLVE-RECEIPT-001-WP7.5",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/proofevolve_bypass_corpus",
+  "corpus_dir": "formal-math/proofevolve_bypass_corpus",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",

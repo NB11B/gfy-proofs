@@ -101,7 +101,7 @@
   },
   "candidate_sequence_sha256": "8575e17d8fcd2a35ddac692397c1d63092dfe34b368035640ebd5483154a8705",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v15/dtbr_euclid_and_sqrt2.lean",
+    "lean_file": "formal-math/dtbr_order_n_v15/dtbr_euclid_and_sqrt2.lean",
     "lean_sha256": "b18e1e3aefa0f72548f421e32de8022a2b3bc7fd1bcccbba3002cb04c34ea89e",
     "timeout": "None",
     "theorems": {

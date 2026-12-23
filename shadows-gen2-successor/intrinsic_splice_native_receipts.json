@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.6",
-  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "model_gguf": "$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
   "max_new_tokens": 256,
   "pairing": "ABBA",
   "llamacpp_wp85_ref": {"serial_raw_med_tps": 637.40, "ngram_mod_repeat_tps": 1132.70},

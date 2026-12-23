@@ -29,11 +29,11 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_212_PATH = HERE / "GLOBAL-MANIFEST-212.json"
-CORPUS_V2_AUTO = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2")
+CORPUS_V2_AUTO = pathlib.Path("formal-math/dtbr_auto_meta_v2")
 MAIN_LEAN = CORPUS_V2_AUTO / "probe_collision_and_triple_face.lean"
 BAD_LEAN = CORPUS_V2_AUTO / "cand_bad_vertex_id_eq_id.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp615_probe_triple_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP913_FILES = ("GLOBAL-MANIFEST-212.json", "verify_all_212.py", "Makefile.all212")
@@ -42,7 +42,7 @@ WP614_FILES = (
     "dtbr_wp614_auto_meta_receipts.json",
     "SHADOWS-SPACE-001-wp614-spec.md",
 )
-WP614_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1/discovered_order2_identities.lean")
+WP614_LEAN = pathlib.Path("formal-math/dtbr_auto_meta_v1/discovered_order2_identities.lean")
 
 AXIOMS_RE = re.compile(r"depends on axioms:\s*\[([^\]]*)\]")
 NO_AXIOMS_RE = re.compile(r"does not depend on any axioms")

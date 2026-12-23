@@ -23,8 +23,8 @@ import tempfile
 from collections import deque
 
 HERE = pathlib.Path(__file__).resolve().parent
-SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")
+LEAN = "lean"
 NVCC = "/opt/cuda/bin/nvcc"
 OLEAN = "/tmp/dtbr_spine_olean"
 SRC_BASE = HERE / "dtbr_gpu_dimacs_auto_tm32_wp6183.cu"

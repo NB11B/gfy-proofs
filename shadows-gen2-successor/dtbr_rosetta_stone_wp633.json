@@ -8,7 +8,7 @@
       "id": "s4_coxeter_presentation",
       "dtbr_name": "swap01, swap12, swap23, braid_01_12, braid_12_23, swap01_swap12_swap23_order4",
       "work_packages": ["WP 6.14", "WP 6.25"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
+      "lean_file": "formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
       "lean_theorems": [
         "DTBROrderNV3.braid_01_12",
         "DTBROrderNV3.braid_12_23",
@@ -27,7 +27,7 @@
       "id": "right_zero_morphism",
       "dtbr_name": "tripleFace23 ∘ g = tripleFace23 for OmegaConserved g",
       "work_packages": ["WP 6.31", "WP 6.32"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
+      "lean_file": "formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
       "lean_theorems": [
         "DTBROrderNV7.tripleFace23_comp_omega_conserved",
         "DTBROrderNV7.tripleFace23_right_reset_chain"
@@ -45,7 +45,7 @@
       "id": "s_unit_ring_localization",
       "dtbr_name": "doubleMid01 + tripleMid01 denominator bounds (2^a * 3^b)",
       "work_packages": ["WP 6.27", "WP 6.30"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
+      "lean_file": "formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
       "lean_theorems": [
         "DTBROrderNV6.tripleMid01_denom_exact",
         "DTBROrderNV6.ternary_iter_pow3_bound",
@@ -65,7 +65,7 @@
       "id": "triply_exponential_valuation_wavefront",
       "dtbr_name": "Order-7 stratified ladder: max_b2 = 3^(k-1), max_b3 = 3^k (2^729 * 3^2187 at k=7)",
       "work_packages": ["WP 6.31", "WP 6.32"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
+      "lean_file": "formal-math/dtbr_order_n_v6/ternary_iter_bound.lean",
       "lean_theorems": [
         "DTBROrderNV6.ternary_iter_pow3_bound",
         "DTBROrderNV6.mixed_iter_2_3_bound"
@@ -83,7 +83,7 @@
       "id": "absorption_vs_nonabelian_interaction",
       "dtbr_name": "tripleMid01 ∘ doubleMid01 = doubleMid01 vs. [tripleMid01, swap12] != 0",
       "work_packages": ["WP 6.28"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
+      "lean_file": "formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
       "lean_theorems": [
         "DTBROrderNV5.tripleMid01_omega_conserved",
         "DTBROrderNV5.tripleMid01_doubleMid01_absorb_commute",
@@ -103,7 +103,7 @@
       "id": "dyadic_ternary_obstruction",
       "dtbr_name": "3 ∤ 2^d UNFINISHED boundary",
       "work_packages": ["WP 6.14", "WP 6.15"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
+      "lean_file": "formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean",
       "lean_theorems": ["three_not_dvd_pow2"],
       "classical_analog": "Arithmetic obstruction / non-membership in Z[1/2] (1/3 not in Z[1/2], exact gap between Z[1/2] and Z[1/6])",
       "math_domain": "Elementary Number Theory / Valuation Theory",
@@ -118,7 +118,7 @@
       "id": "finite_sample_induction_counterexample",
       "dtbr_name": "vertexIdOrMid == id probe collision caught by centroid / Lean 4",
       "work_packages": ["WP 6.15"],
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2/probe_collision_and_triple_face.lean",
+      "lean_file": "formal-math/dtbr_auto_meta_v2/probe_collision_and_triple_face.lean",
       "lean_theorems": ["vertex_id_ne_id_at_centroid"],
       "classical_analog": "Counterexample to finite-sample induction / separating set failure (extreme points do not uniquely determine non-affine maps on a simplex)",
       "math_domain": "Convex Analysis / Model Verification",

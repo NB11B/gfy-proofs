@@ -21,9 +21,9 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_171_PATH = HERE / "GLOBAL-MANIFEST-171.json"
-CORPUS_V2_REAL = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2")
+CORPUS_V2_REAL = pathlib.Path("formal-math/dtbr_real_gap_v2")
 RECEIPTS_OUT = HERE / "dtbr_wp69_coupling_bridge_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP98_FILES = ("GLOBAL-MANIFEST-171.json", "verify_all_171.py", "Makefile.all171")

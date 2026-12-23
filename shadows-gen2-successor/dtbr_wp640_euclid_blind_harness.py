@@ -27,9 +27,9 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_331_PATH = HERE / "GLOBAL-MANIFEST-331.json"
-EUCLID_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean")
+EUCLID_LEAN = pathlib.Path("formal-math/dtbr_order_n_v13/euclid_bezout_descent.lean")
 RECEIPTS_OUT = HERE / "dtbr_wp640_euclid_blind_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP928_FILES = ("GLOBAL-MANIFEST-331.json", "verify_all_331.py", "Makefile.all331")

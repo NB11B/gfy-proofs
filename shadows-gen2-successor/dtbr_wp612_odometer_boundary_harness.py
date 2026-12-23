@@ -19,10 +19,10 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_196_PATH = HERE / "GLOBAL-MANIFEST-196.json"
-CORPUS_V2_XD = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v2")
+CORPUS_V2_XD = pathlib.Path("formal-math/dtbr_cross_domain_v2")
 MAIN_LEAN = CORPUS_V2_XD / "odometer_and_powtable_boundary.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp612_odometer_boundary_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP911_FILES = ("GLOBAL-MANIFEST-196.json", "verify_all_196.py", "Makefile.all196")

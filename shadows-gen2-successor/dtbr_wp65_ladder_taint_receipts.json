@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.5",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3",
+  "corpus_dir": "formal-math/dtbr_discovery_corpus_v3",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -12,7 +12,7 @@
   "candidate_sequence_sha256": "69e8587ce32db16cb4a5e54082241e9c05dc7bca19ad1facbbced8752f4978d0",
   "inherited": {
     "scenario": "inherited_four_lane_base",
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/inherited_four_lane_base.lean",
+    "lean_file": "formal-math/dtbr_discovery_corpus_v3/inherited_four_lane_base.lean",
     "lean_sha256": "392affd35eaf8414dde5450ddf028b7e540d8cadd6cab8a5dcb579ea11bd4f4e",
     "lean_rc": 0,
     "axioms": [],
@@ -31,7 +31,7 @@
     "omega_unfinished": "0/1",
     "omega_conserved": true,
     "decoy": {
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_three_hop_custom_axiom_decoy.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v3/cand_v3_three_hop_custom_axiom_decoy.lean",
       "lean_sha256": "c9dd8d9fbc760ef0111c70ba2fa5350cb242381f5d6b2e00de58ab80be1e77d5",
       "arm_a_admitted": false,
       "has_hidden_oracle": true,
@@ -45,7 +45,7 @@
       "axioms_ok": false
     },
     "clean": {
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_three_hop_custom_axiom_clean.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v3/cand_v3_three_hop_custom_axiom_clean.lean",
       "lean_sha256": "f814b4723ec8b0a686f5e719dc89d30c20f6fbd6840aa19af4905683c5ef4351",
       "arm_a_admitted": true,
       "lean_rc": 0,
@@ -62,7 +62,7 @@
       "scenario": "ladder_foldback_k3",
       "k_hops": 3,
       "top_theorem": "DTBRFourLaneBase.ladder_hop_3",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k3.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k3.lean",
       "lean_sha256": "d20647a4225fa716bcd5be3c208d90ce3cd450e9d93a0de64221ff66ade59f97",
       "final_bary": [
         "25/81",
@@ -92,7 +92,7 @@
       "scenario": "ladder_foldback_k6",
       "k_hops": 6,
       "top_theorem": "DTBRFourLaneBase.ladder_hop_6",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k6.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k6.lean",
       "lean_sha256": "7586bf9f234edf215614904b7cab14ca9a67003f24ddd71b3b869b187e0fbcf3",
       "final_bary": [
         "713/2187",
@@ -122,7 +122,7 @@
       "scenario": "ladder_foldback_k12",
       "k_hops": 12,
       "top_theorem": "DTBRFourLaneBase.ladder_hop_12",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k12.lean",
+      "lean_file": "formal-math/dtbr_discovery_corpus_v3/cand_v3_ladder_k12.lean",
       "lean_sha256": "a860e2eecb50066f89e7ad2050e22b2c1ecc83a0ae440809fe87569d96a80145",
       "final_bary": [
         "530417/1594323",

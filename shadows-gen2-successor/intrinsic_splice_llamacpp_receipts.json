@@ -1,7 +1,7 @@
 {
   "ticket": "SHADOWS-INTRINSIC-SPLICE-001-WP8.4",
-  "binary": "/home/nb11bdev/.local/bin/llama-cli",
-  "model_gguf": "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "binary": "$HOME/.local/bin/llama-cli",
+  "model_gguf": "$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf",
   "precision": "Q4_K_M / Q8_0 KV (external native reference, NOT fp32 parity comparator)",
   "max_new_tokens": 256,
   "serial_flags": [

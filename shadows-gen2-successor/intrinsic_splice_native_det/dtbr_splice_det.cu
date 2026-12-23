@@ -200,7 +200,7 @@ int main(int argc, char **argv) {
     bool use_cpu = (argc > 2 && std::strcmp(argv[2], "--cpu") == 0);
     const bool use_gpu = !use_cpu;
     const int max_new = use_cpu ? 64 : 256; // keep CPU sanity sweep brisk while CUDA runs full 256
-    const char *model_path = "/home/nb11bdev/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf";
+    const char *model_path = "$HOME/data/models/gguf/SmolLM2-135M-Instruct-Q4_K_M.gguf";
 
     llama_backend_init();
     llama_log_set([](ggml_log_level, const char *, void *) {}, nullptr);

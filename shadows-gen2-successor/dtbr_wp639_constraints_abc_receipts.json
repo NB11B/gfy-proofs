@@ -4,7 +4,7 @@
   "rng_free": true,
   "locked_files_checked": 323,
   "constraint_a_cauchy_lean": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
+    "lean_file": "formal-math/dtbr_order_n_v12/cauchy_contraction_bracket.lean",
     "lean_sha256": "a964c386d34e4678fb17623c452d664fe66e58a226f9839941d970ddf2a36846",
     "timeout": "None",
     "theorems": {
@@ -165,7 +165,7 @@
     ]
   },
   "constraint_c_d4_lean": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean",
+    "lean_file": "formal-math/dtbr_order_n_v12/dihedral_d4_verified.lean",
     "lean_sha256": "ac2a2ff05692d8d2145722ce4967d7c77df909b610f9c6fe9cee60fddec2c79d",
     "timeout": "None",
     "theorems": {

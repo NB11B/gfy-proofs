@@ -8,7 +8,7 @@
   "broke_3_power_1_ceiling_in_sweep": true,
   "candidate_sequence_sha256": "ce51f753645ab5712c6eb38dc647c2e2254203bc25965263fedbecf8c671cc00",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
+    "lean_file": "formal-math/dtbr_order_n_v5/triple_mid_omega_and_comm.lean",
     "lean_sha256": "87e51cb8f6179983a65812cb47e1da4ad65bcc2cd5aa3492c2672808ca1d1697",
     "theorems": {
       "DTBROrderNV5.tripleMid01_omega_conserved": {

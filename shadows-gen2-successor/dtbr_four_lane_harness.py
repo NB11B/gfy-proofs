@@ -28,10 +28,10 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_91_PATH = HERE / "GLOBAL-MANIFEST-91.json"
-CORPUS_V2_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_discovery_corpus_v2")
+CORPUS_V2_DIR = pathlib.Path("formal-math/dtbr_discovery_corpus_v2")
 BASE_LEAN_PATH = CORPUS_V2_DIR / "known_four_lane_base.lean"
 RECEIPTS_OUT = HERE / "dtbr_four_lane_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP95_FILES = ("GLOBAL-MANIFEST-91.json", "verify_all_91.py", "Makefile.all91")

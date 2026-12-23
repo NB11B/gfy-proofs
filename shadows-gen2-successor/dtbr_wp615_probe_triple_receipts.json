@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.15",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v2",
+  "corpus_dir": "formal-math/dtbr_auto_meta_v2",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",

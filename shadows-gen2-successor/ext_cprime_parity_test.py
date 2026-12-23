@@ -2,9 +2,9 @@
 """SHADOWS-SPACE-001 Phase 5 Cross-Check: C' retained-fraction parity.
 
 Cross-checks BOTH C' entrypoints read-only without modifying any prior artifact:
-  1. Frozen standalone binary: /home/nb11bdev/Work/cprime-standalone/cprime
+  1. Frozen standalone binary: cprime-standalone/cprime
      (format cprime-language-0b2-draft-3, fraction_profile='retained')
-  2. Live C' compiler: /home/nb11bdev/Work/cprime/cprime.py
+  2. Live C' compiler: cprime/cprime.py
      (exact fractional dialect, Phase 1 -> GNU C11)
 
 Verifies:
@@ -25,9 +25,9 @@ import tempfile
 from fractions import Fraction as Q
 
 HERE = pathlib.Path(__file__).resolve().parent
-CPRIME_STANDALONE = pathlib.Path("/home/nb11bdev/Work/cprime-standalone/cprime")
-CPRIME_LIVE_PY = pathlib.Path("/home/nb11bdev/Work/cprime/cprime.py")
-CPRIME_TWO_SIXTHS = pathlib.Path("/home/nb11bdev/Work/cprime/corpus/two_sixths.cprime")
+CPRIME_STANDALONE = pathlib.Path("cprime-standalone/cprime")
+CPRIME_LIVE_PY = pathlib.Path("cprime/cprime.py")
+CPRIME_TWO_SIXTHS = pathlib.Path("cprime/corpus/two_sixths.cprime")
 
 LOCKED_HASHES: dict[str, str] = {
     "SHADOWS-SPACE-001-index.md": "657efcd8b65bb8608aeb518279c62406e55f9f47767b90b17acd889f13c3492a",
@@ -140,7 +140,7 @@ def run_standalone_parity(tmp: pathlib.Path) -> list[str]:
 def run_live_cprime(src_path: pathlib.Path, tmp: pathlib.Path, stem: str) -> list[str]:
     c_out = tmp / f"{stem}.c"
     exe = tmp / stem
-    runtime_inc = "/home/nb11bdev/Work/cprime/src/cprime/runtime"
+    runtime_inc = "cprime/src/cprime/runtime"
     subprocess.run([sys.executable, str(CPRIME_LIVE_PY), str(src_path), "-o", str(c_out)], check=True, capture_output=True, text=True)
     subprocess.run(["cc", "-O2", f"-I{runtime_inc}", str(c_out), "-o", str(exe), "-lgmp"], check=True, capture_output=True, text=True)
     res = subprocess.run([str(exe)], check=True, capture_output=True, text=True)

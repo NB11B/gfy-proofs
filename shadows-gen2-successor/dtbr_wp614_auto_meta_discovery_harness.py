@@ -34,10 +34,10 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_212_PATH = HERE / "GLOBAL-MANIFEST-212.json"
-CORPUS_AUTO_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_auto_meta_v1")
+CORPUS_AUTO_DIR = pathlib.Path("formal-math/dtbr_auto_meta_v1")
 EMITTED_LEAN = CORPUS_AUTO_DIR / "discovered_order2_identities.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp614_auto_meta_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP913_FILES = ("GLOBAL-MANIFEST-212.json", "verify_all_212.py", "Makefile.all212")

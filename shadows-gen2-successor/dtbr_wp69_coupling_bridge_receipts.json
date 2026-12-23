@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.9",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2",
+  "corpus_dir": "formal-math/dtbr_real_gap_v2",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -15,7 +15,7 @@
   "locked_files_checked": 174,
   "candidate_sequence_sha256": "6ae9986871f1737d4d3062e8e8a696c16aab594c3cb152a20333d74cfb6de088",
   "coupling_bridge": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/coupling_bridge_all_depths.lean",
+    "lean_file": "formal-math/dtbr_real_gap_v2/coupling_bridge_all_depths.lean",
     "lean_sha256": "a55dac8d77baded0144a7ae63cd243b99579ad356aa7d83fae7b0944491dc6d6",
     "theorems": {
       "DTBRRealGapV2.invert_wire_of_depth_exact": {
@@ -55,7 +55,7 @@
     "all_ok": true
   },
   "order2_falsifications": {
-    "refutations_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/order2_refutations.lean",
+    "refutations_file": "formal-math/dtbr_real_gap_v2/order2_refutations.lean",
     "refutations_sha256": "4c8400ce9e3c5b10ebaf7fe1e08e9a186fb18cfad86a4979a64dd2d0cf055604",
     "leakyOp_not_omega_conserved": {
       "lean_rc": 0,
@@ -74,7 +74,7 @@
       "axioms_ok": true
     },
     "bad_leaky_conserved_claim": {
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/cand_bad_leaky_omega.lean",
+      "lean_file": "formal-math/dtbr_real_gap_v2/cand_bad_leaky_omega.lean",
       "lean_sha256": "60535df83fe44f21bed35dd0d1652eefdf4794111ef75662fbf72064d227757c",
       "lean_rc": 1,
       "axioms": [
@@ -86,7 +86,7 @@
       "axioms_ok": false
     },
     "bad_collapse_inverse_claim": {
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_real_gap_v2/cand_bad_collapse_inverse.lean",
+      "lean_file": "formal-math/dtbr_real_gap_v2/cand_bad_collapse_inverse.lean",
       "lean_sha256": "651c5cf9a7c964952cb746f2cd8f1f1aa0ca4461ef2b388f2f309db23ebe1748",
       "lean_rc": 1,
       "axioms": [

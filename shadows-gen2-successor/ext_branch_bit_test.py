@@ -37,9 +37,9 @@ sys.path.insert(0, str(FROZEN_DIR))
 
 import shadow_real_eml as rm  # noqa: E402
 
-CPRIME_STANDALONE = pathlib.Path("/home/nb11bdev/Work/cprime-standalone/cprime")
-CPRIME_LIVE_PY = pathlib.Path("/home/nb11bdev/Work/cprime/cprime.py")
-CPRIME_RUNTIME_INC = "/home/nb11bdev/Work/cprime/src/cprime/runtime"
+CPRIME_STANDALONE = pathlib.Path("cprime-standalone/cprime")
+CPRIME_LIVE_PY = pathlib.Path("cprime/cprime.py")
+CPRIME_RUNTIME_INC = "cprime/src/cprime/runtime"
 
 EXTENSION_TAG = "EXT-PHASE5-BRANCH-BIT-OUTSIDE-DTBR"
 UPSTREAM_INPUTS = (

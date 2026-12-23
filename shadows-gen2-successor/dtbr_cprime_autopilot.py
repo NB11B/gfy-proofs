@@ -21,10 +21,10 @@ import subprocess
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")
+SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")
 CAND_DIR = SPINE_DIR / "candidates"
 DAG_V6 = HERE / "dtbr_spine_import_dag_v6.json"
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+LEAN = "lean"
 OLEAN = "/tmp/dtbr_spine_olean"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

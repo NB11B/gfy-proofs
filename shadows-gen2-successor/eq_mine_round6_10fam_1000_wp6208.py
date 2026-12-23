@@ -21,9 +21,9 @@ import subprocess
 import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")
+SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")
 FAM_DIR = SPINE_DIR / "candidates" / "mined_families"
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+LEAN = "lean"
 OLEAN = "/tmp/dtbr_spine_olean"
 SRC_DB = HERE / "equations_db_v7.jsonl"
 OUT_DB = HERE / "equations_db_v8.jsonl"

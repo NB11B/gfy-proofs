@@ -31,11 +31,11 @@ from typing import Callable
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_234_PATH = HERE / "GLOBAL-MANIFEST-234.json"
-CORPUS_ORDER_N = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v1")
+CORPUS_ORDER_N = pathlib.Path("formal-math/dtbr_order_n_v1")
 MAIN_LEAN = CORPUS_ORDER_N / "order_n_discoveries.lean"
 BAD_LEAN = CORPUS_ORDER_N / "cand_bad_order3_probe_collision.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp618_order_n_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP915_FILES = ("GLOBAL-MANIFEST-234.json", "verify_all_234.py", "Makefile.all234")

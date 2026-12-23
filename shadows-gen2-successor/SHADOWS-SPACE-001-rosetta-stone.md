@@ -1,7 +1,7 @@
 # SHADOWS-SPACE-001 — Canonical Rosetta Stone (`WP 6.33`)
 ## DTBR / Lean 4 Discoveries $\leftrightarrow$ Traditional Mathematics
 
-This document maps every major **SHADOWS-SPACE-001** discovery (stored as metadata only in [dtbr_rosetta_stone_wp633.json](file:///home/nb11bdev/Work/shadows-gen2-successor/dtbr_rosetta_stone_wp633.json)) directly to its textbook mathematical equivalent and four-lane readout (`algebra`, `geometry`, `log_scale`, `fractal_recursion`). No hash-critical ASTs or locked manifest files are modified.
+This document maps every major **SHADOWS-SPACE-001** discovery (stored as metadata only in [dtbr_rosetta_stone_wp633.json](file://shadows-gen2-successor/dtbr_rosetta_stone_wp633.json)) directly to its textbook mathematical equivalent and four-lane readout (`algebra`, `geometry`, `log_scale`, `fractal_recursion`). No hash-critical ASTs or locked manifest files are modified.
 
 | DTBR / Lean 4 Discovery | Traditional Math Equivalent | Domain | Four-Lane Readout (Alg / Geo / Log / Fractal) |
 | --- | --- | --- | --- |

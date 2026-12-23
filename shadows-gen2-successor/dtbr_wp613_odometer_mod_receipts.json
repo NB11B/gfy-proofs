@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.13",
-  "main_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/odometer_carry_semantics.lean",
+  "main_lean_file": "formal-math/dtbr_cross_domain_v3/odometer_carry_semantics.lean",
   "main_lean_sha256": "bfeb76c3d3692bba8619d803424e48545c629b0f8137dc16b482af50d365827f",
   "allowed_axioms": [
     "Classical.choice",
@@ -44,7 +44,7 @@
     }
   },
   "bad_no_mod_control": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v3/cand_bad_odometer_no_mod.lean",
+    "lean_file": "formal-math/dtbr_cross_domain_v3/cand_bad_odometer_no_mod.lean",
     "lean_sha256": "de68bf1992000d38bcbd19a30074f433cea59f3826b73d8a7284695b46504318",
     "lean_rc": 1,
     "axioms": [

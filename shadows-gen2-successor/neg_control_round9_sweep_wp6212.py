@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-LEAN_BIN = os.environ.get("LEAN_BIN", "/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = os.environ.get("LEAN_BIN", "lean")
 LEAN_PATH = os.environ.get("LEAN_PATH", "/tmp/dtbr_spine_olean")
 
 CONTROLS = [

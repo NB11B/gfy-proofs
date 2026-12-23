@@ -19,12 +19,12 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_224_PATH = HERE / "GLOBAL-MANIFEST-224.json"
-SRC_LOGS = pathlib.Path("/home/nb11bdev/Work/formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/Logs.lean")
-CORPUS_V4_XD = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_cross_domain_v4")
+SRC_LOGS = pathlib.Path("formal-math/3sum-apsp/ThreeSumApsp/Lang/Lib/Logs.lean")
+CORPUS_V4_XD = pathlib.Path("formal-math/dtbr_cross_domain_v4")
 MAIN_LEAN = CORPUS_V4_XD / "logs_transfer.lean"
 BAD_LEAN = CORPUS_V4_XD / "cand_bad_halfceil_underbound.lean"
 RECEIPTS_OUT = HERE / "dtbr_wp616_logs_transfer_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP914_FILES = ("GLOBAL-MANIFEST-224.json", "verify_all_224.py", "Makefile.all224")

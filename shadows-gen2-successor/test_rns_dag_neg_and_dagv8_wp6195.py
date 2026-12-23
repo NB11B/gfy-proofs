@@ -24,7 +24,7 @@ import tempfile
 from collections import deque
 
 HERE = pathlib.Path(__file__).resolve().parent
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+LEAN = "lean"
 OLEAN = "/tmp/dtbr_spine_olean"
 IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)\s*$", re.MULTILINE)
 

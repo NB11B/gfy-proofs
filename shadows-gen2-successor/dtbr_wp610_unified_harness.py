@@ -20,9 +20,9 @@ import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_181_PATH = HERE / "GLOBAL-MANIFEST-181.json"
-UNIFIED_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean")
+UNIFIED_LEAN = pathlib.Path("formal-math/dtbr_real_gap_v3/ShadowsSpace001Unified.lean")
 RECEIPTS_OUT = HERE / "dtbr_wp610_unified_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP99_FILES = ("GLOBAL-MANIFEST-181.json", "verify_all_181.py", "Makefile.all181")

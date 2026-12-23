@@ -48,7 +48,7 @@
     }
   ],
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean",
+    "lean_file": "formal-math/dtbr_order_n_v4/dyadic_bound_and_ternary_break.lean",
     "lean_sha256": "fa5378649aa140202f37034a780f90cff40e04f0d120ec82734db2d564534ce2",
     "theorems": {
       "DTBROrderNV4.doubleMid01_denom_exact": {

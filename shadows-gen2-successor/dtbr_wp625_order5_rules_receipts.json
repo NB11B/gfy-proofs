@@ -7,7 +7,7 @@
   "delta_vs_wp624": 722,
   "candidate_sequence_sha256": "f8036e87017e6676c8d5e157c2462533de005bff1d50c270500888f2db665d5e",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
+    "lean_file": "formal-math/dtbr_order_n_v3/order5_rewrite_laws.lean",
     "lean_sha256": "66c9cf6a1aa87d2b3c8fc90564dbad48f14956565b05e186dcc0d85342d2cb84",
     "theorems": {
       "DTBROrderNV3.braid_01_12": {

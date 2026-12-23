@@ -22,10 +22,10 @@ import re
 import subprocess
 import tempfile
 
-HERE = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor")
+HERE = pathlib.Path("shadows-gen2-successor")
 STAGE = HERE / "staging_post5k_hunt"
-SPINE_DIR = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_core_spine")
-LEAN = "/home/nb11bdev/.elan/bin/lean"
+SPINE_DIR = pathlib.Path("formal-math/dtbr_core_spine")
+LEAN = "lean"
 OLEAN = "/tmp/dtbr_spine_olean"
 BASE_DB = HERE / "equations_db_v22.jsonl"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}

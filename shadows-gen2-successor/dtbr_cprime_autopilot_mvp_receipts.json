@@ -2,7 +2,7 @@
   "ticket": "SHADOWS-SPACE-001-CPRIME-AUTOPILOT-MVP",
   "float_free": true,
   "rng_free": true,
-  "dag_source": "/home/nb11bdev/Work/shadows-gen2-successor/dtbr_spine_import_dag_v6.json",
+  "dag_source": "shadows-gen2-successor/dtbr_spine_import_dag_v6.json",
   "dag_modules": 25,
   "dag_edges": 91,
   "max_batch": 2,
@@ -11,7 +11,7 @@
     {
       "id": "seam_comb_dimacs_php32",
       "scope": "UNIVERSAL",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_file": "formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
       "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
       "prefilter_ok": true,
       "axiom_audit": {
@@ -37,7 +37,7 @@
     {
       "id": "seam_comb_dimacs_drop_php",
       "scope": "UNIVERSAL",
-      "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
+      "lean_file": "formal-math/dtbr_core_spine/candidates/SeamCombDIMACS.lean",
       "lean_sha256": "2080385f6a14ac3ad1fb15191357984b129ce74f6b4b508e4586dbfb47a460df",
       "prefilter_ok": true,
       "axiom_audit": {

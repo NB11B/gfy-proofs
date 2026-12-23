@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.18",
-  "corpus_dir": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1",
+  "corpus_dir": "formal-math/dtbr_order_n_v1",
   "allowed_axioms": [
     "Classical.choice",
     "Quot.sound",
@@ -127,9 +127,9 @@
     ]
   },
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1/order_n_discoveries.lean",
+    "lean_file": "formal-math/dtbr_order_n_v1/order_n_discoveries.lean",
     "lean_sha256": "1113a683e1d7f0ae0a85a37d2e54b1ade2701eee2301101f8e2f1f57368db529",
-    "bad_lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v1/cand_bad_order3_probe_collision.lean",
+    "bad_lean_file": "formal-math/dtbr_order_n_v1/cand_bad_order3_probe_collision.lean",
     "bad_lean_sha256": "5f4a7132ca13460e9b24ee9314d7d4a6ab9262cc20cb7959a2c04bc3c0abca81",
     "theorems": {
       "DTBROrderNV1.conj_swap01_tripleFace23_reaches_13_23": {

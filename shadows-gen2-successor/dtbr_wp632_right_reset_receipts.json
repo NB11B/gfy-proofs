@@ -12,7 +12,7 @@
   "delta_classes_vs_wp631": 0,
   "candidate_sequence_sha256": "684ca3d9fd7dbcc3382d2b9a65c058d46ddbbefe830484856e5b35c7ea386520",
   "lean_verification": {
-    "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
+    "lean_file": "formal-math/dtbr_order_n_v7/triple_face_right_reset.lean",
     "lean_sha256": "e8edd4eb6f7c9d1b2ac1741a598ebfdcf80dcda815a397e5a018584e8ac4f05b",
     "timeout": "None",
     "theorems": {

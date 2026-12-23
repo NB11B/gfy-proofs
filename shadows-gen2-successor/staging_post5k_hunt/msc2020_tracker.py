@@ -16,7 +16,7 @@ import hashlib
 import json
 import pathlib
 
-STAGE = pathlib.Path("/home/nb11bdev/Work/shadows-gen2-successor/staging_post5k_hunt")
+STAGE = pathlib.Path("shadows-gen2-successor/staging_post5k_hunt")
 RAW_QUEUE = STAGE / "msc2020_full_queue.json"
 ROOTED_QUEUE = STAGE / "msc2020_full_queue_rooted.json"
 REPORT = STAGE / "msc2020_coverage_report.json"

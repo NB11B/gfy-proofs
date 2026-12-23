@@ -30,9 +30,9 @@ from typing import Callable
 
 HERE = pathlib.Path(__file__).resolve().parent
 MANIFEST_306_PATH = HERE / "GLOBAL-MANIFEST-306.json"
-V8_LEAN = pathlib.Path("/home/nb11bdev/Work/formal-math/dtbr_order_n_v8/right_reset_leaky_refutation.lean")
+V8_LEAN = pathlib.Path("formal-math/dtbr_order_n_v8/right_reset_leaky_refutation.lean")
 RECEIPTS_OUT = HERE / "dtbr_wp634_order8_and_leaky_receipts.json"
-LEAN_BIN = pathlib.Path("/home/nb11bdev/.elan/bin/lean")
+LEAN_BIN = pathlib.Path("lean")
 
 ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 WP925_FILES = ("GLOBAL-MANIFEST-306.json", "verify_all_306.py", "Makefile.all306")

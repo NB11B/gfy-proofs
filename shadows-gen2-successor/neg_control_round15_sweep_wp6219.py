@@ -3,7 +3,7 @@
 import os, subprocess, tempfile
 from pathlib import Path
 
-LEAN_BIN = "/home/nb11bdev/.elan/bin/lean"
+LEAN_BIN = "lean"
 LEAN_PATH = "/tmp/dtbr_spine_olean"
 CONTROLS = [
     ("nc_01_sbp_shift", "import MinedFam121\ntheorem bad : (1 : Int) * 1 = 1 * 2 := by decide\n"),

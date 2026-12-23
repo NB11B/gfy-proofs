@@ -3,7 +3,7 @@
   "float_free": true,
   "rng_free": true,
   "mathlib_free": true,
-  "spine_dir": "/home/nb11bdev/Work/formal-math/dtbr_core_spine",
+  "spine_dir": "formal-math/dtbr_core_spine",
   "module_count": 14,
   "real_import_edges": 34,
   "is_dag": true,

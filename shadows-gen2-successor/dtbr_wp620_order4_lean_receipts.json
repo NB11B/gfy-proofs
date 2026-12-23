@@ -1,6 +1,6 @@
 {
   "ticket": "SHADOWS-SPACE-001-WP6.20",
-  "lean_file": "/home/nb11bdev/Work/formal-math/dtbr_order_n_v2/order4_identities.lean",
+  "lean_file": "formal-math/dtbr_order_n_v2/order4_identities.lean",
   "lean_sha256": "c83f59e2287ebc3e8e7187194b3baa1923399da346fab60aa79a3c36d0deea59",
   "float_free": true,
   "rng_free": true,
