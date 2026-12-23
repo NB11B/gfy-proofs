@@ -45,7 +45,7 @@ For example, the WL-color scanner discovered—purely from normalized kernel pro
 - **MSC 2020 Coverage:** **`60 / 60`** theorem-bearing classes (`03`–`94`, unified in `MSC60SuperCapstone.lean`).
 - **Stage 3 Cross-Cluster Bridges:** **`9 / 9`** verified bridge modules uniting **`17`** typed `DTBRCore.VerifiedStratum` instances (`Stage3SuperCapstone17.lean`), with **`20 / 20`** sharp mutation controls rejected (`rc=1`).
 - **Immutable Manifest:** `shadows-gen2-successor/GLOBAL-MANIFEST-1536.json` (`1,536 / 1,536` SHA-256 verified).
-- **Hygiene:** Zero `nb11bdev` or local dev-environment references in the working tree; includes `Map.json` and `build_shadow_matrix.py`.
+- **Hygiene:** Zero local username or dev-environment path references in the working tree; includes `Map.json` and `build_shadow_matrix.py`.
 
 ---
 
