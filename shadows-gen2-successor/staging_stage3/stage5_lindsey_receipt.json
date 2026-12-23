@@ -1,0 +1,46 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5LindseyLemma.lindsey_lemma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5LindseyLemma.lindsey_witness_k2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5LindseyLemma.parseval_rowSum_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5LindseyLemma.sq_sum_le_len_mul_sum_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_lindsey_cs_violated",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_lindsey_parseval_k2_wrong",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_lindsey_exceed_bound",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "4a4c3bf334954cbe029df64e1f3d3b594b83862bd6efbaebf6344b4fa3bee3be",
+  "ticket": "SHADOWS-SPACE-001-WP6.262-STAGE5-LINDSEY-LEMMA"
+}

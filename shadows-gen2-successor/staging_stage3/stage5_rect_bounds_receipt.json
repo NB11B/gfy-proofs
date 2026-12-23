@@ -1,0 +1,53 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5RectangleBounds.biased_rect_size_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5RectangleBounds.ip2_bounded_error_rect_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5RectangleBounds.mono_cover_ge_pow2": [],
+    "Stage5RectangleBounds.mono_rect_size_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage5SuperCapstone.stage5_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "cap8_sha256": "cdfe53a517799b6c207f1a9bd2d492d0aafd06ce24729741a98dcfff33188b14",
+  "mutations": [
+    {
+      "mutation": "mut_rect_mono_exceed_k4",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rect_biased_exceed_64",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rect_cover_k4_15",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rect_cancel_drop_pos",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "rect_sha256": "ffc2b8088c34249cd44b7d7ba3b3fe7614e3c195ac8de2150289375f0bef6590",
+  "ticket": "SHADOWS-SPACE-001-WP6.263-STAGE5-RECT-BOUNDS-AND-CAP8"
+}
