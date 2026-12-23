@@ -1,0 +1,70 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone10.grand_apex_10_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ExactWidthClosure.pebPyr_exact_width_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ExactWidthClosure.pebPyr_has_width3_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ExactWidthClosure.php2_exact_width_2_and_php3_gt_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ExactWidthClosure.php2_has_width2_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ExactWidthClosure.php2_no_width1_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9SuperCapstone4.stage9_master_audit_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 7,
+  "file_sha256": {
+    "GrandApexCapstone10.lean": "5749c4578377fcabafdb8096b2c64afd3f74dcc8ec28ccf007d3814868a92238",
+    "Stage9ExactWidthClosure.lean": "9394730b48e9d4509ceda4a501a235b81447800888a63fbfe2c7209335bb37dd",
+    "Stage9SuperCapstone4.lean": "d36d73d8c32d5dd94c9eecd166681a408d71d1364f8dc2ab0161ebeebe3c8d97"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_php2_has_w1_ref",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_php3_has_w2_ref",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_pebPyr8_has_w2_ref",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex10_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.284-STAGE9-EXACT-WIDTH-CLOSURE"
+}
