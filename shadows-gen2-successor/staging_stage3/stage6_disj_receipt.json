@@ -1,0 +1,56 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage6SetDisjointness.disj_fooling_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage6SetDisjointness.disj_fooling_set_sweep_2_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage6SetDisjointness.disj_half_cut_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage6SetDisjointness.yao_disj_harness_reuse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "mutations": [
+    {
+      "mutation": "mut_disj_self_compl_false",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_disj_cross_both_true",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_disj_k8_w7_not_small",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "sha256": "7258619784fc338deeb398f30f86d772b29b3286a332fe35138272e32daa3f41",
+  "sweep_k": [
+    2,
+    4,
+    8
+  ],
+  "ticket": "SHADOWS-SPACE-001-WP6.267-STAGE6-SET-DISJOINTNESS",
+  "total_vars_n": [
+    4,
+    8,
+    16
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage5SuperCapstone10.stage5_master_audit_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage6YaoMinimax.exists_good_det_protocol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage6YaoMinimax.exists_min_le_avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage6YaoMinimax.yao_ip2_randomized_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_clean": true,
+  "cap10_sha256": "f20a8f193fec16596ba4b96e181fddcb13e753105a2b0a37b8509581f342bd50",
+  "mutations": [
+    {
+      "mutation": "mut_cap10_min_cover_5",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_yao_empty_dist",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_yao_bad_avg_bound",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 3,
+  "ticket": "SHADOWS-SPACE-001-WP6.266-STAGE5-CAP10-AND-STAGE6-YAO",
+  "yao_sha256": "ecd8dbfebf84ee9310cfe7f9c7c3a2dc911cbd5f3723f82437e7d5e38e4cb418"
+}
