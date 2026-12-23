@@ -1,0 +1,71 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone6.grand_apex_6_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ClosedFormAndGrid.atomic_pyr_apex_needs_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ClosedFormAndGrid.gridRow0Trace_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ClosedFormAndGrid.grid_interior_step_ge_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8ClosedFormAndGrid.grid_sweep_2_4_8_16": [],
+    "Stage8ClosedFormAndGrid.revPyrSteps_closed_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8SuperCapstone4.stage8_master_audit_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 7,
+  "file_sha256": {
+    "GrandApexCapstone6.lean": "bf2587cb732647f03bc85b0f777a921a5efd096919e7215e6a125d83bceba16e",
+    "Stage8ClosedFormAndGrid.lean": "5de8aead126bfa2c74cce49035e1b7b071a73f2c1d9fdf3714117887d2d7d813",
+    "Stage8SuperCapstone4.lean": "21ed556cd4dd32725125561f0e93b3f13839579e784d97fa2ddec4757234a166"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_closed_form_drop_plus1",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_rev_pyr_lt_div3",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_atomic_h1_in_2",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_grid_interior_1peb",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex6_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 5,
+  "ticket": "SHADOWS-SPACE-001-WP6.279-STAGE8-CLOSED-FORM-AND-GRID"
+}
