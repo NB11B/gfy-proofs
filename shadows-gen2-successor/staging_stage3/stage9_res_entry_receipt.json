@@ -1,0 +1,75 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "Stage8Grid2Row.grid2RowTrace_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage8Grid2Row.grid2Row_sweep_2_4_8_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.peb1_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.peb_width_keyVol_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.resProof_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.res_refutation_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.resolve_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.width_lb_implies_size_lb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9ResolutionEntry.width_size_sweep_2_4_8_16": []
+  },
+  "axioms_verified": 9,
+  "file_sha256": {
+    "Stage8Grid2Row.lean": "165fe46cde2ad9441e33011c55b7fd564b09a29ceba6beb24cdf8f106ef06ce3",
+    "Stage9ResolutionEntry.lean": "8d33aa04e70586fd79283600c7ef799d8ed2b0f341dd2b8d30fbb404bb489a36"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_grid2row_in_2",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_peb1_sat",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_peb_axiom_width_drop",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_bsw_sweep_bad",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.280-STAGE8-GRID2ROW-AND-STAGE9-RES"
+}

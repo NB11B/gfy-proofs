@@ -1,0 +1,60 @@
+{
+  "all_ok": true,
+  "axioms": {
+    "GrandApexCapstone7.grand_apex_7_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9PebblingWidthLB.peb2_apex_axiom_blocked_at_width2": [
+      "propext"
+    ],
+    "Stage9PebblingWidthLB.peb2_has_width3_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9PebblingWidthLB.peb2_unsat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Stage9PebblingWidthLB.peb_width_keyVol_sweep_1_2_4_8": [],
+    "Stage9PebblingWidthLB.wres_derivation_uses_axiom_le_w": [],
+    "Stage9SuperCapstone.stage9_master_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_verified": 7,
+  "file_sha256": {
+    "GrandApexCapstone7.lean": "a9522b2d403f66cb4b654239d9ca064294d9a32b881f9fda1a5a0b8a7ace67bb",
+    "Stage9PebblingWidthLB.lean": "3208015d3a41302bb0ecfc0dbd5cd1985537e21982e604aa7fead00467ab0d12",
+    "Stage9SuperCapstone.lean": "fed82cedcc027c98bbf1e3b4cae079bbd0ad4b28671309679a7395d3ba82b49f"
+  },
+  "mutations": [
+    {
+      "mutation": "mut_peb2_sat",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_peb2_apex_width2",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_bsw_halving_bad",
+      "rc": 1,
+      "rejected": true
+    },
+    {
+      "mutation": "mut_apex7_strata_202",
+      "rc": 1,
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 4,
+  "ticket": "SHADOWS-SPACE-001-WP6.281-STAGE9-PEB-WIDTH-AND-APEX7"
+}
