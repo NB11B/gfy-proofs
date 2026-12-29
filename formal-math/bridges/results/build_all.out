@@ -1,0 +1,44 @@
+Bridge build and test summary
+Started: 2026-12-29 18:08:40 EST
+Lean: leanprover/lean4:v4.34.1   Mathlib: d13f23b   gln: 9924a353b78b
+Oleans: built from source in a fresh temporary directory; no earlier oleans used.
+
+Lean files (dependency order)
+file                        theorems sorry  axioms                               mismatches
+ReadoutHistory.lean               26     0  Classical.choice,Quot.sound,propext         n/a
+ShortestRoute.lean                68     0  Classical.choice,Quot.sound,propext           0
+ShortestRouteBlockers.lean        78     0  Classical.choice,Quot.sound,propext           0
+UnifiedRoute.lean                 27     0  Classical.choice,Quot.sound,propext           0
+FanForestKnowsAt.lean             99     0  Classical.choice,Quot.sound,propext           0
+ReturnDuality.lean                82     0  Classical.choice,Quot.sound,propext           0
+ClassicalShadows.lean             96     0  Classical.choice,Quot.sound,propext           0
+ComparatorModel.lean             117     0  Classical.choice,Quot.sound,propext           0
+FrontierTriple.lean               37     0  Classical.choice,Quot.sound,propext         n/a
+FrontierMultOne.lean              35     0  Classical.choice,Quot.sound,propext         n/a
+All.lean                           0     0  none                                        n/a
+All.lean: compiled; all bridges load together without clashes
+Axiom audit covers every constant declared by each module (3073 constants).
+
+Python checks
+script                          checks mismatches  status
+comparator_check.py              24219          0  ok
+fanforest_check.py              133438          0  ok
+returnduality_check.py            9668          0  ok
+route_check.py                  115394          0  ok
+route_check2.py                 678179          0  ok
+route_check3.py                   9920          0  ok
+shadows_check.py                    31          0  ok
+Counting: one check per target, case or assertion that a script compares against an
+expected result. Exploratory runs and deliberate counterexamples are not counted.
+Units differ between scripts (shadows_check counts aggregate assertions).
+
+Totals
+  Lean files:   11 (10 bridges + All.lean)
+  theorems:     665
+  sorry:        0
+  axioms:       Classical.choice, Quot.sound, propext
+  test scripts: 7
+  test checks:  970849
+  mismatches:   0
+
+RESULT: PASS

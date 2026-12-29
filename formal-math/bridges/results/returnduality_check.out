@@ -1,0 +1,15 @@
+return removes one receipt: 1745
+return not repeatable: 1745
+LIFO unwind restores key: 300
+allocator not rewound: 274
+return enabled right after split: 400
+restore iff source owns no bond: 400
+count round trip: 400
+resplit gives new identities: 400
+accepted return is pebbling-valid: 2104
+lane swap negates: 400
+(info) pebbling-valid but refused: 478
+dualP involution: 500
+dualP preserves size: 500
+reverse functional equation: 500
+TOTAL checks: 9668, mismatches: 0

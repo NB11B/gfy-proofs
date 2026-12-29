@@ -1,0 +1,17 @@
+fixtures: ok
+exhaustive universe: 1094 states, 22 return queries, 24068 local/global guard comparisons, 0 mismatches
+queries whose guard the leaf count does not determine: 22/22
+queries whose guard the source's own record does not determine: 22/22
+bare words reaching more than one state: 45/47
+total local/global guard comparisons: 25806, 0 mismatches
+hold-family characterization: 60 fans, 7938 (placement, point) cases, 0 mismatches
+all-subsets families (unowned/owned holds, split exits): 40 fans, 5994 cases, 0 mismatches
+hitting-set characterization, arbitrary families: 63360 cases, 0 mismatches
+general separation characterization, incl. cross-parent families: 22064 cases, 0 mismatches
+naive 'all exits' rule without the Determines hypothesis: wrong in 220 of 2704 cases (expected > 0)
+counterexamples: ok
+refusal reasons vs guard: 5768 cases, 0 mismatches
+well-formedness invariants: 1294 states, 0 mismatches
+commuting pairs of enabled returns: 120 pairs, 0 mismatches
+signed lanes: 1094 states, 0 mismatches; records at one point know the readout, total count and one port do not
+TOTAL MISMATCHES 0

@@ -1,0 +1,57 @@
+Classical shadows numerical check (seed 20261229, numpy 2.5.5)
+
+== 1. Single-qubit identities (exact enumeration) ==
+[PASS] channel M(rho) = (rho + I)/3: max err 2.2e-16
+[PASS] E[rho_hat] = rho: max err 1.2e-16
+[PASS] E[est_a] = <sigma_a>: max err 2.2e-16
+[PASS] Var[est_a] = 3 - <sigma_a>^2: max err 1.8e-15
+[PASS] snapshot eigenvalues are (-1, 2)
+
+== 2. Exact unbiasedness and variance, 1-3 qubits, all Pauli strings ==
+[PASS] n=1: matrix and integer estimators agree
+[PASS] n=1: E[rho_hat] = rho over 11 states: max err 3.3e-16
+[PASS] n=1: E[est] exact for 3 strings: max err 5.6e-16
+[PASS] n=1: Var = 3^k - mu^2 <= 3^k: k=1: max 3.000 <= 3
+[PASS] n=2: matrix and integer estimators agree
+[PASS] n=2: E[rho_hat] = rho over 11 states: max err 2.2e-16
+[PASS] n=2: E[est] exact for 15 strings: max err 4.4e-16
+[PASS] n=2: Var = 3^k - mu^2 <= 3^k: k=1: max 3.000 <= 3, k=2: max 9.000 <= 9
+[PASS] n=3: matrix and integer estimators agree
+[PASS] n=3: E[rho_hat] = rho over 11 states: max err 5.6e-16
+[PASS] n=3: E[est] exact for 63 strings: max err 3.3e-16
+[PASS] n=3: Var = 3^k - mu^2 <= 3^k: k=1: max 3.000 <= 3, k=2: max 9.000 <= 9, k=3: max 27.000 <= 27
+
+== 3. Monte Carlo: bias and variance of the sample mean ==
+  n=1 |+>          strings= 3  max |bias|/se=4.00  emp/theory var in [0.99, 1.05]  k=1:3.15/3
+  n=1 random pure  strings= 3  max |bias|/se=0.41  emp/theory var in [0.97, 0.99]  k=1:2.92/3
+  n=1 random mixed strings= 3  max |bias|/se=1.79  emp/theory var in [0.95, 1.00]  k=1:2.95/3
+  n=2 GHZ          strings=15  max |bias|/se=1.78  emp/theory var in [0.96, 1.03]  k=1:3.09/3 k=2:9.16/9
+  n=2 random pure  strings=15  max |bias|/se=2.07  emp/theory var in [0.97, 1.03]  k=1:3.05/3 k=2:9.24/9
+  n=2 random mixed strings=15  max |bias|/se=2.23  emp/theory var in [0.96, 1.04]  k=1:3.04/3 k=2:9.37/9
+  n=3 GHZ          strings=63  max |bias|/se=2.21  emp/theory var in [0.95, 1.06]  k=1:3.16/3 k=2:9.52/9 k=3:28.18/27
+  n=3 random pure  strings=63  max |bias|/se=2.65  emp/theory var in [0.96, 1.05]  k=1:3.00/3 k=2:9.32/9 k=3:28.37/27
+  n=3 random mixed strings=63  max |bias|/se=2.35  emp/theory var in [0.94, 1.06]  k=1:3.11/3 k=2:9.55/9 k=3:28.48/27
+[PASS] no detectable bias over 243 estimates (5000 runs x 2000 shots): max |z| = 4.00
+[PASS] independent replication of the largest deviation (n=1 |+> X): |z| = 0.13 over 20000 runs
+[PASS] empirical variance matches 3^k - mu^2 within 10%: ratio in [0.945, 1.063]
+[PASS] empirical variance <= 3^k bound (10% sampling tolerance): max emp var / 3^k = 1.062
+
+== 4. Median of means with HKP's sample sizes ==
+[PASS] all 63 strings within eps=0.2 (K=15, N=22950 per block, 50 trials): failures 0, worst error 0.0400
+
+== 5. Signed-lane tally ==
+[PASS] axis X: 3(|P|-|N|)/N equals matrix average: |P|=596, |N|=1103, estimate -0.3042, true -0.2945
+[PASS] axis Y: 3(|P|-|N|)/N equals matrix average: |P|=788, |N|=841, estimate -0.0318, true -0.0110
+[PASS] axis Z: 3(|P|-|N|)/N equals matrix average: |P|=83, |N|=1589, estimate -0.9036, true -0.8971
+
+== 6. Information in the six-eigenstate model ==
+[PASS] I(state; record) < H(state): 0.2310 < 1.7918 nats
+[PASS] I(state; est_X) <= I(state; record): 0.0770 <= 0.2310 nats
+
+== 7. Flip noise and NGC's C_sign ==
+[PASS] k=0: attenuation 1/2^1, corrected second moment 3*4^1: 0.5000, 12
+[PASS] k=1: attenuation 1/2^2, corrected second moment 3*4^2: 0.2500, 48
+[PASS] k=2: attenuation 1/2^3, corrected second moment 3*4^3: 0.1250, 192
+[PASS] k=3: attenuation 1/2^4, corrected second moment 3*4^4: 0.0625, 768
+
+ALL CHECKS PASSED

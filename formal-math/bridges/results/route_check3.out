@@ -1,0 +1,7 @@
+Exhaustive blocker layouts: 5120 targets, 0 mismatches
+Random weighted layouts: 4800 targets (1200 allowing negative costs), cumulative mismatches 0
+Example: target 6, D=2, T=3, X=1, toll 2 at 4:
+  without blockers: (4, 'XDX')
+  with 3 blocked: (7, 'XXT')
+Total targets: 9920; reachable: 3636; unreachable: 6284
+TOTAL MISMATCHES 0

@@ -1,0 +1,26 @@
+forward, reverse and random sweeps, P,Q in 0..8: 324 cases, 0 mismatches
+49-pair grid 0..6 under two sweep orders (size of the paper's replay): 98 cases, 0 mismatches
+ternary cells instead of binary, P,Q in 0..4: 25 cases, 0 mismatches
+soundness at every reachable state, P,Q in 0..3: 1395 cases, 0 mismatches
+correctness and confluence at every maximal state: 32 cases, 0 mismatches
+forecast from left-token holds at every reachable state: 1395 cases, 0 mismatches
+local guard and single-pin guard vs global guard: 18827 cases, 0 mismatches
+deleting the comparison bonds opens both exits: 1395 cases, 0 mismatches
+dispatch restores exactly the expected exit: 36 cases, 0 mismatches
+control without the extra token: both exits open on 5/5 ties (expected 5)
+board verdicts agree with the tight circuit: 90 cases, 0 mismatches
+left-slot records know the verdict (load, mid-run, end): 15 cases, 0 mismatches
+either exit's held child knows the verdict after the run: 10 cases, 0 mismatches
+exact characterization over all two-point placements: 62 cases, 0 mismatches
+dropping any one slot loses the verdict: 15 cases, 0 mismatches
+counterexamples (exit fan before run, all sources, P alone, verdict vs P): 20 cases, 0 mismatches
+signed lanes on random forests: 200 cases, 0 mismatches
+cross-product comparison of fractions: 144 cases, 0 mismatches
+exp enclosure for u in {0,1/3,1/2,1}, n in 0..12: 52 cases, 0 mismatches
+degree-two values of section 09: 5 cases, 0 mismatches
+  tolerance 1/4: degree 2, width 2/9, load 8 <= 9
+  tolerance 2/9: degree 2, width 2/9, load 18 <= 18
+  tolerance 1/16: degree 3, width 5/96, load 80 <= 96
+worked stopping loop of section 10, run on the live graph: 3 cases, 0 mismatches
+ceil encoding and the rounded-box caveat of section A.3: 76 cases, 0 mismatches
+TOTAL MISMATCHES 0

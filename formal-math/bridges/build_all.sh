@@ -1,0 +1,297 @@
+#!/usr/bin/env bash
+# Build every Lean bridge from clean oleans, compile All.lean, audit axioms,
+# run every Python check, and write a summary to build_all.out.
+#
+# Environment:
+#   GLN_REPO        checkout of constantterm/gln (required; see README.md)
+#   BUILD_JOBS      parallel Lean jobs (default 3)
+#   BUILD_GLN_DEPS  set to 1 to let this script build missing gln/Mathlib
+#                   modules, one targeted module at a time. Never a full build.
+#   KEEP_OLEANS     set to 1 to keep the fresh olean directory afterwards.
+set -u
+export PATH="$HOME/.elan/bin:$PATH"
+export BRIDGE_DIR="$(cd "$(dirname "$0")" && pwd)"
+[ -n "$(printenv GLN_REPO || true)" ] || { echo "Set GLN_REPO to a checkout of constantterm/gln (see README.md)" >&2; exit 2; }
+export GLN_REPO
+exec python3 - "$@" <<'PYEOF'
+import os, re, sys, shutil, subprocess, tempfile, time, json
+from concurrent.futures import ThreadPoolExecutor
+
+D = os.environ["BRIDGE_DIR"]
+G = os.path.abspath(os.environ["GLN_REPO"])
+JOBS = int(os.environ.get("BUILD_JOBS", "3"))
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+TOOLCHAIN = "leanprover/lean4:v4.34.1"
+MATHLIB = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+GLN_REV = "9924a353b78b2920c20fdf585ae0e302d6206451"
+
+# Lean module -> Python check that exercises it.
+CHECKS = {
+    "ReadoutHistory": None,
+    "ShortestRoute": "route_check.py",
+    "ShortestRouteBlockers": "route_check2.py",
+    "UnifiedRoute": "route_check3.py",
+    "FanForestKnowsAt": "fanforest_check.py",
+    "ReturnDuality": "returnduality_check.py",
+    "ClassicalShadows": "shadows_check.py",
+    "ComparatorModel": "comparator_check.py",
+    "FrontierTriple": None,
+    "FrontierMultOne": None,
+}
+
+lines = []
+failed = False
+def out(s=""):
+    print(s, flush=True); lines.append(s)
+def fail(s):
+    global failed
+    failed = True; out("FAIL: " + s)
+def finish(work=None):
+    out(); out("RESULT: " + ("FAIL" if failed else "PASS"))
+    with open(os.path.join(D, "build_all.out"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+    if work:
+        if os.environ.get("KEEP_OLEANS") == "1" or failed:
+            print("Work directory kept at " + work)
+        else:
+            shutil.rmtree(work, ignore_errors=True)
+    sys.exit(1 if failed else 0)
+
+def strip(src):
+    """Remove Lean comments (nested block comments and line comments)."""
+    res, i, depth, n = [], 0, 0, len(src)
+    while i < n:
+        two = src[i:i+2]
+        if two == "/-": depth += 1; i += 2; continue
+        if depth:
+            if two == "-/": depth -= 1; i += 2; continue
+            if src[i] == "\n": res.append("\n")
+            i += 1; continue
+        if two == "--":
+            j = src.find("\n", i); i = n if j < 0 else j; continue
+        res.append(src[i]); i += 1
+    return "".join(res)
+
+THM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|public)\s+)*(?:theorem|lemma)\s", re.M)
+SORRY = re.compile(r"\b(?:sorry|admit|sorryAx)\b")
+
+out("Bridge build and test summary")
+out("Started: " + time.strftime("%Y-%m-%d %H:%M:%S %Z"))
+
+# ---- environment checks
+if not os.path.isfile(os.path.join(G, "lean-toolchain")):
+    fail("no gln checkout at %s (set GLN_REPO)" % G); finish()
+tc = open(os.path.join(G, "lean-toolchain")).read().strip()
+if tc != TOOLCHAIN:
+    fail("gln toolchain is %s, expected %s" % (tc, TOOLCHAIN)); finish()
+man = json.load(open(os.path.join(G, "lake-manifest.json")))
+mrev = next((p["rev"] for p in man["packages"] if p["name"] == "mathlib"), None)
+if mrev != MATHLIB:
+    fail("Mathlib revision is %s, expected %s" % (mrev, MATHLIB)); finish()
+rev = subprocess.run(["git", "-C", G, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+out("Lean: %s   Mathlib: %s   gln: %s" % (tc, mrev[:7], rev[:12] or "unknown"))
+if rev != GLN_REV:
+    out("WARNING: gln revision differs from the tested %s" % GLN_REV[:12])
+
+# ---- dependency order
+src = {}
+for f in sorted(os.listdir(D)):
+    if f.endswith(".lean"):
+        src[f[:-5]] = strip(open(os.path.join(D, f)).read())
+for m in list(CHECKS) + ["All"]:
+    if m not in src: fail("missing %s.lean" % m)
+if failed: finish()
+imports = {m: re.findall(r"^\s*(?:public\s+)?import\s+(\S+)", s, re.M) for m, s in src.items()}
+bridges = list(CHECKS) + [m for m in src if m not in CHECKS and m != "All"]
+for m in bridges:
+    if m not in imports["All"]: fail("All.lean does not import " + m)
+order, seen = [], set()
+def visit(m, stack=()):
+    if m in seen: return
+    if m in stack: fail("import cycle at " + m); finish()
+    for d in imports[m]:
+        if d in src: visit(d, stack + (m,))
+    seen.add(m); order.append(m)
+for m in bridges + ["All"]: visit(m)
+
+# ---- external dependencies
+r = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=G, capture_output=True, text=True)
+if r.returncode: fail("lake env failed: " + r.stderr); finish()
+base = [p for p in r.stdout.strip().split(":") if p]
+def have(mod):
+    return any(os.path.exists(os.path.join(p, *mod.split(".")) + ".olean") for p in base)
+ext = sorted({d for m in order for d in imports[m] if d not in src})
+missing = [d for d in ext if not have(d)]
+if missing:
+    if os.environ.get("BUILD_GLN_DEPS") != "1":
+        fail("external modules not built: %s (rerun with BUILD_GLN_DEPS=1 for a targeted build)" % " ".join(missing)); finish()
+    for d in missing:
+        if subprocess.run(["lake", "build", "+" + d], cwd=G).returncode:
+            fail("targeted build of %s failed" % d); finish()
+
+# ---- fresh output directory
+work = tempfile.mkdtemp(prefix="bridges-build-")
+olean = os.path.join(work, "oleans"); logs = os.path.join(work, "logs")
+os.mkdir(olean); os.mkdir(logs)
+env = dict(os.environ, LEAN_PATH=":".join([olean] + base))
+prefix = subprocess.run(["lean", "--print-prefix"], cwd=G, capture_output=True, text=True).stdout.strip()
+LEAN = os.path.join(prefix, "bin", "lean")
+
+def compile_mod(m):
+    t = time.time()
+    r = subprocess.run([LEAN, "-R", D, "-o", os.path.join(olean, m + ".olean"), os.path.join(D, m + ".lean")],
+                       cwd=G, env=env, capture_output=True, text=True)
+    text = r.stdout + r.stderr
+    open(os.path.join(logs, m + ".log"), "w").write(text)
+    return r.returncode, text, time.time() - t
+
+# Python checks run alongside the Lean build.
+def run_py(c):
+    e = dict(os.environ); e.pop("PYTHONOPTIMIZE", None); e["PYTHONDONTWRITEBYTECODE"] = "1"
+    r = subprocess.run([sys.executable, os.path.join(D, c)], cwd=D, env=e, capture_output=True, text=True)
+    return r.returncode, r.stdout, r.stderr
+checks = sorted(f for f in os.listdir(D) if re.fullmatch(r".*_check\d*\.py", f))
+pypool = ThreadPoolExecutor(max_workers=3)
+pyfut = {c: pypool.submit(run_py, c) for c in checks}
+
+res = {}
+pending = list(order)
+with ThreadPoolExecutor(max_workers=JOBS) as pool:
+    while pending:
+        wave = [m for m in pending if all(d in res for d in imports[m] if d in src)]
+        todo = []
+        for m in wave:
+            pending.remove(m)
+            if any(res[d][0] for d in imports[m] if d in src):
+                res[m] = (1, "skipped: a dependency failed", 0.0)
+            else:
+                todo.append(m)
+        for m, rr in zip(todo, pool.map(compile_mod, todo)):
+            res[m] = rr
+            print("compiled %-24s exit %d (%.0fs)" % (m, rr[0], rr[2]), flush=True)
+
+# ---- axiom audit over every constant each module declares
+axioms, nconst = {}, {}
+if all(res[m][0] == 0 for m in order):
+    audit = os.path.join(work, "BridgeAxiomAudit.lean")
+    names = ", ".join('"%s".toName' % m for m in order)
+    open(audit, "w").write("""import Lean
+import All
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let mods : List Name := [%s]
+  for m in mods do
+    let some idx := env.getModuleIdx? m | throwError "module {m} not loaded"
+    let data := env.header.moduleData[idx.toNat]!
+    let mut acc : NameSet := {}
+    for c in data.constNames do
+      for a in (← collectAxioms c) do
+        acc := acc.insert a
+    let axs := " ".intercalate (acc.toList.map toString)
+    IO.println s!"AUDIT {m} {data.constNames.size} [{axs}]"
+""" % names)
+    r = subprocess.run([LEAN, "-R", work, audit], cwd=G, env=env, capture_output=True, text=True)
+    open(os.path.join(logs, "audit.log"), "w").write(r.stdout + r.stderr)
+    for m, k, a in re.findall(r"^AUDIT (\S+) (\d+) \[(.*)\]$", r.stdout, re.M):
+        axioms[m] = set(a.split()); nconst[m] = int(k)
+    if r.returncode or len(axioms) != len(order):
+        fail("axiom audit failed:\n" + (r.stdout + r.stderr)[-3000:])
+
+# ---- parse Python results
+def ints(pat, text):
+    return [int(x) for x in re.findall(pat, text, re.M)]
+def one(pat, text):
+    v = re.search(pat, text, re.M)
+    if not v: raise ValueError("summary line not found: " + pat)
+    return [int(x) for x in v.groups()]
+
+def parse(c, t):
+    if c == "route_check.py":
+        N, = one(r"Plain leaf-count graph, n = 1\.\.(\d+)", t)
+        rows = ints(r"^\s*\d+\s+\d+\s+(?:True|False)\s+(\d+)\s+\d+\s+\d+$", t)
+        b = re.findall(r"(\d+) reachable targets;.*stuck (\d+), longer (\d+)", t)
+        if not rows or not b or "Unit costs: Dijkstra length" not in t: raise ValueError("incomplete output")
+        return N * (len(rows) + 1) + sum(int(x[0]) for x in b), sum(rows) + sum(int(x[1]) + int(x[2]) for x in b)
+    if c == "route_check2.py":
+        N, = one(r"Blocked counts, n = 1\.\.(\d+)", t)
+        rows = re.findall(r"^\s*[a-z][a-z ]*?\s+[\d.]+\s+(\d+)\s+(\d+)\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+$", t, re.M)
+        many = re.findall(r"layouts, reachable (\d+), unreachable (\d+)", t)
+        L, M = one(r"Exhaustive: all (\d+) layouts on 2\.\.(\d+)", t)
+        lit, = one(r"Literal router on every target 1\.\.(\d+)", t)
+        tolls = len(re.findall(r"tolls on \d+% of counts|independent random cost per edge", t))
+        pairs, = one(r"no tolls vs closed form, (\d+) cost pairs", t)
+        gen = re.findall(r"literal-pull mismatches \(n<=(\d+)\)", t)
+        bounds = len(re.findall(r"violations \d+", t))
+        if not (rows and many and tolls and gen and bounds): raise ValueError("incomplete output")
+        n = sum(int(a) + int(b) for a, b in rows + many) + lit + L * M + N * (tolls + pairs + bounds)
+        n += sum(N + int(k) for k in gen) + 3
+        return n, one(r"^TOTAL MISMATCHES: (\d+)", t)[0]
+    if c == "route_check3.py":
+        return one(r"^Total targets: (\d+)", t)[0], one(r"^TOTAL MISMATCHES (\d+)", t)[0]
+    if c == "returnduality_check.py":
+        return tuple(one(r"^TOTAL checks: (\d+), mismatches: (\d+)", t))
+    if c == "shadows_check.py":
+        p = len(re.findall(r"^\[PASS\]", t, re.M)); f = len(re.findall(r"^\[FAIL\]", t, re.M))
+        if not p: raise ValueError("no checks found")
+        return p + f, f
+    if c in ("fanforest_check.py", "comparator_check.py"):
+        body = [l for l in t.splitlines() if not l.startswith("exhaustive universe:")]
+        n = sum(int(x) for l in body for x in re.findall(r"(\d+)(?: (?:\(placement, point\) )?[a-z/ ]+)?, \d+ mismatches", l))
+        if not n: raise ValueError("no checks found")
+        return n, one(r"^TOTAL MISMATCHES (\d+)", t)[0]
+    raise ValueError("no parser for this check")
+
+py = {}
+for c in checks:
+    rc, so, se = pyfut[c].result()
+    open(os.path.join(logs, c + ".log"), "w").write(so + se)
+    try:
+        n, mm = parse(c, so)
+    except ValueError as e:
+        n, mm = 0, 0; rc = rc or 1; se += "\n" + str(e)
+    py[c] = (rc, n, mm, se)
+
+# ---- report
+out("Oleans: built from source in a fresh temporary directory; no earlier oleans used.")
+out()
+out("Lean files (dependency order)")
+out("%-27s %8s %5s  %-36s %10s" % ("file", "theorems", "sorry", "axioms", "mismatches"))
+T = S = 0; U = set()
+for m in order:
+    th = len(THM.findall(src[m])); so = len(SORRY.findall(src[m]))
+    T += th; S += so
+    ax = axioms.get(m); U |= ax or set()
+    axs = ",".join(sorted(ax)) if ax else ("none" if ax is not None else "unknown")
+    c = CHECKS.get(m)
+    mm = str(py[c][2]) if c in py else "n/a"
+    out("%-27s %8d %5d  %-36s %10s" % (m + ".lean", th, so, axs, mm))
+    if res[m][0]: fail("%s.lean did not compile:\n%s" % (m, res[m][1][-3000:]))
+    if so: fail("%s.lean contains sorry" % m)
+    if ax and ax - ALLOWED: fail("%s.lean uses disallowed axioms: %s" % (m, " ".join(sorted(ax - ALLOWED))))
+    if c and c not in py: fail("missing " + c)
+out("All.lean: " + ("compiled; all bridges load together without clashes" if res["All"][0] == 0 else "FAILED"))
+out("Axiom audit covers every constant declared by each module (%d constants)." % sum(nconst.values()))
+out()
+out("Python checks")
+out("%-27s %10s %10s  %s" % ("script", "checks", "mismatches", "status"))
+N_ = M_ = 0
+for c in checks:
+    rc, n, mm, se = py[c]; N_ += n; M_ += mm
+    out("%-27s %10d %10d  %s" % (c, n, mm, "ok" if rc == 0 and mm == 0 else "FAIL"))
+    if rc or mm: fail("%s (exit %d, %d mismatches)\n%s" % (c, rc, mm, se[-2000:]))
+out("Counting: one check per target, case or assertion that a script compares against an")
+out("expected result. Exploratory runs and deliberate counterexamples are not counted.")
+out("Units differ between scripts (shadows_check counts aggregate assertions).")
+out()
+out("Totals")
+out("  Lean files:   %d (%d bridges + All.lean)" % (len(order), len(bridges)))
+out("  theorems:     %d" % T)
+out("  sorry:        %d" % S)
+out("  axioms:       %s" % (", ".join(sorted(U)) or "none"))
+out("  test scripts: %d" % len(checks))
+out("  test checks:  %d" % N_)
+out("  mismatches:   %d" % M_)
+finish(work)
+PYEOF

@@ -1,0 +1,22 @@
+{
+  "gln": {
+    "repository": "https://github.com/constantterm/gln",
+    "rev": "9924a353b78b2920c20fdf585ae0e302d6206451",
+    "license": "Apache-2.0"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib": {
+    "repository": "https://github.com/leanprover-community/mathlib4",
+    "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  "gln_modules": [
+    "AbcConjecture.Foundations.Tiling.PatternTensors.Basic",
+    "ForMathlib.Entropy.Basic",
+    "Functoriality.SmallRank.Statements.SymmetricPowerDeduction.FieldAndLocalHypotheses",
+    "GaussianModel.Foundations.SlidingFunctions.EllipticCurves.MatrixSymmetricPowers",
+    "GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.PartialPeriods.NewtonCompleteSymmetric",
+    "Reciprocity.RegularWeight.Statements.EndStatements.GaloisDefinitions",
+    "Results.AllFields.RestrictedTensorProducts.IsotypicModules"
+  ],
+  "gln_closure_modules": 426
+}
