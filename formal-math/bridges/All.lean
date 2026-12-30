@@ -32,6 +32,8 @@ import DetMapGeneral
 import DetMapConnect
 import DetMapCoupling
 import DetMapProbe
+import DetMapReturn
+import DetMapNormal
 
 /-!
 # All bridges
