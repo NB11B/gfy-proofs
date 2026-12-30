@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="980" height="540" fill="#ffffff"/>
+  <text x="490" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#111827">DTBR Operator Map — Stage 3: Recursive Routes from Weaker Bases</text>
+  <text x="490" y="56" text-anchor="middle" font-size="13" fill="#4b5563">Solid green = Proved in Lean 4 (51 theorems, standard axioms)   |   Dashed slate = Numerical only (not proved)</text>
+
+  <!-- Column headers -->
+  <text x="130" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">WEAKER BASE</text>
+  <text x="470" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">RECURSIVE SCHEME / RULE</text>
+  <text x="820" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">TARGET REACHED</text>
+
+  <!-- Left nodes: Weaker bases -->
+  <rect x="30" y="112" width="200" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="130" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">{mul, sub} + const 2</text>
+  <text x="130" y="154" text-anchor="middle" font-size="11" fill="#1e40af">(division-free rational)</text>
+
+  <rect x="30" y="186" width="200" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="130" y="211" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">{add, sub, mul, div, avg}</text>
+  <text x="130" y="231" text-anchor="middle" font-size="11" fill="#1e40af">Rational Core (Stage 1)</text>
+
+  <rect x="30" y="344" width="200" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="130" y="367" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Rational + {sqrt}</text>
+  <text x="130" y="386" text-anchor="middle" font-size="11" fill="#92400e">{avg, mul, sqrt}</text>
+
+  <rect x="30" y="424" width="200" height="62" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="130" y="449" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Forward Analytic Ops</text>
+  <text x="130" y="469" text-anchor="middle" font-size="11" fill="#6d28d9">{sin, cos, tan, sinh, cosh, tanh}</text>
+
+  <!-- Middle boxes: Schemes -->
+  <rect x="300" y="114" width="340" height="48" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="470" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">S5 Newton-Schulz: a → a·(2 - x·a)</text>
+  <text x="470" y="152" text-anchor="middle" font-size="11" fill="#047857">newton_schulz_inv_tendsto (quadratic)</text>
+
+  <rect x="300" y="176" width="340" height="52" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="470" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">S5 Heron / S3 AHM / S4 Pell &amp; Golden CFs</text>
+  <text x="470" y="216" text-anchor="middle" font-size="11" fill="#047857">heron_sqrt_tendsto, ahm_tendsto_sqrt, cf_silver/golden</text>
+
+  <rect x="300" y="242" width="340" height="52" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="470" y="263" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">S2 Power &amp; Factorial Sums + shadow.txt Enclosure</text>
+  <text x="470" y="282" text-anchor="middle" font-size="11" fill="#047857">accum_exp/e/log_one_sub_tendsto, shadow_e_enclosure</text>
+
+  <rect x="300" y="308" width="340" height="44" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="470" y="327" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">S2 Leibniz / Basel / Wallis / Gregory / Machin*</text>
+  <text x="470" y="343" text-anchor="middle" font-size="11" fill="#475569">numerical_only (*Machin hand-written)</text>
+
+  <rect x="300" y="366" width="340" height="46" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="470" y="386" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">S3 Coupled Iteration: (avg(a,b), geom(a,b))</text>
+  <text x="470" y="403" text-anchor="middle" font-size="11" fill="#047857">agm_bounds, agm_converges</text>
+
+  <rect x="300" y="428" width="340" height="52" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="470" y="449" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">S5 Newton Root-Finders: a - (h(a)-x)/h'(a)</text>
+  <text x="470" y="468" text-anchor="middle" font-size="11" fill="#475569">numerical_only (local quadratic/cubic convergence)</text>
+
+  <!-- Right nodes: Targets -->
+  <rect x="700" y="114" width="240" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="820" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">inv (1/x)</text>
+  <text x="820" y="153" text-anchor="middle" font-size="11" fill="#166534">proved_lean</text>
+
+  <rect x="700" y="176" width="240" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="820" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">sqrt, √2, √5</text>
+  <text x="820" y="216" text-anchor="middle" font-size="11" fill="#166534">proved_lean (3 independent routes)</text>
+
+  <rect x="700" y="242" width="240" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="820" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">exp, ln, e, 1/e, ln 2</text>
+  <text x="820" y="282" text-anchor="middle" font-size="11" fill="#166534">proved_lean (+ certified e-enclosure)</text>
+
+  <rect x="700" y="308" width="240" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="820" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">pi, arctan</text>
+  <text x="820" y="344" text-anchor="middle" font-size="11" fill="#475569">numerical_only</text>
+
+  <rect x="700" y="366" width="240" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="820" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Gauss AGM (elliptic)</text>
+  <text x="820" y="404" text-anchor="middle" font-size="11" fill="#b45309">proved_lean — beyond 36-tag catalog</text>
+
+  <rect x="700" y="428" width="240" height="52" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="820" y="449" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">arcsin, arccos, arctan,</text>
+  <text x="820" y="468" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">arsinh, arcosh, artanh, pi</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arr-g" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#059669"/></marker>
+    <marker id="arr-s" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#64748b"/></marker>
+  </defs>
+
+  <!-- Left to Middle -->
+  <line x1="230" y1="138" x2="296" y2="138" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="230" y1="205" x2="296" y2="202" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="230" y1="222" x2="296" y2="266" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="230" y1="238" x2="296" y2="328" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-s)"/>
+  <line x1="230" y1="375" x2="296" y2="388" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="230" y1="455" x2="296" y2="455" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-s)"/>
+
+  <!-- Middle to Right -->
+  <line x1="640" y1="138" x2="696" y2="138" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="640" y1="202" x2="696" y2="202" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="640" y1="268" x2="696" y2="268" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="640" y1="330" x2="696" y2="330" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-s)"/>
+  <line x1="640" y1="389" x2="696" y2="389" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="640" y1="454" x2="696" y2="454" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr-s)"/>
+
+  <text x="490" y="520" text-anchor="middle" font-size="11" fill="#6b7280">351 fillings: 130 mechanical grid, 199 grid over hand-chosen ingredients, 22 hand-written • 40 routes</text>
+</svg>

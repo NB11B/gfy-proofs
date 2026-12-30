@@ -1,0 +1,258 @@
+{
+  "schema": "subspace-bridge/v1",
+  "toolchain": "Lean 4.34.1 / Mathlib d13f23b",
+  "links": [
+    {
+      "id": "LB-Q-01",
+      "title": "Normalized PSD covariance is a real density matrix",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker §2.2 & §2.4 ↔ Quantum density operators",
+      "summary": "For any nonzero real PSD covariance C, tr(C) > 0 and ρ = C / tr(C) is symmetric, PSD, and trace 1.",
+      "theorems": [
+        "SubspaceBridge.Core.posSemidef_eq_zero_of_trace_eq_zero",
+        "SubspaceBridge.Core.posSemidef_trace_pos_of_ne_zero",
+        "SubspaceBridge.Core.densityOfCov_isDensityMatrix",
+        "SubspaceBridge.Core.isDensityMatrix_isSymm"
+      ]
+    },
+    {
+      "id": "LB-Q-02",
+      "title": "Coherence ρ_k equals Born-rule projective measurement probability tr(P_k ρ)",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker §2.7 ↔ Born rule for projective measurements",
+      "summary": "For C = U diag(λ) Uᵀ and leading projector P_k = E_k E_kᵀ, tr(P_k ρ) = ρ_k ∈ [0, 1] and tr((I - P_k) ρ) = 1 - ρ_k.",
+      "theorems": [
+        "SubspaceBridge.Core.coherence_eq_born_prob",
+        "SubspaceBridge.Core.residual_share_eq_one_sub_coherence",
+        "SubspaceBridge.Core.coherence_mem_Icc",
+        "SubspaceBridge.Core.empCov_expected_residual_share"
+      ]
+    },
+    {
+      "id": "LB-CORE-01",
+      "title": "Orthogonal decomposition φ = P φ + (I - P) φ, Pythagorean energy identity, and E[α_i²] = λ_i",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker §§2.5–2.6, 2.9, A.1",
+      "summary": "For any orthonormal frame E and empirical window φ : Fin K → ℝⁿ, φ = E a + r with Eᵀ r = 0, ‖r‖² = ‖φ‖² - ‖a‖², and (1/K) ∑ ⟨φ_s, e_i⟩² = λ_i.",
+      "theorems": [
+        "SubspaceBridge.Core.frameProj_isOrthProj",
+        "SubspaceBridge.Core.frameProj_trace",
+        "SubspaceBridge.Core.orthProj_decomp",
+        "SubspaceBridge.Core.orthProj_ortho",
+        "SubspaceBridge.Core.orthProj_pythagoras",
+        "SubspaceBridge.Core.frame_decomp_pythagoras",
+        "SubspaceBridge.Core.empCov_eigen_expected_sq_coord"
+      ]
+    },
+    {
+      "id": "LB-DTBR-01",
+      "title": "J₄ / 4 is the rank-1 centroid orthogonal projector and pure real density matrix",
+      "label": "Proved bridge",
+      "source": "gfy-proofs AdapterTetrahedron.k4CentroidScaled & GraphHolonomyMaster.centroid64 ↔ Leibniz–Bocker k=1 projector & Quantum |+⟩⟨+|",
+      "summary": "J₄ / 4 = u uᵀ for u = (1/2, 1/2, 1/2, 1/2) is symmetric, idempotent, trace 1, PSD, and matches both k4CentroidScaled (×4) and centroid64 (×64).",
+      "theorems": [
+        "SubspaceBridge.DTBRBridge.J4Proj_eq_outerProd",
+        "SubspaceBridge.DTBRBridge.J4Proj_isOrthProj",
+        "SubspaceBridge.DTBRBridge.J4Proj_trace",
+        "SubspaceBridge.DTBRBridge.J4Proj_isDensityMatrix",
+        "SubspaceBridge.DTBRBridge.J4Proj_matches_k4CentroidScaled",
+        "SubspaceBridge.DTBRBridge.J4Proj_matches_centroid64"
+      ]
+    },
+    {
+      "id": "LB-DTBR-02",
+      "title": "ω-conserving DTBR moves have increments 100% in the orthogonal residual",
+      "label": "Proved bridge",
+      "source": "gfy-proofs AdapterTetrahedron (omega, swap01/12/23, leakyOp) ↔ Leibniz–Bocker residual r = (I - P) φ",
+      "summary": "Any ω-conserving map f on ℝ⁴ (including S₄ swaps) has J₄/4 (f x - x) = 0 and (I - J₄/4)(f x - x) = f x - x; leakyOp injects squared energy 1/4 into the centroid mode. Note: tripleFace23 scales ω by 3 and is not ω-conserving.",
+      "theorems": [
+        "SubspaceBridge.DTBRBridge.omega_conserving_increment_in_residual",
+        "SubspaceBridge.DTBRBridge.swap01_increment_in_residual",
+        "SubspaceBridge.DTBRBridge.swap12_increment_in_residual",
+        "SubspaceBridge.DTBRBridge.swap23_increment_in_residual",
+        "SubspaceBridge.DTBRBridge.leakyOp4_nonzero_centroid_projection"
+      ]
+    },
+    {
+      "id": "LB-DTBR-03",
+      "title": "Pairwise averaging matrices pair2Mat4 / 2 are rank-3 orthogonal projectors with order-dependent holonomy",
+      "label": "Proved bridge",
+      "source": "gfy-proofs GraphHolonomyMaster (pair2Mat4, k64, k48) ↔ Orthogonal projectors on ℝ⁴",
+      "summary": "Every M_{ij} = I - (1/2)(e_i - e_j)(e_i - e_j)ᵀ (i ≠ j) is a rank-3 orthogonal projector fixing J₄/4. k64 collapses to J₄/4 in 6 steps; k48 is non-idempotent; adjacent projectors do not commute while disjoint ones do.",
+      "theorems": [
+        "SubspaceBridge.DTBRBridge.pairProj4_eq_one_sub_antisym",
+        "SubspaceBridge.DTBRBridge.pairProj4_isOrthProj",
+        "SubspaceBridge.DTBRBridge.pairProj4_trace",
+        "SubspaceBridge.DTBRBridge.pairProj4_fixes_J4Proj",
+        "SubspaceBridge.DTBRBridge.k64_eq_J4Proj",
+        "SubspaceBridge.DTBRBridge.k48_not_idempotent",
+        "SubspaceBridge.DTBRBridge.pairProj4_noncomm_adjacent",
+        "SubspaceBridge.DTBRBridge.pairProj4_comm_disjoint"
+      ]
+    },
+    {
+      "id": "LB-DTBR-04",
+      "title": "Spectral projector decomposition of mixMid01 explains universal commutation and boundary behavior",
+      "label": "Proved bridge",
+      "source": "gfy-proofs mix_mid_commute_and_boundary.lean ↔ Orthogonal projector spectral calculus",
+      "summary": "For all p ≠ 0, mixMid01Mat p = P_{01} + ((p - 2)/p)(I - P_{01}), immediately proving commutation across all p, q ≠ 0, projector collapse at p = 2, and reflection (swap01) at p = 1.",
+      "theorems": [
+        "SubspaceBridge.DTBRBridge.mixMid01Mat_spectral",
+        "SubspaceBridge.DTBRBridge.mixMid01Mat_comm",
+        "SubspaceBridge.DTBRBridge.mixMid01Mat_two_eq_pairProj",
+        "SubspaceBridge.DTBRBridge.mixMid01Mat_one_eq_swap01"
+      ]
+    },
+    {
+      "id": "LB-TIGHT-01",
+      "title": "Essential spectral gap is λ_k - λ_{k+1} (counterexample to §2.4, general Ky Fan uniqueness)",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker §2.4 vs Assumption A3",
+      "summary": "diag(3, 1, 1) satisfies §2.4 for k = 2 yet has non-unique top-2 projector; conversely, any boundary gap λ_i > μ > λ_j (i < k ≤ j) uniquely determines P_k as the unique maximizer of tr(P C) even with internal degeneracies.",
+      "theorems": [
+        "SubspaceBridge.Tightenings.section24_gap_not_sufficient_for_unique_subspace",
+        "SubspaceBridge.Tightenings.boundary_gap_unique_top_projector"
+      ]
+    },
+    {
+      "id": "LB-TIGHT-02",
+      "title": "Projector P = E Eᵀ is O(k)-gauge invariant; A.2 violates E_kᵀ Ė_k = 0 for k > 1",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker §3.2 & Appendix A.2",
+      "summary": "Appendix A.2 gives (E₂ᵀ Ė₂)_{0,1} = -1/2 ≠ 0 on diag(3, 1, 0), whereas horizontal projection (I - P) Ė satisfies Eᵀ Ė_hor = 0 and gives the exact same projector derivative Ṗ.",
+      "theorems": [
+        "SubspaceBridge.Tightenings.frameProj_gauge_invariant",
+        "SubspaceBridge.Tightenings.frame_deriv_inblock_cancels",
+        "SubspaceBridge.Tightenings.appendix_A2_violates_horizontal_condition"
+      ]
+    },
+    {
+      "id": "LB-TIGHT-03",
+      "title": "Max principal angle < geodesic distance for k > 1; rank-1 angle needs |⟨e, f⟩|",
+      "label": "Analogy with proved separating fact",
+      "source": "Leibniz–Bocker §2.8 & §2.8.1",
+      "summary": "For θ₁, θ₂ > 0, max(θ₁, θ₂) < √(θ₁² + θ₂²); for unit e, outerProd(-e) = outerProd e yet arccos⟨e, -e⟩ = π ≠ 0 while arccos|⟨e, -e⟩| = 0.",
+      "theorems": [
+        "SubspaceBridge.Tightenings.max_angle_lt_geodesic_k2",
+        "SubspaceBridge.Tightenings.max_angle_ne_geodesic_witness",
+        "SubspaceBridge.Tightenings.rank1_sign_flip_needs_abs"
+      ]
+    },
+    {
+      "id": "LB-TIGHT-04",
+      "title": "Concentration holds in expectation (Markov bound), not per increment",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker Prop. 4.1 & Appendix A.1",
+      "summary": "Window of K - 1 copies of e₀ and 1 copy of e₁ has ρ₁ = (K - 1)/K → 1 while e₁ has 100% residual; finite-window Markov inequality bounds the fraction of increments with ‖r‖² ≥ ε by tr((I - P) Ĉ) / ε.",
+      "theorems": [
+        "SubspaceBridge.Tightenings.concentration_fails_per_increment",
+        "SubspaceBridge.Tightenings.markov_residual_fraction"
+      ]
+    },
+    {
+      "id": "LB-TIGHT-05",
+      "title": "Equal coherence ρ_k and zero curvature do not determine effective rank / participation ratio",
+      "label": "Analogy with proved separating fact",
+      "source": "Leibniz–Bocker Theorems 10.1 & 12.1 ↔ Quantum purity tr(ρ²)",
+      "summary": "Spectra (5, 1, 1, 1) and (3, 3, 2, 0) both have ρ₂ = 3/4 and zero curvature, yet participation ratios 16/7 ≠ 32/11 and quantum purities 7/16 ≠ 11/32.",
+      "theorems": [
+        "SubspaceBridge.Tightenings.spectralPurity_eq_trace_sq",
+        "SubspaceBridge.Tightenings.coherence_does_not_determine_effective_rank"
+      ]
+    },
+    {
+      "id": "LB-TIGHT-06",
+      "title": "Closed-form 2×2 spectral projector: differentiable under C¹+gap, counterexample under A4 (a.e. diff)",
+      "label": "Proved bridge",
+      "source": "Leibniz–Bocker Assumption A4 & Theorem 4.3",
+      "summary": "topProj2 is exact for 2×2 symmetric matrices with Δ > 0 and differentiable wherever C(t) is differentiable; C(t) = [[1, |t|], [|t|, 0]] has Δ ≥ 1 and is a.e. differentiable yet P(t) is not differentiable at t = 0.",
+      "theorems": [
+        "SubspaceBridge.Tightenings.topProj2_isOrthProj",
+        "SubspaceBridge.Tightenings.topProj2_trace",
+        "SubspaceBridge.Tightenings.topProj2_eigen",
+        "SubspaceBridge.Tightenings.topProj2_differentiableAt",
+        "SubspaceBridge.Tightenings.ae_diff_cov_not_diff_proj"
+      ]
+    },
+    {
+      "id": "LB-EXP-01",
+      "title": "Grassmann chordal distance via projectors is a gauge-invariant metric",
+      "label": "Created bridge",
+      "source": "Grassmannian geometry ↔ Projector Frobenius norm",
+      "summary": "d_chord(P, Q) = √((1/2)‖P - Q‖_F²) satisfies all metric axioms (including triangle inequality via Frobenius Cauchy–Schwarz), equals (tr P + tr Q)/2 - tr(P Q) squared, and equals sin(arccos |⟨u, v⟩|) in rank 1.",
+      "theorems": [
+        "SubspaceBridge.Expansions.chordalSq_orthProj",
+        "SubspaceBridge.Expansions.chordalSq_rank1",
+        "SubspaceBridge.Expansions.chordalDist_rank1_eq_sin_arccos",
+        "SubspaceBridge.Expansions.chordalDist_nonneg",
+        "SubspaceBridge.Expansions.chordalDist_self",
+        "SubspaceBridge.Expansions.chordalDist_symm",
+        "SubspaceBridge.Expansions.chordalDist_eq_zero",
+        "SubspaceBridge.Expansions.chordalDist_triangle"
+      ]
+    },
+    {
+      "id": "LB-EXP-02",
+      "title": "Gr(k, n) as Determination-Map quotient of orthonormal frames by O(k)",
+      "label": "Created bridge",
+      "source": "Leibniz–Bocker §3.1 ↔ DTBR Determination Map factorization",
+      "summary": "frameProj E₁ = frameProj E₂ ↔ ∃ Q ∈ O(k), E₂ = E₁ Q; a readout on orthonormal k-frames factors through Gr(k, n) iff it is O(k)-invariant.",
+      "theorems": [
+        "SubspaceBridge.Expansions.frameProj_eq_iff_orth_orbit",
+        "SubspaceBridge.Expansions.factor_through_grassmann_iff_orth_invariant"
+      ]
+    },
+    {
+      "id": "LB-EXP-03",
+      "title": "Kato / Heisenberg commutator evolution Ṗ = [K, P] and Sylvester identity [C, Ṗ] = [P, Ċ]",
+      "label": "Created bridge",
+      "source": "Grassmann projector transport ↔ Quantum von Neumann / Heisenberg dynamics",
+      "summary": "Any projector tangent Ṗ is off-diagonal (P Ṗ P = 0, (I - P) Ṗ (I - P) = 0) and satisfies Ṗ = [K, P] for skew-symmetric K = [Ṗ, P]; differentiating [C, P] = 0 gives [C, Ṗ] = [P, Ċ].",
+      "theorems": [
+        "SubspaceBridge.Expansions.projTangent_off_diagonal",
+        "SubspaceBridge.Expansions.katoGenerator_skew",
+        "SubspaceBridge.Expansions.kato_commutator_evolution",
+        "SubspaceBridge.Expansions.sylvester_commutator_identity"
+      ]
+    },
+    {
+      "id": "LB-EXP-04",
+      "title": "Power iteration convergence and Oja's rule tangent fixed points (Recursion layer bridge)",
+      "label": "Created bridge",
+      "source": "Leibniz–Bocker Ref. [7] (Oja 1982) ↔ operator-map-recursion",
+      "summary": "For C = diag(l₀, l₁) with 0 ≤ l₁ < l₀ and c₀ ≠ 0, power iteration converges geometrically at rate (l₁/l₀)^{2m} in both Rayleigh quotient and Grassmann chordal distance; Oja's update is tangent-orthogonal on S^{n-1} and fixes all unit eigenvectors.",
+      "theorems": [
+        "SubspaceBridge.Expansions.powerIter_diag2",
+        "SubspaceBridge.Expansions.powerIter_rayleigh_error",
+        "SubspaceBridge.Expansions.powerIter_rayleigh_tendsto",
+        "SubspaceBridge.Expansions.powerIter_chordalSq_tendsto",
+        "SubspaceBridge.Expansions.ojaStep_tangent_orth",
+        "SubspaceBridge.Expansions.ojaStep_fixed_point_of_unit_eigen"
+      ]
+    },
+    {
+      "id": "LB-FRONTIER-01",
+      "title": "General n × n Kato analytic/C¹ perturbation theory (Riesz contour integral)",
+      "label": "Frontier",
+      "source": "Leibniz–Bocker Theorem 4.3 (general N > 2, k ≥ 1)",
+      "summary": "Proved in closed form for 2×2 in topProj2_differentiableAt; general N×N C¹ regularity of spectral projectors requires Riesz resolvent contour integration or implicit function theorem on Gr(k, N).",
+      "theorems": []
+    },
+    {
+      "id": "LB-FRONTIER-02",
+      "title": "Global Riemannian Grassmannian geodesic exponential map and parallel transport holonomy (Berry phase)",
+      "label": "Frontier",
+      "source": "Leibniz–Bocker §§3.3–3.5 & quantum geometric phase",
+      "summary": "Infinitesimal Kato generator K = [Ṗ, P] and discrete DTBR non-commuting projector holonomy are proved; continuous closed-loop path-ordered exponential holonomy on Gr(k, N) remains unformalized.",
+      "theorems": []
+    },
+    {
+      "id": "LB-FRONTIER-03",
+      "title": "General n × n power iteration and stochastic Oja convergence with finite-sample drift",
+      "label": "Frontier",
+      "source": "Recursion layer ↔ online subspace tracking",
+      "summary": "Proved for 2×2 diagonalized power iteration and general-n Oja tangent/fixed-point geometry; general-n non-diagonal power iteration and stochastic Oja convergence with decreasing step sizes η_t remain open.",
+      "theorems": []
+    }
+  ]
+}

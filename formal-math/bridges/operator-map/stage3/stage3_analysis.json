@@ -1,0 +1,1589 @@
+{
+  "generating_sets": {
+    "S1_stage2_proved_strict": {
+      "min_size": 13,
+      "zero_in_degree_in_regime": [
+        "arccos",
+        "arcsin",
+        "arctan",
+        "cos",
+        "exp",
+        "ln",
+        "mul",
+        "sigma",
+        "sin",
+        "sqrt"
+      ],
+      "sample_sets": [
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "div",
+          "exp",
+          "ln",
+          "minus",
+          "mul",
+          "sigma",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "cos",
+          "div",
+          "exp",
+          "half",
+          "ln",
+          "minus",
+          "mul",
+          "sigma",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "div",
+          "exp",
+          "ln",
+          "mul",
+          "sigma",
+          "sin",
+          "sqrt",
+          "sub"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "cos",
+          "div",
+          "exp",
+          "half",
+          "ln",
+          "mul",
+          "sigma",
+          "sin",
+          "sqrt",
+          "sub"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "exp",
+          "inv",
+          "ln",
+          "minus",
+          "mul",
+          "sigma",
+          "sin",
+          "sqrt"
+        ]
+      ],
+      "edge_count": 21,
+      "stage2_evidence": [
+        "proved_lean"
+      ]
+    },
+    "S2_stage2_proved_all_equiv": {
+      "min_size": 11,
+      "zero_in_degree_in_regime": [
+        "arccos",
+        "arcsin",
+        "arctan",
+        "cos",
+        "exp",
+        "ln",
+        "sigma",
+        "sin"
+      ],
+      "sample_sets": [
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "div",
+          "exp",
+          "ln",
+          "minus",
+          "sigma",
+          "sin"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "cos",
+          "div",
+          "exp",
+          "half",
+          "ln",
+          "minus",
+          "sigma",
+          "sin"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "div",
+          "exp",
+          "ln",
+          "sigma",
+          "sin",
+          "sub"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "cos",
+          "div",
+          "exp",
+          "half",
+          "ln",
+          "sigma",
+          "sin",
+          "sub"
+        ],
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "exp",
+          "inv",
+          "ln",
+          "sigma",
+          "sin",
+          "sub"
+        ]
+      ],
+      "edge_count": 26,
+      "stage2_evidence": [
+        "proved_lean"
+      ]
+    },
+    "S3_stage2_plus_stage3_proved_strict": {
+      "min_size": 6,
+      "zero_in_degree_in_regime": [
+        "arcsin",
+        "sqrt"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin",
+          "sqrt"
+        ]
+      ],
+      "edge_count": 46,
+      "stage2_evidence": [
+        "proved_lean"
+      ]
+    },
+    "S4_all_recorded_strict": {
+      "min_size": 6,
+      "zero_in_degree_in_regime": [
+        "sqrt"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "div",
+          "ln",
+          "pow",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "div",
+          "ln",
+          "pow",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow",
+          "sqrt"
+        ]
+      ],
+      "edge_count": 126,
+      "stage2_evidence": [
+        "exact_symbolic_stage1",
+        "numerical_grid",
+        "proved_lean"
+      ]
+    },
+    "D1_stage2_plus_stage3_proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ],
+      "edge_count": 51,
+      "stage2_evidence": [
+        "proved_lean"
+      ]
+    },
+    "D2_all_recorded_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ],
+        [
+          "arctan",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arctan",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ],
+      "edge_count": 170,
+      "stage2_evidence": [
+        "exact_symbolic_stage1",
+        "numerical_grid",
+        "proved_lean"
+      ]
+    }
+  },
+  "pi_full_arithmetic_sensitivity": {
+    "S1_stage2_proved_strict": {
+      "min_size": 13,
+      "sample_sets": [
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "div",
+          "exp",
+          "ln",
+          "minus",
+          "mul",
+          "sigma",
+          "sin",
+          "sqrt"
+        ]
+      ]
+    },
+    "S2_stage2_proved_all_equiv": {
+      "min_size": 11,
+      "sample_sets": [
+        [
+          "arccos",
+          "arcsin",
+          "arctan",
+          "avg",
+          "cos",
+          "div",
+          "exp",
+          "ln",
+          "minus",
+          "sigma",
+          "sin"
+        ]
+      ]
+    },
+    "S3_stage2_plus_stage3_proved_strict": {
+      "min_size": 6,
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul",
+          "sqrt"
+        ]
+      ]
+    },
+    "S4_all_recorded_strict": {
+      "min_size": 6,
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "div",
+          "ln",
+          "pow",
+          "sqrt"
+        ]
+      ]
+    },
+    "D1_stage2_plus_stage3_proved_all_equiv": {
+      "min_size": 4,
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "D2_all_recorded_all_equiv": {
+      "min_size": 4,
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ]
+      ]
+    }
+  },
+  "derivations": {
+    "S3_stage2_plus_stage3_proved_strict": {
+      "seed": [
+        "arcsin",
+        "exp",
+        "logx",
+        "mul",
+        "sin",
+        "sqrt"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "source": "stage2",
+          "target": "sqr",
+          "expr": "mul(x, x)",
+          "deps": [
+            "mul"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMap.strict_basis_sqr",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "mul"
+          ]
+        },
+        {
+          "step": 2,
+          "source": "stage3",
+          "target": "ln",
+          "expr": "logx(e, x)",
+          "deps": [
+            "exp",
+            "logx"
+          ],
+          "used_consts": [
+            "e"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.ln_via_logx_exp_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "logx"
+          ]
+        },
+        {
+          "step": 3,
+          "source": "stage3",
+          "target": "div",
+          "expr": "logx(exp(y), exp(x))",
+          "deps": [
+            "exp",
+            "logx"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.div_via_logx_exp",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "logx"
+          ]
+        },
+        {
+          "step": 4,
+          "source": "stage3",
+          "target": "sub",
+          "expr": "ln(div(exp(x), exp(y)))",
+          "deps": [
+            "div",
+            "exp",
+            "ln"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.sub_via_ln_div_exp",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div",
+            "exp",
+            "ln"
+          ]
+        },
+        {
+          "step": 5,
+          "source": "stage3",
+          "target": "arccos",
+          "expr": "sub(arcsin(1), arcsin(x))",
+          "deps": [
+            "arcsin",
+            "sub"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.arccos_via_sub_arcsin_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "arcsin",
+            "sub"
+          ]
+        },
+        {
+          "step": 6,
+          "source": "stage2",
+          "target": "pow",
+          "expr": "exp(mul(y, ln(x)))",
+          "deps": [
+            "exp",
+            "ln",
+            "mul"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.pow_via_exp_mul_ln",
+          "domain_theorem": "OperatorMapDomains.pow_via_exp_mul_ln_strict",
+          "available_dependencies": [
+            "exp",
+            "ln",
+            "mul"
+          ]
+        },
+        {
+          "step": 7,
+          "source": "stage2",
+          "target": "add",
+          "expr": "ln(mul(exp(x), exp(y)))",
+          "deps": [
+            "exp",
+            "ln",
+            "mul"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.exp_ln_bridge_add",
+          "domain_theorem": "OperatorMapDomains.exp_ln_bridge_add_strict",
+          "available_dependencies": [
+            "exp",
+            "ln",
+            "mul"
+          ]
+        },
+        {
+          "step": 8,
+          "source": "stage2",
+          "target": "hypot",
+          "expr": "sqrt(add(sqr(x), sqr(y)))",
+          "deps": [
+            "add",
+            "sqr",
+            "sqrt"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.hypot_via_sqrt_add_sqr",
+          "domain_theorem": "OperatorMapDomains.hypot_via_sqrt_add_sqr_strict",
+          "available_dependencies": [
+            "add",
+            "sqr",
+            "sqrt"
+          ]
+        },
+        {
+          "step": 9,
+          "source": "stage2",
+          "target": "arsinh",
+          "expr": "ln(add(x, sqrt(add(sqr(x), 1))))",
+          "deps": [
+            "add",
+            "ln",
+            "sqr",
+            "sqrt"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.arsinh_via_ln_sqrt",
+          "domain_theorem": "OperatorMapDomains.arsinh_via_ln_sqrt_strict",
+          "available_dependencies": [
+            "add",
+            "ln",
+            "sqr",
+            "sqrt"
+          ]
+        },
+        {
+          "step": 10,
+          "source": "stage2",
+          "target": "arcosh",
+          "expr": "ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",
+          "deps": [
+            "add",
+            "ln",
+            "mul",
+            "sqrt",
+            "sub"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.arcosh_via_ln_sqrt",
+          "domain_theorem": "OperatorMapDomains.arcosh_via_ln_sqrt_strict",
+          "available_dependencies": [
+            "add",
+            "ln",
+            "mul",
+            "sqrt",
+            "sub"
+          ]
+        },
+        {
+          "step": 11,
+          "source": "stage3",
+          "target": "inv",
+          "expr": "div(1, x)",
+          "deps": [
+            "div"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.inv_via_div_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div"
+          ]
+        },
+        {
+          "step": 12,
+          "source": "stage3",
+          "target": "half",
+          "expr": "div(x, 2)",
+          "deps": [
+            "div"
+          ],
+          "used_consts": [
+            "2"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.half_via_div_two",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div"
+          ]
+        },
+        {
+          "step": 13,
+          "source": "stage2",
+          "target": "avg",
+          "expr": "half(add(x, y))",
+          "deps": [
+            "add",
+            "half"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMap.strict_rebuild_avg",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "add",
+            "half"
+          ]
+        },
+        {
+          "step": 14,
+          "source": "stage3",
+          "target": "minus",
+          "expr": "ln(inv(exp(x)))",
+          "deps": [
+            "exp",
+            "inv",
+            "ln"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.minus_via_ln_inv_exp",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "inv",
+            "ln"
+          ]
+        },
+        {
+          "step": 15,
+          "source": "stage3",
+          "target": "cos",
+          "expr": "sin(add(x, arcsin(1)))",
+          "deps": [
+            "add",
+            "arcsin",
+            "sin"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.cos_via_sin_add_arcsin_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "add",
+            "arcsin",
+            "sin"
+          ]
+        },
+        {
+          "step": 16,
+          "source": "catalog_sigma",
+          "target": "sigma",
+          "expr": "inv(add(1, exp(minus(x))))",
+          "deps": [
+            "add",
+            "exp",
+            "inv",
+            "minus"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.sigma_via_inv_add_exp_minus",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "add",
+            "exp",
+            "inv",
+            "minus"
+          ]
+        },
+        {
+          "step": 17,
+          "source": "stage3",
+          "target": "arctan",
+          "expr": "arcsin(div(x, hypot(x, 1)))",
+          "deps": [
+            "arcsin",
+            "div",
+            "hypot"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.arctan_via_arcsin_div_hypot",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "arcsin",
+            "div",
+            "hypot"
+          ]
+        },
+        {
+          "step": 18,
+          "source": "stage2",
+          "target": "tan",
+          "expr": "div(sin(x), cos(x))",
+          "deps": [
+            "cos",
+            "div",
+            "sin"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.tan_via_div_sin_cos",
+          "domain_theorem": "OperatorMapDomains.tan_via_div_sin_cos_strict",
+          "available_dependencies": [
+            "cos",
+            "div",
+            "sin"
+          ]
+        },
+        {
+          "step": 19,
+          "source": "stage2",
+          "target": "sinh",
+          "expr": "half(sub(exp(x), exp(minus(x))))",
+          "deps": [
+            "exp",
+            "half",
+            "minus",
+            "sub"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.sinh_via_exp",
+          "domain_theorem": "OperatorMapDomains.sinh_via_exp_strict",
+          "available_dependencies": [
+            "exp",
+            "half",
+            "minus",
+            "sub"
+          ]
+        },
+        {
+          "step": 20,
+          "source": "stage2",
+          "target": "cosh",
+          "expr": "half(add(exp(x), exp(minus(x))))",
+          "deps": [
+            "add",
+            "exp",
+            "half",
+            "minus"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.cosh_via_exp",
+          "domain_theorem": "OperatorMapDomains.cosh_via_exp_strict",
+          "available_dependencies": [
+            "add",
+            "exp",
+            "half",
+            "minus"
+          ]
+        },
+        {
+          "step": 21,
+          "source": "stage2",
+          "target": "artanh",
+          "expr": "half(ln(div(add(1, x), sub(1, x))))",
+          "deps": [
+            "add",
+            "div",
+            "half",
+            "ln",
+            "sub"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.artanh_via_half_ln",
+          "domain_theorem": "OperatorMapDomains.artanh_via_half_ln_strict",
+          "available_dependencies": [
+            "add",
+            "div",
+            "half",
+            "ln",
+            "sub"
+          ]
+        },
+        {
+          "step": 22,
+          "source": "stage2",
+          "target": "tanh",
+          "expr": "div(sinh(x), cosh(x))",
+          "deps": [
+            "cosh",
+            "div",
+            "sinh"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.tanh_via_div_sinh_cosh",
+          "domain_theorem": "OperatorMapDomains.tanh_via_div_sinh_cosh_strict",
+          "available_dependencies": [
+            "cosh",
+            "div",
+            "sinh"
+          ]
+        }
+      ]
+    },
+    "D1_stage2_plus_stage3_proved_all_equiv": {
+      "seed": [
+        "arcsin",
+        "exp",
+        "logx",
+        "sin"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "source": "stage3",
+          "target": "ln",
+          "expr": "logx(e, x)",
+          "deps": [
+            "exp",
+            "logx"
+          ],
+          "used_consts": [
+            "e"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.ln_via_logx_exp_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "logx"
+          ]
+        },
+        {
+          "step": 2,
+          "source": "stage3",
+          "target": "div",
+          "expr": "logx(exp(y), exp(x))",
+          "deps": [
+            "exp",
+            "logx"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.div_via_logx_exp",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "logx"
+          ]
+        },
+        {
+          "step": 3,
+          "source": "stage3",
+          "target": "sub",
+          "expr": "ln(div(exp(x), exp(y)))",
+          "deps": [
+            "div",
+            "exp",
+            "ln"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.sub_via_ln_div_exp",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div",
+            "exp",
+            "ln"
+          ]
+        },
+        {
+          "step": 4,
+          "source": "stage3",
+          "target": "arccos",
+          "expr": "sub(arcsin(1), arcsin(x))",
+          "deps": [
+            "arcsin",
+            "sub"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.arccos_via_sub_arcsin_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "arcsin",
+            "sub"
+          ]
+        },
+        {
+          "step": 5,
+          "source": "stage3",
+          "target": "inv",
+          "expr": "div(1, x)",
+          "deps": [
+            "div"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.inv_via_div_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div"
+          ]
+        },
+        {
+          "step": 6,
+          "source": "stage3",
+          "target": "half",
+          "expr": "div(x, 2)",
+          "deps": [
+            "div"
+          ],
+          "used_consts": [
+            "2"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.half_via_div_two",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div"
+          ]
+        },
+        {
+          "step": 7,
+          "source": "stage2",
+          "target": "sqr",
+          "expr": "div(x, inv(x))",
+          "deps": [
+            "div",
+            "inv"
+          ],
+          "used_consts": [],
+          "equivalence": "value_only",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMap.refusal_split_sqr",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div",
+            "inv"
+          ]
+        },
+        {
+          "step": 8,
+          "source": "stage2",
+          "target": "mul",
+          "expr": "div(x, inv(y))",
+          "deps": [
+            "div",
+            "inv"
+          ],
+          "used_consts": [],
+          "equivalence": "value_only",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMap.value_only_rebuild_mul",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "div",
+            "inv"
+          ]
+        },
+        {
+          "step": 9,
+          "source": "stage3",
+          "target": "minus",
+          "expr": "ln(inv(exp(x)))",
+          "deps": [
+            "exp",
+            "inv",
+            "ln"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.minus_via_ln_inv_exp",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "inv",
+            "ln"
+          ]
+        },
+        {
+          "step": 10,
+          "source": "stage2",
+          "target": "add",
+          "expr": "sub(x, minus(y))",
+          "deps": [
+            "minus",
+            "sub"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMap.strict_basis_add",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "minus",
+            "sub"
+          ]
+        },
+        {
+          "step": 11,
+          "source": "stage2",
+          "target": "sqrt",
+          "expr": "exp(half(ln(x)))",
+          "deps": [
+            "exp",
+            "half",
+            "ln"
+          ],
+          "used_consts": [],
+          "equivalence": "domain_guarded",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.sqrt_via_exp_half_ln",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "exp",
+            "half",
+            "ln"
+          ]
+        },
+        {
+          "step": 12,
+          "source": "stage3",
+          "target": "cos",
+          "expr": "sin(add(x, arcsin(1)))",
+          "deps": [
+            "add",
+            "arcsin",
+            "sin"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.cos_via_sin_add_arcsin_one",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "add",
+            "arcsin",
+            "sin"
+          ]
+        },
+        {
+          "step": 13,
+          "source": "stage3",
+          "target": "avg",
+          "expr": "sub(x, half(sub(x, y)))",
+          "deps": [
+            "half",
+            "sub"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.avg_via_sub_half_sub",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "half",
+            "sub"
+          ]
+        },
+        {
+          "step": 14,
+          "source": "catalog_sigma",
+          "target": "sigma",
+          "expr": "inv(add(1, exp(minus(x))))",
+          "deps": [
+            "add",
+            "exp",
+            "inv",
+            "minus"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.sigma_via_inv_add_exp_minus",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "add",
+            "exp",
+            "inv",
+            "minus"
+          ]
+        },
+        {
+          "step": 15,
+          "source": "stage2",
+          "target": "pow",
+          "expr": "exp(mul(y, ln(x)))",
+          "deps": [
+            "exp",
+            "ln",
+            "mul"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.pow_via_exp_mul_ln",
+          "domain_theorem": "OperatorMapDomains.pow_via_exp_mul_ln_strict",
+          "available_dependencies": [
+            "exp",
+            "ln",
+            "mul"
+          ]
+        },
+        {
+          "step": 16,
+          "source": "stage2",
+          "target": "tan",
+          "expr": "div(sin(x), cos(x))",
+          "deps": [
+            "cos",
+            "div",
+            "sin"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.tan_via_div_sin_cos",
+          "domain_theorem": "OperatorMapDomains.tan_via_div_sin_cos_strict",
+          "available_dependencies": [
+            "cos",
+            "div",
+            "sin"
+          ]
+        },
+        {
+          "step": 17,
+          "source": "stage2",
+          "target": "hypot",
+          "expr": "sqrt(add(sqr(x), sqr(y)))",
+          "deps": [
+            "add",
+            "sqr",
+            "sqrt"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.hypot_via_sqrt_add_sqr",
+          "domain_theorem": "OperatorMapDomains.hypot_via_sqrt_add_sqr_strict",
+          "available_dependencies": [
+            "add",
+            "sqr",
+            "sqrt"
+          ]
+        },
+        {
+          "step": 18,
+          "source": "stage2",
+          "target": "sinh",
+          "expr": "half(sub(exp(x), exp(minus(x))))",
+          "deps": [
+            "exp",
+            "half",
+            "minus",
+            "sub"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.sinh_via_exp",
+          "domain_theorem": "OperatorMapDomains.sinh_via_exp_strict",
+          "available_dependencies": [
+            "exp",
+            "half",
+            "minus",
+            "sub"
+          ]
+        },
+        {
+          "step": 19,
+          "source": "stage2",
+          "target": "cosh",
+          "expr": "half(add(exp(x), exp(minus(x))))",
+          "deps": [
+            "add",
+            "exp",
+            "half",
+            "minus"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.cosh_via_exp",
+          "domain_theorem": "OperatorMapDomains.cosh_via_exp_strict",
+          "available_dependencies": [
+            "add",
+            "exp",
+            "half",
+            "minus"
+          ]
+        },
+        {
+          "step": 20,
+          "source": "stage2",
+          "target": "arsinh",
+          "expr": "ln(add(x, sqrt(add(sqr(x), 1))))",
+          "deps": [
+            "add",
+            "ln",
+            "sqr",
+            "sqrt"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.arsinh_via_ln_sqrt",
+          "domain_theorem": "OperatorMapDomains.arsinh_via_ln_sqrt_strict",
+          "available_dependencies": [
+            "add",
+            "ln",
+            "sqr",
+            "sqrt"
+          ]
+        },
+        {
+          "step": 21,
+          "source": "stage2",
+          "target": "artanh",
+          "expr": "half(ln(div(add(1, x), sub(1, x))))",
+          "deps": [
+            "add",
+            "div",
+            "half",
+            "ln",
+            "sub"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.artanh_via_half_ln",
+          "domain_theorem": "OperatorMapDomains.artanh_via_half_ln_strict",
+          "available_dependencies": [
+            "add",
+            "div",
+            "half",
+            "ln",
+            "sub"
+          ]
+        },
+        {
+          "step": 22,
+          "source": "stage2",
+          "target": "arcosh",
+          "expr": "ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",
+          "deps": [
+            "add",
+            "ln",
+            "mul",
+            "sqrt",
+            "sub"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.arcosh_via_ln_sqrt",
+          "domain_theorem": "OperatorMapDomains.arcosh_via_ln_sqrt_strict",
+          "available_dependencies": [
+            "add",
+            "ln",
+            "mul",
+            "sqrt",
+            "sub"
+          ]
+        },
+        {
+          "step": 23,
+          "source": "stage3",
+          "target": "arctan",
+          "expr": "arcsin(div(x, hypot(x, 1)))",
+          "deps": [
+            "arcsin",
+            "div",
+            "hypot"
+          ],
+          "used_consts": [
+            "1"
+          ],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage3.arctan_via_arcsin_div_hypot",
+          "domain_theorem": "",
+          "available_dependencies": [
+            "arcsin",
+            "div",
+            "hypot"
+          ]
+        },
+        {
+          "step": 24,
+          "source": "stage2",
+          "target": "tanh",
+          "expr": "div(sinh(x), cosh(x))",
+          "deps": [
+            "cosh",
+            "div",
+            "sinh"
+          ],
+          "used_consts": [],
+          "equivalence": "strict",
+          "evidence_level": "proved_lean",
+          "lean_theorem": "OperatorMapStage2.tanh_via_div_sinh_cosh",
+          "domain_theorem": "OperatorMapDomains.tanh_via_div_sinh_cosh_strict",
+          "available_dependencies": [
+            "cosh",
+            "div",
+            "sinh"
+          ]
+        }
+      ]
+    }
+  },
+  "stage2_strict_recipe_domain_theorems": {
+    "OperatorMapStage2.tan_via_div_sin_cos": "OperatorMapDomains.tan_via_div_sin_cos_strict",
+    "OperatorMapStage2.sinh_via_exp": "OperatorMapDomains.sinh_via_exp_strict",
+    "OperatorMapStage2.cosh_via_exp": "OperatorMapDomains.cosh_via_exp_strict",
+    "OperatorMapStage2.tanh_via_div_sinh_cosh": "OperatorMapDomains.tanh_via_div_sinh_cosh_strict",
+    "OperatorMapStage2.arsinh_via_ln_sqrt": "OperatorMapDomains.arsinh_via_ln_sqrt_strict",
+    "OperatorMapStage2.arcosh_via_ln_sqrt": "OperatorMapDomains.arcosh_via_ln_sqrt_strict",
+    "OperatorMapStage2.artanh_via_half_ln": "OperatorMapDomains.artanh_via_half_ln_strict",
+    "OperatorMapStage2.logx_via_div_ln": "OperatorMapDomains.logx_via_div_ln_strict",
+    "OperatorMapStage2.pow_via_exp_mul_ln": "OperatorMapDomains.pow_via_exp_mul_ln_strict",
+    "OperatorMapStage2.hypot_via_sqrt_add_sqr": "OperatorMapDomains.hypot_via_sqrt_add_sqr_strict",
+    "OperatorMapStage2.exp_ln_bridge_add": "OperatorMapDomains.exp_ln_bridge_add_strict"
+  },
+  "rediscovery": [
+    {
+      "target": "sqrt",
+      "catalog_expr": "exp(half(ln(x)))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 10,
+      "sample_alternatives": [
+        "pow(x, div(1, 2))",
+        "pow(x, half(1))",
+        "pow(x, inv(2))"
+      ]
+    },
+    {
+      "target": "tan",
+      "catalog_expr": "div(sin(x), cos(x))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 1,
+      "sample_alternatives": []
+    },
+    {
+      "target": "sinh",
+      "catalog_expr": "half(sub(exp(x), exp(minus(x))))",
+      "exact_rediscovered": false,
+      "num_stage3_routes": 3,
+      "sample_alternatives": [
+        "mul(cosh(x), tanh(x))",
+        "sub(exp(x), cosh(x))",
+        "tan(arcsin(tanh(x)))"
+      ]
+    },
+    {
+      "target": "cosh",
+      "catalog_expr": "half(add(exp(x), exp(minus(x))))",
+      "exact_rediscovered": false,
+      "num_stage3_routes": 3,
+      "sample_alternatives": [
+        "hypot(1, sinh(x))",
+        "sub(exp(x), sinh(x))",
+        "div(sinh(x), tanh(x))"
+      ]
+    },
+    {
+      "target": "tanh",
+      "catalog_expr": "div(sinh(x), cosh(x))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 2,
+      "sample_alternatives": [
+        "sin(arctan(sinh(x)))"
+      ]
+    },
+    {
+      "target": "arsinh",
+      "catalog_expr": "ln(add(x, sqrt(add(sqr(x), 1))))",
+      "exact_rediscovered": false,
+      "num_stage3_routes": 6,
+      "sample_alternatives": [
+        "artanh(div(x, hypot(x, 1)))",
+        "artanh(sin(arctan(x)))",
+        "ln(add(x, hypot(x, 1)))"
+      ]
+    },
+    {
+      "target": "arcosh",
+      "catalog_expr": "ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",
+      "exact_rediscovered": false,
+      "num_stage3_routes": 0,
+      "sample_alternatives": []
+    },
+    {
+      "target": "artanh",
+      "catalog_expr": "half(ln(div(add(1, x), sub(1, x))))",
+      "exact_rediscovered": false,
+      "num_stage3_routes": 1,
+      "sample_alternatives": [
+        "arsinh(tan(arcsin(x)))"
+      ]
+    },
+    {
+      "target": "logx",
+      "catalog_expr": "div(ln(y), ln(x))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 1,
+      "sample_alternatives": []
+    },
+    {
+      "target": "pow",
+      "catalog_expr": "exp(mul(y, ln(x)))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 4,
+      "sample_alternatives": [
+        "exp(mul(y, logx(e, x)))",
+        "exp(div(y, logx(x, e)))",
+        "exp(div(ln(x), inv(y)))"
+      ]
+    },
+    {
+      "target": "hypot",
+      "catalog_expr": "sqrt(add(sqr(x), sqr(y)))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 1,
+      "sample_alternatives": []
+    },
+    {
+      "target": "add",
+      "catalog_expr": "ln(mul(exp(x), exp(y)))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 5,
+      "sample_alternatives": [
+        "mul(2, avg(x, y))",
+        "sub(x, sub(sub(x, x), y))",
+        "div(avg(x, y), div(1, 2))"
+      ]
+    },
+    {
+      "target": "mul",
+      "catalog_expr": "exp(add(ln(x), ln(y)))",
+      "exact_rediscovered": true,
+      "num_stage3_routes": 4,
+      "sample_alternatives": [
+        "logx(2, pow(pow(2, x), y))",
+        "ln(pow(exp(x), y))",
+        "div(x, div(1, y))"
+      ]
+    }
+  ]
+}

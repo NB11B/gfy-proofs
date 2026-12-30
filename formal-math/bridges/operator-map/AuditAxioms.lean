@@ -1,0 +1,22 @@
+import OperatorMap
+#print axioms OperatorMap.guardLine_witness_hits
+#print axioms OperatorMap.guardLine_witness_avoids_other
+#print axioms OperatorMap.refusalLocus_eq_iff
+#print axioms OperatorMap.rat_cross_mul_sound
+#print axioms OperatorMap.symBehavior_strict_sound
+#print axioms OperatorMap.allUnaryTplLe2_complete
+#print axioms OperatorMap.allUnaryTplLe2_nodup
+#print axioms OperatorMap.allUnaryTplLe2_count
+#print axioms OperatorMap.stage1_template_counts
+#print axioms OperatorMap.strict_basis_minus
+#print axioms OperatorMap.strict_basis_inv
+#print axioms OperatorMap.strict_basis_half
+#print axioms OperatorMap.strict_basis_sqr
+#print axioms OperatorMap.strict_basis_add
+#print axioms OperatorMap.strict_rebuild_div
+#print axioms OperatorMap.strict_rebuild_avg
+#print axioms OperatorMap.strict_rebuild_sub
+#print axioms OperatorMap.value_only_rebuild_mul
+#print axioms OperatorMap.refusal_split_mul
+#print axioms OperatorMap.refusal_split_id
+#print axioms OperatorMap.refusal_split_sqr

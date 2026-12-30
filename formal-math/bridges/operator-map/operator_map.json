@@ -5182,10 +5182,10 @@
       "counts": {
         "total_rebuild_edges": 146,
         "by_evidence_level": {
-          "proved_lean": 49,
-          "exact_symbolic_stage1": 56,
-          "catalog_recipe": 5,
-          "numerical_grid": 36
+          "proved_lean": 46,
+          "exact_symbolic_stage1": 61,
+          "catalog_recipe": 6,
+          "numerical_grid": 33
         },
         "non_rational_size_le_2_genuine_hits": 19
       },
@@ -5207,7 +5207,6 @@
           "minus",
           "mul",
           "pow",
-          "sigma",
           "sinh",
           "sqr",
           "sqrt",
@@ -5219,6 +5218,7 @@
           "arcsin",
           "arctan",
           "cos",
+          "sigma",
           "sin",
           "tan"
         ],
@@ -5240,7 +5240,6 @@
           "minus",
           "mul",
           "pow",
-          "sigma",
           "sin",
           "sinh",
           "sqr",
@@ -5252,7 +5251,8 @@
         "real_proved_missing_from_rat_expln_sincos": [
           "arccos",
           "arcsin",
-          "arctan"
+          "arctan",
+          "sigma"
         ],
         "complex_catalog_from_rat_expln_plus_i": [
           "add",
@@ -5542,6 +5542,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_sqr",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5557,7 +5558,8 @@
         "target": "id",
         "equivalence": "strict",
         "genuine_synthesis": true,
-        "evidence_level": "proved_lean",
+        "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5574,6 +5576,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_minus",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5590,6 +5593,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_inv",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5605,7 +5609,8 @@
         "target": "id",
         "equivalence": "strict",
         "genuine_synthesis": true,
-        "evidence_level": "proved_lean",
+        "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5622,7 +5627,8 @@
         "target": "id",
         "equivalence": "strict",
         "genuine_synthesis": true,
-        "evidence_level": "proved_lean",
+        "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5640,6 +5646,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5656,6 +5663,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_minus",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5673,6 +5681,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5689,7 +5698,8 @@
         "target": "sqr",
         "equivalence": "strict",
         "genuine_synthesis": true,
-        "evidence_level": "proved_lean",
+        "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5707,6 +5717,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5724,6 +5735,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5740,6 +5752,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_inv",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5757,6 +5770,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5774,6 +5788,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_half",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5790,6 +5805,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5806,7 +5822,8 @@
         "target": "inv",
         "equivalence": "value_only",
         "genuine_synthesis": true,
-        "evidence_level": "numerical_grid",
+        "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.logx_pow_self_eq_inv",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5824,6 +5841,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5840,6 +5858,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5856,6 +5875,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5872,6 +5892,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5889,6 +5910,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5906,6 +5928,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5922,6 +5945,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5939,6 +5963,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5956,6 +5981,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -5973,6 +5999,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -5990,6 +6017,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6006,6 +6034,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6023,6 +6052,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6040,6 +6070,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6056,6 +6087,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6072,7 +6104,8 @@
         "target": "id",
         "equivalence": "value_only",
         "genuine_synthesis": true,
-        "evidence_level": "numerical_grid",
+        "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.logx_self_pow_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6089,7 +6122,8 @@
         "target": "id",
         "equivalence": "value_only",
         "genuine_synthesis": true,
-        "evidence_level": "numerical_grid",
+        "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.pow_div_self_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6107,6 +6141,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6124,6 +6159,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.refusal_split_sqr",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6141,6 +6177,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6158,6 +6195,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6175,6 +6213,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6192,6 +6231,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6209,6 +6249,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6226,6 +6267,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6243,6 +6285,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6260,6 +6303,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6277,6 +6321,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6294,6 +6339,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6311,6 +6357,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6328,6 +6375,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6345,6 +6393,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6362,6 +6411,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6379,6 +6429,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6396,6 +6447,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6413,6 +6465,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6430,6 +6483,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6447,6 +6501,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6464,6 +6519,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6481,6 +6537,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6498,6 +6555,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6515,6 +6573,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6532,6 +6591,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6548,6 +6608,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.refusal_split_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6563,7 +6624,8 @@
         "target": "id",
         "equivalence": "strict",
         "genuine_synthesis": true,
-        "evidence_level": "proved_lean",
+        "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6580,6 +6642,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6596,6 +6659,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6613,6 +6677,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.sqr_minus_eq_sqr",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6630,6 +6695,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.sqr_sqrt_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6647,6 +6713,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.exp_ln_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6664,6 +6731,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.ln_exp_eq_id",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6681,6 +6749,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.sin_arcsin_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6698,6 +6767,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.cos_minus_eq_cos",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6715,6 +6785,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.cos_arccos_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6732,6 +6803,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.tan_arctan_eq_id",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6749,6 +6821,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.sinh_arsinh_eq_id",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6766,6 +6839,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.cosh_minus_eq_cosh",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6783,6 +6857,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.cosh_arcosh_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6800,6 +6875,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.tanh_artanh_eq_id",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -6817,6 +6893,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.arsinh_sinh_eq_id",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6834,6 +6911,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.artanh_tanh_eq_id",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6850,6 +6928,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6866,6 +6945,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6882,6 +6962,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6898,6 +6979,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6914,6 +6996,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6930,6 +7013,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6947,6 +7031,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6964,6 +7049,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6981,6 +7067,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -6998,6 +7085,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7014,6 +7102,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7031,6 +7120,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7048,6 +7138,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7065,6 +7156,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7082,6 +7174,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7099,6 +7192,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7115,6 +7209,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7132,6 +7227,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7149,6 +7245,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.hypot_minus_left",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7166,6 +7263,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7183,6 +7281,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7200,6 +7299,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7216,6 +7316,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7233,6 +7334,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7250,6 +7352,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7267,6 +7370,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7284,6 +7388,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7300,6 +7405,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7317,6 +7423,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7334,6 +7441,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7351,6 +7459,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7368,6 +7477,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_rebuild_div",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7385,6 +7495,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.value_only_rebuild_mul",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -7402,6 +7513,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_rebuild_sub",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7419,6 +7531,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_basis_add",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7436,6 +7549,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.hypot_minus_right",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7452,6 +7566,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7469,6 +7584,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7486,6 +7602,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7502,6 +7619,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7519,6 +7637,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7536,6 +7655,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -7553,6 +7673,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7570,6 +7691,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "numerical_grid",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7587,6 +7709,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMap.strict_rebuild_avg",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7604,6 +7727,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -7621,6 +7745,7 @@
         "equivalence": "value_only",
         "genuine_synthesis": false,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.logx_swap_eq_inv",
         "domain_note": "sub-domain / refusal-restricted on real grid"
       },
       {
@@ -7638,6 +7763,7 @@
         "equivalence": "strict",
         "genuine_synthesis": true,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7655,6 +7781,7 @@
         "equivalence": "strict",
         "genuine_synthesis": false,
         "evidence_level": "exact_symbolic_stage1",
+        "lean_theorem": "",
         "domain_note": "matching real grid domain"
       },
       {
@@ -7673,6 +7800,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.sqrt_via_exp_half_ln",
         "domain_note": "x > 0 (plus exact 0 -> 0)"
       },
       {
@@ -7691,7 +7819,8 @@
         "target": "sigma",
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
-        "evidence_level": "proved_lean",
+        "evidence_level": "catalog_recipe",
+        "lean_theorem": "",
         "domain_note": "all R (uses const 1)"
       },
       {
@@ -7710,6 +7839,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.tan_via_div_sin_cos",
         "domain_note": "cos(x) != 0"
       },
       {
@@ -7729,6 +7859,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.sinh_via_exp",
         "domain_note": "all R"
       },
       {
@@ -7748,6 +7879,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.cosh_via_exp",
         "domain_note": "all R"
       },
       {
@@ -7766,6 +7898,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.tanh_via_div_sinh_cosh",
         "domain_note": "all R"
       },
       {
@@ -7785,6 +7918,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.arsinh_via_ln_sqrt",
         "domain_note": "all R (uses const 1)"
       },
       {
@@ -7805,6 +7939,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.arcosh_via_ln_sqrt",
         "domain_note": "x >= 1 (uses const 1)"
       },
       {
@@ -7825,6 +7960,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.artanh_via_half_ln",
         "domain_note": "-1 < x < 1 (uses const 1)"
       },
       {
@@ -7842,6 +7978,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.logx_via_div_ln",
         "domain_note": "x > 0, y > 0, x != 1"
       },
       {
@@ -7860,6 +7997,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.pow_via_exp_mul_ln",
         "domain_note": "x > 0"
       },
       {
@@ -7878,6 +8016,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.hypot_via_sqrt_add_sqr",
         "domain_note": "all R^2"
       },
       {
@@ -7898,6 +8037,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "catalog_recipe",
+        "lean_theorem": "",
         "domain_note": "complex chart (requires i, 2)"
       },
       {
@@ -7918,6 +8058,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "catalog_recipe",
+        "lean_theorem": "",
         "domain_note": "complex chart (requires i)"
       },
       {
@@ -7939,6 +8080,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "catalog_recipe",
+        "lean_theorem": "",
         "domain_note": "-1 <= x <= 1 (complex chart i)"
       },
       {
@@ -7960,6 +8102,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "catalog_recipe",
+        "lean_theorem": "",
         "domain_note": "-1 <= x <= 1 (complex chart i)"
       },
       {
@@ -7978,12 +8121,13 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "catalog_recipe",
+        "lean_theorem": "",
         "domain_note": "all R (complex chart i)"
       },
       {
         "stage": 2,
         "arity": 2,
-        "source_kind": "catalog_lowering",
+        "source_kind": "proved_bridge",
         "size": 0,
         "template_expr": "ln(mul(exp(x), exp(y)))",
         "filling": "ln(mul(exp(x), exp(y)))",
@@ -7996,12 +8140,13 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.exp_ln_bridge_add",
         "domain_note": "all R^2 (bridges mult -> add)"
       },
       {
         "stage": 2,
         "arity": 2,
-        "source_kind": "catalog_lowering",
+        "source_kind": "proved_bridge",
         "size": 0,
         "template_expr": "exp(add(ln(x), ln(y)))",
         "filling": "exp(add(ln(x), ln(y)))",
@@ -8014,6 +8159,7 @@
         "equivalence": "domain_guarded",
         "genuine_synthesis": true,
         "evidence_level": "proved_lean",
+        "lean_theorem": "OperatorMapStage2.exp_ln_bridge_mul",
         "domain_note": "x > 0, y > 0 (bridges add->mult)"
       }
     ]

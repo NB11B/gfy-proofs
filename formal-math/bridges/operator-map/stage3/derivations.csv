@@ -1,0 +1,47 @@
+regime,step,target,expr,deps,equivalence,evidence_level,lean_theorem,domain_theorem,source
+S3_stage2_plus_stage3_proved_strict,1,sqr,"mul(x, x)",mul,strict,proved_lean,OperatorMap.strict_basis_sqr,,stage2
+S3_stage2_plus_stage3_proved_strict,2,ln,"logx(e, x)",exp;logx,strict,proved_lean,OperatorMapStage3.ln_via_logx_exp_one,,stage3
+S3_stage2_plus_stage3_proved_strict,3,div,"logx(exp(y), exp(x))",exp;logx,strict,proved_lean,OperatorMapStage3.div_via_logx_exp,,stage3
+S3_stage2_plus_stage3_proved_strict,4,sub,"ln(div(exp(x), exp(y)))",div;exp;ln,strict,proved_lean,OperatorMapStage3.sub_via_ln_div_exp,,stage3
+S3_stage2_plus_stage3_proved_strict,5,arccos,"sub(arcsin(1), arcsin(x))",arcsin;sub,strict,proved_lean,OperatorMapStage3.arccos_via_sub_arcsin_one,,stage3
+S3_stage2_plus_stage3_proved_strict,6,pow,"exp(mul(y, ln(x)))",exp;ln;mul,strict,proved_lean,OperatorMapStage2.pow_via_exp_mul_ln,OperatorMapDomains.pow_via_exp_mul_ln_strict,stage2
+S3_stage2_plus_stage3_proved_strict,7,add,"ln(mul(exp(x), exp(y)))",exp;ln;mul,strict,proved_lean,OperatorMapStage2.exp_ln_bridge_add,OperatorMapDomains.exp_ln_bridge_add_strict,stage2
+S3_stage2_plus_stage3_proved_strict,8,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,OperatorMapDomains.hypot_via_sqrt_add_sqr_strict,stage2
+S3_stage2_plus_stage3_proved_strict,9,arsinh,"ln(add(x, sqrt(add(sqr(x), 1))))",add;ln;sqr;sqrt,strict,proved_lean,OperatorMapStage2.arsinh_via_ln_sqrt,OperatorMapDomains.arsinh_via_ln_sqrt_strict,stage2
+S3_stage2_plus_stage3_proved_strict,10,arcosh,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",add;ln;mul;sqrt;sub,strict,proved_lean,OperatorMapStage2.arcosh_via_ln_sqrt,OperatorMapDomains.arcosh_via_ln_sqrt_strict,stage2
+S3_stage2_plus_stage3_proved_strict,11,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,,stage3
+S3_stage2_plus_stage3_proved_strict,12,half,"div(x, 2)",div,strict,proved_lean,OperatorMapStage3.half_via_div_two,,stage3
+S3_stage2_plus_stage3_proved_strict,13,avg,"half(add(x, y))",add;half,strict,proved_lean,OperatorMap.strict_rebuild_avg,,stage2
+S3_stage2_plus_stage3_proved_strict,14,minus,ln(inv(exp(x))),exp;inv;ln,strict,proved_lean,OperatorMapStage3.minus_via_ln_inv_exp,,stage3
+S3_stage2_plus_stage3_proved_strict,15,cos,"sin(add(x, arcsin(1)))",add;arcsin;sin,strict,proved_lean,OperatorMapStage3.cos_via_sin_add_arcsin_one,,stage3
+S3_stage2_plus_stage3_proved_strict,16,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,,catalog_sigma
+S3_stage2_plus_stage3_proved_strict,17,arctan,"arcsin(div(x, hypot(x, 1)))",arcsin;div;hypot,strict,proved_lean,OperatorMapStage3.arctan_via_arcsin_div_hypot,,stage3
+S3_stage2_plus_stage3_proved_strict,18,tan,"div(sin(x), cos(x))",cos;div;sin,strict,proved_lean,OperatorMapStage2.tan_via_div_sin_cos,OperatorMapDomains.tan_via_div_sin_cos_strict,stage2
+S3_stage2_plus_stage3_proved_strict,19,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,OperatorMapDomains.sinh_via_exp_strict,stage2
+S3_stage2_plus_stage3_proved_strict,20,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,OperatorMapDomains.cosh_via_exp_strict,stage2
+S3_stage2_plus_stage3_proved_strict,21,artanh,"half(ln(div(add(1, x), sub(1, x))))",add;div;half;ln;sub,strict,proved_lean,OperatorMapStage2.artanh_via_half_ln,OperatorMapDomains.artanh_via_half_ln_strict,stage2
+S3_stage2_plus_stage3_proved_strict,22,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,OperatorMapDomains.tanh_via_div_sinh_cosh_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,1,ln,"logx(e, x)",exp;logx,strict,proved_lean,OperatorMapStage3.ln_via_logx_exp_one,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,2,div,"logx(exp(y), exp(x))",exp;logx,strict,proved_lean,OperatorMapStage3.div_via_logx_exp,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,3,sub,"ln(div(exp(x), exp(y)))",div;exp;ln,strict,proved_lean,OperatorMapStage3.sub_via_ln_div_exp,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,4,arccos,"sub(arcsin(1), arcsin(x))",arcsin;sub,strict,proved_lean,OperatorMapStage3.arccos_via_sub_arcsin_one,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,5,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,6,half,"div(x, 2)",div,strict,proved_lean,OperatorMapStage3.half_via_div_two,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,7,sqr,"div(x, inv(x))",div;inv,value_only,proved_lean,OperatorMap.refusal_split_sqr,,stage2
+D1_stage2_plus_stage3_proved_all_equiv,8,mul,"div(x, inv(y))",div;inv,value_only,proved_lean,OperatorMap.value_only_rebuild_mul,,stage2
+D1_stage2_plus_stage3_proved_all_equiv,9,minus,ln(inv(exp(x))),exp;inv;ln,strict,proved_lean,OperatorMapStage3.minus_via_ln_inv_exp,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,10,add,"sub(x, minus(y))",minus;sub,strict,proved_lean,OperatorMap.strict_basis_add,,stage2
+D1_stage2_plus_stage3_proved_all_equiv,11,sqrt,exp(half(ln(x))),exp;half;ln,domain_guarded,proved_lean,OperatorMapStage2.sqrt_via_exp_half_ln,,stage2
+D1_stage2_plus_stage3_proved_all_equiv,12,cos,"sin(add(x, arcsin(1)))",add;arcsin;sin,strict,proved_lean,OperatorMapStage3.cos_via_sin_add_arcsin_one,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,13,avg,"sub(x, half(sub(x, y)))",half;sub,strict,proved_lean,OperatorMapStage3.avg_via_sub_half_sub,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,14,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,,catalog_sigma
+D1_stage2_plus_stage3_proved_all_equiv,15,pow,"exp(mul(y, ln(x)))",exp;ln;mul,strict,proved_lean,OperatorMapStage2.pow_via_exp_mul_ln,OperatorMapDomains.pow_via_exp_mul_ln_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,16,tan,"div(sin(x), cos(x))",cos;div;sin,strict,proved_lean,OperatorMapStage2.tan_via_div_sin_cos,OperatorMapDomains.tan_via_div_sin_cos_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,17,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,OperatorMapDomains.hypot_via_sqrt_add_sqr_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,18,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,OperatorMapDomains.sinh_via_exp_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,19,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,OperatorMapDomains.cosh_via_exp_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,20,arsinh,"ln(add(x, sqrt(add(sqr(x), 1))))",add;ln;sqr;sqrt,strict,proved_lean,OperatorMapStage2.arsinh_via_ln_sqrt,OperatorMapDomains.arsinh_via_ln_sqrt_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,21,artanh,"half(ln(div(add(1, x), sub(1, x))))",add;div;half;ln;sub,strict,proved_lean,OperatorMapStage2.artanh_via_half_ln,OperatorMapDomains.artanh_via_half_ln_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,22,arcosh,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",add;ln;mul;sqrt;sub,strict,proved_lean,OperatorMapStage2.arcosh_via_ln_sqrt,OperatorMapDomains.arcosh_via_ln_sqrt_strict,stage2
+D1_stage2_plus_stage3_proved_all_equiv,23,arctan,"arcsin(div(x, hypot(x, 1)))",arcsin;div;hypot,strict,proved_lean,OperatorMapStage3.arctan_via_arcsin_div_hypot,,stage3
+D1_stage2_plus_stage3_proved_all_equiv,24,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,OperatorMapDomains.tanh_via_div_sinh_cosh_strict,stage2

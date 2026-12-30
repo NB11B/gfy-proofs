@@ -134,6 +134,6 @@ draw.text((1026, 888), "Catalog complex-chart lowering (requires i, IM; not prov
 draw.text((56, 926), "Real proved closure from {avg, div, mul, sub, exp, ln} (+ const 1): 22 / 28 ops  •  Adding {sin, cos}: 25 / 28 ops  •  Complex catalog (+ i): 28 / 28 ops", font=f_leg, fill=(55, 65, 78))
 draw.text((56, 956), "Stage 2 size ≤ 2 enumeration: 2,912 fillings across 43 templates  •  19 non-rational genuine hits (incl. logx(pow(x,x), x) = 1/x, proved in Lean)  •  36 numerical-grid edges labeled separately", font=f_leg, fill=(75, 86, 100))
 
-out = str(Path(__file__).resolve().parent / "full_catalog_map.png"
+out = str(Path(__file__).resolve().parent / "full_catalog_map.png")
 img.save(out)
 print("Saved", out)

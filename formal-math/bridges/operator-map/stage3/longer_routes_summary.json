@@ -1,0 +1,30 @@
+{
+  "unary_stats": {
+    "evaluated_by_size": {
+      "1": 408,
+      "2": 11296,
+      "3": 990080
+    },
+    "kept_by_size": {
+      "1": 231,
+      "2": 6512,
+      "3": 0
+    },
+    "elapsed_sec": 3.65
+  },
+  "binary_stats": {
+    "evaluated_by_size": {
+      "1": 408,
+      "2": 19292,
+      "3": 509576,
+      "4_sym_u_b_ux_uy": 64000
+    },
+    "kept_by_size": {
+      "1": 238,
+      "2": 11245,
+      "3": 0
+    },
+    "elapsed_sec": 4.47
+  },
+  "total_routes": 131
+}

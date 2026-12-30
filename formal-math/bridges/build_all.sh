@@ -315,7 +315,7 @@ out("Units differ between scripts (shadows_check counts aggregate assertions).")
 out()
 # ---- operator-map subdirectory Lean build & axiom audit
 OPMAP_DIR = os.path.join(D, "operator-map")
-OPMAP_MODS = ["OperatorMap", "OperatorMapStage2", "HigherOperators", "WiringDiscoveries", "OperatorMapAll"]
+OPMAP_MODS = ["OperatorMap", "OperatorMapStage2", "OperatorMapStage3", "OperatorMapDomains", "HigherOperators", "WiringDiscoveries", "OperatorMapAll"]
 op_res = {}
 op_axioms = {}
 op_nconst = {}
@@ -373,13 +373,116 @@ run_cmd do
         if op_res[m][0]: fail("operator-map/%s.lean did not compile:\n%s" % (m, op_res[m][1][-3000:]))
         if so: fail("operator-map/%s.lean contains sorry" % m)
         if ax and ax - ALLOWED: fail("operator-map/%s.lean uses disallowed axioms: %s" % (m, " ".join(sorted(ax - ALLOWED))))
-    out("OperatorMapAll.lean: " + ("compiled; all 4 operator-map modules load together without clashes" if op_res.get("OperatorMapAll", (1,))[0] == 0 else "FAILED"))
+    out("OperatorMapAll.lean: " + ("compiled; all operator-map modules load together without clashes" if op_res.get("OperatorMapAll", (1,))[0] == 0 else "FAILED"))
     out("Operator-map axiom audit covers every constant declared (%d constants)." % sum(op_nconst.values()))
     out()
 
+
+# ---- recursion and subspace-bridge Lean builds, axiom audits, and checks
+def compile_extra(label, root, mods, umbrella):
+    global T, S
+    res_e = {}
+    ax_e = {}
+    nconst_e = {}
+    src_e = {}
+    olean_e = os.path.join(work, "oleans_" + label)
+    os.makedirs(olean_e, exist_ok=True)
+    env_e = dict(os.environ, LEAN_PATH=":".join([olean_e] + base))
+    for m in mods:
+        rel = m.replace(".", "/") + ".lean"
+        pth = os.path.join(root, rel)
+        if not os.path.isfile(pth):
+            fail("missing %s/%s" % (label, rel))
+            continue
+        src_e[m] = strip(open(pth).read())
+        out_olean = os.path.join(olean_e, *m.split(".")) + ".olean"
+        os.makedirs(os.path.dirname(out_olean), exist_ok=True)
+        t0 = time.time()
+        rr = subprocess.run([LEAN, "-R", root, "-o", out_olean, pth],
+                            cwd=G, env=env_e, capture_output=True, text=True)
+        res_e[m] = (rr.returncode, rr.stdout + rr.stderr, time.time() - t0)
+        print("compiled %s/%s exit %d (%.0fs)" % (label, m, rr.returncode, res_e[m][2]), flush=True)
+    if all(res_e.get(m, (1,))[0] == 0 for m in mods):
+        audit = os.path.join(work, label + "AxiomAudit.lean")
+        names = ", ".join('"%s".toName' % m for m in mods)
+        open(audit, "w").write("""import Lean
+import %s
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let mods : List Name := [%s]
+  for m in mods do
+    let some idx := env.getModuleIdx? m | throwError "module {m} not loaded"
+    let data := env.header.moduleData[idx.toNat]!
+    let mut acc : NameSet := {}
+    for c in data.constNames do
+      for a in (← collectAxioms c) do
+        acc := acc.insert a
+    let axs := " ".intercalate (acc.toList.map toString)
+    IO.println s!"AUDIT {m} {data.constNames.size} [{axs}]"
+""" % (umbrella, names))
+        rr = subprocess.run([LEAN, "-R", work, audit], cwd=G, env=env_e, capture_output=True, text=True)
+        for m, k, a in re.findall(r"^AUDIT (\S+) (\d+) \[(.*)\]$", rr.stdout, re.M):
+            ax_e[m] = set(a.split()); nconst_e[m] = int(k)
+        if rr.returncode or len(ax_e) != len(mods):
+            fail("%s axiom audit failed:\n%s" % (label, (rr.stdout + rr.stderr)[-2000:]))
+    out()
+    out("%s Lean files" % label)
+    out("%-36s %8s %5s  %-36s" % ("file", "theorems", "sorry", "axioms"))
+    for m in mods:
+        if m not in src_e: continue
+        th = len(THM.findall(src_e[m])); so = len(SORRY.findall(src_e[m]))
+        T += th; S += so
+        ax = ax_e.get(m); U.update(ax or set())
+        axs = ",".join(sorted(ax)) if ax else ("none" if ax is not None else "unknown")
+        out("%-36s %8d %5d  %-36s" % (m + ".lean", th, so, axs))
+        if res_e[m][0]: fail("%s/%s.lean did not compile:\n%s" % (label, m, res_e[m][1][-3000:]))
+        if so: fail("%s/%s.lean contains sorry" % (label, m))
+        if ax and ax - ALLOWED: fail("%s/%s.lean uses disallowed axioms: %s" % (label, m, " ".join(sorted(ax - ALLOWED))))
+    out("%s axiom audit covers every constant declared (%d constants)." % (label, sum(nconst_e.values())))
+    return len(src_e)
+
+extra_files = 0
+REC_DIR = os.path.join(D, "operator-map-recursion")
+SUB_DIR = os.path.join(D, "subspace-bridge")
+if os.path.isdir(REC_DIR):
+    extra_files += compile_extra("operator-map-recursion", REC_DIR, ["OperatorMapRecursion"], "OperatorMapRecursion")
+if os.path.isdir(SUB_DIR):
+    extra_files += compile_extra(
+        "subspace-bridge", SUB_DIR,
+        ["SubspaceBridge.Core", "SubspaceBridge.Tightenings", "SubspaceBridge.DTBRBridge", "SubspaceBridge.Expansions", "SubspaceBridge"],
+        "SubspaceBridge",
+    )
+
+def run_named(label, script, cwd):
+    e = dict(os.environ)
+    e.pop("PYTHONOPTIMIZE", None)
+    e["PYTHONDONTWRITEBYTECODE"] = "1"
+    e["GLN_REPO"] = G
+    rr = subprocess.run([sys.executable, script], cwd=cwd, env=e, capture_output=True, text=True)
+    ok = rr.returncode == 0
+    out("%-36s %s" % (label, "ok" if ok else "FAIL"))
+    if not ok:
+        fail("%s (exit %d)\n%s" % (label, rr.returncode, (rr.stdout + rr.stderr)[-2500:]))
+    else:
+        tail = [ln for ln in (rr.stdout + rr.stderr).splitlines() if ln.strip()][-3:]
+        for ln in tail:
+            out("  " + ln)
+
+out()
+out("Operator-map, recursion, and subspace checks")
+if os.path.isfile(os.path.join(OPMAP_DIR, "audit_stage2_edges.py")):
+    run_named("audit_stage2_edges.py", os.path.join(OPMAP_DIR, "audit_stage2_edges.py"), OPMAP_DIR)
+if os.path.isfile(os.path.join(REC_DIR, "verify_recursion_map.py")):
+    run_named("verify_recursion_map.py", os.path.join(REC_DIR, "verify_recursion_map.py"), REC_DIR)
+if os.path.isfile(os.path.join(SUB_DIR, "verify_bridge.py")):
+    run_named("verify_bridge.py", os.path.join(SUB_DIR, "verify_bridge.py"), SUB_DIR)
+out()
+
 out("Totals")
 nu = sum(1 for m in bridges if m in UMBRELLAS)
-out("  Lean files:   %d (%d bridges + %d umbrella modules + All.lean + %d operator-map files)" % (len(order) + len(op_src), len(bridges) - nu, nu, len(op_src)))
+out("  Lean files:   %d (%d bridges + %d umbrella modules + All.lean + %d operator-map files + %d recursion/subspace files)" % (len(order) + len(op_src) + extra_files, len(bridges) - nu, nu, len(op_src), extra_files))
 out("  theorems:     %d" % T)
 out("  sorry:        %d" % S)
 out("  axioms:       %s" % (", ".join(sorted(U)) or "none"))

@@ -173,6 +173,6 @@ draw.text((760, 877), "Strict 4-op closure basis adds mul: {avg, div, mul, sub} 
 
 draw.text((58, 916), "Stage 1 exact totals (size ≤ 2):  43 templates (all distinct)  •  639 concrete fillings  •  194 strict behaviors  •  179 value classes  •  11 refusal splits  •  21 Lean 4 theorems (0 sorry)", font=f_leg, fill=(75, 86, 100))
 
-out_path = str(Path(__file__).resolve().parent / "operator_rebuilds.png"
+out_path = str(Path(__file__).resolve().parent / "operator_rebuilds.png")
 img.save(out_path)
 print("Saved", out_path)

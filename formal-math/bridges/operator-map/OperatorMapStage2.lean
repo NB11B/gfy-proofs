@@ -176,4 +176,35 @@ theorem cosh_minus_eq_cosh (x : ℝ) : cosh (-x) = cosh x := cosh_neg x
 theorem hypot_minus_right (x y : ℝ) : opHypot x (-y) = opHypot x y := by simp [opHypot]
 theorem hypot_minus_left (x y : ℝ) : opHypot (-x) y = opHypot x y := by simp [opHypot]
 
+
+theorem artanh_tanh_eq_id (x : ℝ) : artanh (tanh x) = x := by
+  rw [artanh, tanh_eq_sinh_div_cosh, sinh_eq, cosh_eq]
+  have hp : 0 < exp x + exp (-x) := by positivity
+  have hfrac : (1 + (exp x - exp (-x)) / 2 / ((exp x + exp (-x)) / 2)) /
+               (1 - (exp x - exp (-x)) / 2 / ((exp x + exp (-x)) / 2)) = exp (2 * x) := by
+    have hne : exp x + exp (-x) ≠ 0 := ne_of_gt hp
+    have he1 : exp (-x) ≠ 0 := ne_of_gt (exp_pos (-x))
+    have hmul : exp x * exp (-x) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
+    have h2x : exp (2 * x) = exp x * exp x := by rw [two_mul, exp_add]
+    rw [h2x]
+    field_simp [hne, he1]
+    nlinarith [hmul, exp_pos x, exp_pos (-x)]
+  rw [hfrac]
+  have hsq : exp (2 * x) = (exp x) ^ 2 := by rw [two_mul, exp_add, sq]
+  rw [hsq, sqrt_sq (le_of_lt (exp_pos x)), log_exp]
+
+theorem arcsin_sin_eq_id (x : ℝ) (h1 : -(Real.pi / 2) ≤ x) (h2 : x ≤ Real.pi / 2) :
+    arcsin (sin x) = x := arcsin_sin h1 h2
+
+theorem arccos_cos_eq_id (x : ℝ) (h1 : 0 ≤ x) (h2 : x ≤ Real.pi) :
+    arccos (cos x) = x := arccos_cos h1 h2
+
+theorem arctan_tan_eq_id (x : ℝ) (h1 : -(Real.pi / 2) < x) (h2 : x < Real.pi / 2) :
+    arctan (tan x) = x := arctan_tan h1 h2
+
+theorem arcosh_cosh_eq_id (x : ℝ) (hx : 0 ≤ x) :
+    arcosh (cosh x) = x := arcosh_cosh hx
+
+theorem sqr_minus_eq_sqr (x : ℝ) : (-x) ^ 2 = x ^ 2 := neg_sq x
+
 end OperatorMapStage2

@@ -228,76 +228,68 @@ def eval_tree(t: Tree, uf: tuple[int, ...], bf: tuple[int, ...], arity: int) -> 
 # 3. Catalog Lowering Recipes (Size > 2, from shadow.txt pp. 20-22)
 # =============================================================================
 CATALOG_RECIPES = [
-    # (target, sources, formula, domain, evidence_level)
-    ("sqrt",   ["exp", "half", "ln"],                       "exp(half(ln(x)))",                              "x > 0 (plus exact 0 -> 0)",       "proved_lean"),
-    ("sigma",  ["inv", "add", "exp", "minus"],              "inv(add(1, exp(minus(x))))",                    "all R (uses const 1)",            "proved_lean"),
-    ("tan",    ["div", "sin", "cos"],                       "div(sin(x), cos(x))",                           "cos(x) != 0",                     "proved_lean"),
-    ("sinh",   ["half", "sub", "exp", "minus"],             "half(sub(exp(x), exp(minus(x))))",              "all R",                           "proved_lean"),
-    ("cosh",   ["half", "add", "exp", "minus"],             "half(add(exp(x), exp(minus(x))))",              "all R",                           "proved_lean"),
-    ("tanh",   ["div", "sinh", "cosh"],                     "div(sinh(x), cosh(x))",                         "all R",                           "proved_lean"),
-    ("arsinh", ["ln", "add", "sqrt", "sqr"],                "ln(add(x, sqrt(add(sqr(x), 1))))",              "all R (uses const 1)",            "proved_lean"),
-    ("arcosh", ["ln", "add", "mul", "sqrt", "sub"],         "ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))","x >= 1 (uses const 1)",          "proved_lean"),
-    ("artanh", ["half", "ln", "div", "add", "sub"],         "half(ln(div(add(1, x), sub(1, x))))",           "-1 < x < 1 (uses const 1)",       "proved_lean"),
-    ("logx",   ["div", "ln"],                               "div(ln(y), ln(x))",                             "x > 0, y > 0, x != 1",            "proved_lean"),
-    ("pow",    ["exp", "mul", "ln"],                        "exp(mul(y, ln(x)))",                            "x > 0",                           "proved_lean"),
-    ("hypot",  ["sqrt", "add", "sqr"],                      "sqrt(add(sqr(x), sqr(y)))",                     "all R^2",                         "proved_lean"),
+    # (source_kind, target, sources, formula, domain, evidence_level, lean_theorem)
+    ("catalog_lowering", "sqrt",   ["exp", "half", "ln"],                       "exp(half(ln(x)))",                              "x > 0 (plus exact 0 -> 0)",       "proved_lean",    "OperatorMapStage2.sqrt_via_exp_half_ln"),
+    ("catalog_lowering", "sigma",  ["inv", "add", "exp", "minus"],              "inv(add(1, exp(minus(x))))",                    "all R (uses const 1)",            "catalog_recipe", ""),
+    ("catalog_lowering", "tan",    ["div", "sin", "cos"],                       "div(sin(x), cos(x))",                           "cos(x) != 0",                     "proved_lean",    "OperatorMapStage2.tan_via_div_sin_cos"),
+    ("catalog_lowering", "sinh",   ["half", "sub", "exp", "minus"],             "half(sub(exp(x), exp(minus(x))))",              "all R",                           "proved_lean",    "OperatorMapStage2.sinh_via_exp"),
+    ("catalog_lowering", "cosh",   ["half", "add", "exp", "minus"],             "half(add(exp(x), exp(minus(x))))",              "all R",                           "proved_lean",    "OperatorMapStage2.cosh_via_exp"),
+    ("catalog_lowering", "tanh",   ["div", "sinh", "cosh"],                     "div(sinh(x), cosh(x))",                         "all R",                           "proved_lean",    "OperatorMapStage2.tanh_via_div_sinh_cosh"),
+    ("catalog_lowering", "arsinh", ["ln", "add", "sqrt", "sqr"],                "ln(add(x, sqrt(add(sqr(x), 1))))",              "all R (uses const 1)",            "proved_lean",    "OperatorMapStage2.arsinh_via_ln_sqrt"),
+    ("catalog_lowering", "arcosh", ["ln", "add", "mul", "sqrt", "sub"],         "ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))","x >= 1 (uses const 1)",          "proved_lean",    "OperatorMapStage2.arcosh_via_ln_sqrt"),
+    ("catalog_lowering", "artanh", ["half", "ln", "div", "add", "sub"],         "half(ln(div(add(1, x), sub(1, x))))",           "-1 < x < 1 (uses const 1)",       "proved_lean",    "OperatorMapStage2.artanh_via_half_ln"),
+    ("catalog_lowering", "logx",   ["div", "ln"],                               "div(ln(y), ln(x))",                             "x > 0, y > 0, x != 1",            "proved_lean",    "OperatorMapStage2.logx_via_div_ln"),
+    ("catalog_lowering", "pow",    ["exp", "mul", "ln"],                        "exp(mul(y, ln(x)))",                            "x > 0",                           "proved_lean",    "OperatorMapStage2.pow_via_exp_mul_ln"),
+    ("catalog_lowering", "hypot",  ["sqrt", "add", "sqr"],                      "sqrt(add(sqr(x), sqr(y)))",                     "all R^2",                         "proved_lean",    "OperatorMapStage2.hypot_via_sqrt_add_sqr"),
     # Complex-chart catalog lowerings (recorded explicitly as catalog_recipe, not real-only)
-    ("sin",    ["div", "sub", "exp", "mul", "minus"],       "div(sub(exp(i*x), exp(-i*x)), 2*i)",            "complex chart (requires i, 2)",   "catalog_recipe"),
-    ("cos",    ["half", "add", "exp", "mul", "minus"],      "half(add(exp(i*x), exp(-i*x)))",                "complex chart (requires i)",      "catalog_recipe"),
-    ("arcsin", ["sqrt", "sub", "sqr", "ln", "add", "mul"],  "IM(ln(sqrt(1-x^2) + i*x))",                     "-1 <= x <= 1 (complex chart i)",  "catalog_recipe"),
-    ("arccos", ["sqrt", "sub", "sqr", "ln", "add", "mul"],  "IM(ln(x + i*sqrt(1-x^2)))",                     "-1 <= x <= 1 (complex chart i)",  "catalog_recipe"),
-    ("arctan", ["ln", "add", "mul"],                        "IM(ln(1 + i*x))",                               "all R (complex chart i)",         "catalog_recipe"),
-    # Cross-group bridge via exp/ln (size 3/4, proved in Lean)
-    ("add",    ["ln", "mul", "exp"],                        "ln(mul(exp(x), exp(y)))",                       "all R^2 (bridges mult -> add)",   "proved_lean"),
-    ("mul",    ["exp", "add", "ln"],                        "exp(add(ln(x), ln(y)))",                        "x > 0, y > 0 (bridges add->mult)","proved_lean"),
+    ("catalog_lowering", "sin",    ["div", "sub", "exp", "mul", "minus"],       "div(sub(exp(i*x), exp(-i*x)), 2*i)",            "complex chart (requires i, 2)",   "catalog_recipe", ""),
+    ("catalog_lowering", "cos",    ["half", "add", "exp", "mul", "minus"],      "half(add(exp(i*x), exp(-i*x)))",                "complex chart (requires i)",      "catalog_recipe", ""),
+    ("catalog_lowering", "arcsin", ["sqrt", "sub", "sqr", "ln", "add", "mul"],  "IM(ln(sqrt(1-x^2) + i*x))",                     "-1 <= x <= 1 (complex chart i)",  "catalog_recipe", ""),
+    ("catalog_lowering", "arccos", ["sqrt", "sub", "sqr", "ln", "add", "mul"],  "IM(ln(x + i*sqrt(1-x^2)))",                     "-1 <= x <= 1 (complex chart i)",  "catalog_recipe", ""),
+    ("catalog_lowering", "arctan", ["ln", "add", "mul"],                        "IM(ln(1 + i*x))",                               "all R (complex chart i)",         "catalog_recipe", ""),
+    # Cross-group bridges via exp/ln (given their own source_kind = "proved_bridge")
+    ("proved_bridge",    "add",    ["ln", "mul", "exp"],                        "ln(mul(exp(x), exp(y)))",                       "all R^2 (bridges mult -> add)",   "proved_lean",    "OperatorMapStage2.exp_ln_bridge_add"),
+    ("proved_bridge",    "mul",    ["exp", "add", "ln"],                        "exp(add(ln(x), ln(y)))",                        "x > 0, y > 0 (bridges add->mult)","proved_lean",    "OperatorMapStage2.exp_ln_bridge_mul"),
 ]
 
-# Known Lean-proved size <= 2 pairs (Stage 1 rational + Stage 2 real)
-# Used to upgrade numerical_grid hits that are formally proved in Lean to "proved_lean"
-LEAN_PROVED_SIZE2 = {
+# Exact map from (template_expr, filling, target) -> exact Lean theorem name.
+# Every entry is audited by audit_stage2_edges.py against OperatorMap.lean & OperatorMapStage2.lean.
+LEAN_PROVED_SIZE2: dict[tuple[str, str, str], str] = {
     # Stage 1 rational strict + value_only
-    ("b1(x, x)", "b1=mul", "sqr"),
-    ("b1(x, x)", "b1=avg", "id"),
-    ("b1(b1(x, x), x)", "b1=sub", "minus"),
-    ("b1(b1(x, x), x)", "b1=div", "inv"),
-    ("b1(b1(x, x), x)", "b1=avg", "id"),
-    ("b1(b2(x, x), x)", "b1=add, b2=sub", "id"),
-    ("b1(b2(x, x), x)", "b1=sub, b2=sub", "minus"),
-    ("b1(b2(x, x), x)", "b1=avg, b2=sub", "half"),
-    ("b1(b2(x, x), x)", "b1=mul, b2=avg", "sqr"),
-    ("b1(b2(x, x), x)", "b1=div, b2=div", "inv"),
-    ("b1(x, u1(y))", "u1=minus, b1=add", "sub"),
-    ("b1(x, u1(y))", "u1=minus, b1=sub", "add"),
-    ("b1(x, u1(y))", "u1=inv, b1=mul", "div"),
-    ("b1(x, u1(y))", "u1=inv, b1=div", "mul"),
-    ("u1(b1(x, y))", "u1=half, b1=add", "avg"),
-    ("u1(u1(x))", "u1=minus", "id"),
-    ("u1(u1(x))", "u1=inv", "id"),
-    ("b1(x, u1(x))", "u1=inv, b1=div", "sqr"),
-    # Stage 2 inverse pairs & symmetries proved in OperatorMapStage2.lean
-    ("u1(u2(x))", "u1=exp, u2=ln", "id"),
-    ("u1(u2(x))", "u1=ln, u2=exp", "id"),
-    ("u1(u2(x))", "u1=sqr, u2=sqrt", "id"),
-    ("u1(u2(x))", "u1=sqrt, u2=sqr", "id"),
-    ("u1(u2(x))", "u1=sin, u2=arcsin", "id"),
-    ("u1(u2(x))", "u1=cos, u2=arccos", "id"),
-    ("u1(u2(x))", "u1=tan, u2=arctan", "id"),
-    ("u1(u2(x))", "u1=sinh, u2=arsinh", "id"),
-    ("u1(u2(x))", "u1=arsinh, u2=sinh", "id"),
-    ("u1(u2(x))", "u1=cosh, u2=arcosh", "id"),
-    ("u1(u2(x))", "u1=tanh, u2=artanh", "id"),
-    ("u1(u2(x))", "u1=artanh, u2=tanh", "id"),
-    ("u1(u2(x))", "u1=arcsin, u2=sin", "id"),
-    ("u1(u2(x))", "u1=arccos, u2=cos", "id"),
-    ("u1(u2(x))", "u1=arctan, u2=tan", "id"),
-    ("u1(u2(x))", "u1=arcosh, u2=cosh", "id"),
-    ("u1(u2(x))", "u1=cos, u2=minus", "cos"),
-    ("u1(u2(x))", "u1=cosh, u2=minus", "cosh"),
-    ("u1(u2(x))", "u1=sqr, u2=minus", "sqr"),
-    ("u1(b1(x, y))", "u1=inv, b1=logx", "logx"),  # wait: inv(logx(x,y)) = logx(y,x), so Swap(logx) = PostComp(inv, logx)
-    ("u1(b1(y, x))", "u1=inv, b1=logx", "logx"),
-    ("b1(x, u1(y))", "u1=minus, b1=hypot", "hypot"),
-    ("b1(u1(x), y)", "u1=minus, b1=hypot", "hypot"),
+    ("b1(x, x)",           "b1=mul",              "sqr"):   "OperatorMap.strict_basis_sqr",
+    ("b1(b1(x, x), x)",    "b1=sub",              "minus"): "OperatorMap.strict_basis_minus",
+    ("b1(b1(x, x), x)",    "b1=div",              "inv"):   "OperatorMap.strict_basis_inv",
+    ("b1(b2(x, x), x)",    "b1=sub, b2=sub",      "minus"): "OperatorMap.strict_basis_minus",
+    ("b1(b2(x, x), x)",    "b1=avg, b2=sub",      "half"):  "OperatorMap.strict_basis_half",
+    ("b1(b2(x, x), x)",    "b1=div, b2=div",      "inv"):   "OperatorMap.strict_basis_inv",
+    ("b1(x, u1(y))",       "u1=minus, b1=add",    "sub"):   "OperatorMap.strict_rebuild_sub",
+    ("b1(x, u1(y))",       "u1=minus, b1=sub",    "add"):   "OperatorMap.strict_basis_add",
+    ("b1(x, u1(y))",       "u1=inv, b1=mul",      "div"):   "OperatorMap.strict_rebuild_div",
+    ("b1(x, u1(y))",       "u1=inv, b1=div",      "mul"):   "OperatorMap.value_only_rebuild_mul",
+    ("u1(b1(x, y))",       "u1=half, b1=add",     "avg"):   "OperatorMap.strict_rebuild_avg",
+    ("u1(u1(x))",          "u1=inv",              "id"):    "OperatorMap.refusal_split_id",
+    ("b1(x, u1(x))",       "u1=inv, b1=div",      "sqr"):   "OperatorMap.refusal_split_sqr",
+    # Stage 2 inverse pairs, symmetries & newly proved logx/pow size-<=2 identities
+    ("u1(u2(x))",          "u1=exp, u2=ln",       "id"):    "OperatorMapStage2.exp_ln_eq_id",
+    ("u1(u2(x))",          "u1=ln, u2=exp",       "id"):    "OperatorMapStage2.ln_exp_eq_id",
+    ("u1(u2(x))",          "u1=sqr, u2=sqrt",     "id"):    "OperatorMapStage2.sqr_sqrt_eq_id",
+    ("u1(u2(x))",          "u1=sin, u2=arcsin",   "id"):    "OperatorMapStage2.sin_arcsin_eq_id",
+    ("u1(u2(x))",          "u1=cos, u2=arccos",   "id"):    "OperatorMapStage2.cos_arccos_eq_id",
+    ("u1(u2(x))",          "u1=tan, u2=arctan",   "id"):    "OperatorMapStage2.tan_arctan_eq_id",
+    ("u1(u2(x))",          "u1=sinh, u2=arsinh",  "id"):    "OperatorMapStage2.sinh_arsinh_eq_id",
+    ("u1(u2(x))",          "u1=arsinh, u2=sinh",  "id"):    "OperatorMapStage2.arsinh_sinh_eq_id",
+    ("u1(u2(x))",          "u1=cosh, u2=arcosh",  "id"):    "OperatorMapStage2.cosh_arcosh_eq_id",
+    ("u1(u2(x))",          "u1=tanh, u2=artanh",  "id"):    "OperatorMapStage2.tanh_artanh_eq_id",
+    ("u1(u2(x))",          "u1=artanh, u2=tanh",  "id"):    "OperatorMapStage2.artanh_tanh_eq_id",
+    ("u1(u2(x))",          "u1=cos, u2=minus",    "cos"):   "OperatorMapStage2.cos_minus_eq_cos",
+    ("u1(u2(x))",          "u1=cosh, u2=minus",   "cosh"):  "OperatorMapStage2.cosh_minus_eq_cosh",
+    ("u1(u2(x))",          "u1=sqr, u2=minus",    "sqr"):   "OperatorMapStage2.sqr_minus_eq_sqr",
+    ("u1(b1(y, x))",       "u1=inv, b1=logx",     "logx"):  "OperatorMapStage2.logx_swap_eq_inv",
+    ("b1(x, u1(y))",       "u1=minus, b1=hypot",  "hypot"): "OperatorMapStage2.hypot_minus_right",
+    ("b1(u1(x), y)",       "u1=minus, b1=hypot",  "hypot"): "OperatorMapStage2.hypot_minus_left",
+    ("b1(b2(x, x), x)",    "b1=logx, b2=pow",     "inv"):   "OperatorMapStage2.logx_pow_self_eq_inv",
+    ("b1(x, b2(x, x))",    "b1=logx, b2=pow",     "id"):    "OperatorMapStage2.logx_self_pow_eq_id",
+    ("b1(x, b2(x, x))",    "b1=pow, b2=div",      "id"):    "OperatorMapStage2.pow_div_self_eq_id",
 }
 
 def main() -> None:
@@ -331,7 +323,8 @@ def main() -> None:
                         genuine = (tname not in used)
                         # Check if Stage-1 pure rational
                         is_stage1_rat = all(op in {"inv","half","minus","sqr","add","sub","mul","div","avg"} for op in used) and (tname in {"id","inv","half","minus","sqr","add","sub","mul","div","avg"})
-                        if (texpr, fill_str, tname) in LEAN_PROVED_SIZE2:
+                        lean_thm = LEAN_PROVED_SIZE2.get((texpr, fill_str, tname), "")
+                        if lean_thm:
                             ev = "proved_lean"
                         elif is_stage1_rat:
                             ev = "exact_symbolic_stage1"
@@ -349,18 +342,19 @@ def main() -> None:
                             "equivalence": eq_kind,
                             "genuine_synthesis": genuine,
                             "evidence_level": ev,
+                            "lean_theorem": lean_thm,
                             "domain_note": "matching real grid domain" if eq_kind == "strict" else "sub-domain / refusal-restricted on real grid",
                         }
                         edges.append(rec)
                         if not is_stage1_rat and genuine:
                             non_rational_size2_hits.append(rec)
 
-    # Add catalog-lowering recipes (size > 2)
-    for target, srcs, formula, dom, ev in CATALOG_RECIPES:
+    # Add catalog-lowering recipes and proved bridges (size > 2)
+    for skind, target, srcs, formula, dom, ev, lthm in CATALOG_RECIPES:
         edges.append({
             "stage": 2,
             "arity": 1 if target in U_NAMES else 2,
-            "source_kind": "catalog_lowering",
+            "source_kind": skind,
             "size": 0,  # multi-step (>2)
             "template_expr": formula,
             "filling": formula,
@@ -369,6 +363,7 @@ def main() -> None:
             "equivalence": "domain_guarded",
             "genuine_synthesis": True,
             "evidence_level": ev,
+            "lean_theorem": lthm,
             "domain_note": dom,
         })
 
@@ -415,7 +410,7 @@ def main() -> None:
             w.writerow([n, tag, 0, fam, dom])
 
     with (OUT_DIR / "stage2_rebuild_edges.csv").open("w", newline="", encoding="utf-8") as fh:
-        fieldnames = ["stage", "arity", "source_kind", "size", "template_expr", "filling", "used_ops", "target", "equivalence", "genuine_synthesis", "evidence_level", "domain_note"]
+        fieldnames = ["stage", "arity", "source_kind", "size", "template_expr", "filling", "used_ops", "target", "equivalence", "genuine_synthesis", "evidence_level", "lean_theorem", "domain_note"]
         w = csv.DictWriter(fh, fieldnames=fieldnames)
         w.writeheader()
         for e in edges:

@@ -18,10 +18,10 @@
   "counts": {
     "total_rebuild_edges": 146,
     "by_evidence_level": {
-      "proved_lean": 49,
-      "exact_symbolic_stage1": 56,
-      "catalog_recipe": 5,
-      "numerical_grid": 36
+      "proved_lean": 46,
+      "exact_symbolic_stage1": 61,
+      "catalog_recipe": 6,
+      "numerical_grid": 33
     },
     "non_rational_size_le_2_genuine_hits": 19
   },
@@ -43,7 +43,6 @@
       "minus",
       "mul",
       "pow",
-      "sigma",
       "sinh",
       "sqr",
       "sqrt",
@@ -55,6 +54,7 @@
       "arcsin",
       "arctan",
       "cos",
+      "sigma",
       "sin",
       "tan"
     ],
@@ -76,7 +76,6 @@
       "minus",
       "mul",
       "pow",
-      "sigma",
       "sin",
       "sinh",
       "sqr",
@@ -88,7 +87,8 @@
     "real_proved_missing_from_rat_expln_sincos": [
       "arccos",
       "arcsin",
-      "arctan"
+      "arctan",
+      "sigma"
     ],
     "complex_catalog_from_rat_expln_plus_i": [
       "add",

@@ -1,0 +1,41 @@
+stage,filling_id,scheme,origin,duplicate_of,target,used_ops,expr,rule,outcome,evidence_level,lean_theorem
+3,56,S2_accum_range,grid_over_hand_chosen_ingredients,,e,add;div,"fold(add, a0=0, t_k=1/k!)",A_n = sum_{k=0}^{n-1} 1/k! -> e,convergent,proved_lean,accum_e_series_tendsto
+3,57,S2_accum_range,grid_over_hand_chosen_ingredients,,inv(e),add;div;minus,"fold(add, a0=0, t_k=(-1)^k/k!)",A_n = sum_{k=0}^{n-1} (-1)^k/k! -> 1/e,convergent,proved_lean,accum_inv_e_series_tendsto
+3,58,S2_accum_range,grid_over_hand_chosen_ingredients,,exp,add;div;mul,"fold(add, a0=0, t_k=x^k/k!)",A_n = sum_{k=0}^{n-1} x^k/k! -> exp(x),convergent,proved_lean,accum_exp_series_tendsto
+3,60,S2_accum_range,grid_over_hand_chosen_ingredients,,ln(2),add;div;minus,"fold(add, a0=0, t_k=(-1)^k/(k+1))",Alternating harmonic series -> ln(2),convergent,numerical_only,
+3,61,S2_accum_range,grid_over_hand_chosen_ingredients,,ln,add;div;mul,"fold(add, a0=0, t_k=x^(k+1)/(k+1))",Mercator series sum x^(k+1)/(k+1) -> -ln(1-x) (|x|<1); at x=1/2 -> ln(2),convergent,proved_lean,accum_log_one_sub_tendsto;accum_log2_geom_tendsto
+3,62,S2_accum_range,grid_over_hand_chosen_ingredients,,pi,add;div;minus;mul,"fold(add, a0=0, t_k=(-1)^k/(2k+1))",Leibniz series -> pi/4,convergent,numerical_only,
+3,63,S2_accum_range,grid_over_hand_chosen_ingredients,,pi,add;div;sqr,"fold(add, a0=0, t_k=1/(k+1)^2)",Basel series -> pi^2/6,convergent,numerical_only,
+3,65,S2_accum_range,grid_over_hand_chosen_ingredients,,arctan,add;div;minus;mul,"fold(add, a0=0, t_k=(-1)^k*x^(2k+1)/(2k+1))",Gregory-Leibniz series -> arctan(x) (|x| <= 1),convergent,numerical_only,
+3,139,S2_accum_range,grid_over_hand_chosen_ingredients,,pi,add;div;mul;sqr;sub,"fold(mul, a0=1, t_k=4(k+1)^2/(4(k+1)^2-1))",Wallis product -> pi/2,convergent,numerical_only,
+3,234,S3_coupled_2var,grid_over_hand_chosen_ingredients,,sqrt,add;avg;div;inv;mul,"(a, b) -> (avg(a, b), harm(a, b))","Arithmetic-Harmonic Mean: a_n*b_n = a_0*b_0; a_n, b_n -> sqrt(a_0*b_0) Proved for a_0 > 0 and b_0 > 0; recorded seed (2, 1) satisfies this.",convergent,proved_lean,ahm_pos_and_prod;ahm_tendsto_sqrt
+3,235,S3_coupled_2var,grid_over_hand_chosen_ingredients,,AGM (beyond catalog),avg;mul;sqrt,"(a, b) -> (avg(a, b), geom(a, b))","Gauss Arithmetic-Geometric Mean M(a_0, b_0) (non-elementary elliptic limit) Proved only for 0 < b_0 <= a_0; recorded seed (2, 1) satisfies this.",convergent,proved_lean,agm_bounds;agm_converges
+3,240,S3_coupled_2var,grid_over_hand_chosen_ingredients,,sqrt,add;avg;div;inv;mul,"(a, b) -> (harm(a, b), avg(a, b))",Symmetric AHM (swapped pair) -> sqrt(a_0*b_0),convergent,numerical_only,
+3,242,S3_coupled_2var,grid_over_hand_chosen_ingredients,,GHM (beyond catalog),add;avg;div;inv;mul;sqrt,"(a, b) -> (harm(a, b), geom(a, b))","Geometric-Harmonic Mean = 1 / AGM(1/a_0, 1/b_0)",convergent,numerical_only,
+3,247,S3_coupled_2var,grid_over_hand_chosen_ingredients,,AGM (beyond catalog),avg;mul;sqrt,"(a, b) -> (geom(a, b), avg(a, b))","Symmetric AGM (swapped pair) -> M(a_0, b_0)",convergent,numerical_only,
+3,248,S3_coupled_2var,grid_over_hand_chosen_ingredients,,GHM (beyond catalog),add;avg;div;inv;mul;sqrt,"(a, b) -> (geom(a, b), harm(a, b))","Geometric-Harmonic Mean = 1 / AGM(1/a_0, 1/b_0)",convergent,numerical_only,
+3,250,S4_cont_frac,mechanical_grid,,sqrt(5),add;div,"add(1, div(1, a))",Fibonacci continued fraction -> phi = (1+sqrt(5))/2 Lean proof is for start a_0 = 2 only.,convergent,proved_lean,cf_golden_tendsto
+3,256,S4_cont_frac,mechanical_grid,,sqrt(2),add;div,"add(2, div(1, a))",Pell continued fraction -> 1 + sqrt(2) Lean proof is for start a_0 = 2 only.,convergent,proved_lean,cf_silver_tendsto
+3,304,S4_cont_frac,mechanical_grid,,sqrt,add;div,"add(1, div(x, a))",Converges to (1 + sqrt(1 + 4x))/2 for x > 0,closed_form,numerical_only,
+3,305,S4_cont_frac,mechanical_grid,,sqrt,add;div,"add(2, div(x, a))",Converges to 1 + sqrt(1 + x) for x > 0,convergent,numerical_only,
+3,310,S5_newton_relax,hand_written_candidate,,sqrt,avg;div,"avg(a, div(x, a))",Babylonian/Heron iteration -> sqrt(x) (x > 0) Proved for x > 0 and a_0 > 0.,convergent,proved_lean,heron_sqrt_tendsto
+3,311,S5_newton_relax,hand_written_candidate,,1,avg;div,"avg(a, div(1, a))",Heron at x=1 -> 1 (a_0 > 0),convergent,proved_lean,heron_one_tendsto
+3,312,S5_newton_relax,hand_written_candidate,,sqrt(2),avg;div,"avg(a, div(2, a))",Heron at x=2 -> sqrt(2) (a_0 > 0),convergent,proved_lean,heron_sqrt2_tendsto
+3,313,S5_newton_relax,hand_written_candidate,,1,avg;inv,"avg(a, inv(a))","avg(a, 1/a) -> 1 (a_0 > 0)",convergent,proved_lean,heron_one_tendsto
+3,315,S5_newton_relax,hand_written_candidate,,0,avg;minus,"avg(a, minus(a))",a_n = 0 for n >= 1,closed_form,exact_rational_symbolic,
+3,316,S5_newton_relax,hand_written_candidate,,0,avg;half,"avg(a, half(a))",a_n = (3/4)^n * a_0 -> 0,closed_form,proved_lean,relax_avg_half_closed;relax_avg_half_tendsto_zero
+3,317,S5_newton_relax,hand_written_candidate,,1,avg;sub,"avg(a, sub(2, a))",a_n = 1 for n >= 1,closed_form,exact_rational_symbolic,
+3,318,S5_newton_relax,hand_written_candidate,,sqrt,avg;div,"Newton(sqr(a)=x): avg(a, div(x, a))",Quadratic convergence to sqrt(x) Proved for x > 0 and a_0 > 0.,convergent,proved_lean,heron_sqrt_tendsto
+3,319,S5_newton_relax,hand_written_candidate,,inv,mul;sub,"Newton(inv(a)=x): mul(a, sub(2, mul(x, a)))",Newton-Schulz division-free reciprocal: 1 - x*a_n = (1 - x*a_0)^(2^n) -> inv(x) Convergence is proved when x != 0 and |1 - x*a_0| < 1.,convergent,proved_lean,newton_schulz_inv_error;newton_schulz_inv_tendsto
+3,320,S5_newton_relax,hand_written_candidate,,ln,add;exp;minus;mul;sub,"Newton(exp(a)=x): add(sub(a, 1), mul(x, exp(minus(a))))",Newton for exp(a)=x -> ln(x),convergent,numerical_only,
+3,321,S5_newton_relax,hand_written_candidate,,exp,add;ln;mul;sub,"Newton(ln(a)=x): mul(a, add(sub(1, ln(a)), x))",Newton for ln(a)=x -> exp(x),convergent,numerical_only,
+3,322,S5_newton_relax,hand_written_candidate,,arcsin,cos;div;sin;sub,"Newton(sin(a)=x): sub(a, div(sub(sin(a), x), cos(a)))",Newton for sin(a)=x -> arcsin(x),convergent,numerical_only,
+3,323,S5_newton_relax,hand_written_candidate,,arccos,add;cos;div;sin;sub,"Newton(cos(a)=x): add(a, div(sub(cos(a), x), sin(a)))",Newton for cos(a)=x -> arccos(x),convergent,numerical_only,
+3,324,S5_newton_relax,hand_written_candidate,,arctan,cos;mul;sqr;sub;tan,"Newton(tan(a)=x): sub(a, mul(sub(tan(a), x), sqr(cos(a))))",Newton for tan(a)=x -> arctan(x),convergent,numerical_only,
+3,325,S5_newton_relax,hand_written_candidate,,arsinh,cosh;div;sinh;sub,"Newton(sinh(a)=x): sub(a, div(sub(sinh(a), x), cosh(a)))",Newton for sinh(a)=x -> arsinh(x),convergent,numerical_only,
+3,326,S5_newton_relax,hand_written_candidate,,arcosh,cosh;div;sinh;sub,"Newton(cosh(a)=x): sub(a, div(sub(cosh(a), x), sinh(a)))",Newton for cosh(a)=x -> arcosh(x) (x > 1),convergent,numerical_only,
+3,327,S5_newton_relax,hand_written_candidate,,artanh,cosh;mul;sqr;sub;tanh,"Newton(tanh(a)=x): sub(a, mul(sub(tanh(a), x), sqr(cosh(a))))",Newton for tanh(a)=x -> artanh(x) (|x| < 1),convergent,numerical_only,
+3,328,S5_newton_relax,hand_written_candidate,,pi,cos;div;sin;sub,"Newton(sin(a)=0): sub(a, div(sin(a), cos(a)))",Newton near 3 -> pi (cubic convergence),convergent,numerical_only,
+3,329,S5_newton_relax,hand_written_candidate,,pi,add;cos;div;sin,"Newton(cos(a)=0): add(a, div(cos(a), sin(a)))",Newton near 3/2 -> pi/2 (cubic convergence),convergent,numerical_only,
+3,350,S2_accum_range,hand_written_candidate,,e,add;div;sub,"shadow_e_enclosure: S_n = sum_{k=0}^n 1/k!, W_n = (1/(n+1)!)/(1 - 1/(n+2))","0 <= e - S_n <= W_n for all n; at n=2: S2=5/2, W2=2/9, S2+W2=49/18 (shadow.txt p. 9)",convergent,proved_lean,shadow_e_enclosure_all_n;shadow_e_enclosure_n2
+3,351,S2_accum_range,hand_written_candidate,,pi,add;div;minus;mul,machin_catalog_pi: 4 * sum_{k=0}^{n-1} ((-1)^k/(2k+1)) * ((1/2)^(2k+1) + (1/3)^(2k+1)),Geometrically convergent rational series for pi via catalog recipe 4*(arctan(1/2)+arctan(1/3)),convergent,numerical_only,

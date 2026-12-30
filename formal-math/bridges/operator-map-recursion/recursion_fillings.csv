@@ -1,0 +1,352 @@
+id,scheme,origin,duplicate_of,expr,used_ops,seed,exact_rational,outcome,detail,sample_end,closed_form_rule,target_reached,evidence_level,lean_theorem
+1,S1_iter_unary,mechanical_grid,,inv(a),inv,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,2,"a_{2k} = a_0, a_{2k+1} = 1/a_0 (a_0 != 0)",,proved_lean,iter_inv_period2
+2,S1_iter_unary,mechanical_grid,,half(a),half,a0=2 (symbolic x),True,closed_form,slow_convergent_near_3.0517578e-05,3.0517578e-05,a_n = a_0 / 2^n -> 0,,proved_lean,iter_half_closed;iter_half_tendsto_zero
+3,S1_iter_unary,mechanical_grid,,minus(a),minus,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,2,"a_{2k} = a_0, a_{2k+1} = -a_0",,proved_lean,iter_minus_period2
+4,S1_iter_unary,mechanical_grid,,sqr(a),sqr,a0=2 (symbolic x),True,closed_form,unbounded_growth,1.15792e+77,a_n = a_0^(2^n); -> 0 for |a_0|<1,,proved_lean,iter_sqr_closed;iter_sqr_tendsto_zero
+5,S1_iter_unary,mechanical_grid,,exp(a),exp,a0=0.5,False,divergent,overflow_at_step_5,INF,,,numerical_only,
+6,S1_iter_unary,mechanical_grid,,ln(a),ln,a0=0.5,False,refused,refused_at_step_2,REFUSED,,,numerical_only,
+7,S1_iter_unary,mechanical_grid,,sqrt(a),sqrt,a0=0.5,False,closed_form,approx_limit_1,1,a_n = a_0^(1/2^n) -> 1 (a_0 > 0),,proved_lean,iter_sqrt_closed;iter_sqrt_tendsto_one
+8,S1_iter_unary,mechanical_grid,,sigma(a),sigma,a0=0.5,False,convergent,approx_limit_0.659046068407,0.659046068407,,,numerical_only,
+9,S1_iter_unary,mechanical_grid,,sin(a),sin,a0=0.5,False,convergent,slow_convergent_near_0.14992701,0.14992701,,,numerical_only,
+10,S1_iter_unary,mechanical_grid,,cos(a),cos,a0=0.5,False,convergent,approx_limit_0.739085133215,0.739085133215,,,numerical_only,
+11,S1_iter_unary,mechanical_grid,,tan(a),tan,a0=0.5,False,undetermined,no_cycle_or_limit_in_120_steps,0.44393,,,numerical_only,
+12,S1_iter_unary,mechanical_grid,,arcsin(a),arcsin,a0=0.5,False,refused,refused_at_step_10,REFUSED,,,numerical_only,
+13,S1_iter_unary,mechanical_grid,,arccos(a),arccos,a0=0.5,False,refused,refused_at_step_2,REFUSED,,,numerical_only,
+14,S1_iter_unary,mechanical_grid,,arctan(a),arctan,a0=0.5,False,convergent,slow_convergent_near_0.10930582,0.10930582,,,numerical_only,
+15,S1_iter_unary,mechanical_grid,,sinh(a),sinh,a0=0.5,False,divergent,overflow_at_step_17,INF,,,numerical_only,
+16,S1_iter_unary,mechanical_grid,,cosh(a),cosh,a0=0.5,False,divergent,overflow_at_step_6,INF,,,numerical_only,
+17,S1_iter_unary,mechanical_grid,,tanh(a),tanh,a0=0.5,False,convergent,slow_convergent_near_0.10891037,0.10891037,,,numerical_only,
+18,S1_iter_unary,mechanical_grid,,arsinh(a),arsinh,a0=0.5,False,convergent,slow_convergent_near_0.15157074,0.15157074,,,numerical_only,
+19,S1_iter_unary,mechanical_grid,,arcosh(a),arcosh,a0=2.0,False,refused,refused_at_step_3,REFUSED,,,numerical_only,
+20,S1_iter_unary,mechanical_grid,,artanh(a),artanh,a0=0.5,False,refused,refused_at_step_6,REFUSED,,,numerical_only,
+21,S1_iter_unary,mechanical_grid,,"add(1, a)",add,a0=2 (symbolic x),True,closed_form,monotone_unbounded,27,a_n = a_0 + n*(1),,proved_lean,iter_add_c_closed
+22,S1_iter_unary,mechanical_grid,,"add(a, 1)",add,a0=2 (symbolic x),True,closed_form,monotone_unbounded,27,a_n = a_0 + n*(1),,proved_lean,iter_add_c_closed
+23,S1_iter_unary,mechanical_grid,,"add(-1, a)",add,a0=2 (symbolic x),True,closed_form,monotone_unbounded,-23,a_n = a_0 + n*(-1),,proved_lean,iter_add_c_closed
+24,S1_iter_unary,mechanical_grid,,"add(a, -1)",add,a0=2 (symbolic x),True,closed_form,monotone_unbounded,-23,a_n = a_0 + n*(-1),,proved_lean,iter_add_c_closed
+25,S1_iter_unary,mechanical_grid,,"add(2, a)",add,a0=2 (symbolic x),True,closed_form,monotone_unbounded,52,a_n = a_0 + n*(2),,proved_lean,iter_add_c_closed
+26,S1_iter_unary,mechanical_grid,,"add(a, 2)",add,a0=2 (symbolic x),True,closed_form,monotone_unbounded,52,a_n = a_0 + n*(2),,proved_lean,iter_add_c_closed
+27,S1_iter_unary,mechanical_grid,,"sub(1, a)",sub,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,-1,"a_{2k} = a_0, a_{2k+1} = 1 - a_0 (period 2)",,proved_lean,iter_sub_left_period2
+28,S1_iter_unary,mechanical_grid,,"sub(a, 1)",sub,a0=2 (symbolic x),True,closed_form,monotone_unbounded,-23,a_n = a_0 - n*(1),,proved_lean,iter_sub_right_closed
+29,S1_iter_unary,mechanical_grid,,"sub(-1, a)",sub,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,-3,"a_{2k} = a_0, a_{2k+1} = -1 - a_0 (period 2)",,proved_lean,iter_sub_left_period2
+30,S1_iter_unary,mechanical_grid,,"sub(a, -1)",sub,a0=2 (symbolic x),True,closed_form,monotone_unbounded,27,a_n = a_0 - n*(-1),,proved_lean,iter_sub_right_closed
+31,S1_iter_unary,mechanical_grid,,"sub(2, a)",sub,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,0,"a_{2k} = a_0, a_{2k+1} = 2 - a_0 (period 2)",,proved_lean,iter_sub_left_period2
+32,S1_iter_unary,mechanical_grid,,"sub(a, 2)",sub,a0=2 (symbolic x),True,closed_form,monotone_unbounded,-48,a_n = a_0 - n*(2),,proved_lean,iter_sub_right_closed
+33,S1_iter_unary,mechanical_grid,,"mul(1, a)",mul,a0=2 (symbolic x),True,closed_form,constant_from_step_0_val_2,2,a_n = 1^n * a_0 = a_0,,proved_lean,iter_mul_c_closed
+34,S1_iter_unary,mechanical_grid,,"mul(a, 1)",mul,a0=2 (symbolic x),True,closed_form,constant_from_step_0_val_2,2,a_n = 1^n * a_0 = a_0,,proved_lean,iter_mul_c_closed
+35,S1_iter_unary,mechanical_grid,,"mul(-1, a)",mul,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,-2,a_n = (-1)^n * a_0 (period 2),,proved_lean,iter_mul_c_closed
+36,S1_iter_unary,mechanical_grid,,"mul(a, -1)",mul,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,-2,a_n = (-1)^n * a_0 (period 2),,proved_lean,iter_mul_c_closed
+37,S1_iter_unary,mechanical_grid,,"mul(2, a)",mul,a0=2 (symbolic x),True,closed_form,unbounded_growth,6.71089e+07,a_n = (2)^n * a_0,,proved_lean,iter_mul_c_closed
+38,S1_iter_unary,mechanical_grid,,"mul(a, 2)",mul,a0=2 (symbolic x),True,closed_form,unbounded_growth,6.71089e+07,a_n = (2)^n * a_0,,proved_lean,iter_mul_c_closed
+39,S1_iter_unary,mechanical_grid,,"div(1, a)",div,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,1/2,"a_{2k} = a_0, a_{2k+1} = (1)/a_0 (period 2, a_0 != 0)",,proved_lean,iter_div_left_period2
+40,S1_iter_unary,mechanical_grid,,"div(a, 1)",div,a0=2 (symbolic x),True,closed_form,constant_from_step_0_val_2,2,a_n = a_0 / 1^n = a_0,,proved_lean,iter_div_right_closed
+41,S1_iter_unary,mechanical_grid,,"div(-1, a)",div,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,-1/2,"a_{2k} = a_0, a_{2k+1} = (-1)/a_0 (period 2, a_0 != 0)",,proved_lean,iter_div_left_period2
+42,S1_iter_unary,mechanical_grid,,"div(a, -1)",div,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,-2,a_n = a_0 / (-1)^n (period 2),,proved_lean,iter_div_right_closed
+43,S1_iter_unary,mechanical_grid,,"div(2, a)",div,a0=2 (symbolic x),True,periodic,period_2_preperiod_0,1,"a_{2k} = a_0, a_{2k+1} = (2)/a_0 (period 2, a_0 != 0)",,proved_lean,iter_div_left_period2
+44,S1_iter_unary,mechanical_grid,,"div(a, 2)",div,a0=2 (symbolic x),True,closed_form,slow_convergent_near_5.9604645e-08,5.9604645e-08,a_n = a_0 / (2)^n -> 0,,proved_lean,iter_div_right_closed
+45,S1_iter_unary,mechanical_grid,,"avg(1, a)",avg,a0=2 (symbolic x),True,closed_form,slow_convergent_near_1,1,a_n = 1 + (a_0 - 1) / 2^n -> 1,,proved_lean,iter_avg_c_closed;iter_avg_c_tendsto
+46,S1_iter_unary,mechanical_grid,,"avg(a, 1)",avg,a0=2 (symbolic x),True,closed_form,slow_convergent_near_1,1,a_n = 1 + (a_0 - 1) / 2^n -> 1,,proved_lean,iter_avg_c_closed;iter_avg_c_tendsto
+47,S1_iter_unary,mechanical_grid,,"avg(-1, a)",avg,a0=2 (symbolic x),True,closed_form,slow_convergent_near_-0.99999991,-0.99999991,a_n = -1 + (a_0 - -1) / 2^n -> -1,,proved_lean,iter_avg_c_closed;iter_avg_c_tendsto
+48,S1_iter_unary,mechanical_grid,,"avg(a, -1)",avg,a0=2 (symbolic x),True,closed_form,slow_convergent_near_-0.99999991,-0.99999991,a_n = -1 + (a_0 - -1) / 2^n -> -1,,proved_lean,iter_avg_c_closed;iter_avg_c_tendsto
+49,S1_iter_unary,mechanical_grid,,"avg(2, a)",avg,a0=2 (symbolic x),True,closed_form,constant_from_step_0_val_2,2,a_n = 2 + (a_0 - 2) / 2^n -> 2,,proved_lean,iter_avg_c_closed;iter_avg_c_tendsto
+50,S1_iter_unary,mechanical_grid,,"avg(a, 2)",avg,a0=2 (symbolic x),True,closed_form,constant_from_step_0_val_2,2,a_n = 2 + (a_0 - 2) / 2^n -> 2,,proved_lean,iter_avg_c_closed;iter_avg_c_tendsto
+51,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=1)",add,a0=0,True,closed_form,monotone_unbounded,24,A_n = 0 + n,,proved_lean,iter_add_c_closed
+52,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=2)",add,a0=0,True,closed_form,monotone_unbounded,48,A_n = 0 + 2n,,proved_lean,iter_add_c_closed
+53,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=1/2^k)",add;half,a0=0,True,closed_form,slow_convergent_near_1.9999999,1.9999999,A_n = 2 - 2*(1/2)^n -> 2,,proved_lean,accum_geom_half_closed;accum_geom_half_tendsto
+54,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=(-1/2)^k)",add;half;minus,a0=0,True,closed_form,slow_convergent_near_0.66666663,0.66666663,A_n = (2/3)*(1 - (-1/2)^n) -> 2/3,,proved_lean,accum_geom_neg_half_closed
+55,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=2^k)",add;mul,a0=0,True,closed_form,unbounded_growth,1.67772e+07,A_n = 2^n - 1,,proved_lean,accum_geom_two_closed
+56,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=1/k!)",add;div,a0=0,True,convergent,approx_limit_2.71828182846,2.71828182846,A_n = sum_{k=0}^{n-1} 1/k! -> e,e,proved_lean,accum_e_series_tendsto
+57,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=(-1)^k/k!)",add;div;minus,a0=0,True,convergent,period_2_preperiod_0,39299278806015611311/106826515449937920000,A_n = sum_{k=0}^{n-1} (-1)^k/k! -> 1/e,inv(e),proved_lean,accum_inv_e_series_tendsto
+58,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=x^k/k!)",add;div;mul,"a0=0, x=1/2",True,convergent,approx_limit_1.6487212707,1.6487212707,A_n = sum_{k=0}^{n-1} x^k/k! -> exp(x),exp,proved_lean,accum_exp_series_tendsto
+59,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=1/(k+1))",add;div,a0=0,True,divergent,slow_convergent_near_3.7759582,3.7759582,Harmonic series sum 1/(k+1) -> +inf,,proved_lean,accum_harmonic_diverges
+60,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=(-1)^k/(k+1))",add;div;minus,a0=0,True,convergent,no_cycle_or_limit_in_24_steps,0.672747,Alternating harmonic series -> ln(2),ln(2),numerical_only,
+61,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=x^(k+1)/(k+1))",add;div;mul,"a0=0, x=1/2",True,convergent,slow_convergent_near_0.69314718,0.69314718,Mercator series sum x^(k+1)/(k+1) -> -ln(1-x) (|x|<1); at x=1/2 -> ln(2),ln,proved_lean,accum_log_one_sub_tendsto;accum_log2_geom_tendsto
+62,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=(-1)^k/(2k+1))",add;div;minus;mul,a0=0,True,convergent,slow_convergent_near_0.77498601,0.77498601,Leibniz series -> pi/4,pi,numerical_only,
+63,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=1/(k+1)^2)",add;div;sqr,a0=0,True,convergent,slow_convergent_near_1.6041234,1.6041234,Basel series -> pi^2/6,pi,numerical_only,
+64,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=0,True,divergent,monotone_unbounded,24.4898,,,numerical_only,
+65,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=0, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul,"a0=0, x=1/2",True,convergent,approx_limit_0.463647609001,0.463647609001,Gregory-Leibniz series -> arctan(x) (|x| <= 1),arctan,numerical_only,
+66,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=1)",add,a0=1,True,closed_form,monotone_unbounded,25,A_n = 1 + n,,proved_lean,iter_add_c_closed
+67,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=2)",add,a0=1,True,closed_form,monotone_unbounded,49,A_n = 1 + 2n,,proved_lean,iter_add_c_closed
+68,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=1/2^k)",add;half,a0=1,True,closed_form,slow_convergent_near_2.9999999,2.9999999,A_n = 3 - 2*(1/2)^n -> 3,,exact_rational_symbolic,
+69,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=(-1/2)^k)",add;half;minus,a0=1,True,closed_form,slow_convergent_near_1.6666666,1.6666666,A_n = 1 + (2/3)*(1 - (-1/2)^n) -> 5/3,,exact_rational_symbolic,
+70,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=2^k)",add;mul,a0=1,True,closed_form,unbounded_growth,1.67772e+07,A_n = 2^n,,exact_rational_symbolic,
+71,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=1/k!)",add;div,a0=1,True,convergent,approx_limit_3.71828182846,3.71828182846,,,numerical_only,
+72,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=(-1)^k/k!)",add;div;minus,a0=1,True,periodic,period_2_preperiod_0,146125794255953531311/106826515449937920000,,,numerical_only,
+73,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=x^k/k!)",add;div;mul,"a0=1, x=1/2",True,convergent,approx_limit_2.6487212707,2.6487212707,,,numerical_only,
+74,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=1/(k+1))",add;div,a0=1,True,divergent,slow_convergent_near_4.7759582,4.7759582,1 + Harmonic series -> +inf,,exact_rational_symbolic,
+75,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=(-1)^k/(k+1))",add;div;minus,a0=1,True,undetermined,no_cycle_or_limit_in_24_steps,1.67275,,,numerical_only,
+76,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=x^(k+1)/(k+1))",add;div;mul,"a0=1, x=1/2",True,convergent,slow_convergent_near_1.6931472,1.6931472,,,numerical_only,
+77,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=(-1)^k/(2k+1))",add;div;minus;mul,a0=1,True,convergent,slow_convergent_near_1.774986,1.774986,,,numerical_only,
+78,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=1/(k+1)^2)",add;div;sqr,a0=1,True,convergent,slow_convergent_near_2.6041234,2.6041234,,,numerical_only,
+79,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=1,True,divergent,monotone_unbounded,25.4898,,,numerical_only,
+80,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(add, a0=1, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul,"a0=1, x=1/2",True,convergent,approx_limit_1.463647609,1.463647609,,,numerical_only,
+81,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=1)",sub,a0=0,True,closed_form,monotone_unbounded,-24,A_n = 0 - n,,proved_lean,iter_sub_right_closed
+82,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=2)",sub,a0=0,True,closed_form,monotone_unbounded,-48,A_n = 0 - 2n,,proved_lean,iter_sub_right_closed
+83,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=1/2^k)",half;sub,a0=0,True,convergent,slow_convergent_near_-1.9999999,-1.9999999,,,numerical_only,
+84,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=(-1/2)^k)",half;minus;sub,a0=0,True,convergent,slow_convergent_near_-0.66666663,-0.66666663,,,numerical_only,
+85,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=2^k)",mul;sub,a0=0,True,divergent,unbounded_growth,-1.67772e+07,,,numerical_only,
+86,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=1/k!)",add;div;sub,a0=0,True,convergent,approx_limit_-2.71828182846,-2.71828182846,,,numerical_only,
+87,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=(-1)^k/k!)",add;div;minus;sub,a0=0,True,periodic,period_2_preperiod_0,-39299278806015611311/106826515449937920000,,,numerical_only,
+88,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=x^k/k!)",add;div;mul;sub,"a0=0, x=1/2",True,convergent,approx_limit_-1.6487212707,-1.6487212707,,,numerical_only,
+89,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=1/(k+1))",add;div;sub,a0=0,True,convergent,slow_convergent_near_-3.7759582,-3.7759582,,,numerical_only,
+90,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=(-1)^k/(k+1))",add;div;minus;sub,a0=0,True,undetermined,no_cycle_or_limit_in_24_steps,-0.672747,,,numerical_only,
+91,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=x^(k+1)/(k+1))",add;div;mul;sub,"a0=0, x=1/2",True,convergent,slow_convergent_near_-0.69314718,-0.69314718,,,numerical_only,
+92,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=(-1)^k/(2k+1))",add;div;minus;mul;sub,a0=0,True,convergent,slow_convergent_near_-0.77498601,-0.77498601,,,numerical_only,
+93,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=1/(k+1)^2)",add;div;sqr;sub,a0=0,True,convergent,slow_convergent_near_-1.6041234,-1.6041234,,,numerical_only,
+94,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=0,True,divergent,monotone_unbounded,-24.4898,,,numerical_only,
+95,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=0, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul;sub,"a0=0, x=1/2",True,convergent,approx_limit_-0.463647609001,-0.463647609001,,,numerical_only,
+96,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=1)",sub,a0=1,True,closed_form,monotone_unbounded,-23,A_n = 1 - n,,proved_lean,iter_sub_right_closed
+97,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=2)",sub,a0=1,True,closed_form,monotone_unbounded,-47,A_n = 1 - 2n,,proved_lean,iter_sub_right_closed
+98,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=1/2^k)",half;sub,a0=1,True,convergent,slow_convergent_near_-0.99999988,-0.99999988,,,numerical_only,
+99,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=(-1/2)^k)",half;minus;sub,a0=1,True,convergent,slow_convergent_near_0.33333337,0.33333337,,,numerical_only,
+100,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=2^k)",mul;sub,a0=1,True,divergent,unbounded_growth,-1.67772e+07,,,numerical_only,
+101,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=1/k!)",add;div;sub,a0=1,True,convergent,approx_limit_-1.71828182846,-1.71828182846,,,numerical_only,
+102,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=(-1)^k/k!)",add;div;minus;sub,a0=1,True,periodic,period_2_preperiod_0,67527236643922308689/106826515449937920000,,,numerical_only,
+103,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=x^k/k!)",add;div;mul;sub,"a0=1, x=1/2",True,convergent,approx_limit_-0.6487212707,-0.6487212707,,,numerical_only,
+104,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=1/(k+1))",add;div;sub,a0=1,True,convergent,slow_convergent_near_-2.7759582,-2.7759582,,,numerical_only,
+105,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=(-1)^k/(k+1))",add;div;minus;sub,a0=1,True,convergent,slow_convergent_near_0.3272525,0.3272525,,,numerical_only,
+106,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=x^(k+1)/(k+1))",add;div;mul;sub,"a0=1, x=1/2",True,convergent,slow_convergent_near_0.30685282,0.30685282,,,numerical_only,
+107,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=(-1)^k/(2k+1))",add;div;minus;mul;sub,a0=1,True,convergent,slow_convergent_near_0.22501399,0.22501399,,,numerical_only,
+108,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=1/(k+1)^2)",add;div;sqr;sub,a0=1,True,convergent,slow_convergent_near_-0.6041234,-0.6041234,,,numerical_only,
+109,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=1,True,divergent,monotone_unbounded,-23.4898,,,numerical_only,
+110,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(sub, a0=1, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul;sub,"a0=1, x=1/2",True,convergent,approx_limit_0.536352390999,0.536352390999,,,numerical_only,
+111,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=1)",mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+112,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=2)",mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+113,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=1/2^k)",half;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+114,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=(-1/2)^k)",half;minus;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+115,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=2^k)",mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+116,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=1/k!)",add;div;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+117,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=(-1)^k/k!)",add;div;minus;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+118,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=x^k/k!)",add;div;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+119,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=1/(k+1))",add;div;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+120,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=(-1)^k/(k+1))",add;div;minus;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+121,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=x^(k+1)/(k+1))",add;div;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+122,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=(-1)^k/(2k+1))",add;div;minus;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+123,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=1/(k+1)^2)",add;div;mul;sqr,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+124,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+125,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=0, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_0_val_0,0,A_n = 0,,exact_rational_symbolic,
+126,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=1)",mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,A_n = 1,,proved_lean,iter_mul_c_closed
+127,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=2)",mul,a0=1,True,closed_form,unbounded_growth,1.67772e+07,A_n = 2^n,,proved_lean,iter_mul_c_closed
+128,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=1/2^k)",half;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+129,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=(-1/2)^k)",half;minus;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+130,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=2^k)",mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+131,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=1/k!)",add;div;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+132,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=(-1)^k/k!)",add;div;minus;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+133,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=x^k/k!)",add;div;mul,"a0=1, x=1/2",True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+134,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=1/(k+1))",add;div;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,A_n = 1/n! -> 0,,exact_rational_symbolic,
+135,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=(-1)^k/(k+1))",add;div;minus;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+136,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=x^(k+1)/(k+1))",add;div;mul,"a0=1, x=1/2",True,convergent,approx_limit_2.49790716472e-82,2.49790716472e-82,,,numerical_only,
+137,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=(-1)^k/(2k+1))",add;div;minus;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+138,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=1/(k+1)^2)",add;div;mul;sqr,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+139,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=1,True,convergent,slow_convergent_near_1.5548504,1.5548504,Wallis product -> pi/2,pi,numerical_only,
+140,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(mul, a0=1, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul,"a0=1, x=1/2",True,convergent,approx_limit_-2.99599060236e-84,-2.99599060236e-84,,,numerical_only,
+141,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=1)",div,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+142,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=2)",div,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+143,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=1/2^k)",div;half,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+144,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=(-1/2)^k)",div;half;minus,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+145,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=2^k)",div;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+146,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=1/k!)",add;div,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+147,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=(-1)^k/k!)",add;div;minus,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+148,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=x^k/k!)",add;div;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+149,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=1/(k+1))",add;div,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+150,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=(-1)^k/(k+1))",add;div;minus,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+151,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=x^(k+1)/(k+1))",add;div;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+152,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=(-1)^k/(2k+1))",add;div;minus;mul,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+153,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=1/(k+1)^2)",add;div;sqr,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+154,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=0,True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+155,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=0, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_0_val_0,0,A_n = 0 (all terms nonzero),,exact_rational_symbolic,
+156,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=1)",div,a0=1,True,closed_form,constant_from_step_0_val_1,1,A_n = 1,,proved_lean,iter_div_right_closed
+157,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=2)",div,a0=1,True,closed_form,slow_convergent_near_5.9604645e-08,5.9604645e-08,A_n = 1/2^n -> 0,,proved_lean,iter_div_right_closed
+158,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=1/2^k)",div;half,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+159,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=(-1/2)^k)",div;half;minus,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+160,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=2^k)",div;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+161,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=1/k!)",add;div,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+162,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=(-1)^k/k!)",add;div;minus,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+163,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=x^k/k!)",add;div;mul,"a0=1, x=1/2",True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+164,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=1/(k+1))",add;div,a0=1,True,closed_form,constant_from_step_0_val_1,1,A_n = n!,,exact_rational_symbolic,
+165,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=(-1)^k/(k+1))",add;div;minus,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+166,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=x^(k+1)/(k+1))",add;div;mul,"a0=1, x=1/2",True,divergent,unbounded_growth,4.00335e+81,,,numerical_only,
+167,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=(-1)^k/(2k+1))",add;div;minus;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+168,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=1/(k+1)^2)",add;div;sqr,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+169,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=4(k+1)^2/(4(k+1)^2-1))",add;div;mul;sqr;sub,a0=1,True,convergent,slow_convergent_near_0.64314869,0.64314869,,,numerical_only,
+170,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(div, a0=1, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;div;minus;mul,"a0=1, x=1/2",True,divergent,unbounded_growth,-3.33779e+83,,,numerical_only,
+171,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=1)",avg,a0=0,True,convergent,slow_convergent_near_0.99999994,0.99999994,,,numerical_only,
+172,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=2)",avg,a0=0,True,convergent,slow_convergent_near_1.9999999,1.9999999,,,numerical_only,
+173,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=1/2^k)",avg;half,a0=0,True,closed_form,constant_from_step_1_val_1/2,1/2,,,numerical_only,
+174,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=(-1/2)^k)",avg;half;minus,a0=0,True,periodic,period_2_preperiod_0,0,,,numerical_only,
+175,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=2^k)",avg;mul,a0=0,True,divergent,unbounded_growth,5.59241e+06,,,numerical_only,
+176,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=1/k!)",add;avg;div,a0=0,True,convergent,slow_convergent_near_4.4042206e-07,4.4042206e-07,,,numerical_only,
+177,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=(-1)^k/k!)",add;avg;div;minus,a0=0,True,convergent,slow_convergent_near_8.0666115e-09,8.0666115e-09,,,numerical_only,
+178,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=x^k/k!)",add;avg;div;mul,"a0=0, x=1/2",True,closed_form,constant_from_step_1_val_1/2,1/2,,,numerical_only,
+179,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=1/(k+1))",add;avg;div,a0=0,True,closed_form,constant_from_step_1_val_1/2,1/2,,,numerical_only,
+180,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=(-1)^k/(k+1))",add;avg;div;minus,a0=0,True,periodic,period_2_preperiod_0,-1164834012859/85065392455680,,,numerical_only,
+181,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=x^(k+1)/(k+1))",add;avg;div;mul,"a0=0, x=1/2",True,convergent,slow_convergent_near_1.1253232e-07,1.1253232e-07,,,numerical_only,
+182,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=(-1)^k/(2k+1))",add;avg;div;minus;mul,a0=0,True,convergent,slow_convergent_near_-0.0069901977,-0.0069901977,,,numerical_only,
+183,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=1/(k+1)^2)",add;avg;div;sqr,a0=0,True,convergent,slow_convergent_near_0.0019178549,0.0019178549,,,numerical_only,
+184,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=4(k+1)^2/(4(k+1)^2-1))",add;avg;div;mul;sqr;sub,a0=0,True,convergent,slow_convergent_near_1.0004796,1.0004796,,,numerical_only,
+185,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=0, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;avg;div;minus;mul,"a0=0, x=1/2",True,convergent,slow_convergent_near_2.594053e-08,2.594053e-08,,,numerical_only,
+186,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=1)",avg,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+187,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=2)",avg,a0=1,True,convergent,slow_convergent_near_1.9999999,1.9999999,,,numerical_only,
+188,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=1/2^k)",avg;half,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+189,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=(-1/2)^k)",avg;half;minus,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+190,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=2^k)",avg;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+191,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=1/k!)",add;avg;div,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+192,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=(-1)^k/k!)",add;avg;div;minus,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+193,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=x^k/k!)",add;avg;div;mul,"a0=1, x=1/2",True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+194,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=1/(k+1))",add;avg;div,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+195,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=(-1)^k/(k+1))",add;avg;div;minus,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+196,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=x^(k+1)/(k+1))",add;avg;div;mul,"a0=1, x=1/2",True,convergent,slow_convergent_near_1.7213697e-07,1.7213697e-07,,,numerical_only,
+197,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=(-1)^k/(2k+1))",add;avg;div;minus;mul,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+198,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=1/(k+1)^2)",add;avg;div;sqr,a0=1,True,closed_form,constant_from_step_0_val_1,1,,,numerical_only,
+199,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=4(k+1)^2/(4(k+1)^2-1))",add;avg;div;mul;sqr;sub,a0=1,True,convergent,slow_convergent_near_1.0004797,1.0004797,,,numerical_only,
+200,S2_accum_range,grid_over_hand_chosen_ingredients,,"fold(avg, a0=1, t_k=(-1)^k*x^(2k+1)/(2k+1))",add;avg;div;minus;mul,"a0=1, x=1/2",True,convergent,slow_convergent_near_8.5545175e-08,8.5545175e-08,,,numerical_only,
+201,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), add(a, b))",add,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:monotone_unbounded,"(393216, 393216)",,,numerical_only,
+202,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), sub(a, b))",add;sub,"(a0, b0)=(2, 1)",True,closed_form,a:monotone_unbounded; b:constant_from_step_0_val_1,"(1024, 1)","(a_{2k}, b_{2k}) = (2^k a_0, 2^k b_0)",,proved_lean,coupled_add_sub_even
+203,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), mul(a, b))",add;mul,"(a0, b0)=(2, 1)",True,divergent,a:unbounded_growth; b:unbounded_growth,"(8.60855e+45, 2.10994e+74)",,,numerical_only,
+204,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), div(a, b))",add;div,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:no_cycle_or_limit_in_18_steps,"(55.1492, 3.15032)",,,numerical_only,
+205,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), avg(a, b))",add;avg,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:monotone_unbounded,"(2955.78, 1477.89)",,,numerical_only,
+206,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), harm(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:monotone_unbounded,"(35.1555, 14.5639)",,,numerical_only,
+207,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (add(a, b), geom(a, b))",add;mul;sqrt,"(a0, b0)=(2, 1)",False,divergent,a:monotone_unbounded; b:monotone_unbounded,"(8.98457e+06, 4.18296e+06)",,,numerical_only,
+208,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), add(a, b))",add;sub,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:no_cycle_or_limit_in_18_steps,"(-512, 1024)",,,numerical_only,
+209,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), sub(a, b))",sub,"(a0, b0)=(2, 1)",True,closed_form,fixed_pair_from_step_2,"(0, 0)",,,exact_rational_symbolic,
+210,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), mul(a, b))",mul;sub,"(a0, b0)=(2, 1)",True,undetermined,a:period_2_preperiod_2; b:constant_from_step_1_val_2,"(-1, 2)",,,numerical_only,
+211,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), div(a, b))",div;sub,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:no_cycle_or_limit_in_18_steps,"(-564.785, 2795.24)",,,numerical_only,
+212,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), avg(a, b))",avg;sub,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:no_cycle_or_limit_in_18_steps,"(1.48315, 1.38942)",,,numerical_only,
+213,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), harm(a, b))",add;avg;div;inv;mul;sub,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:no_cycle_or_limit_in_18_steps,"(-15.8368, 79.2111)",,,numerical_only,
+214,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (sub(a, b), geom(a, b))",mul;sqrt;sub,"(a0, b0)=(2, 1)",False,refused,a:no_cycle_or_limit_in_40_steps; b:refused_at_step_3,REFUSED,,,numerical_only,
+215,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), add(a, b))",add;mul,"(a0, b0)=(2, 1)",True,divergent,a:constant_from_step_0_val_2; b:unbounded_growth,"(2, 8.60855e+45)",,,numerical_only,
+216,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), sub(a, b))",mul;sub,"(a0, b0)=(2, 1)",True,closed_form,fixed_pair_from_step_0,"(2, 1)",,,exact_rational_symbolic,
+217,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), mul(a, b))",mul,"(a0, b0)=(2, 1)",True,divergent,a:constant_from_step_0_val_2; b:unbounded_growth,"(2, 1.15792e+77)",,,numerical_only,
+218,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), div(a, b))",div;mul,"(a0, b0)=(2, 1)",True,undetermined,a:constant_from_step_0_val_2; b:period_2_preperiod_0,"(2, 1)",,,numerical_only,
+219,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), avg(a, b))",avg;mul,"(a0, b0)=(2, 1)",True,divergent,a:constant_from_step_0_val_2; b:unbounded_growth,"(2, 6.86981e+15)",,,numerical_only,
+220,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), harm(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,divergent,a:constant_from_step_0_val_2; b:monotone_unbounded,"(2, 204.481)",,,numerical_only,
+221,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (mul(a, b), geom(a, b))",mul;sqrt,"(a0, b0)=(2, 1)",False,divergent,a:overflow_at_step_16; b:overflow_at_step_18,"(INF, INF)",,,numerical_only,
+222,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), add(a, b))",add;div,"(a0, b0)=(2, 1)",True,undetermined,a:constant_from_step_0_val_2; b:slow_convergent_near_5.8284271,"(2, 5.8284271)",,,numerical_only,
+223,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), sub(a, b))",div;sub,"(a0, b0)=(2, 1)",True,closed_form,fixed_pair_from_step_0,"(2, 1)",,,exact_rational_symbolic,
+224,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), mul(a, b))",div;mul,"(a0, b0)=(2, 1)",True,undetermined,a:constant_from_step_0_val_2; b:constant_from_step_2_val_4,"(2, 4)",,,numerical_only,
+225,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), div(a, b))",div,"(a0, b0)=(2, 1)",True,closed_form,fixed_pair_from_step_2,"(1, 1)",,,exact_rational_symbolic,
+226,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), avg(a, b))",avg;div,"(a0, b0)=(2, 1)",True,undetermined,a:constant_from_step_0_val_2; b:no_cycle_or_limit_in_18_steps,"(2, 1.74331)",,,numerical_only,
+227,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), harm(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,undetermined,a:constant_from_step_0_val_2; b:no_cycle_or_limit_in_18_steps,"(2, 1.62193)",,,numerical_only,
+228,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (div(a, b), geom(a, b))",div;mul;sqrt,"(a0, b0)=(2, 1)",False,undetermined,a:no_cycle_or_limit_in_40_steps; b:no_cycle_or_limit_in_40_steps,"(0.489961, 0.732844)",,,numerical_only,
+229,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), add(a, b))",add;avg,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:monotone_unbounded,"(1477.89, 2955.78)",,,numerical_only,
+230,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), sub(a, b))",avg;sub,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:constant_from_step_0_val_1,"(2.59078, 1)",,,numerical_only,
+231,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), mul(a, b))",avg;mul,"(a0, b0)=(2, 1)",True,divergent,a:unbounded_growth; b:unbounded_growth,"(6.86981e+15, 8.42851e+25)",,,numerical_only,
+232,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), div(a, b))",avg;div,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:no_cycle_or_limit_in_18_steps,"(53.3969, 0.0533203)",,,numerical_only,
+233,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), avg(a, b))",avg,"(a0, b0)=(2, 1)",True,closed_form,fixed_pair_from_step_1,"(3/2, 3/2)","(a_n, b_n) = (avg(a_0, b_0), avg(a_0, b_0)) for n >= 1",,exact_rational_symbolic,
+234,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), harm(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,convergent,a:slow_convergent_near_1.4142136; b:slow_convergent_near_1.4142136,"(1.4142136, 1.4142136)","Arithmetic-Harmonic Mean: a_n*b_n = a_0*b_0; a_n, b_n -> sqrt(a_0*b_0) Proved for a_0 > 0 and b_0 > 0; recorded seed (2, 1) satisfies this.",sqrt,proved_lean,ahm_pos_and_prod;ahm_tendsto_sqrt
+235,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (avg(a, b), geom(a, b))",avg;mul;sqrt,"(a0, b0)=(2, 1)",False,convergent,a:approx_limit_1.45679103105; b:approx_limit_1.45679103105,"(1.45679103105, 1.45679103105)","Gauss Arithmetic-Geometric Mean M(a_0, b_0) (non-elementary elliptic limit) Proved only for 0 < b_0 <= a_0; recorded seed (2, 1) satisfies this.",AGM (beyond catalog),proved_lean,agm_bounds;agm_converges
+236,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), add(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,divergent,a:monotone_unbounded; b:monotone_unbounded,"(14.5639, 35.1555)",,,numerical_only,
+237,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), sub(a, b))",add;avg;div;inv;mul;sub,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:constant_from_step_0_val_1,"(-16.7326, 1)",,,numerical_only,
+238,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), mul(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,divergent,a:period_3_preperiod_0; b:unbounded_growth,"(45671926166590716193865151022383844364247891968/223355655925643380727073359174830586309063839, 1.17879e+09)",,,numerical_only,
+239,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), div(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,undetermined,a:no_cycle_or_limit_in_18_steps; b:no_cycle_or_limit_in_18_steps,"(0.0323489, 0.000731912)",,,numerical_only,
+240,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), avg(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,convergent,a:slow_convergent_near_1.4142136; b:slow_convergent_near_1.4142136,"(1.4142136, 1.4142136)",Symmetric AHM (swapped pair) -> sqrt(a_0*b_0),sqrt,numerical_only,
+241,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), harm(a, b))",add;avg;div;inv;mul,"(a0, b0)=(2, 1)",True,closed_form,fixed_pair_from_step_1,"(4/3, 4/3)","(a_n, b_n) = (harm(a_0, b_0), harm(a_0, b_0)) for n >= 1",,exact_rational_symbolic,
+242,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (harm(a, b), geom(a, b))",add;avg;div;inv;mul;sqrt,"(a0, b0)=(2, 1)",False,convergent,a:approx_limit_1.37288050062; b:approx_limit_1.37288050062,"(1.37288050062, 1.37288050062)","Geometric-Harmonic Mean = 1 / AGM(1/a_0, 1/b_0)",GHM (beyond catalog),numerical_only,
+243,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), add(a, b))",add;mul;sqrt,"(a0, b0)=(2, 1)",False,divergent,a:monotone_unbounded; b:monotone_unbounded,"(4.18296e+06, 8.98457e+06)",,,numerical_only,
+244,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), sub(a, b))",mul;sqrt;sub,"(a0, b0)=(2, 1)",False,refused,a:refused_at_step_5; b:no_cycle_or_limit_in_40_steps,REFUSED,,,numerical_only,
+245,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), mul(a, b))",mul;sqrt,"(a0, b0)=(2, 1)",False,divergent,a:overflow_at_step_18; b:overflow_at_step_16,"(INF, INF)",,,numerical_only,
+246,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), div(a, b))",div;mul;sqrt,"(a0, b0)=(2, 1)",False,divergent,a:no_cycle_or_limit_in_40_steps; b:overflow_at_step_27,"(1.01621e-88, INF)",,,numerical_only,
+247,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), avg(a, b))",avg;mul;sqrt,"(a0, b0)=(2, 1)",False,convergent,a:approx_limit_1.45679103105; b:approx_limit_1.45679103105,"(1.45679103105, 1.45679103105)","Symmetric AGM (swapped pair) -> M(a_0, b_0)",AGM (beyond catalog),numerical_only,
+248,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), harm(a, b))",add;avg;div;inv;mul;sqrt,"(a0, b0)=(2, 1)",False,convergent,a:approx_limit_1.37288050062; b:approx_limit_1.37288050062,"(1.37288050062, 1.37288050062)","Geometric-Harmonic Mean = 1 / AGM(1/a_0, 1/b_0)",GHM (beyond catalog),numerical_only,
+249,S3_coupled_2var,grid_over_hand_chosen_ingredients,,"(a, b) -> (geom(a, b), geom(a, b))",mul;sqrt,"(a0, b0)=(2, 1)",False,closed_form,a:constant_val_1.41421356237; b:constant_val_1.41421356237,"(1.41421356237, 1.41421356237)","(a_n, b_n) = (sqrt(a_0*b_0), sqrt(a_0*b_0)) for n >= 1",,exact_rational_symbolic,
+250,S4_cont_frac,mechanical_grid,,"add(1, div(1, a))",add;div,a0=2,True,convergent,approx_limit_1.61803398875,1.61803398875,Fibonacci continued fraction -> phi = (1+sqrt(5))/2 Lean proof is for start a_0 = 2 only.,sqrt(5),proved_lean,cf_golden_tendsto
+251,S4_cont_frac,mechanical_grid,,"add(1, div(-1, a))",add;div,a0=2,True,periodic,period_3_preperiod_0,2,Equivalent to 1 - 1/a (period 3),,exact_rational_symbolic,
+252,S4_cont_frac,mechanical_grid,,"add(1, div(2, a))",add;div,a0=2,True,closed_form,constant_from_step_0_val_2,2,,,exact_rational_symbolic,
+253,S4_cont_frac,mechanical_grid,,"add(-1, div(1, a))",add;div,a0=2,True,convergent,slow_convergent_near_-1.618034,-1.618034,,,numerical_only,
+254,S4_cont_frac,mechanical_grid,,"add(-1, div(-1, a))",add;div,a0=2,True,periodic,period_3_preperiod_0,2,Equivalent to -1 - 1/a (period 3),,exact_rational_symbolic,
+255,S4_cont_frac,mechanical_grid,,"add(-1, div(2, a))",add;div,a0=2,True,refused,refused_at_step_2,REFUSED,,,exact_rational_symbolic,
+256,S4_cont_frac,mechanical_grid,,"add(2, div(1, a))",add;div,a0=2,True,convergent,approx_limit_2.41421356237,2.41421356237,Pell continued fraction -> 1 + sqrt(2) Lean proof is for start a_0 = 2 only.,sqrt(2),proved_lean,cf_silver_tendsto
+257,S4_cont_frac,mechanical_grid,,"add(2, div(-1, a))",add;div,a0=2,True,convergent,slow_convergent_near_1.0322581,1.0322581,,,numerical_only,
+258,S4_cont_frac,mechanical_grid,,"add(2, div(2, a))",add;div,a0=2,True,convergent,approx_limit_2.73205080757,2.73205080757,,,numerical_only,
+259,S4_cont_frac,mechanical_grid,,"add(1, mul(1, a))",add;mul,a0=2,True,divergent,monotone_unbounded,32,,,numerical_only,
+260,S4_cont_frac,mechanical_grid,,"add(1, mul(-1, a))",add;mul,a0=2,True,periodic,period_2_preperiod_0,2,,,exact_rational_symbolic,
+261,S4_cont_frac,mechanical_grid,,"add(1, mul(2, a))",add;mul,a0=2,True,divergent,unbounded_growth,3.22123e+09,,,numerical_only,
+262,S4_cont_frac,mechanical_grid,,"add(-1, mul(1, a))",add;mul,a0=2,True,divergent,monotone_unbounded,-28,,,numerical_only,
+263,S4_cont_frac,mechanical_grid,,"add(-1, mul(-1, a))",add;mul,a0=2,True,periodic,period_2_preperiod_0,2,,,exact_rational_symbolic,
+264,S4_cont_frac,mechanical_grid,,"add(-1, mul(2, a))",add;mul,a0=2,True,divergent,unbounded_growth,1.07374e+09,,,numerical_only,
+265,S4_cont_frac,mechanical_grid,,"add(2, mul(1, a))",add;mul,a0=2,True,divergent,monotone_unbounded,62,,,numerical_only,
+266,S4_cont_frac,mechanical_grid,,"add(2, mul(-1, a))",add;mul,a0=2,True,periodic,period_2_preperiod_0,2,,,exact_rational_symbolic,
+267,S4_cont_frac,mechanical_grid,,"add(2, mul(2, a))",add;mul,a0=2,True,divergent,unbounded_growth,4.29497e+09,,,numerical_only,
+268,S4_cont_frac,mechanical_grid,,"sub(1, div(1, a))",div;sub,a0=2,True,periodic,period_3_preperiod_0,2,Mobius order-3 cycle: a -> 1 - 1/a -> 1/(1-a) -> a (period 3),,proved_lean,mobius_sub1_div1_period3
+269,S4_cont_frac,mechanical_grid,,"sub(1, div(-1, a))",div;sub,a0=2,True,convergent,approx_limit_1.61803398875,1.61803398875,,,numerical_only,
+270,S4_cont_frac,mechanical_grid,,"sub(1, div(2, a))",div;sub,a0=2,True,refused,refused_at_step_2,REFUSED,,,exact_rational_symbolic,
+271,S4_cont_frac,mechanical_grid,,"sub(-1, div(1, a))",div;sub,a0=2,True,periodic,period_3_preperiod_0,2,Mobius order-3 cycle: a -> -1 - 1/a -> -1/(1+a) -> a (period 3),,proved_lean,mobius_sub_neg1_div1_period3
+272,S4_cont_frac,mechanical_grid,,"sub(-1, div(-1, a))",div;sub,a0=2,True,convergent,slow_convergent_near_-1.618034,-1.618034,,,numerical_only,
+273,S4_cont_frac,mechanical_grid,,"sub(-1, div(2, a))",div;sub,a0=2,True,refused,refused_at_step_3,REFUSED,,,exact_rational_symbolic,
+274,S4_cont_frac,mechanical_grid,,"sub(2, div(1, a))",div;sub,a0=2,True,closed_form,slow_convergent_near_1.0322581,1.0322581,From a_0=2: a_n = (n+2)/(n+1) -> 1 Closed form and limit are proved from start a_0 = 2 only.,,proved_lean,mobius_sub2_div1_closed;mobius_sub2_div1_tendsto_one
+275,S4_cont_frac,mechanical_grid,,"sub(2, div(-1, a))",div;sub,a0=2,True,convergent,approx_limit_2.41421356237,2.41421356237,,,numerical_only,
+276,S4_cont_frac,mechanical_grid,,"sub(2, div(2, a))",div;sub,a0=2,True,refused,refused_at_step_3,REFUSED,,,exact_rational_symbolic,
+277,S4_cont_frac,mechanical_grid,,"sub(1, mul(1, a))",mul;sub,a0=2,True,periodic,period_2_preperiod_0,2,,,exact_rational_symbolic,
+278,S4_cont_frac,mechanical_grid,,"sub(1, mul(-1, a))",mul;sub,a0=2,True,divergent,monotone_unbounded,32,,,numerical_only,
+279,S4_cont_frac,mechanical_grid,,"sub(1, mul(2, a))",mul;sub,a0=2,True,divergent,unbounded_growth,1.78957e+09,,,numerical_only,
+280,S4_cont_frac,mechanical_grid,,"sub(-1, mul(1, a))",mul;sub,a0=2,True,periodic,period_2_preperiod_0,2,,,exact_rational_symbolic,
+281,S4_cont_frac,mechanical_grid,,"sub(-1, mul(-1, a))",mul;sub,a0=2,True,divergent,monotone_unbounded,-28,,,numerical_only,
+282,S4_cont_frac,mechanical_grid,,"sub(-1, mul(2, a))",mul;sub,a0=2,True,divergent,unbounded_growth,2.5054e+09,,,numerical_only,
+283,S4_cont_frac,mechanical_grid,,"sub(2, mul(1, a))",mul;sub,a0=2,True,periodic,period_2_preperiod_0,2,,,exact_rational_symbolic,
+284,S4_cont_frac,mechanical_grid,,"sub(2, mul(-1, a))",mul;sub,a0=2,True,divergent,monotone_unbounded,62,,,numerical_only,
+285,S4_cont_frac,mechanical_grid,,"sub(2, mul(2, a))",mul;sub,a0=2,True,divergent,unbounded_growth,1.43166e+09,,,numerical_only,
+286,S4_cont_frac,mechanical_grid,,"avg(1, div(1, a))",avg;div,a0=2,True,convergent,slow_convergent_near_1,1,,,numerical_only,
+287,S4_cont_frac,mechanical_grid,,"avg(1, div(-1, a))",avg;div,a0=2,True,undetermined,no_cycle_or_limit_in_30_steps,-0.125146,,,numerical_only,
+288,S4_cont_frac,mechanical_grid,,"avg(1, div(2, a))",avg;div,a0=2,True,convergent,slow_convergent_near_1.2807766,1.2807766,,,numerical_only,
+289,S4_cont_frac,mechanical_grid,,"avg(-1, div(1, a))",avg;div,a0=2,True,convergent,slow_convergent_near_-1,-1,,,numerical_only,
+290,S4_cont_frac,mechanical_grid,,"avg(-1, div(-1, a))",avg;div,a0=2,True,undetermined,no_cycle_or_limit_in_30_steps,-0.337388,,,numerical_only,
+291,S4_cont_frac,mechanical_grid,,"avg(-1, div(2, a))",avg;div,a0=2,True,refused,refused_at_step_2,REFUSED,,,exact_rational_symbolic,
+292,S4_cont_frac,mechanical_grid,,"avg(2, div(1, a))",avg;div,a0=2,True,convergent,approx_limit_1.36602540378,1.36602540378,,,numerical_only,
+293,S4_cont_frac,mechanical_grid,,"avg(2, div(-1, a))",avg;div,a0=2,True,periodic,period_4_preperiod_0,1/3,,,exact_rational_symbolic,
+294,S4_cont_frac,mechanical_grid,,"avg(2, div(2, a))",avg;div,a0=2,True,convergent,approx_limit_1.61803398875,1.61803398875,,,numerical_only,
+295,S4_cont_frac,mechanical_grid,,"avg(1, mul(1, a))",avg;mul,a0=2,True,convergent,slow_convergent_near_1,1,,,numerical_only,
+296,S4_cont_frac,mechanical_grid,,"avg(1, mul(-1, a))",avg;mul,a0=2,True,convergent,slow_convergent_near_0.33333333,0.33333333,,,numerical_only,
+297,S4_cont_frac,mechanical_grid,,"avg(1, mul(2, a))",avg;mul,a0=2,True,divergent,monotone_unbounded,17,,,numerical_only,
+298,S4_cont_frac,mechanical_grid,,"avg(-1, mul(1, a))",avg;mul,a0=2,True,convergent,slow_convergent_near_-1,-1,,,numerical_only,
+299,S4_cont_frac,mechanical_grid,,"avg(-1, mul(-1, a))",avg;mul,a0=2,True,convergent,slow_convergent_near_-0.33333333,-0.33333333,,,numerical_only,
+300,S4_cont_frac,mechanical_grid,,"avg(-1, mul(2, a))",avg;mul,a0=2,True,divergent,monotone_unbounded,-13,,,numerical_only,
+301,S4_cont_frac,mechanical_grid,,"avg(2, mul(1, a))",avg;mul,a0=2,True,closed_form,constant_from_step_0_val_2,2,,,exact_rational_symbolic,
+302,S4_cont_frac,mechanical_grid,,"avg(2, mul(-1, a))",avg;mul,a0=2,True,convergent,slow_convergent_near_0.66666667,0.66666667,,,numerical_only,
+303,S4_cont_frac,mechanical_grid,,"avg(2, mul(2, a))",avg;mul,a0=2,True,divergent,monotone_unbounded,32,,,numerical_only,
+304,S4_cont_frac,mechanical_grid,,"add(1, div(x, a))",add;div,"a0=2, x=2",True,closed_form,constant_from_step_0_val_2,2,Converges to (1 + sqrt(1 + 4x))/2 for x > 0,sqrt,numerical_only,
+305,S4_cont_frac,mechanical_grid,,"add(2, div(x, a))",add;div,"a0=2, x=2",True,convergent,approx_limit_2.73205080757,2.73205080757,Converges to 1 + sqrt(1 + x) for x > 0,sqrt,numerical_only,
+306,S4_cont_frac,mechanical_grid,,"sub(1, div(x, a))",div;sub,"a0=2, x=2",True,refused,refused_at_step_2,REFUSED,,,numerical_only,
+307,S4_cont_frac,mechanical_grid,,"sub(2, div(x, a))",div;sub,"a0=2, x=2",True,refused,refused_at_step_3,REFUSED,,,numerical_only,
+308,S4_cont_frac,mechanical_grid,,"avg(1, div(x, a))",avg;div,"a0=2, x=2",True,convergent,slow_convergent_near_1.2807766,1.2807766,,,numerical_only,
+309,S4_cont_frac,mechanical_grid,,"avg(2, div(x, a))",avg;div,"a0=2, x=2",True,convergent,approx_limit_1.61803398875,1.61803398875,,,numerical_only,
+310,S5_newton_relax,hand_written_candidate,,"avg(a, div(x, a))",avg;div,"a0=2, x=2",True,convergent,slow_convergent_near_1.4142136,1.4142136,Babylonian/Heron iteration -> sqrt(x) (x > 0) Proved for x > 0 and a_0 > 0.,sqrt,proved_lean,heron_sqrt_tendsto
+311,S5_newton_relax,hand_written_candidate,,"avg(a, div(1, a))",avg;div,a0=2,True,convergent,slow_convergent_near_1,1,Heron at x=1 -> 1 (a_0 > 0),1,proved_lean,heron_one_tendsto
+312,S5_newton_relax,hand_written_candidate,,"avg(a, div(2, a))",avg;div,a0=2,True,convergent,slow_convergent_near_1.4142136,1.4142136,Heron at x=2 -> sqrt(2) (a_0 > 0),sqrt(2),proved_lean,heron_sqrt2_tendsto
+313,S5_newton_relax,hand_written_candidate,,"avg(a, inv(a))",avg;inv,a0=2,True,convergent,slow_convergent_near_1,1,"avg(a, 1/a) -> 1 (a_0 > 0)",1,proved_lean,heron_one_tendsto
+314,S5_newton_relax,hand_written_candidate,,"avg(a, sqr(a))",avg;sqr,a0=2,True,divergent,unbounded_growth,2.15675e+66,"a_{n+1} = (a_n + a_n^2)/2: diverges for a_0 > 1, converges to 0 for |a_0| < 1",,numerical_only,
+315,S5_newton_relax,hand_written_candidate,,"avg(a, minus(a))",avg;minus,a0=2,True,closed_form,constant_from_step_1_val_0,0,a_n = 0 for n >= 1,0,exact_rational_symbolic,
+316,S5_newton_relax,hand_written_candidate,,"avg(a, half(a))",avg;half,a0=2,True,closed_form,slow_convergent_near_0.026726922,0.026726922,a_n = (3/4)^n * a_0 -> 0,0,proved_lean,relax_avg_half_closed;relax_avg_half_tendsto_zero
+317,S5_newton_relax,hand_written_candidate,,"avg(a, sub(2, a))",avg;sub,a0=2,True,closed_form,constant_from_step_1_val_1,1,a_n = 1 for n >= 1,1,exact_rational_symbolic,
+318,S5_newton_relax,hand_written_candidate,,"Newton(sqr(a)=x): avg(a, div(x, a))",avg;div,"a0=2, x=2",True,convergent,slow_convergent_near_1.4142136,1.4142136,Quadratic convergence to sqrt(x) Proved for x > 0 and a_0 > 0.,sqrt,proved_lean,heron_sqrt_tendsto
+319,S5_newton_relax,hand_written_candidate,,"Newton(inv(a)=x): mul(a, sub(2, mul(x, a)))",mul;sub,"a0=3/10, x=2",True,convergent,slow_convergent_near_0.5,0.5,Newton-Schulz division-free reciprocal: 1 - x*a_n = (1 - x*a_0)^(2^n) -> inv(x) Convergence is proved when x != 0 and |1 - x*a_0| < 1.,inv,proved_lean,newton_schulz_inv_error;newton_schulz_inv_tendsto
+320,S5_newton_relax,hand_written_candidate,,"Newton(exp(a)=x): add(sub(a, 1), mul(x, exp(minus(a))))",add;exp;minus;mul;sub,"a0=1.0, x=2.0",False,convergent,approx_limit_0.69314718056,0.69314718056,Newton for exp(a)=x -> ln(x),ln,numerical_only,
+321,S5_newton_relax,hand_written_candidate,,"Newton(ln(a)=x): mul(a, add(sub(1, ln(a)), x))",add;ln;mul;sub,"a0=2.0, x=1.0",False,convergent,approx_limit_2.71828182846,2.71828182846,Newton for ln(a)=x -> exp(x),exp,numerical_only,
+322,S5_newton_relax,hand_written_candidate,,"Newton(sin(a)=x): sub(a, div(sub(sin(a), x), cos(a)))",cos;div;sin;sub,"a0=0.5, x=0.5",False,convergent,approx_limit_0.523598775598,0.523598775598,Newton for sin(a)=x -> arcsin(x),arcsin,numerical_only,
+323,S5_newton_relax,hand_written_candidate,,"Newton(cos(a)=x): add(a, div(sub(cos(a), x), sin(a)))",add;cos;div;sin;sub,"a0=1.0, x=0.5",False,convergent,approx_limit_1.0471975512,1.0471975512,Newton for cos(a)=x -> arccos(x),arccos,numerical_only,
+324,S5_newton_relax,hand_written_candidate,,"Newton(tan(a)=x): sub(a, mul(sub(tan(a), x), sqr(cos(a))))",cos;mul;sqr;sub;tan,"a0=0.5, x=0.5",False,convergent,approx_limit_0.463647609001,0.463647609001,Newton for tan(a)=x -> arctan(x),arctan,numerical_only,
+325,S5_newton_relax,hand_written_candidate,,"Newton(sinh(a)=x): sub(a, div(sub(sinh(a), x), cosh(a)))",cosh;div;sinh;sub,"a0=0.5, x=1.0",False,convergent,approx_limit_0.88137358702,0.88137358702,Newton for sinh(a)=x -> arsinh(x),arsinh,numerical_only,
+326,S5_newton_relax,hand_written_candidate,,"Newton(cosh(a)=x): sub(a, div(sub(cosh(a), x), sinh(a)))",cosh;div;sinh;sub,"a0=1.5, x=2.0",False,convergent,approx_limit_1.31695789692,1.31695789692,Newton for cosh(a)=x -> arcosh(x) (x > 1),arcosh,numerical_only,
+327,S5_newton_relax,hand_written_candidate,,"Newton(tanh(a)=x): sub(a, mul(sub(tanh(a), x), sqr(cosh(a))))",cosh;mul;sqr;sub;tanh,"a0=0.5, x=0.5",False,convergent,approx_limit_0.549306144334,0.549306144334,Newton for tanh(a)=x -> artanh(x) (|x| < 1),artanh,numerical_only,
+328,S5_newton_relax,hand_written_candidate,,"Newton(sin(a)=0): sub(a, div(sin(a), cos(a)))",cos;div;sin;sub,"a0=3.0, x=0.0",False,convergent,approx_limit_3.14159265359,3.14159265359,Newton near 3 -> pi (cubic convergence),pi,numerical_only,
+329,S5_newton_relax,hand_written_candidate,,"Newton(cos(a)=0): add(a, div(cos(a), sin(a)))",add;cos;div;sin,"a0=1.5, x=0.0",False,convergent,approx_limit_1.57079632679,1.57079632679,Newton near 3/2 -> pi/2 (cubic convergence),pi,numerical_only,
+330,S6_fixed_point,mechanical_grid,S1_iter_unary:1:inv(a),fix(inv),inv,a0=0.5,True,periodic,period_2,0.5,Fixed points +/-1; period-2 oscillation elsewhere (refused at 0),,proved_lean,iter_inv_period2
+331,S6_fixed_point,mechanical_grid,S1_iter_unary:2:half(a),fix(half),half,a0=0.5,True,convergent,approx_limit_2.76357393763e-76,2.76357393763e-76,Unique fixed point 0; a_n = a_0 / 2^n -> 0,,proved_lean,iter_half_tendsto_zero
+332,S6_fixed_point,mechanical_grid,S1_iter_unary:3:minus(a),fix(minus),minus,a0=0.5,True,periodic,period_2,0.5,Fixed point 0; period-2 oscillation for a_0 != 0,,proved_lean,iter_minus_period2
+333,S6_fixed_point,mechanical_grid,S1_iter_unary:4:sqr(a),fix(sqr),sqr,a0=0.5,True,convergent,approx_limit_0,0,"Fixed points 0, 1; -> 0 for |a_0|<1, diverges for |a_0|>1",,proved_lean,iter_sqr_tendsto_zero
+334,S6_fixed_point,mechanical_grid,S1_iter_unary:5:exp(a),fix(exp),exp,a0=0.5,False,divergent,overflow_at_step_5,INF,No real fixed point (f(x) > x for all x),,numerical_only,
+335,S6_fixed_point,mechanical_grid,S1_iter_unary:6:ln(a),fix(ln),ln,a0=0.5,False,refused,refused_at_step_2,REFUSED,No real fixed point (ln(x) < x); hits x <= 0 in finitely many steps,,numerical_only,
+336,S6_fixed_point,mechanical_grid,S1_iter_unary:7:sqrt(a),fix(sqrt),sqrt,a0=0.5,False,convergent,approx_limit_1,1,"Fixed points 0, 1; -> 1 for all a_0 > 0",,proved_lean,iter_sqrt_tendsto_one
+337,S6_fixed_point,mechanical_grid,S1_iter_unary:8:sigma(a),fix(sigma),sigma,a0=0.5,False,convergent,approx_limit_0.659046068407,0.659046068407,Unique real fixed point ~ 0.659046068366,,numerical_only,
+338,S6_fixed_point,mechanical_grid,S1_iter_unary:9:sin(a),fix(sin),sin,a0=0.5,False,convergent,slow_convergent_near_0.106626,0.106626,Converges to fixed point 0 (sublinear),,numerical_only,
+339,S6_fixed_point,mechanical_grid,S1_iter_unary:10:cos(a),fix(cos),cos,a0=0.5,False,convergent,approx_limit_0.739085133215,0.739085133215,Unique real fixed point: Dottie number ~ 0.739085133215,,numerical_only,
+340,S6_fixed_point,mechanical_grid,S1_iter_unary:11:tan(a),fix(tan),tan,a0=0.5,False,undetermined,no_cycle_or_limit_in_250_steps,-0.476097,,,numerical_only,
+341,S6_fixed_point,mechanical_grid,S1_iter_unary:12:arcsin(a),fix(arcsin),arcsin,a0=0.5,False,refused,refused_at_step_10,REFUSED,,,numerical_only,
+342,S6_fixed_point,mechanical_grid,S1_iter_unary:13:arccos(a),fix(arccos),arccos,a0=0.5,False,refused,refused_at_step_2,REFUSED,,,numerical_only,
+343,S6_fixed_point,mechanical_grid,S1_iter_unary:14:arctan(a),fix(arctan),arctan,a0=0.5,False,convergent,slow_convergent_near_0.076630408,0.076630408,Converges to fixed point 0 (sublinear),,numerical_only,
+344,S6_fixed_point,mechanical_grid,S1_iter_unary:15:sinh(a),fix(sinh),sinh,a0=0.5,False,divergent,overflow_at_step_17,INF,No real fixed point (f(x) > x for all x),,numerical_only,
+345,S6_fixed_point,mechanical_grid,S1_iter_unary:16:cosh(a),fix(cosh),cosh,a0=0.5,False,divergent,overflow_at_step_6,INF,No real fixed point (f(x) > x for all x),,numerical_only,
+346,S6_fixed_point,mechanical_grid,S1_iter_unary:17:tanh(a),fix(tanh),tanh,a0=0.5,False,convergent,slow_convergent_near_0.076462065,0.076462065,Converges to fixed point 0 (sublinear),,numerical_only,
+347,S6_fixed_point,mechanical_grid,S1_iter_unary:18:arsinh(a),fix(arsinh),arsinh,a0=0.5,False,convergent,slow_convergent_near_0.10738184,0.10738184,,,numerical_only,
+348,S6_fixed_point,mechanical_grid,S1_iter_unary:19:arcosh(a),fix(arcosh),arcosh,a0=2.0,False,refused,refused_at_step_3,REFUSED,,,numerical_only,
+349,S6_fixed_point,mechanical_grid,S1_iter_unary:20:artanh(a),fix(artanh),artanh,a0=0.5,False,refused,refused_at_step_6,REFUSED,,,numerical_only,
+350,S2_accum_range,hand_written_candidate,,"shadow_e_enclosure: S_n = sum_{k=0}^n 1/k!, W_n = (1/(n+1)!)/(1 - 1/(n+2))",add;div;sub,"t0=1, n=0,1,2,...",True,convergent,certified_interval_enclosure_e,"S2=5/2, S2+W2=49/18","0 <= e - S_n <= W_n for all n; at n=2: S2=5/2, W2=2/9, S2+W2=49/18 (shadow.txt p. 9)",e,proved_lean,shadow_e_enclosure_all_n;shadow_e_enclosure_n2
+351,S2_accum_range,hand_written_candidate,,machin_catalog_pi: 4 * sum_{k=0}^{n-1} ((-1)^k/(2k+1)) * ((1/2)^(2k+1) + (1/3)^(2k+1)),add;div;minus;mul,a0=0,True,convergent,geometric_rational_series_to_pi,3.14159265359,Geometrically convergent rational series for pi via catalog recipe 4*(arctan(1/2)+arctan(1/3)),pi,numerical_only,
