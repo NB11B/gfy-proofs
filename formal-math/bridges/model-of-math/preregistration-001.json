@@ -1,0 +1,236 @@
+{
+  "title": "Preregistration 001: model-of-mathematics predictions, batch 001",
+  "recorded_by": "Grok Bot",
+  "recorded_on": "2026-12-29",
+  "timezone": "America/New_York",
+  "branch": "bridges/gln-overlap",
+  "base_commit": "1598b7b",
+  "status": "preregistered; no proof or test of these links attempted before recording",
+  "governing_document": "preregistration-001.md (governs if the two files disagree)",
+  "commitment": "Outcomes will be judged against these exact criteria. Changing the criteria afterward is not allowed. Ambiguous or inapplicable criteria make the link 'undecidable under the preregistered criterion'. Amendments go in a separate dated file preregistration-001-amendment-YYYY-MM-DD.md and cannot change the scoring of an outcome already known.",
+  "modeling_choices": "Laws, features, candidate links and criteria are Grok Bot's modeling choices. The root assumption that all of math is connected is not evidence.",
+  "laws": {
+    "L0": "original factor-through-only law: predict bridge iff ft = 1",
+    "L1": "refined law: predict bridge iff (ft = 1 or exact = 1) and generic = 0",
+    "positive_class": "Proved bridge or Created bridge",
+    "negative_class": "Analogy with proved separating fact"
+  },
+  "outcome_rules": [
+    "bridge: bridge criterion proved in Lean (no sorry; only propext, Classical.choice, Quot.sound) and analogy criterion not proved",
+    "non-bridge: analogy criterion proved in Lean and bridge criterion not proved",
+    "otherwise: undecidable under the preregistered criterion; excluded from accuracy and reported separately",
+    "a bridge whose theorem is an immediate unfolding is still a bridge but marked weak; weakness does not change scoring",
+    "encodings must be stated and may not make a criterion true or false by construction; otherwise undecidable"
+  ],
+  "excluded": [
+    "E01-E21",
+    "P1-P5",
+    "lane swap vs dualP / 1 - s",
+    "Return vs reversible pebbling",
+    "Theorem 4 general form (equivariant_choice)"
+  ],
+  "predictions": [
+    {
+      "id": "N01",
+      "link": "§07 donor receipts and gln's KnowsAt",
+      "sides": [
+        "paper §07/§A.6 donor receipts",
+        "gln KnowsAt / KnownFrom"
+      ],
+      "bridge_criterion": "KnownFrom receiptShape donorPlan, and not KnownFrom valueReadout donorPlan, witnessed by two donor receipts of equal leaf count but different recorded plans (e.g. raw 4/2 vs 2). Both required.",
+      "analogy_criterion": "not KnownFrom receiptShape donorPlan for the stored receipt shape, or the determination holds only because donorPlan is constant on the donors considered.",
+      "features": {
+        "ft": 1,
+        "exact": 0,
+        "generic": 0
+      },
+      "L0": "bridge",
+      "L1": "bridge",
+      "confidence_L1": 0.65,
+      "risky": false,
+      "risk_note": null
+    },
+    {
+      "id": "N02",
+      "link": "§A.5 bare move-kind words and addressed runs",
+      "sides": [
+        "paper §A.5 bare words",
+        "paper §A.5 addressed runs"
+      ],
+      "bridge_criterion": "For a declared finite menu and starting state, KnownFrom bareWord endpointState on legal addressed runs: any two legal addressed runs with the same bare word end in the same state key (L, F, B).",
+      "analogy_criterion": "An explicit bare word with two legal addressed runs from the same starting state ending in different state keys.",
+      "features": {
+        "ft": 1,
+        "exact": 0,
+        "generic": 0
+      },
+      "L0": "bridge",
+      "L1": "bridge",
+      "confidence_L1": 0.35,
+      "risky": true,
+      "risk_note": "L1 predicts bridge; analogy expected from the paper's reported counts (not a Lean result)."
+    },
+    {
+      "id": "N03",
+      "link": "§10 nested-return causal depth and shortest-route distance",
+      "sides": [
+        "paper §10 nested return chains",
+        "ShortestRoute.lean distance"
+      ],
+      "bridge_criterion": "For a chain of k nested fans built from the seed, the maximal return-only run has k Return steps, and k equals ShortestRouteBridge.dist 1 leaves when the build word is shortest; for every k.",
+      "analogy_criterion": "A forest reachable by D/T splits whose maximal return-only run length differs from its number of receipts or from the shortest-route distance of its leaf count (e.g. two sibling fans).",
+      "features": {
+        "ft": 0,
+        "exact": 1,
+        "generic": 0
+      },
+      "L0": "non-bridge",
+      "L1": "bridge",
+      "confidence_L1": 0.55,
+      "risky": true,
+      "risk_note": "L0 and L1 disagree; branching may separate the lengths."
+    },
+    {
+      "id": "N04",
+      "link": "§03 product schedules and the shortest D/T word",
+      "sides": [
+        "paper §03 product by template instantiation",
+        "Theorem 1 / ShortestRoute.lean"
+      ],
+      "definitions": "prodLen m n = least number of D/T splits building m*n leaves from the seed by first building m receiver sockets and instantiating one fixed donor plan with n leaves at each of the m original sockets; shortLen n = ceil((n-1)/2).",
+      "bridge_criterion": "forall m n >= 1, prodLen m n = shortLen (m*n).",
+      "analogy_criterion": "exists m n >= 1 with shortLen (m*n) < prodLen m n.",
+      "features": {
+        "ft": 0,
+        "exact": 1,
+        "generic": 0
+      },
+      "L0": "non-bridge",
+      "L1": "bridge",
+      "confidence_L1": 0.3,
+      "risky": true,
+      "risk_note": "L1 predicts bridge; analogy expected."
+    },
+    {
+      "id": "N05",
+      "link": "§A.5 state closure and history closure",
+      "sides": [
+        "paper §A.5 reachable state keys",
+        "paper §A.5 addressed histories"
+      ],
+      "bridge_criterion": "Under a declared finite menu, there is a depth D such that every addressed history longer than D repeats a state key already seen and the set of distinct addressed histories is finite.",
+      "analogy_criterion": "Under a declared finite menu, reachable state keys are finite but there are distinct addressed histories of arbitrarily great length (e.g. repeating a cycle or an idempotent B).",
+      "features": {
+        "ft": 0,
+        "exact": 0,
+        "generic": 1
+      },
+      "L0": "non-bridge",
+      "L1": "non-bridge",
+      "confidence_L1": 0.8,
+      "risky": false,
+      "risk_note": null
+    },
+    {
+      "id": "N06",
+      "link": "gfy-proofs unfinished-binary thirds recurrence and gln's two-step recursion",
+      "sides": [
+        "gfy-proofs ShadowsSpace001Thirds.lean (a_0=0, a_(n+1)=4a_n+2)",
+        "FrontierBIncrement.lean character (E11)"
+      ],
+      "bridge_criterion": "There exist fixed t, d and shift s with a_n = character t d (n+s) for all n, or a_n equals total a b of FrontierBIncrement.lean for fixed weights.",
+      "analogy_criterion": "For all t, d and shifts s, a_(n+2) = t a_(n+1) - d a_n fails for some n; or a proved growth difference, e.g. a_n/4^n -> 2/3.",
+      "features": {
+        "ft": 0,
+        "exact": 0,
+        "generic": 1
+      },
+      "L0": "non-bridge",
+      "L1": "non-bridge",
+      "confidence_L1": 0.7,
+      "risky": false,
+      "risk_note": null
+    },
+    {
+      "id": "N07",
+      "link": "Theorem 3 lossless serialization and gfy-proofs trajectory inversion",
+      "sides": [
+        "paper Theorem 3 unique parse and lossless serialization",
+        "gfy-proofs ShadowsSpace001Coupling.lean invert_trajectory_exact"
+      ],
+      "bridge_criterion": "A map between parsed wire words and trajectories, bijective onto its image, commuting with decoding on both sides, and preserving prefixes (each word prefix corresponds to a trajectory prefix).",
+      "analogy_criterion": "No such structure-preserving correspondence exists, e.g. grammar sorts N, O, E give prefixes that are not trajectory steps, or one encoding distinguishes words the other identifies.",
+      "features": {
+        "ft": 0,
+        "exact": 1,
+        "generic": 1
+      },
+      "L0": "non-bridge",
+      "L1": "non-bridge",
+      "confidence_L1": 0.55,
+      "risky": true,
+      "risk_note": "Exact invariant present but judged generic; verdict depends on the genericity judgment."
+    },
+    {
+      "id": "N08",
+      "link": "§A.3 incoming certificate width and delivered box width",
+      "sides": [
+        "paper §A.3 incoming width test",
+        "paper §A.3 delivered outward-rounded box"
+      ],
+      "bridge_criterion": "For every rational enclosure, tolerance and grid in the §A.3 procedure, delivered width <= incoming width, or delivered width <= eps whenever incoming width <= eps.",
+      "analogy_criterion": "Exact rational incoming enclosure, tolerance and grid with incoming width <= eps but delivered width > eps.",
+      "features": {
+        "ft": 0,
+        "exact": 0,
+        "generic": 1
+      },
+      "L0": "non-bridge",
+      "L1": "non-bridge",
+      "confidence_L1": 0.8,
+      "risky": false,
+      "risk_note": null
+    },
+    {
+      "id": "N09",
+      "link": "§10 comparator rails and §02 signed lanes",
+      "sides": [
+        "paper §10 two complementary rails",
+        "paper §02 signed ports P, N"
+      ],
+      "bridge_criterion": "A map from comparator inputs (P,Q) to signed lanes sending the verdict to the sign of the lane readout, bijective on the relevant inputs, preserving the swap of rails/lanes, with tie cases matching.",
+      "analogy_criterion": "A proved mismatch, e.g. the verdict is Boolean with no zero value while the lane readout takes 0, or ties are not reproduced by any lane swap.",
+      "features": {
+        "ft": 0,
+        "exact": 0,
+        "generic": 1
+      },
+      "L0": "non-bridge",
+      "L1": "non-bridge",
+      "confidence_L1": 0.65,
+      "risky": false,
+      "risk_note": null
+    },
+    {
+      "id": "N10",
+      "link": "§A.6 direct-bond shape match and forward-move selection",
+      "sides": [
+        "paper §A.6/§07 direct bonds",
+        "forward split choice D or T"
+      ],
+      "bridge_criterion": "In the live-graph model with direct bonds, the legality or choice of the next split at a terminal receiver is KnownFrom bondView, and the bonds rule out one of D or T at an exact shape match.",
+      "analogy_criterion": "A terminal receiver with an exact shape match at which both D and T are legal, so not KnownFrom bondView nextSplit.",
+      "features": {
+        "ft": 1,
+        "exact": 0,
+        "generic": 0
+      },
+      "L0": "bridge",
+      "L1": "bridge",
+      "confidence_L1": 0.25,
+      "risky": true,
+      "risk_note": "L1 predicts bridge; the paper's replay suggests analogy."
+    }
+  ],
+  "scoring_plan": "Report hits, misses and undecidable links for L0 and L1 over all decidable links and over the risky links alone; report weak bridges separately; do not refit either law on this batch before reporting."
+}
