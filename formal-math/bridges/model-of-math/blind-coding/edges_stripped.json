@@ -1,0 +1,298 @@
+{
+ "edges": [
+  {
+   "id": "E01",
+   "a": {
+    "id": "paper.history_readout",
+    "branch": "shadow operators (paper / gfy-proofs)",
+    "object": "wire histories and their readouts"
+   },
+   "b": {
+    "id": "gln.entropy",
+    "branch": "gln: entropy",
+    "object": "Finset.entropy, entropy_le_of_factorsThrough"
+   },
+   "file": "ReadoutHistory.lean"
+  },
+  {
+   "id": "E02",
+   "a": {
+    "id": "paper.shortest_word",
+    "branch": "shadow operators (paper)",
+    "object": "shortest D/T word, Theorem 1"
+   },
+   "b": {
+    "id": "gfy.routing",
+    "branch": "graph algorithms (encoding by Grok Bot)",
+    "object": "shortest paths on leaf counts"
+   },
+   "file": "ShortestRoute.lean"
+  },
+  {
+   "id": "E03",
+   "a": {
+    "id": "paper.shortest_word",
+    "branch": "shadow operators (paper)",
+    "object": "shortest D/T word, Theorem 1"
+   },
+   "b": {
+    "id": "gfy.routing",
+    "branch": "graph algorithms (encoding by Grok Bot)",
+    "object": "shortest paths on leaf counts"
+   },
+   "file": "ShortestRouteBlockers.lean"
+  },
+  {
+   "id": "E04",
+   "a": {
+    "id": "paper.shortest_word",
+    "branch": "shadow operators (paper)",
+    "object": "shortest D/T word, Theorem 1"
+   },
+   "b": {
+    "id": "gfy.routing",
+    "branch": "graph algorithms (encoding by Grok Bot)",
+    "object": "shortest paths on leaf counts"
+   },
+   "file": "UnifiedRoute.lean"
+  },
+  {
+   "id": "E05",
+   "a": {
+    "id": "paper.fan_forest",
+    "branch": "shadow operators (paper)",
+    "object": "live fan forests and the Return guard"
+   },
+   "b": {
+    "id": "gln.knowsat",
+    "branch": "gln: tiling / pattern tensors",
+    "object": "KnowsAt"
+   },
+   "file": "FanForestKnowsAt.lean"
+  },
+  {
+   "id": "E06",
+   "a": {
+    "id": "paper.return",
+    "branch": "shadow operators (paper)",
+    "object": "Return (R)"
+   },
+   "b": {
+    "id": "gln.duality",
+    "branch": "gln: L-functions",
+    "object": "functional-equation duality, dualP"
+   },
+   "file": "ReturnDuality.lean"
+  },
+  {
+   "id": "E07",
+   "a": {
+    "id": "paper.history_readout",
+    "branch": "shadow operators (paper / gfy-proofs)",
+    "object": "wire histories and their readouts"
+   },
+   "b": {
+    "id": "quantum.classical_shadows",
+    "branch": "quantum information",
+    "object": "classical shadows (Huang-Kueng-Preskill)"
+   },
+   "file": "ClassicalShadows.lean"
+  },
+  {
+   "id": "E08",
+   "a": {
+    "id": "paper.comparator",
+    "branch": "shadow operators (paper)",
+    "object": "two-rail comparator and certified loop for e"
+   },
+   "b": {
+    "id": "gln.knowsat",
+    "branch": "gln: tiling / pattern tensors",
+    "object": "KnowsAt"
+   },
+   "file": "ComparatorModel.lean"
+  },
+  {
+   "id": "E09",
+   "a": {
+    "id": "paper.tripling",
+    "branch": "shadow operators (paper)",
+    "object": "unordered D/T fan counting, \u00a7A.2"
+   },
+   "b": {
+    "id": "gln.symmetric_powers",
+    "branch": "gln: automorphic forms",
+    "object": "complete symmetric functions, Sym^n"
+   },
+   "file": "FrontierTriple.lean"
+  },
+  {
+   "id": "E10",
+   "a": {
+    "id": "paper.uniqueness",
+    "branch": "shadow operators (paper)",
+    "object": "determination inside the paper (cheapest word, receipts, guards)"
+   },
+   "b": {
+    "id": "gln.multiplicity_one",
+    "branch": "gln: automorphic forms",
+    "object": "multiplicity one, strong multiplicity one"
+   },
+   "file": "FrontierMultOne.lean"
+  },
+  {
+   "id": "E11",
+   "a": {
+    "id": "paper.increment",
+    "branch": "shadow operators (paper)",
+    "object": "T adds two leaves; D/T words by leaf gain"
+   },
+   "b": {
+    "id": "gln.hecke",
+    "branch": "gln: Hecke / symmetric powers",
+    "object": "two-step recursion character"
+   },
+   "file": "FrontierBIncrement.lean"
+  },
+  {
+   "id": "E12",
+   "a": {
+    "id": "paper.polynomials",
+    "branch": "shadow operators (paper)",
+    "object": "\u00a7A.6 expression polynomials"
+   },
+   "b": {
+    "id": "gln.multiplicity_one",
+    "branch": "gln: automorphic forms",
+    "object": "multiplicity one, strong multiplicity one"
+   },
+   "file": "FrontierBUnique.lean"
+  },
+  {
+   "id": "E13",
+   "a": {
+    "id": "paper.fan_forest",
+    "branch": "shadow operators (paper)",
+    "object": "live fan forests and the Return guard"
+   },
+   "b": {
+    "id": "gln.tile_arrays",
+    "branch": "gln: tiling",
+    "object": "tile arrays, closed arrays"
+   },
+   "file": "FrontierBTiling.lean"
+  },
+  {
+   "id": "E14",
+   "a": {
+    "id": "paper.shadow_ops",
+    "branch": "shadow operators (paper)",
+    "object": "shadow operators as splits"
+   },
+   "b": {
+    "id": "gln.shadow_flag",
+    "branch": "gln: Nullstellensatz",
+    "object": "IsShadow, shadowOf"
+   },
+   "file": "AssumedShadow.lean"
+  },
+  {
+   "id": "E15",
+   "a": {
+    "id": "paper.D",
+    "branch": "shadow operators (paper)",
+    "object": "D (doubling split)"
+   },
+   "b": {
+    "id": "gln.doubling",
+    "branch": "gln: automorphic forms",
+    "object": "doubling method, tensor square"
+   },
+   "file": "AssumedDoubling.lean"
+  },
+  {
+   "id": "E16",
+   "a": {
+    "id": "paper.B",
+    "branch": "shadow operators (paper)",
+    "object": "B (bonds)"
+   },
+   "b": {
+    "id": "gln.bonds",
+    "branch": "gln: combinatorics",
+    "object": "tensor bonds"
+   },
+   "file": "AssumedBond.lean"
+  },
+  {
+   "id": "E17",
+   "a": {
+    "id": "paper.substitution",
+    "branch": "shadow operators (paper)",
+    "object": "template substitution / replication, \u00a705"
+   },
+   "b": {
+    "id": "gln.tensor",
+    "branch": "gln: functoriality",
+    "object": "tensor products tenP, ten"
+   },
+   "file": "AssumedProduct.lean"
+  },
+  {
+   "id": "E18",
+   "a": {
+    "id": "paper.certified_bounds",
+    "branch": "shadow operators (paper)",
+    "object": "certified enclosures, \u00a709-\u00a710"
+   },
+   "b": {
+    "id": "gln.certificates",
+    "branch": "gln: tensor products",
+    "object": "Certified, Sums, EffectiveCertificate"
+   },
+   "file": "AssumedCert.lean"
+  },
+  {
+   "id": "E19",
+   "a": {
+    "id": "paper.occurrence",
+    "branch": "shadow operators (paper)",
+    "object": "occurrence identity and receipts"
+   },
+   "b": {
+    "id": "gln.ladders",
+    "branch": "gln: combinatorics",
+    "object": "fermion ladder operators"
+   },
+   "file": "AssumedLadder.lean"
+  },
+  {
+   "id": "E20",
+   "a": {
+    "id": "paper.wire_words",
+    "branch": "shadow operators (paper)",
+    "object": "wire grammar, \u00a708"
+   },
+   "b": {
+    "id": "gln.circuits",
+    "branch": "gln: circuits",
+    "object": "Circuit.Computes, IsLocal"
+   },
+   "file": "AssumedCircuit.lean"
+  },
+  {
+   "id": "E21",
+   "a": {
+    "id": "smm.schonhage",
+    "branch": "models of computation",
+    "object": "Sch\u00f6nhage storage modification machines (pointer machines), integer multiplication"
+   },
+   "b": {
+    "id": "tm.multitape",
+    "branch": "models of computation",
+    "object": "multitape Turing machines, integer multiplication"
+   },
+   "file": "CostModelSeparation.lean"
+  }
+ ]
+}

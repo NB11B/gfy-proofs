@@ -1,0 +1,322 @@
+## deRham
+./Data/Fin/Parity.lean:19:which can be used to prove `d ∘ d = 0` for de Rham cohomologies.
+./RingTheory/Perfectoid/BDeRham.lean:14:# The de Rham Period Ring $\mathbb{B}_{dR}^+$ and $\mathbb{B}_{dR}$
+./RingTheory/Perfectoid/BDeRham.lean:16:In this file, we define the de Rham period ring $\mathbb{B}_{dR}^+$ and
+## modularity
+## weil
+## hodge
+## gelfand
+./Analysis/CStarAlgebra/GelfandNaimarkSegal.lean:15:# The GNS (Gelfand-Naimark-Segal) construction
+./Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean:10:public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
+./Analysis/CStarAlgebra/GelfandDuality.lean:20:# Gelfand Duality
+## tannaka
+./RepresentationTheory/Tannaka.lean:11:# Tannaka duality for finite groups
+./RepresentationTheory/Tannaka.lean:13:In this file we prove Tannaka duality for finite groups.
+./RepresentationTheory/Tannaka.lean:34:namespace TannakaDuality
+## yoneda
+./CategoryTheory/Subfunctor/Finite.lean:158:lemma yoneda_obj_isGeneratedBy (X : C) :
+./CategoryTheory/Subfunctor/Finite.lean:159:    PresheafIsGeneratedBy (yoneda.obj X) (fun (_ : Unit) ↦ 𝟙 X) := by
+./CategoryTheory/Subfunctor/Finite.lean:166:instance (X : C) : PresheafIsFinite (yoneda.obj X) :=
+## cayley
+./Analysis/Normed/Group/Defs.lean:33:addition. This is especially relevant in multiplicative contexts: in the Cayley graph of the
+./GroupTheory/Perm/Subgroup.lean:24:In particular, we prove **Cayley's theorem** in `Equiv.Perm.subgroupOfMulAction`:
+./GroupTheory/Perm/Subgroup.lean:68:/-- **Cayley's theorem**: Every group G is isomorphic to a subgroup of the symmetric group acting on
+## orbitstab
+./GroupTheory/GroupAction/Blocks.lean:536:theorem IsBlock.orbit_stabilizer_eq [IsPretransitive G X] (hB : IsBlock G B) {a : X} (ha : a ∈ B) :
+./GroupTheory/GroupAction/Blocks.lean:578:    (id (propext Subtype.mk_eq_mk)).mpr (hB.orbit_stabilizer_eq ha)
+./GroupTheory/GroupAction/Blocks.lean:652:  rw [Subgroup.relIndex, key, index_stabilizer, hB.orbit_stabilizer_eq hx]
+## burnside
+./GroupTheory/GroupAction/Quotient.lean:24:* Burnside's lemma `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`,
+./GroupTheory/GroupAction/Quotient.lean:235:/-- **Burnside's lemma** : a (noncomputable) bijection between the disjoint union of all
+./GroupTheory/GroupAction/Quotient.lean:239:      /-- **Burnside's lemma** : a (noncomputable) bijection between the disjoint union of all
+## lagrange
+./Analysis/InnerProductSpace/Rayleigh.lean:11:public import Mathlib.Analysis.Calculus.LagrangeMultipliers
+./Analysis/InnerProductSpace/Rayleigh.lean:220:  -- find Lagrange multipliers for the function `T.re_apply_inner_self` and the
+./Analysis/SpecialFunctions/Trigonometric/Chebyshev/Extremal.lean:11:public import Mathlib.LinearAlgebra.Lagrange
+## matrixTree
+## flow
+## hall
+./Combinatorics/SimpleGraph/Hall.lean:13:# Hall's Marriage Theorem
+./Combinatorics/SimpleGraph/Hall.lean:15:This file derives Hall's Marriage Theorem for bipartite graphs from the combinatorial formulation in
+./Combinatorics/SimpleGraph/Hall.lean:20:* `exists_isMatching_of_forall_ncard_le`: Hall's marriage theorem for a matching on a single
+## konig
+./CategoryTheory/CofilteredSystem.lean:8:public import Mathlib.Topology.Category.TopCat.Limits.Konig
+./CategoryTheory/CofilteredSystem.lean:61:section FiniteKonig
+./CategoryTheory/CofilteredSystem.lean:107:This may be regarded as a generalization of Kőnig's lemma.
+## dilworth
+## sperner
+./Order/Grade.lean:55:* [Konrad Engel, *Sperner Theory*][engel1997]
+./Order/Partition/Finpartition.lean:23:purely order theoretically in Sperner theory.
+./Combinatorics/SetFamily/LYM.lean:16:# Lubell-Yamamoto-Meshalkin inequality and Sperner's theorem
+## brouwer
+## cheeger
+## shannon
+./Analysis/SpecialFunctions/Log/NegMulLog.lean:17:- `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
+./Analysis/SpecialFunctions/BinaryEntropy.lean:12:# Properties of Shannon q-ary entropy and binary entropy functions
+./Analysis/SpecialFunctions/BinaryEntropy.lean:16:is the Shannon entropy of a Bernoulli random variable with success probability `p`.
+## gibbs
+./InformationTheory/KullbackLeibler/Basic.lean:26:That lemma is our version of Gibbs' inequality ("the Kullback-Leibler divergence is nonnegative").
+./InformationTheory/KullbackLeibler/Basic.lean:148:/-- **Gibbs' inequality**: the Kullback-Leibler divergence is nonnegative.
+./InformationTheory/KullbackLeibler/Basic.lean:375:/-- **Converse Gibbs' inequality**: the Kullback-Leibler divergence between two finite measures is
+## legendre
+## feynman
+./MeasureTheory/Integral/CurveIntegral/Basic.lean:64:- we reserve the name "path integral" for Feynman-style integrals over the space of paths.
+## heat
+## pentagonal
+./Combinatorics/Enumerative/Pentagonal/PowerSeries.lean:9:public import Mathlib.Combinatorics.Enumerative.Pentagonal.Basic
+./Combinatorics/Enumerative/Pentagonal/PowerSeries.lean:12:import Mathlib.Combinatorics.Enumerative.Pentagonal.Ring
+./Combinatorics/Enumerative/Pentagonal/PowerSeries.lean:16:# Pentagonal number theorem for power series
+## catalan
+./Combinatorics/Enumerative/Catalan/Basic.lean:17:# Catalan numbers
+./Combinatorics/Enumerative/Catalan/Basic.lean:19:The Catalan numbers (http://oeis.org/A000108) are probably the most ubiquitous sequence of integers
+./Combinatorics/Enumerative/Catalan/Basic.lean:25:* `catalan n`: the `n`th Catalan number, defined recursively as
+## stirling
+./Analysis/SpecificLimits/Normed.lean:16:public import Mathlib.Combinatorics.Enumerative.Stirling
+./Analysis/SpecificLimits/Normed.lean:636:Stirling numbers of the second kind.
+./Analysis/SpecificLimits/Normed.lean:643:        stirlingSecond k j * j.factorial * r ^ j * (1 - r)⁻¹ʳ ^ (j + 1)) := by
+## quadratic
+./Tactic/NormNum/LegendreSymbol.lean:160:  rwa [jacobiSymNat, jacobiSym.quadratic_reciprocity_one_mod_four ha (Nat.odd_iff.mpr hb)]
+./Tactic/NormNum/LegendreSymbol.lean:168:  rwa [jacobiSymNat, ← jacobiSym.quadratic_reciprocity_one_mod_four hb (Nat.odd_iff.mpr ha)]
+./Tactic/NormNum/LegendreSymbol.lean:176:  rwa [jacobiSymNat, jacobiSym.quadratic_reciprocity_three_mod_four ha hb, neg_inj]
+## padic
+./Analysis/Normed/Field/Basic.lean:172:normed; in particular, the `Padic`s exhibit this fact. -/
+./RingTheory/WittVector/Compare.lean:10:public import Mathlib.NumberTheory.Padics.RingHoms
+./RingTheory/WittVector/Compare.lean:152:/-- `toPadicInt` lifts `toZModPow : 𝕎 (ZMod p) →+* ZMod (p ^ k)` to a ring hom to `ℤ_[p]`
+## hensel
+./Dynamics/Newton.lean:17:as Hensel's lemma and the Jordan-Chevalley decomposition.
+./RingTheory/Henselian.lean:13:# Henselian rings
+./RingTheory/Henselian.lean:15:In this file we set up the basic theory of Henselian (local) rings.
+## riemannroch
+## stokes
+## noether
+./Order/ModularLattice.lean:214:  `N` and `M / N` are both Noetherian, then `M` is Noetherian. -/
+./CategoryTheory/Noetherian.lean:9:public import Mathlib.CategoryTheory.Subobject.NoetherianObject
+./CategoryTheory/Noetherian.lean:12:# Artinian and Noetherian categories
+## plancherel
+./Analysis/Fourier/FourierTransform.lean:250:with the Fourier inversion theorem yields Plancherel's theorem. The stated version is more
+./Analysis/Fourier/LpSpace.lean:89:/-- Plancherel's theorem for `L2` functions. -/
+./Analysis/Distribution/SchwartzSpace/Fourier.lean:25:* `SchwartzMap.integral_inner_fourier_fourier`: Plancherel's theorem for Schwartz functions.
+## uncertainty
+## clt
+./Probability/CentralLimitTheorem.lean:16:# Central limit theorem
+./Probability/CentralLimitTheorem.lean:18:We prove the central limit theorem in dimension 1.
+./Probability/CentralLimitTheorem.lean:29:central limit theorem
+## lln
+./MeasureTheory/Function/ConvergenceInMeasure.lean:19:Convergence in measure is most notably used in the formulation of the weak law of large numbers
+./Probability/StrongLaw.lean:16:# The strong law of large numbers
+./Probability/StrongLaw.lean:18:We prove the strong law of large numbers, in `ProbabilityTheory.strong_law_ae`:
+## ergodic
+./Dynamics/BirkhoffSum/NormedSpace.lean:19:are motivated by the proof of the von Neumann Mean Ergodic Theorem,
+./Dynamics/BirkhoffSum/Average.lean:39:This average appears in many ergodic theorems
+./Dynamics/BirkhoffSum/Basic.lean:16:appears in various ergodic theorems
+## szemeredi
+./Combinatorics/Additive/Corner/Roth.lean:20:* [Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+./Combinatorics/Additive/Corner/Roth.lean:72:Note that this depends on `SzemerediRegularity.bound`, which is a tower-type exponential. This means
+./Combinatorics/Additive/Corner/Defs.lean:18:* [Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+## ramsey
+./Combinatorics/HalesJewett.lean:20:The Hales-Jewett theorem is a result in Ramsey theory dealing with *combinatorial lines*. Given
+./Combinatorics/HalesJewett.lean:61:combinatorial line, Ramsey theory, arithmetic progression
+./Combinatorics/Hindman.lean:42:Ramsey theory, ultrafilter
+## turan
+./Combinatorics/SimpleGraph/Extremal/Turan.lean:14:# Turán's theorem
+./Combinatorics/SimpleGraph/Extremal/Turan.lean:16:In this file we prove Turán's theorem, the first important result of extremal graph theory,
+./Combinatorics/SimpleGraph/Extremal/Turan.lean:23:show that the graph is isomorphic to the Turán graph for the given parameters.
+## pnt
+./NumberTheory/LSeries/Nonvanishing.lean:25:These results are prerequisites for the **Prime Number Theorem** and
+## rh
+./NumberTheory/LSeries/RiemannZeta.lean:185:def RiemannHypothesis : Prop :=
+## theta
+./Analysis/SpecialFunctions/Gaussian/PoissonSummation.lean:20:`NumberTheory.ModularForms.JacobiTheta`.)
+./NumberTheory/ModularForms/JacobiTheta/Manifold.lean:10:public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+./NumberTheory/ModularForms/JacobiTheta/Manifold.lean:28:theorem mdifferentiable_jacobiTheta : MDiff (jacobiTheta ∘ (↑) : ℍ → ℂ) :=
+## hecke
+./CategoryTheory/Sites/Hypercover/SheafOfTypes.lean:241:it can be checked on the pullbacks from a `1`-hypercover. -/
+./NumberTheory/ModularForms/Bounds.lean:32:* `CuspFormClass.qExpansion_isBigO`: **Hecke's bound** for a a cusp form of weight `k` (for
+./NumberTheory/ModularForms/Bounds.lean:357:  -- Squaring Hecke's bound gives a uniform bound for `‖f τ‖² * (im τ) ^ k`.
+## selberg
+./NumberTheory/SelbergSieve.lean:13:# The Selberg Sieve
+./NumberTheory/SelbergSieve.lean:15:We set up the working assumptions of the Selberg sieve, define the notion of an upper bound sieve
+./NumberTheory/SelbergSieve.lean:75:/-- The Selberg upper bound sieve in particular introduces a parameter called the `level` which
+## moonshine
+## mckay
+## dynkin
+./MeasureTheory/PiSystem.lean:18:* The main theorem of this file is Dynkin's π-λ theorem, which appears
+./MeasureTheory/PiSystem.lean:33:* The proof of Dynkin's π-λ theorem also requires the notion of `DynkinSystem`, i.e., a collection
+./MeasureTheory/PiSystem.lean:522:/-! ## Dynkin systems and Π-λ theorem -/
+## knot
+./Util/Notation3.lean:138:If `checkNot` is provided, then checks that the expression being delaborated is not
+./Util/Notation3.lean:140:def MatchState.delabVar (s : MatchState) (name : Name) (checkNot? : Option Expr := none) :
+./Util/Notation3.lean:143:    if let some checkNot := checkNot? then
+## functionfield
+./AlgebraicGeometry/EllipticCurve/Affine/Point.lean:94:/-- The function field `R(W) := Frac(R[W])` of a Weierstrass curve `W`. -/
+./AlgebraicGeometry/FunctionField.lean:11:# Function field of integral schemes
+./AlgebraicGeometry/FunctionField.lean:13:We define the function field of an irreducible scheme as the stalk of the generic point.
+## tropical
+./Analysis/Asymptotics/ExpGrowth.lean:349:-- `MaxTropical EReal`. Lemma `expGrowthSup_sum` is exactly `Finset.trop_inf`. We prove it from
+./Algebra/Tropical/BigOperators.lean:9:public import Mathlib.Algebra.Tropical.Basic
+./Algebra/Tropical/BigOperators.lean:15:# Tropicalization of finitary operations
+## classfield
+./CategoryTheory/Monoidal/Rigid/Basic.lean:96:-- arguments for class fields explicit,
+./Algebra/Field/Subfield/Basic.lean:439:protected class Field.FG : Prop where
+./Algebra/Field/Defs.lean:180:class Field (K : Type u) extends CommRing K, DivisionRing K
+## chebotarev
+## dirichlet
+./NumberTheory/LSeries/Nonvanishing.lean:26:**Dirichlet's Theorem** on primes in arithmetic progressions.
+./NumberTheory/LSeries/PrimesInAP.lean:13:# Dirichlet's Theorem on primes in arithmetic progression
+./NumberTheory/LSeries/PrimesInAP.lean:427:/-- **Dirichlet's Theorem** on primes in arithmetic progression: if `q` is a positive
+## curryhoward
+## turing
+./Computability/TuringMachine/Config.lean:12:# Modelling partial recursive functions using Turing machines
+./Computability/TuringMachine/Config.lean:16:Turing machine for evaluating these functions. This amounts to a constructive proof that every
+./Computability/TuringMachine/Config.lean:17:`Partrec` function can be evaluated by a Turing machine.
+## halting
+./Computability/TuringMachine/Config.lean:501:from one `Cfg` to another, only halting at the `Cfg.halt` state. -/
+./Computability/TuringMachine/ToPartrec.lean:537:/-- The halting state corresponding to a `List ℕ` output value. -/
+./Computability/TuringMachine/PostTuringMachine.lean:49:  `Λ → Stmt`, although different models have different ways of halting and other actions.
+## godel
+./Data/Nat/ChineseRemainder.lean:17:Gödel's Beta function, which is used in proving Gödel's incompleteness theorems.
+./Data/Nat/ChineseRemainder.lean:25:Chinese Remainder Theorem, Gödel, beta function
+./Logic/Godel/GodelBetaFunction.lean:18:# Gödel's Beta Function Lemma
+## topos
+./CategoryTheory/Subterminal.lean:112:to the lattice of open subsets of `X`. More generally, if `C` is a topos, this is the lattice of
+./CategoryTheory/Subobject/MonoOver.lean:37:This development originally appeared in Bhavik Mehta's "Topos theory for Lean" repository,
+./CategoryTheory/Subobject/Presheaf.lean:27:* [S. MacLane and I. Moerdijk, *Sheaves in geometry and logic: A first introduction to topos
+## locale
+./CategoryTheory/MorphismProperty/LocalEpi.lean:24:- `CategoryTheory.ObjectProperty.localEpi`: The morphism property of local epimorphisms.
+./CategoryTheory/MorphismProperty/LocalEpi.lean:25:- `CategoryTheory.ObjectProperty.localEpi_mem_range_iff_epi`: If `F ⊣ G` and `G`
+./CategoryTheory/MorphismProperty/LocalEpi.lean:46:def localEpi (P : ObjectProperty C) : MorphismProperty C := fun _ _ f ↦
+## heyting
+./Order/Notation.lean:140:/-- Syntax typeclass for Heyting implication `⇨`. -/
+./Order/Notation.lean:143:  /-- Heyting implication `⇨` -/
+./Order/Notation.lean:151:/-- Syntax typeclass for Heyting negation `￢`.
+## stone
+./Topology/Order/Category/FrameAdjunction.lean:39:topological space, frame, locale, Stone duality, adjunction, points
+./Order/Birkhoff.lean:40:These results form the object part of finite Stone duality: the functorial contravariant
+./Order/Birkhoff.lean:50:birkhoff, representation, stone duality, lattice embedding
+## priestley
+./Order/CompletePartialOrder.lean:31:- [B. A. Davey and H. A. Priestley, Introduction to lattices and order][davey_priestley]
+./Order/Concept.lean:29:* [Davey, Priestley *Introduction to Lattices and Order*][davey_priestley]
+./Topology/Hom/Open.lean:34:/-- The type of continuous open maps from `α` to `β`, aka Priestley homomorphisms. -/
+## cayleyhamilton
+./Algebra/Polynomial/AlgebraMap.lean:644:This is the key step in our proof of the Cayley-Hamilton theorem.
+./LinearAlgebra/Matrix/Polynomial.lean:22:  * "The trace Cayley-Hamilton theorem" by Darij Grinberg, Section 5.3
+./LinearAlgebra/Matrix/Adjugate.lean:453:/-- Proof follows from "The trace Cayley-Hamilton theorem" by Darij Grinberg, Section 5.3
+## spectral
+./Analysis/Matrix/Spectrum.lean:17:This file proves the spectral theorem for matrices. The proof of the spectral theorem is based on
+./Analysis/Matrix/Spectrum.lean:18:the spectral theorem for linear maps (`LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply`).
+./Analysis/Matrix/Spectrum.lean:22:spectral theorem, diagonalization theorem -/
+## jordan
+## structure_fg
+./Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean:23:Structure Theorem.
+./MeasureTheory/Function/JacobianOneDim.lean:73:/-- Technical structure theorem for monotone differentiable functions.
+./GroupTheory/FiniteAbelian/Basic.lean:116:/-- **Structure theorem of finitely generated abelian groups** : Any finitely generated abelian
+## rank
+./LinearAlgebra/FiniteDimensional/Lemmas.lean:171:/-- rank-nullity theorem : the dimensions of the kernel and the range of a linear map add up to
+./LinearAlgebra/Dimension/RankNullity.lean:15:# The rank nullity theorem
+./LinearAlgebra/Dimension/RankNullity.lean:17:In this file we provide the rank nullity theorem as a typeclass, and prove various corollaries
+## double_dual
+./Geometry/Convex/Cone/Dual.lean:88:/-- Any set is a subset of its double dual cone. -/
+./Geometry/Convex/Cone/DualFinite.lean:94:/-- The double dual of a dually finitely generated cone is the cone itself. -/
+./Geometry/Convex/Cone/DualFinite.lean:101:/-- The double dual of a dually finitely generated cone is the cone itself. -/
+## hahn
+./Geometry/Manifold/IsManifold/InteriorBoundary.lean:229:  have ⟨F, hF⟩ := geometric_hahn_banach_open_point hs.interior isOpen_interior hfx
+./Geometry/Convex/Cone/Basic.lean:26:the M. Riesz extension theorem and a form of the Hahn-Banach theorem.
+./LinearAlgebra/LinearPMap.lean:31:Partially defined maps are currently used in `Mathlib` to prove the Hahn-Banach theorem
+## riesz
+./Analysis/InnerProductSpace/Dual.lean:14:# The Fréchet-Riesz representation theorem
+./Analysis/InnerProductSpace/Dual.lean:22:surjectivity of `toDualMap`.  This is the Fréchet-Riesz representation theorem: every element of the
+./Analysis/InnerProductSpace/Dual.lean:134:/-- **Fréchet-Riesz representation**: any `ℓ` in the dual of a Hilbert space `E` is of the form
+## bayes
+./CategoryTheory/MarkovCategory/Basic.lean:35:* [Cho and Jacobs, *Disintegration and Bayesian inversion via string diagrams*][cho_jacobs_2019]
+./CategoryTheory/CopyDiscardCategory/Basic.lean:32:* [Cho and Jacobs, *Disintegration and Bayesian inversion via string diagrams*][cho_jacobs_2019]
+./Probability/ConditionalProbability.lean:28:* `cond_eq_inv_mul_cond_mul`: Bayes' Theorem, `μ[t | s] = (μ s)⁻¹ * μ[s | t] * (μ t)`.
+## conditional
+./MeasureTheory/Function/ConditionalExpectation/LebesgueBochner.lean:13:# Results about both conditional expectations
+./MeasureTheory/Function/ConditionalExpectation/LebesgueBochner.lean:15:For non-negative real functions, we have two versions of the conditional expectation:
+./MeasureTheory/Function/ConditionalExpectation/LebesgueBochner.lean:21:* `MeasureTheory.toReal_condLExp`: the two definitions of the conditional expectation agree
+## brownian
+./Probability/BrownianMotion/GaussianProjectiveFamily.lean:15:# Finite dimensional distributions of Brownian motion
+./Probability/BrownianMotion/GaussianProjectiveFamily.lean:27:by `ℝ≥0` and is the law of the Brownian motion.
+./Probability/BrownianMotion/GaussianProjectiveFamily.lean:31:* `BrownianReal.projectiveFamily I`: The centered Gaussian measure over `I → ℝ`
+## myhill
+./Computability/MyhillNerode.lean:12:# Myhill–Nerode theorem
+./Computability/MyhillNerode.lean:14:This file proves the Myhill–Nerode theorem using left quotients.
+./Computability/MyhillNerode.lean:17:such that `x ++ y` is in `L`. The *Myhill–Nerode theorem* shows that each left quotient, in fact,
+## isomorphism
+./MeasureTheory/Constructions/Polish/Basic.lean:56:We use this to prove several versions of the Borel isomorphism theorem.
+./MeasureTheory/Constructions/Polish/Basic.lean:1118:/-! ### The Borel Isomorphism Theorem -/
+./MeasureTheory/Constructions/Polish/Basic.lean:1144:/-- The **Borel Isomorphism Theorem**: Any two uncountable standard Borel spaces are
+## maschke
+./RepresentationTheory/FinGroupCharZero.lean:11:public import Mathlib.RepresentationTheory.Maschke
+./RepresentationTheory/FinGroupCharZero.lean:16:# Applications of Maschke's theorem
+./RepresentationTheory/FinGroupCharZero.lean:18:This proves some properties of representations that follow from Maschke's
+## wedderburn
+./RingTheory/SimpleModule/Basic.lean:49:* Artin-Wedderburn Theory (uniqueness)
+./RingTheory/SimpleModule/WedderburnArtin.lean:15:# Wedderburn–Artin Theorem
+./RingTheory/SimpleModule/WedderburnArtin.lean:85:/-- The **Wedderburn–Artin Theorem**: an Artinian simple ring is isomorphic to a matrix
+## krull
+./CategoryTheory/Preadditive/Mat.lean:170:Be warned, however, that `Mat_ C` is not necessarily Krull-Schmidt,
+./AlgebraicGeometry/Artinian.lean:66:lemma IsLocallyArtinian.of_topologicalKrullDim_le_zero
+./AlgebraicGeometry/Artinian.lean:67:    [IsLocallyNoetherian X] (h : topologicalKrullDim X ≤ 0) : IsLocallyArtinian X where
+## fundamental_group
+./CategoryTheory/Galois/IsFundamentalgroup.lean:15:# Universal property of fundamental group
+./CategoryTheory/Galois/IsFundamentalgroup.lean:29:`G` is a fundamental group of `F` (`IsFundamentalGroup F G`), if
+./CategoryTheory/Galois/IsFundamentalgroup.lean:229:is a fundamental group of `F`, if `G` acts transitively on the fibers of Galois objects,
+## covering
+./GroupTheory/FreeGroup/NielsenSchreier.lean:24:The proof is analogous to the proof using covering spaces and fundamental groups of graphs,
+./GroupTheory/FreeGroup/NielsenSchreier.lean:29:  'fundamental group of covering space'.
+./GroupTheory/FreeGroup/NielsenSchreier.lean:104:Analogous to the fact that a covering space of a graph is a graph. (A free groupoid is like a graph,
+## homology
+./Geometry/Manifold/Bordism.lean:29:but is by analogy to singular chains in the definition of singular homology.)
+./AlgebraicTopology/SingularHomology/HomotopyInvariance.lean:13:# Homotopy invariance of singular homology
+./AlgebraicTopology/SingularHomology/HomotopyInvariance.lean:19:on singular homology are equal.
+## serre_swan
+## gauss_sum
+./Analysis/Fourier/ZMod.lean:26:  primitive Dirichlet character `χ` is a Gauss sum times `χ⁻¹`.
+./Analysis/Fourier/ZMod.lean:219:of `χ⁻¹` (and the constant is essentially the Gauss sum). -/
+./NumberTheory/DirichletCharacter/GaussSum.lean:12:# Gauss sums for Dirichlet characters
+## jacobi_sum
+./NumberTheory/JacobiSum/Basic.lean:18:`jacobiSum χ ψ = ∑ x : R, χ x * ψ (1 - x)`
+./NumberTheory/JacobiSum/Basic.lean:20:(see `jacobiSum`) and provides some basic results and API lemmas on Jacobi sums.
+./NumberTheory/JacobiSum/Basic.lean:43:-- need `Fintype` instead of `Finite` to make `jacobiSum` computable.
+## ultraproduct
+./Analysis/Real/Hyperreal.lean:16:# Construction of the hyperreal numbers as an ultraproduct of real sequences
+./Analysis/Real/Hyperreal.lean:31:Use Łoś's Theorem `FirstOrder.Language.Ultraproduct.sentence_realize` to formalize the transfer
+./ModelTheory/Ultraproducts.lean:14:# Ultraproducts and Łoś's Theorem
+## surreal
+## entropy
+./Dynamics/SymbolicDynamics/Basic.lean:32:`ℤ^d` (boxes/cubes and the box-based entropy) is deferred to a separate
+./Dynamics/TopologicalEntropy/DynamicalEntourage.lean:14:Bowen-Dinaburg's definition of topological entropy of a transformation `T` in a metric space
+./Dynamics/TopologicalEntropy/DynamicalEntourage.lean:29:entropy
+## binary
+./Analysis/SpecialFunctions/BinaryEntropy.lean:15:`binEntropy p := - p * log p - (1 - p) * log (1 - p)`
+./Analysis/SpecialFunctions/BinaryEntropy.lean:29:* `Real.binEntropy`: the binary entropy function
+./Analysis/SpecialFunctions/BinaryEntropy.lean:36:* They are continuous everywhere (`binEntropy_continuous` and `qaryEntropy_continuous`).
+## kraft
+./InformationTheory/Coding/Kraft.lean:12:import Mathlib.InformationTheory.Coding.KraftMcMillan
+./InformationTheory/Coding/Kraft.lean:16:# Kraft's Inequality
+./InformationTheory/Coding/Kraft.lean:18:This file proves Kraft's inequality for prefix-free codes over finite alphabets. The finite result
+## hamming
+./InformationTheory/Hamming.lean:11:# Hamming spaces
+./InformationTheory/Hamming.lean:13:The Hamming metric counts the number of places two members of a (finite) Pi type
+./InformationTheory/Hamming.lean:14:differ. The Hamming norm is the same as the Hamming metric over additive groups, and
+## fourier
+./Analysis/Fourier/Notation.lean:18:Moreover, we provide type-classes that encode the linear structure and the Fourier inversion
+./Analysis/Fourier/Notation.lean:51:  fourierInv : E → F
+./Analysis/Fourier/Notation.lean:55:export FourierTransformInv (fourierInv)
+## pontryagin
+./Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean:16:# Pontryagin duality for finite abelian groups
+./Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean:18:This file proves the Pontryagin duality in case of finite abelian groups. This states that any
+./Topology/Algebra/PontryaginDual.lean:12:# Pontryagin dual
+## galoisconn
+./CategoryTheory/Localization/Bousfield.lean:119:lemma galoisConnection_isLocal :
+./CategoryTheory/Localization/Bousfield.lean:120:    GaloisConnection (OrderDual.toDual ∘ isLocal (C := C))
+./CategoryTheory/Localization/Bousfield.lean:202:lemma galoisConnection_isColocal :
+## crt
+./Logic/Godel/GodelBetaFunction.lean:9:public import Mathlib.Data.Nat.ChineseRemainder
+./Logic/Godel/GodelBetaFunction.lean:96:  (chineseRemainderOfFinset (ι := Fin l.length) (l[·]) (coprimes (l[·])) Finset.univ
+./Logic/Godel/GodelBetaFunction.lean:104:    ((chineseRemainderOfFinset (l[·]) (coprimes (l[·])) Finset.univ
+## booleanring
+./Order/SymmDiff.lean:50:boolean ring, generalized boolean algebra, boolean algebra, symmetric difference, bi-implication,
+./Algebra/Category/BoolRing.lean:13:# The category of Boolean rings
+./Algebra/Category/BoolRing.lean:15:This file defines `BoolRing`, the category of Boolean rings.

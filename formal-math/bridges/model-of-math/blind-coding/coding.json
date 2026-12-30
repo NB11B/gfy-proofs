@@ -1,0 +1,581 @@
+{
+ "coder": "independent blind checker",
+ "rubric_sha256": "bc330b14b830444b19d0e73346cac77d18c0f68bc369314ce9db178eae20e7fe",
+ "edges": [
+  {
+   "id": "E01",
+   "sources": [
+    "ReadoutHistory.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "readout_factorsThrough_trajectory and readout_entropy_le_history tie gfy readouts/histories to gln's entropy via FactorsThrough, and trajectory_entropy_eq_history equates trajectory and history entropy. But the header states gfy has no probability distribution, so the entropy reading needs a distribution chosen by the bridge, a translation the history side lacks natively.",
+   "theorems": [
+    "readout_factorsThrough_trajectory",
+    "readout_entropy_le_history",
+    "trajectory_entropy_eq_history",
+    "history_entropy_eq_readout_add_lost"
+   ],
+   "endpoints": [
+    "paper.history_readout",
+    "gln.entropy"
+   ]
+  },
+  {
+   "id": "E02",
+   "sources": [
+    "ShortestRoute.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "dist_seed and min_word_length show the shortest-route distance on the leaf-count graph equals the shortest D/T word length ⌈(n−1)/2⌉, and greedy_optimal_iff characterises weighted optimality. The header says the leaf-count graph and semantics are written here because gfy has no leaf-count or shortest-word definition, so the routing side is an encoding built for the bridge.",
+   "theorems": [
+    "dist_seed",
+    "min_word_length",
+    "greedy_optimal_iff"
+   ],
+   "endpoints": [
+    "paper.shortest_word",
+    "gfy.routing"
+   ]
+  },
+  {
+   "id": "E03",
+   "sources": [
+    "ShortestRouteBlockers.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "reachable_iff, route_optimal and bdist_formula extend the shortest-word/route identification to blocked counts, tolls and extra moves; the header says blockers, tolls and X are routing extensions not in the paper, so the routing side is constructed.",
+   "theorems": [
+    "reachable_iff",
+    "route_optimal",
+    "bdist_formula",
+    "extra_steps"
+   ],
+   "endpoints": [
+    "paper.shortest_word",
+    "gfy.routing"
+   ]
+  },
+  {
+   "id": "E04",
+   "sources": [
+    "UnifiedRoute.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "dt_costs and dt_optimal show the unified dynamic program reproduces the earlier blocked/toll D/T costs, combining the shortest-word model with routing; the routing model is the constructed encoding of the earlier bridges.",
+   "theorems": [
+    "dt_costs",
+    "dt_optimal",
+    "solve_isLeast"
+   ],
+   "endpoints": [
+    "paper.shortest_word",
+    "gfy.routing"
+   ]
+  },
+  {
+   "id": "E05",
+   "sources": [
+    "FanForestKnowsAt.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": true,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "knowsAt_iff_factorsThrough and guard_known_iff characterise when a point knows the Return guard in terms of gln's KnowsAt. The header lists placing records at points of the plane as a bridge choice, since the paper's addresses have no geometry, so the KnowsAt reading needs a translation.",
+   "theorems": [
+    "knowsAt_iff_factorsThrough",
+    "guard_known",
+    "guard_known_iff",
+    "no_point_knows_of_spread"
+   ],
+   "endpoints": [
+    "paper.fan_forest",
+    "gln.knowsat"
+   ]
+  },
+  {
+   "id": "E06",
+   "sources": [
+    "ReturnDuality.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": false,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": true
+   },
+   "confidence": "high",
+   "contaminated": false,
+   "justification": "Both are reversal-like operations, but return_not_dualP, return_not_involution and fixed_point_contrast prove Return cannot correspond to duality or any involution; Return descends the receipt count while duality is an involution. swapLanes_dualP matches a different paper operation, the lane swap.",
+   "theorems": [
+    "return_not_dualP",
+    "return_not_reflect",
+    "return_not_involution",
+    "fixed_point_contrast",
+    "swapLanes_dualP"
+   ],
+   "endpoints": [
+    "paper.return",
+    "gln.duality"
+   ]
+  },
+  {
+   "id": "E07",
+   "sources": [
+    "ClassicalShadows.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "high",
+   "contaminated": true,
+   "justification": "laneEstimate_eq_mean and lane_val identify the Pauli shadow estimate with 3(|P|−|N|) over the sample size, and estimable_iff_factorsThrough equates estimability with factoring through a deterministic readout. The file says the paper has no probability or quantum mechanics and tallying into lanes is the bridge's construction, so the translation is not native.",
+   "theorems": [
+    "lane_val",
+    "laneEstimate_eq_mean",
+    "estimable_iff_factorsThrough",
+    "unbiased"
+   ],
+   "endpoints": [
+    "paper.history_readout",
+    "quantum.classical_shadows"
+   ]
+  },
+  {
+   "id": "E08",
+   "sources": [
+    "ComparatorModel.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": true,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "verdict_iff shows the comparator exits decide P ≤ Q, and verdict_known_iff / verdict_knowsAt characterise exactly when a point knows the verdict through gln's KnowsAt. Records placed in the plane are inherited as a modeling choice, so the KnowsAt statement needs that translation.",
+   "theorems": [
+    "verdict_iff",
+    "verdict_known_iff",
+    "verdict_knowsAt",
+    "drop_slot_not_known"
+   ],
+   "endpoints": [
+    "paper.comparator",
+    "gln.knowsat"
+   ]
+  },
+  {
+   "id": "E09",
+   "sources": [
+    "FrontierTriple.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "complete_arity, complete_eq_sum_cohorts and recurrence_iff identify the §A.2 pair/triple terms and recurrence with gln's complete symmetric polynomials of degree = fan arity. The header says identifying fan arity with symmetric degree is created here; separations (no_fan_of_degree, degree_not_dimension) limit the scope but the count identity holds.",
+   "theorems": [
+    "complete_arity",
+    "complete_eq_sum_cohorts",
+    "recurrence_iff",
+    "no_fan_of_degree"
+   ],
+   "endpoints": [
+    "paper.tripling",
+    "gln.symmetric_powers"
+   ]
+  },
+  {
+   "id": "E10",
+   "sources": [
+    "FrontierMultOne.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "smo_iff_rigid and shortest_rigid_perm put strong multiplicity one and the paper's determination facts under one abstract rigidity statement, which rigid_iff_factorsThrough ties to factoring through. But shortest_not_rigid_eq, forests_not_rigid_ae and guard_not_rigid_drop_one show the paper-side versions fail the equality and cofinite/tolerant forms that multiplicity one has.",
+   "theorems": [
+    "smo_iff_rigid",
+    "rigid_iff_factorsThrough",
+    "shortest_rigid_perm",
+    "shortest_not_rigid_eq",
+    "forests_not_rigid_ae"
+   ],
+   "endpoints": [
+    "paper.uniqueness",
+    "gln.multiplicity_one"
+   ]
+  },
+  {
+   "id": "E11",
+   "sources": [
+    "FrontierBIncrement.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "character_eq_total and card_words identify gln's two-step recursion character with the total weight of D/T words of a given leaf gain. The weighting (T weighted by −d) and the generating function are created here, and cancellation shows the unmodified unit parameters do not count words.",
+   "theorems": [
+    "character_eq_total",
+    "card_words",
+    "card_words_fib",
+    "cancellation"
+   ],
+   "endpoints": [
+    "paper.increment",
+    "gln.hecke"
+   ]
+  },
+  {
+   "id": "E12",
+   "sources": [
+    "FrontierBUnique.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": false,
+    "e": false
+   },
+   "confidence": "low",
+   "contaminated": false,
+   "justification": "poly_rigid_ae and poly_rigid_window use gln's power-sum injectivity (ps_inj) to show probes determine the §A.6 polynomial, a determination result in the rigidity shape also used for multiplicity one. The probe family is created here and the paper compares polynomials by exact coefficient maps; the link to multiplicity one itself is through the shared abstract rigidity, which is generic.",
+   "theorems": [
+    "poly_rigid_ae",
+    "poly_rigid_window",
+    "fixture_not_rigid",
+    "tree_not_rigid"
+   ],
+   "endpoints": [
+    "paper.polynomials",
+    "gln.multiplicity_one"
+   ]
+  },
+  {
+   "id": "E13",
+   "sources": [
+    "FrontierBTiling.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": true
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "fill_eq_mass_kr gives a count agreement between filling sockets and the Kronecker product, but replication_lt_power, close_not_injective, close_total_return_guarded and array_cycle prove the operations differ (powers vs replication, unguarded non-injective closing vs guarded Return, cycles vs acyclic forests).",
+   "theorems": [
+    "fill_eq_mass_kr",
+    "replication_lt_power",
+    "close_not_injective",
+    "close_total_return_guarded",
+    "array_cycle"
+   ],
+   "endpoints": [
+    "paper.fan_forest",
+    "gln.tile_arrays"
+   ]
+  },
+  {
+   "id": "E14",
+   "sources": [
+    "AssumedShadow.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "coarse_shadow_iff_count and full_shadow_mean relate gln's shadow of the liveness function to the leaf count, but split_raises_total, bond_invisible and total_vs_partial show the shadow operators change or leave invisible what a shadow must preserve, and shadows are total while moves are partial.",
+   "theorems": [
+    "coarse_shadow_iff_count",
+    "full_shadow_mean",
+    "split_raises_total",
+    "bond_invisible",
+    "total_vs_partial"
+   ],
+   "endpoints": [
+    "paper.shadow_ops",
+    "gln.shadow_flag"
+   ]
+  },
+  {
+   "id": "E15",
+   "sources": [
+    "AssumedDoubling.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "high",
+   "contaminated": false,
+   "justification": "D_doubles_iff and D_all_eq_square_iff show D doubles only in special cases and agrees with the tensor square only at size 2; no_bijection_D and dbl_asymmetric further separate D from gln's doubling constructions.",
+   "theorems": [
+    "D_doubles_iff",
+    "D_all_eq_square_iff",
+    "no_rounds_three_nine",
+    "no_bijection_D",
+    "dbl_asymmetric"
+   ],
+   "endpoints": [
+    "paper.D",
+    "gln.doubling"
+   ]
+  },
+  {
+   "id": "E16",
+   "sources": [
+    "AssumedBond.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "guard_factors and crossing_factors give a shared factorisation shape, but repeat_contrast shows repeating B changes nothing while repeating a tensor-sum term doubles it, and owner_matters shows ownership matters for B.",
+   "theorems": [
+    "guard_factors",
+    "crossing_factors",
+    "repeat_contrast",
+    "owner_matters"
+   ],
+   "endpoints": [
+    "paper.B",
+    "gln.bonds"
+   ]
+  },
+  {
+   "id": "E17",
+   "sources": [
+    "AssumedProduct.lean"
+   ],
+   "category": "Created bridge",
+   "features": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "readout_hom proves the count readout of template substitution is a homomorphism into gln's tensor product on parameter dimension, an equality of sizes under an encoding (encCount) chosen here. no_injective_hom shows no injective encoding can intertwine substitution with tenP because tenP is commutative and substitution is not, so the identification holds only at the level of the dimension readout.",
+   "theorems": [
+    "size_subst",
+    "readout_hom",
+    "tenP_encCount",
+    "no_injective_hom",
+    "subst_not_comm"
+   ],
+   "endpoints": [
+    "paper.substitution",
+    "gln.tensor"
+   ]
+  },
+  {
+   "id": "E18",
+   "sources": [
+    "AssumedCert.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": false,
+    "b": false,
+    "c": true,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "Both sides express certified approximation, and eff_certE gives an effective certificate for the e enclosure, but width_below_floor and scaling_contrast show gln's Sums budget has a floor of 1 and does not shrink under scaling, unlike enclosure widths.",
+   "theorems": [
+    "certified_rules",
+    "width_below_floor",
+    "scaling_contrast",
+    "eff_certE"
+   ],
+   "endpoints": [
+    "paper.certified_bounds",
+    "gln.certificates"
+   ]
+  },
+  {
+   "id": "E19",
+   "sources": [
+    "AssumedLadder.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": true
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "refuse_twice and split_twice_refused show both refuse acting twice on one slot, but retired_forever vs refill, not_trans (signs) and returns_no_order separate retired paper addresses from reusable fermion modes.",
+   "theorems": [
+    "refuse_twice",
+    "split_twice_refused",
+    "refill",
+    "retired_forever",
+    "not_trans"
+   ],
+   "endpoints": [
+    "paper.occurrence",
+    "gln.ladders"
+   ]
+  },
+  {
+   "id": "E20",
+   "sources": [
+    "AssumedCircuit.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "medium",
+   "contaminated": false,
+   "justification": "unique_parse_E proves Theorem 3 for the wire grammar and block_circuit shows circuits can recognise blocks, but no_code_for_words, circuit_extensional and same_value_distinct_words show circuits need finite codes and are extensional, while the grammar keeps distinct words of equal value apart.",
+   "theorems": [
+    "unique_parse_E",
+    "block_circuit",
+    "no_code_for_words",
+    "circuit_extensional",
+    "same_value_distinct_words"
+   ],
+   "endpoints": [
+    "paper.wire_words",
+    "gln.circuits"
+   ]
+  },
+  {
+   "id": "E21",
+   "sources": [
+    "CostModelSeparation.lean"
+   ],
+   "category": "Analogy with proved separating fact",
+   "features": {
+    "a": true,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": false
+   },
+   "confidence": "high",
+   "contaminated": false,
+   "justification": "In a toy model, shared_repeat vs routed_repeat and models_differ show repeated requests cost differently when reuse is free versus when routing is charged; shared_known_from_view, routed_not_known_from_view and no_view_preserving_transport separate the models through the distinct-pairs view. Neither machine is formalised.",
+   "theorems": [
+    "shared_repeat",
+    "routed_repeat",
+    "models_differ",
+    "shared_known_from_view",
+    "routed_not_known_from_view",
+    "no_view_preserving_transport"
+   ],
+   "endpoints": [
+    "smm.schonhage",
+    "tm.multitape"
+   ]
+  }
+ ]
+}

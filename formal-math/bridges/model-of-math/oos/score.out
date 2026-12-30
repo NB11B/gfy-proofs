@@ -1,0 +1,106 @@
+Out-of-sample test of the refined bridge law
+predictions.json sha256 605f468a7dcb756f75e352e563c091b4bbf9ec328014cdca5bab1529f222a5b9 (sealed before truth.json)
+
+Feature table (a = factor-through, b = exact shared invariant, c = generic)
+id   a b c  L1 L0  truth      ambiguous
+O01  0 1 0   1  0   bridge     
+O02  0 1 0   1  0   bridge     
+O03  0 1 0   1  0   bridge     
+O04  1 1 0   1  1   bridge     yes
+O05  1 1 0   1  1   bridge     
+O06  1 1 0   1  1   bridge     
+O07  0 1 0   1  0   bridge     
+O08  1 1 0   1  1   bridge     
+O09  0 1 0   1  0   bridge     yes
+O10  1 1 0   1  1   bridge     
+O11  1 1 0   1  1   bridge     
+O12  1 1 0   1  1   bridge     
+O13  0 1 0   1  0   bridge     
+O14  0 1 0   1  0   bridge     
+O15  1 1 0   1  1   bridge     yes
+O16  0 1 0   1  0   bridge     
+O17  0 0 0   0  0   bridge     yes
+O18  0 1 0   1  0   bridge     
+O19  0 1 0   1  0   bridge     
+O20  1 1 0   1  1   bridge     
+O21  0 1 0   1  0   bridge     
+O22  0 1 0   1  0   bridge     yes
+O23  0 1 0   1  0   bridge     
+O24  1 1 0   1  1   bridge     
+O25  1 1 0   1  1   bridge     
+O26  0 1 0   1  0   bridge     
+O27  0 1 0   1  0   bridge     
+O28  0 1 0   1  0   bridge     yes
+O29  0 1 0   1  0   bridge     
+O30  0 1 0   1  0   bridge     yes
+O31  0 1 0   1  0   bridge     yes
+O32  0 1 0   1  0   bridge     
+O33  0 1 0   1  0   bridge     
+O34  0 1 0   1  0   bridge     
+O35  0 1 0   1  0   analogy    yes
+O36  0 0 1   0  0   analogy    
+O37  0 0 1   0  0   analogy    yes
+O38  0 1 1   0  0   analogy    yes
+O39  0 1 0   1  0   analogy    
+O40  0 0 1   0  0   analogy    
+O41  0 0 0   0  0   analogy    yes
+O42  0 1 0   1  0   bridge     yes
+O43  0 0 1   0  0   analogy    yes
+O44  0 1 0   1  0   bridge     yes
+O45  1 0 0   1  1   bridge     yes
+
+All links
+  n = 45, bridges = 37, analogies = 8
+  Refined law L1: bridge iff (a or b) and not c
+    confusion (rows actual, cols predicted): bridge -> [36 bridge, 1 analogy]; analogy -> [2 bridge, 6 analogy]
+    accuracy 42/45 = 0.933, bootstrap 95% CI [0.844, 1.000]; sensitivity 0.97, specificity 0.75, balanced acc 0.86
+    misses: O17, O35, O39
+  Original law L0: bridge iff a
+    confusion (rows actual, cols predicted): bridge -> [12 bridge, 25 analogy]; analogy -> [0 bridge, 8 analogy]
+    accuracy 20/45 = 0.444, bootstrap 95% CI [0.311, 0.600]; sensitivity 0.32, specificity 1.00, balanced acc 0.66
+    misses: O01, O02, O03, O07, O09, O13, O14, O16, O17, O18, O19, O21, O22, O23, O26, O27, O28, O29, O30, O31, O32, O33, O34, O42, O44
+  Baseline: always bridge
+    confusion (rows actual, cols predicted): bridge -> [37 bridge, 0 analogy]; analogy -> [8 bridge, 0 analogy]
+    accuracy 37/45 = 0.822, bootstrap 95% CI [0.711, 0.933]; sensitivity 1.00, specificity 0.00, balanced acc 0.50
+    misses: O35, O36, O37, O38, O39, O40, O41, O43
+  difference L1 - base: +0.111, paired bootstrap 95% CI [+0.000, +0.222]
+  difference L1 - L0: +0.489, paired bootstrap 95% CI [+0.311, +0.667]
+  difference L0 - base: -0.378, paired bootstrap 95% CI [-0.600, -0.156]
+
+Excluding links flagged ambiguous
+  n = 29, bridges = 26, analogies = 3
+  Refined law L1: bridge iff (a or b) and not c
+    confusion (rows actual, cols predicted): bridge -> [26 bridge, 0 analogy]; analogy -> [1 bridge, 2 analogy]
+    accuracy 28/29 = 0.966, bootstrap 95% CI [0.897, 1.000]; sensitivity 1.00, specificity 0.67, balanced acc 0.83
+    misses: O39
+  Original law L0: bridge iff a
+    confusion (rows actual, cols predicted): bridge -> [9 bridge, 17 analogy]; analogy -> [0 bridge, 3 analogy]
+    accuracy 12/29 = 0.414, bootstrap 95% CI [0.241, 0.586]; sensitivity 0.35, specificity 1.00, balanced acc 0.67
+    misses: O01, O02, O03, O07, O13, O14, O16, O18, O19, O21, O23, O26, O27, O29, O32, O33, O34
+  Baseline: always bridge
+    confusion (rows actual, cols predicted): bridge -> [26 bridge, 0 analogy]; analogy -> [3 bridge, 0 analogy]
+    accuracy 26/29 = 0.897, bootstrap 95% CI [0.759, 1.000]; sensitivity 1.00, specificity 0.00, balanced acc 0.50
+    misses: O36, O39, O40
+  difference L1 - base: +0.069, paired bootstrap 95% CI [+0.000, +0.172]
+  difference L1 - L0: +0.552, paired bootstrap 95% CI [+0.345, +0.759]
+  difference L0 - base: -0.483, paired bootstrap 95% CI [-0.724, -0.241]
+
+Excluding O45 (overlaps training link E07)
+  n = 44, bridges = 36, analogies = 8
+  Refined law L1: bridge iff (a or b) and not c
+    confusion (rows actual, cols predicted): bridge -> [35 bridge, 1 analogy]; analogy -> [2 bridge, 6 analogy]
+    accuracy 41/44 = 0.932, bootstrap 95% CI [0.841, 1.000]; sensitivity 0.97, specificity 0.75, balanced acc 0.86
+    misses: O17, O35, O39
+  Original law L0: bridge iff a
+    confusion (rows actual, cols predicted): bridge -> [11 bridge, 25 analogy]; analogy -> [0 bridge, 8 analogy]
+    accuracy 19/44 = 0.432, bootstrap 95% CI [0.295, 0.568]; sensitivity 0.31, specificity 1.00, balanced acc 0.65
+    misses: O01, O02, O03, O07, O09, O13, O14, O16, O17, O18, O19, O21, O22, O23, O26, O27, O28, O29, O30, O31, O32, O33, O34, O42, O44
+  Baseline: always bridge
+    confusion (rows actual, cols predicted): bridge -> [36 bridge, 0 analogy]; analogy -> [8 bridge, 0 analogy]
+    accuracy 36/44 = 0.818, bootstrap 95% CI [0.705, 0.932]; sensitivity 1.00, specificity 0.00, balanced acc 0.50
+    misses: O35, O36, O37, O38, O39, O40, O41, O43
+  difference L1 - base: +0.114, paired bootstrap 95% CI [+0.000, +0.227]
+  difference L1 - L0: +0.500, paired bootstrap 95% CI [+0.318, +0.659]
+  difference L0 - base: -0.386, paired bootstrap 95% CI [-0.614, -0.159]
+
+For reference, always predicting analogy would score 8/45 = 0.178.

@@ -1,0 +1,128 @@
+Law L2 rescoring. Every dataset here was seen when L2 was designed, including the 45 'OOS' links.
+ft kept from each coder; exact2, generic2, method, status recoded by Grok Bot. * = judgment call.
+
+In-sample, original features
+  id   y ft | old exact generic -> exact2 generic2 method status
+  E01  1  1 |     0     0     ->   0      0      0    established  *
+  E02  1  0 |     1     0     ->   1      0      0    established
+  E03  1  0 |     1     0     ->   1      0      0    established
+  E04  1  0 |     1     0     ->   1      0      0    established
+  E05  1  1 |     0     0     ->   0      0      0    established
+  E06  0  0 |     0     1     ->   0      1      0    established
+  E07  1  1 |     0     0     ->   1      0      0    established  *
+  E08  1  1 |     0     0     ->   0      0      0    established
+  E09  1  0 |     1     0     ->   1      0      0    established
+  E10  0  1 |     0     1     ->   0      1      0    established
+  E11  1  0 |     1     0     ->   1      0      0    established
+  E12  1  1 |     0     0     ->   1      0      1    established  *
+  E13  0  0 |     0     0     ->   1      0      0    established
+  E14  0  1 |     0     1     ->   0      0      0    established  *
+  E15  0  0 |     0     0     ->   0      1      0    established
+  E16  0  1 |     0     0     ->   0      1      0    established
+  E17  1  0 |     1     0     ->   1      0      0    established
+  E18  0  0 |     0     1     ->   0      0      0    established
+  E19  0  0 |     0     0     ->   0      1      0    established
+  E20  0  0 |     0     1     ->   0      1      0    established  *
+  E21  0  0 |     0     0     ->   0      1      0    established
+  baseline always bridge                       11/21  bridges 11/11  analogies 0/10  bal.acc 0.50  misses: E06, E10, E13, E14, E15, E16, E18, E19, E20, E21
+  L0                                           12/21  bridges 5/11  analogies 7/10  bal.acc 0.58  misses: E02, E03, E04, E09, E10, E11, E14, E16, E17
+  L1                                           20/21  bridges 11/11  analogies 9/10  bal.acc 0.95  misses: E16
+  L2                                           19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 without status gate                       19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 without method                            19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 with exact2 only where coder had exact    20/21  bridges 11/11  analogies 9/10  bal.acc 0.95  misses: E14
+  L2 with the coder's old generic              19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E16
+
+In-sample, blind coder's features
+  id   y ft | old exact generic -> exact2 generic2 method status
+  E01  1  1 |     1     1     ->   0      0      0    established  *
+  E02  1  0 |     1     0     ->   1      0      0    established
+  E03  1  0 |     1     0     ->   1      0      0    established
+  E04  1  0 |     1     0     ->   1      0      0    established
+  E05  1  1 |     0     0     ->   0      0      0    established
+  E06  0  0 |     0     1     ->   0      1      0    established
+  E07  1  1 |     1     0     ->   1      0      0    established  *
+  E08  1  1 |     0     0     ->   0      0      0    established
+  E09  1  0 |     1     0     ->   1      0      0    established
+  E10  0  1 |     0     1     ->   0      1      0    established
+  E11  1  0 |     1     0     ->   1      0      0    established
+  E12  1  1 |     0     1     ->   1      0      1    established  *
+  E13  0  0 |     1     0     ->   1      0      0    established
+  E14  0  1 |     1     0     ->   0      0      0    established  *
+  E15  0  0 |     0     0     ->   0      1      0    established
+  E16  0  1 |     0     1     ->   0      1      0    established
+  E17  1  0 |     1     0     ->   1      0      0    established
+  E18  0  0 |     0     1     ->   0      0      0    established
+  E19  0  0 |     0     0     ->   0      1      0    established
+  E20  0  0 |     0     0     ->   0      1      0    established  *
+  E21  0  1 |     0     0     ->   0      1      0    established
+  baseline always bridge                       11/21  bridges 11/11  analogies 0/10  bal.acc 0.50  misses: E06, E10, E13, E14, E15, E16, E18, E19, E20, E21
+  L0                                           11/21  bridges 5/11  analogies 6/10  bal.acc 0.53  misses: E02, E03, E04, E09, E10, E11, E14, E16, E17, E21
+  L1                                           16/21  bridges 9/11  analogies 7/10  bal.acc 0.76  misses: E01, E12, E13, E14, E21
+  L2                                           19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 without status gate                       19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 without method                            19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 with exact2 only where coder had exact    19/21  bridges 11/11  analogies 8/10  bal.acc 0.90  misses: E13, E14
+  L2 with the coder's old generic              17/21  bridges 10/11  analogies 7/10  bal.acc 0.80  misses: E01, E13, E14, E21
+
+  sensitivity (original): E12 vs multiplicity one 18/21  bridges 10/11  analogies 8/10  bal.acc 0.85  misses: E12, E13, E14
+  sensitivity (original): E01 main statement   18/21  bridges 10/11  analogies 8/10  bal.acc 0.85  misses: E01, E13, E14
+  sensitivity (blind): E12 vs multiplicity one 18/21  bridges 10/11  analogies 8/10  bal.acc 0.85  misses: E12, E13, E14
+  sensitivity (blind): E01 main statement      18/21  bridges 10/11  analogies 8/10  bal.acc 0.85  misses: E01, E13, E14
+
+Former out-of-sample links (in-sample for L2)
+  id   y ft | old exact generic -> exact2 generic2 method status
+  O01  1  0 |     1     0     ->   1      0      0    established
+  O02  1  0 |     1     0     ->   1      0      0    established
+  O03  1  0 |     1     0     ->   1      0      0    established
+  O04  1  1 |     1     0     ->   1      0      0    established  *
+  O05  1  1 |     1     0     ->   1      0      0    established
+  O06  1  1 |     1     0     ->   1      0      0    established
+  O07  1  0 |     1     0     ->   1      0      0    established
+  O08  1  1 |     1     0     ->   1      0      0    established
+  O09  1  0 |     1     0     ->   1      0      0    established  *
+  O10  1  1 |     1     0     ->   1      0      0    established
+  O11  1  1 |     1     0     ->   1      0      0    established
+  O12  1  1 |     1     0     ->   1      0      0    established
+  O13  1  0 |     1     0     ->   1      0      0    established
+  O14  1  0 |     1     0     ->   1      0      0    established
+  O15  1  1 |     1     0     ->   1      0      0    established  *
+  O16  1  0 |     1     0     ->   1      0      0    established
+  O17  1  0 |     0     0     ->   0      1      1    established
+  O18  1  0 |     1     0     ->   1      0      1    established
+  O19  1  0 |     1     0     ->   1      0      0    established
+  O20  1  1 |     1     0     ->   1      0      0    established
+  O21  1  0 |     1     0     ->   1      0      0    established
+  O22  1  0 |     1     0     ->   0      0      0    established
+  O23  1  0 |     1     0     ->   1      0      0    established
+  O24  1  1 |     1     0     ->   1      0      0    established  *
+  O25  1  1 |     1     0     ->   1      0      0    established
+  O26  1  0 |     1     0     ->   1      0      0    established
+  O27  1  0 |     1     0     ->   1      0      0    established  *
+  O28  1  0 |     1     0     ->   1      0      0    established
+  O29  1  0 |     1     0     ->   1      0      0    established
+  O30  1  0 |     1     0     ->   1      0      0    established  *
+  O31  1  0 |     1     0     ->   1      0      0    established  *
+  O32  1  0 |     1     0     ->   0      0      1    established  *
+  O33  1  0 |     1     0     ->   1      0      0    established
+  O34  1  0 |     1     0     ->   1      0      0    established  *
+  O35  0  0 |     1     0     ->   0      1      0    established
+  O36  0  0 |     0     1     ->   0      1      0    established
+  O37  0  0 |     0     1     ->   0      1      0    established
+  O38  0  0 |     1     1     ->   0      1      0    established
+  O39  0  0 |     1     0     ->   1      0      0    conjectured
+  O40  0  0 |     0     1     ->   0      1      0    established
+  O41  0  0 |     0     0     ->   0      1      0    conjectured
+  O42  1  0 |     1     0     ->   1      0      0    established  *
+  O43  0  0 |     0     1     ->   0      1      0    established
+  O44  1  0 |     1     0     ->   1      0      0    established  *
+  O45  1  1 |     0     0     ->   0      0      0    established
+  baseline always bridge                       37/45  bridges 37/37  analogies 0/8  bal.acc 0.50  misses: O35, O36, O37, O38, O39, O40, O41, O43
+  L0                                           20/45  bridges 12/37  analogies 8/8  bal.acc 0.66  misses: O01, O02, O03, O07, O09, O13, O14, O16, O17, O18, O19, O21, O22, O23, O26, O27, O28, O29, O30, O31, O32, O33, O34, O42, O44
+  L1                                           42/45  bridges 36/37  analogies 6/8  bal.acc 0.86  misses: O17, O35, O39
+  L2                                           44/45  bridges 36/37  analogies 8/8  bal.acc 0.99  misses: O22
+  L2 without status gate                       43/45  bridges 36/37  analogies 7/8  bal.acc 0.92  misses: O22, O39
+  L2 without method                            42/45  bridges 34/37  analogies 8/8  bal.acc 0.96  misses: O17, O22, O32
+  L2 with exact2 only where coder had exact    44/45  bridges 36/37  analogies 8/8  bal.acc 0.99  misses: O22
+  L2 with the coder's old generic              44/45  bridges 36/37  analogies 8/8  bal.acc 0.99  misses: O22
+

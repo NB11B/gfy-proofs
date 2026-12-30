@@ -1,0 +1,647 @@
+{
+ "title": "Out-of-sample predictions for the refined bridge law",
+ "created_by": "Grok Bot",
+ "stage": "predictions sealed before ground truth was written",
+ "rubric": {
+  "a_factor_through": "1 iff the claimed connection is carried by a determination/factor-through relation: something on one side is known from, recovered from, or classified by a view, dual, quotient, spectrum or invariant on the other side, in the sense 'known from a view exactly when it factors through that view'.",
+  "b_exact_invariant": "1 iff the claimed connection asserts an identity, an equality of a specific count or quantity, or an isomorphism/equivalence/classification identifying specific structures on the two sides.",
+  "c_generic": "1 iff the shared shape is generic: a broad resemblance, shared vocabulary, shared categorical framework or dictionary of similar roles that many unrelated structures of the same general kind also share, rather than a specific shared structure.",
+  "L1": "predict bridge iff (a=1 or b=1) and c=0",
+  "L0": "predict bridge iff a=1",
+  "baseline": "always predict bridge",
+  "coding_note": "Features were coded by Grok Bot from each link's brief 'claimed connection' text, written before any ground-truth field existed. The same agent later assigns ground truth, so the seal only prevents the prediction file from being edited after truth is assigned; it does not make the coding blind."
+ },
+ "n": 45,
+ "links": [
+  {
+   "id": "O01",
+   "title": "Poisson summation: Fourier analysis and sums over the integer lattice",
+   "claimed_connection": "The sum of a function over the integers equals the sum of its Fourier transform over the integers (under decay hypotheses).",
+   "citation": "Mathlib Real.tsum_eq_tsum_fourier (Analysis/Fourier/PoissonSummation.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O02",
+   "title": "Jacobi theta inversion: theta series and modular transformations",
+   "claimed_connection": "The Jacobi theta series transforms under tau -> -1/tau by the explicit factor (-i tau)^(1/2), a modular transformation law.",
+   "citation": "Mathlib jacobiTheta_S_smul (NumberTheory/ModularForms/JacobiTheta/OneVariable.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O03",
+   "title": "Finite Stone duality (Birkhoff): finite distributive lattices and finite posets",
+   "claimed_connection": "A finite distributive lattice is order-isomorphic to the lattice of lower sets of its sup-irreducible elements; the object part of a contravariant equivalence between finite distributive lattices and finite posets.",
+   "citation": "Mathlib OrderIso.lowerSetSupIrred (Order/Birkhoff.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O04",
+   "title": "Galois connections in order theory",
+   "claimed_connection": "Two maps between preorders form a Galois connection when l(a) <= b iff a <= u(b); the pair behaves like an adjunction between orders.",
+   "citation": "Mathlib GaloisConnection (Order/GaloisConnection/Defs.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O05",
+   "title": "Fundamental theorem of Galois theory: field extensions and subgroups",
+   "claimed_connection": "For a finite Galois extension, intermediate fields correspond order-reversingly to subgroups of the Galois group via fixed fields and fixing subgroups.",
+   "citation": "Mathlib IsGalois.intermediateFieldEquivSubgroup (FieldTheory/Galois/Basic.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O06",
+   "title": "Infinite Galois theory (Krull): intermediate fields and closed subgroups",
+   "claimed_connection": "For infinite Galois extensions, intermediate fields correspond to subgroups closed in the Krull topology.",
+   "citation": "Mathlib IntermediateFieldEquivClosedSubgroup (FieldTheory/Galois/Infinite.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O07",
+   "title": "Currying: functions on a product and functions returning functions",
+   "claimed_connection": "Functions from a product alpha x beta to gamma correspond exactly to functions alpha -> (beta -> gamma).",
+   "citation": "Mathlib Equiv.curry (Logic/Equiv/Prod.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O08",
+   "title": "Tensor-hom adjunction in closed monoidal categories",
+   "claimed_connection": "In a closed monoidal category, morphisms out of A tensor B correspond to morphisms into the internal hom A => B.",
+   "citation": "Mathlib CategoryTheory.MonoidalClosed.adjunction (CategoryTheory/Monoidal/Closed/Basic.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O09",
+   "title": "Curry-Howard-Lambek: logic, typed lambda calculus and cartesian closed categories",
+   "claimed_connection": "Proofs of a proposition correspond to programs of the corresponding type, and both correspond to morphisms in a cartesian closed category.",
+   "citation": "J. Lambek and P. J. Scott, Introduction to Higher-Order Categorical Logic, Cambridge University Press (publisher page verified by search)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O10",
+   "title": "Pontryagin duality for finite abelian groups",
+   "claimed_connection": "A finite abelian group is isomorphic to the double dual of its group of characters.",
+   "citation": "Mathlib doubleDualEquiv (Analysis/Fourier/FiniteAbelian/PontryaginDuality.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O11",
+   "title": "Gelfand duality: commutative C*-algebras and compact Hausdorff spaces",
+   "claimed_connection": "A commutative unital C*-algebra is isomorphic to the continuous complex functions on its character space.",
+   "citation": "Mathlib gelfandStarTransform (Analysis/CStarAlgebra/GelfandDuality.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O12",
+   "title": "Tannaka duality for finite groups: groups and their representations",
+   "claimed_connection": "A finite group is recovered as the group of tensor-preserving automorphisms of the forgetful functor on its finite-dimensional representations.",
+   "citation": "Mathlib TannakaDuality.equiv (RepresentationTheory/Tannaka.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O13",
+   "title": "Chinese remainder theorem: congruences and product rings",
+   "claimed_connection": "When m and n are coprime, Z/(mn) is isomorphic as a ring to Z/m x Z/n.",
+   "citation": "Mathlib ZMod.chineseRemainder (Data/ZMod/Basic.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O14",
+   "title": "Boolean rings and Boolean algebras",
+   "claimed_connection": "Boolean rings and Boolean algebras are equivalent structures, each determining the other.",
+   "citation": "Mathlib Algebra/Ring/BooleanRing.lean (toBoolAlg, ofBoolAlg)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O15",
+   "title": "Locale-space adjunction: pointless topology and topological spaces",
+   "claimed_connection": "The functor taking a space to its frame of opens is adjoint to the functor taking a locale to its space of points, linking topology and lattice theory.",
+   "citation": "Mathlib adjunctionTopToLocalePT (Topology/Order/Category/FrameAdjunction.lean)",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O16",
+   "title": "Modularity theorem: elliptic curves over Q and modular forms",
+   "claimed_connection": "Every elliptic curve over Q is modular: its L-function equals the L-function of a weight-2 cusp form.",
+   "citation": "C. Breuil, B. Conrad, F. Diamond, R. Taylor, On the modularity of elliptic curves over Q, J. Amer. Math. Soc. 14 (2001) (AMS PDF found by search)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O17",
+   "title": "Dirichlet's theorem: primes in arithmetic progressions and L-functions",
+   "claimed_connection": "There are infinitely many primes in an arithmetic progression a mod q when a and q are coprime; proved using Dirichlet L-functions.",
+   "citation": "Mathlib Nat.forall_exists_prime_gt_and_modEq (Dirichlet's theorem) (NumberTheory/LSeries/PrimesInAP.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 0,
+    "c_generic": 0
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O18",
+   "title": "Dirichlet unit theorem: units of number fields and lattices",
+   "claimed_connection": "The unit group of the ring of integers of a number field is finitely generated, of rank (number of infinite places) - 1, via the logarithmic embedding into a lattice.",
+   "citation": "Mathlib NumberField.Units.exist_unique_eq_mul_prod and rank_modTorsion (NumberTheory/NumberField/Units/DirichletTheorem.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O19",
+   "title": "Gauss sums and the discrete Fourier transform on Z/N",
+   "claimed_connection": "The discrete Fourier transform of a Dirichlet character is a Gauss sum times a shifted conjugate character.",
+   "citation": "Mathlib DirichletCharacter.fourierTransform_eq_gaussSum_mulShift (Analysis/Fourier/ZMod.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O20",
+   "title": "Myhill-Nerode: formal languages and automata",
+   "claimed_connection": "A language is regular iff it has finitely many distinct left quotients, linking languages to finite-state machines.",
+   "citation": "Mathlib Computability/MyhillNerode.lean",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O21",
+   "title": "Burnside's lemma: orbits and fixed points of a group action",
+   "claimed_connection": "The number of orbits times the group order equals the sum over group elements of the number of fixed points.",
+   "citation": "Mathlib MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group (GroupTheory/GroupAction/Quotient.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O22",
+   "title": "Kraft-McMillan inequality: prefix codes and codeword lengths",
+   "claimed_connection": "A uniquely decodable code over a finite alphabet has codeword lengths whose Kraft sum is at most 1, linking coding to an inequality.",
+   "citation": "Mathlib IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one (InformationTheory/Coding/KraftMcMillan.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O23",
+   "title": "Plancherel theorem: Fourier analysis and L2 norms",
+   "claimed_connection": "The Fourier transform preserves the L2 norm.",
+   "citation": "Mathlib MeasureTheory.Lp.norm_fourier_eq (Analysis/Fourier/LpSpace.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O24",
+   "title": "Spectral theorem: symmetric linear maps and orthogonal diagonalization",
+   "claimed_connection": "A symmetric (Hermitian) matrix is unitarily diagonalizable with real eigenvalues, linking operators to their spectral data.",
+   "citation": "Mathlib Analysis/Matrix/Spectrum.lean",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O25",
+   "title": "Frechet-Riesz representation: Hilbert spaces and their duals",
+   "claimed_connection": "Every continuous linear functional on a Hilbert space is the inner product with a unique vector, identifying the space with its dual.",
+   "citation": "Mathlib Analysis/InnerProductSpace/Dual.lean",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O26",
+   "title": "Structure theorem for finitely generated abelian groups",
+   "claimed_connection": "A finitely generated abelian group is a product of a free abelian group and a finite direct sum of cyclic groups of prime-power order.",
+   "citation": "Mathlib equiv_free_prod_directSum_zmod (GroupTheory/FiniteAbelian/Basic.lean)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O27",
+   "title": "Monstrous moonshine: the monster group and modular functions",
+   "claimed_connection": "The coefficients of the modular j-function match dimensions of representations of the monster simple group.",
+   "citation": "J. H. Conway and S. P. Norton, Monstrous Moonshine, Bull. London Math. Soc. 11 (1979)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O28",
+   "title": "McKay correspondence: finite subgroups of SU(2) and ADE Dynkin diagrams",
+   "claimed_connection": "The representation graphs of finite subgroups of SU(2) are affine ADE Dynkin diagrams.",
+   "citation": "J. McKay, Graphs, singularities, and finite groups, Proc. Symp. Pure Math. 37 (1980) (scan found by search)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O29",
+   "title": "Random walks and electrical networks",
+   "claimed_connection": "Hitting probabilities and commute times of random walks on a graph equal quantities computed from the graph as an electrical network, such as voltages and effective resistance.",
+   "citation": "P. G. Doyle and J. L. Snell, Random Walks and Electric Networks, arXiv:math/0001057",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O30",
+   "title": "Chern-Simons theory and the Jones polynomial",
+   "claimed_connection": "The Jones polynomial of a knot is expressed as the expectation value of a Wilson loop in Chern-Simons gauge theory.",
+   "citation": "E. Witten, Quantum field theory and the Jones polynomial, Comm. Math. Phys. 121 (1989)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O31",
+   "title": "Lawvere: metric spaces as enriched categories",
+   "claimed_connection": "Metric spaces can be viewed as categories enriched over the ordered monoid of nonnegative reals, aligning the triangle inequality with categorical composition.",
+   "citation": "F. W. Lawvere, Metric spaces, generalized logic, and closed categories, Rend. Sem. Mat. Fis. Milano 43 (1973)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O32",
+   "title": "Furstenberg correspondence: combinatorics and ergodic theory",
+   "claimed_connection": "Sets of positive upper density in the integers correspond to sets of positive measure in a measure-preserving system, used to transfer Szemeredi's theorem to ergodic theory.",
+   "citation": "H. Furstenberg, Ergodic behavior of diagonal measures and a theorem of Szemeredi on arithmetic progressions, J. Analyse Math. 31 (1977)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O33",
+   "title": "Catalan numbers: binary trees and other combinatorial families",
+   "claimed_connection": "The number of binary trees with n internal nodes equals the Catalan number, which also counts many other families.",
+   "citation": "Mathlib treesOfNumNodesEq_card_eq_catalan (Combinatorics/Enumerative/Catalan/Tree.lean); R. P. Stanley, Catalan Numbers, Cambridge Univ. Press 2015",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O34",
+   "title": "Tropical enumerative geometry: algebraic curve counts and tropical curve counts",
+   "claimed_connection": "Counts of algebraic curves satisfying incidence conditions correspond to weighted counts of tropical curves.",
+   "citation": "G. Mikhalkin, Enumerative tropical algebraic geometry in R^2, arXiv:math/0312530",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O35",
+   "title": "Function field / number field analogy",
+   "claimed_connection": "Rings of integers of number fields and coordinate rings of curves over finite fields, their primes and places, zeta functions and class groups, are set side by side in a dictionary.",
+   "citation": "M. Rosen, Number Theory in Function Fields, Springer GTM 210 (2002)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O36",
+   "title": "Knots and primes (arithmetic topology)",
+   "claimed_connection": "Primes in number rings are compared with knots in 3-manifolds through a dictionary: primes ~ knots, Frobenius ~ meridian, linking numbers ~ Legendre symbols, class groups ~ homology.",
+   "citation": "M. Morishita, Analogies between knots and primes, 3-manifolds and number rings, arXiv:0904.3399",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 0,
+    "c_generic": 1
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O37",
+   "title": "Baez-Stay Rosetta Stone: physics, topology, logic and computation",
+   "claimed_connection": "A translation table aligns concepts of physics, topology, logic and computation through shared categorical structures such as monoidal categories.",
+   "citation": "J. Baez and M. Stay, Physics, topology, logic and computation: a Rosetta stone, in New Structures for Physics, Springer 2011",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 0,
+    "c_generic": 1
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O38",
+   "title": "Thermodynamic entropy and information entropy",
+   "claimed_connection": "Thermodynamic entropy and Shannon's information entropy share the formal expression -sum p log p, and Jaynes derives statistical mechanics by maximizing information entropy.",
+   "citation": "E. T. Jaynes, Information Theory and Statistical Mechanics, Phys. Rev. 106 (1957) 620",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 1
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O39",
+   "title": "Pair correlation of zeta zeros and random matrix eigenvalues",
+   "claimed_connection": "The pair correlation of the zeros of the Riemann zeta function is conjectured to match that of eigenvalues of random Hermitian matrices (GUE).",
+   "citation": "Montgomery's pair correlation conjecture, Wikipedia (cites Montgomery 1973 and Odlyzko's computations)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O40",
+   "title": "Deninger: number theory and dynamical systems on foliated spaces",
+   "claimed_connection": "Analogies compare arithmetic zeta and L-functions with dynamical zeta functions of flows, with primes corresponding to periodic orbits.",
+   "citation": "C. Deninger, Some analogies between number theory and dynamical systems on foliated spaces, Doc. Math. Extra Vol. ICM I (1998)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 0,
+    "c_generic": 1
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O41",
+   "title": "Connes: noncommutative geometry trace formula and zeta zeros",
+   "claimed_connection": "A trace formula in noncommutative geometry is related to the zeros of the Riemann zeta function, in the spirit of a spectral interpretation.",
+   "citation": "A. Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function, Selecta Math. 5 (1999)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 0,
+    "c_generic": 0
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O42",
+   "title": "Leinster: Euler characteristic of categories, cardinality and topology",
+   "claimed_connection": "Euler characteristic is extended from topological spaces and finite sets to categories, generalizing both cardinality and the topological Euler characteristic.",
+   "citation": "T. Leinster, The Euler characteristic of a category, Doc. Math. 13 (2008), arXiv:math/0610260",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O43",
+   "title": "Nielsen-Schreier theorem and covering spaces of graphs",
+   "claimed_connection": "The theorem that subgroups of free groups are free is proved in a way analogous to the fact that a covering space of a graph is a graph, with fundamental groups of graphs.",
+   "citation": "Mathlib GroupTheory/FreeGroup/NielsenSchreier.lean (module docstring)",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 0,
+    "c_generic": 1
+   },
+   "pred_L1": 0,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O44",
+   "title": "Benacerraf: Zermelo and von Neumann encodings of the natural numbers",
+   "claimed_connection": "The natural numbers can be represented by different set-theoretic encodings, such as Zermelo's and von Neumann's, which agree on the arithmetic structure but disagree on questions like whether 3 is a member of 5.",
+   "citation": "P. Benacerraf, What numbers could not be, Philosophical Review 74 (1965); Wikipedia 'Benacerraf's identification problem'",
+   "features": {
+    "a_factor_through": 0,
+    "b_exact_invariant": 1,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 0,
+   "pred_baseline": 1
+  },
+  {
+   "id": "O45",
+   "title": "Classical/quantum shadow tomography relation (Huang-Huang-Preskill)",
+   "claimed_connection": "Classical shadows estimate many properties of a quantum state from few randomized measurements, linking quantum measurement to classical estimation of observables.",
+   "citation": "H.-Y. Huang, R. Kuang, J. Preskill, Predicting many properties of a quantum system from very few measurements, Nature Physics 16 (2020), arXiv:2002.08953",
+   "features": {
+    "a_factor_through": 1,
+    "b_exact_invariant": 0,
+    "c_generic": 0
+   },
+   "pred_L1": 1,
+   "pred_L0": 1,
+   "pred_baseline": 1
+  }
+ ]
+}

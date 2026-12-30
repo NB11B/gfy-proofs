@@ -1,0 +1,291 @@
+{
+  "title": "Amendment 2026-12-29 to preregistration 001",
+  "recorded_by": "Grok Bot",
+  "recorded_on": "2026-12-29",
+  "amends_commit": "81b127f481c9eb677c3dc4e0f50ce23560140dcf",
+  "governing_document": "preregistration-001-amendment-2026-12-29.md",
+  "original_sha256": {
+    "preregistration-001.md": "1034a9c3c4f9db30ef46234214c168a9e84930dda1458bfe689677c8e8350fba",
+    "preregistration-001.json": "0689b2f38d4c1e324b9898df9ddfc173b884cd78eea7138f7b56944a3fb881a2"
+  },
+  "law_L2_sha256": "516ba7c13e2c1207466dedaabe07ec8b38fdcae3be50025b677b2886f3fbc15e",
+  "law_L2": "bridge iff status != conjectured and (((ft or exact2) and not generic2) or method)",
+  "unchanged": "All L0/L1 predictions, original features, criteria and outcome rules are unchanged; 'original' fields are copies for reference.",
+  "separately_reported": [
+    "N02",
+    "N08",
+    "N10"
+  ],
+  "predictions": [
+    {
+      "id": "N01",
+      "link": "§07 donor receipts and gln's KnowsAt",
+      "original": {
+        "features": {
+          "ft": 1,
+          "exact": 0,
+          "generic": 0
+        },
+        "L0": "bridge",
+        "L1": "bridge",
+        "confidence_L1": 0.65,
+        "risky": false
+      },
+      "L2_features": {
+        "form": "applied",
+        "ft": 1,
+        "exact2": 0,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "KnownFrom applied to receipt shape and donor plan. Clause (b) excludes a constant plan; replacing either relatum by an arbitrary function falsifies S.",
+      "L2": "bridge",
+      "confidence_L2": 0.8
+    },
+    {
+      "id": "N02",
+      "link": "§A.5 bare move-kind words and addressed runs",
+      "original": {
+        "features": {
+          "ft": 1,
+          "exact": 0,
+          "generic": 0
+        },
+        "L0": "bridge",
+        "L1": "bridge",
+        "confidence_L1": 0.35,
+        "risky": true
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 1,
+        "exact2": 0,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "Determination of the endpoint by the bare word, tied run by run. No equality, isomorphism or iff is asserted. Reading the form as applied gives the same prediction.",
+      "L2": "bridge",
+      "confidence_L2": 0.8
+    },
+    {
+      "id": "N03",
+      "link": "§10 nested-return causal depth and shortest-route distance",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 1,
+          "generic": 0
+        },
+        "L0": "non-bridge",
+        "L1": "bridge",
+        "confidence_L1": 0.55,
+        "risky": true
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 0,
+        "exact2": 1,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "E1: two equalities of lengths on the same chain.",
+      "L2": "bridge",
+      "confidence_L2": 0.8
+    },
+    {
+      "id": "N04",
+      "link": "§03 product schedules and the shortest D/T word",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 1,
+          "generic": 0
+        },
+        "L0": "non-bridge",
+        "L1": "bridge",
+        "confidence_L1": 0.3,
+        "risky": true
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 0,
+        "exact2": 1,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "E1: equality of two optima for all m, n.",
+      "L2": "bridge",
+      "confidence_L2": 0.8
+    },
+    {
+      "id": "N05",
+      "link": "§A.5 state closure and history closure",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 0,
+          "generic": 1
+        },
+        "L0": "non-bridge",
+        "L1": "non-bridge",
+        "confidence_L1": 0.8,
+        "risky": false
+      },
+      "L2_features": {
+        "form": "parallel",
+        "ft": 0,
+        "exact2": 0,
+        "generic2": 1,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "A conjunction of two closure properties; no equality, isomorphism or iff between the sides. Even if read as coupled, ft = exact2 = 0 and the prediction is unchanged.",
+      "L2": "non-bridge",
+      "confidence_L2": 0.8
+    },
+    {
+      "id": "N06",
+      "link": "gfy-proofs unfinished-binary thirds recurrence and gln's two-step recursion",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 0,
+          "generic": 1
+        },
+        "L0": "non-bridge",
+        "L1": "non-bridge",
+        "confidence_L1": 0.7,
+        "risky": false
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 0,
+        "exact2": 1,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 1,
+      "rationale": "E1: equality of two sequences for all n. Flagged because the parameters t, d, s are existentially quantified; the original coder had exact = 0.",
+      "L2": "bridge",
+      "confidence_L2": 0.65
+    },
+    {
+      "id": "N07",
+      "link": "Theorem 3 lossless serialization and gfy-proofs trajectory inversion",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 1,
+          "generic": 1
+        },
+        "L0": "non-bridge",
+        "L1": "non-bridge",
+        "confidence_L1": 0.55,
+        "risky": true
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 0,
+        "exact2": 1,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 1,
+      "rationale": "E2: a structure-preserving bijection onto the image. Flagged because the map is existentially quantified and 'lossless encoding' was originally judged generic; under the substitution test an arbitrary replacement of either encoding need not admit such a map.",
+      "L2": "bridge",
+      "confidence_L2": 0.65
+    },
+    {
+      "id": "N08",
+      "link": "§A.3 incoming certificate width and delivered box width",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 0,
+          "generic": 1
+        },
+        "L0": "non-bridge",
+        "L1": "non-bridge",
+        "confidence_L1": 0.8,
+        "risky": false
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 0,
+        "exact2": 0,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "A one-sided inequality between widths, excluded by exact2.",
+      "L2": "non-bridge",
+      "confidence_L2": 0.8
+    },
+    {
+      "id": "N09",
+      "link": "§10 comparator rails and §02 signed lanes",
+      "original": {
+        "features": {
+          "ft": 0,
+          "exact": 0,
+          "generic": 1
+        },
+        "L0": "non-bridge",
+        "L1": "non-bridge",
+        "confidence_L1": 0.65,
+        "risky": false
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 0,
+        "exact2": 1,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 1,
+      "rationale": "E2: a bijective map preserving swap and ties. Flagged because the map is existentially quantified and 'the relevant inputs' is unspecified; the original coder had exact = 0.",
+      "L2": "bridge",
+      "confidence_L2": 0.65
+    },
+    {
+      "id": "N10",
+      "link": "§A.6 direct-bond shape match and forward-move selection",
+      "original": {
+        "features": {
+          "ft": 1,
+          "exact": 0,
+          "generic": 0
+        },
+        "L0": "bridge",
+        "L1": "bridge",
+        "confidence_L1": 0.25,
+        "risky": true
+      },
+      "L2_features": {
+        "form": "coupled",
+        "ft": 1,
+        "exact2": 0,
+        "generic2": 0,
+        "status": "candidate",
+        "method": 0
+      },
+      "judgment_calls": 0,
+      "rationale": "Determination of the next split by bond incidence. Replacing either relatum falsifies S.",
+      "L2": "bridge",
+      "confidence_L2": 0.8
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+ "title": "Ground truth for out-of-sample links",
+ "created_by": "Grok Bot",
+ "written_after_seal": true,
+ "rubric": "bridge = a proved theorem identifies structures across the areas; analogy = a resemblance without such a theorem, or with a known separating fact",
+ "caveat": "Assigned by the same agent that coded the features and wrote the predictions. Sources are Mathlib declarations checked by grep in the local clone, or publications checked by web search; some standard references were not re-read in the primary source and are marked in notes.",
+ "links": [
+  {
+   "id": "O01",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Real.tsum_eq_tsum_fourier states the equality of the two sums.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O02",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib jacobiTheta_S_smul proves the transformation law.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O03",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib OrderIso.lowerSetSupIrred; the file describes it as the object part of finite Stone duality.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O04",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib GaloisConnection: a proved equivalence of inequalities between the two orders. Mildly definitional: the connection is defined by that equivalence.",
+   "ambiguous": true,
+   "note": "definitional correspondence"
+  },
+  {
+   "id": "O05",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib IsGalois.intermediateFieldEquivSubgroup.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O06",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib IntermediateFieldEquivClosedSubgroup.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O07",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Equiv.curry.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O08",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib CategoryTheory.MonoidalClosed.adjunction.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O09",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Lambek-Scott develop the equivalence of typed lambda calculi, cartesian closed categories and logic as theorems. Not in Mathlib; judged from the standard reference.",
+   "ambiguous": true,
+   "note": "correspondence schema rather than one theorem"
+  },
+  {
+   "id": "O10",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib doubleDualEquiv.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O11",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib gelfandStarTransform (bijective, isometric).",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O12",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib TannakaDuality.equiv.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O13",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib ZMod.chineseRemainder.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O14",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Algebra/Ring/BooleanRing.lean equivalence of Boolean rings and Boolean algebras.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O15",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib adjunctionTopToLocalePT. It is an adjunction, an equivalence only on sober spaces / spatial locales.",
+   "ambiguous": true,
+   "note": "adjunction, not equivalence in general"
+  },
+  {
+   "id": "O16",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Breuil-Conrad-Diamond-Taylor 2001 prove modularity of all elliptic curves over Q.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O17",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Nat.forall_exists_prime_gt_and_modEq. The link is real but the two sides are not identified by an equality; the L-functions are the tool of proof.",
+   "ambiguous": true,
+   "note": "tool-of-proof link, no identification"
+  },
+  {
+   "id": "O18",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Dirichlet unit theorem: units modulo torsion form a lattice of rank r1+r2-1.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O19",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib DirichletCharacter.fourierTransform_eq_gaussSum_mulShift.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O20",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Myhill-Nerode theorem.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O21",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Burnside's lemma.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O22",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Kraft-McMillan inequality. It links codes and lengths inside coding theory, a weak cross-area link.",
+   "ambiguous": true,
+   "note": "weak, intra-area"
+  },
+  {
+   "id": "O23",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib norm_fourier_eq.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O24",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib spectral theorem for matrices.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O25",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib Frechet-Riesz representation.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O26",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib structure theorem of finitely generated abelian groups.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O27",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Conway-Norton conjectures proved by Borcherds, Monstrous moonshine and monstrous Lie superalgebras, Invent. Math. 109 (1992) (standard reference; search confirmed the title).",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O28",
+   "truth": "bridge",
+   "y": 1,
+   "source": "McKay's observation is made precise by the classification of finite subgroups of SU(2) and their McKay graphs (standard; not re-verified in a primary source this run).",
+   "ambiguous": true,
+   "note": "classification-based"
+  },
+  {
+   "id": "O29",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Doyle-Snell: proved identities between random-walk quantities and electrical quantities.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O30",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Witten's path-integral argument was made rigorous through quantum groups: Reshetikhin-Turaev, Invent. Math. 103 (1991).",
+   "ambiguous": true,
+   "note": "physical derivation, rigorous counterpart exists"
+  },
+  {
+   "id": "O31",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Lawvere's identification of (generalized) metric spaces with enriched categories is exact, by definition/theorem in the paper.",
+   "ambiguous": true,
+   "note": "definitional identification"
+  },
+  {
+   "id": "O32",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Furstenberg's correspondence principle is a proved transference theorem.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O33",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mathlib treesOfNumNodesEq_card_eq_catalan; equal counts with explicit bijections in the literature.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O34",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Mikhalkin's correspondence theorem equates the counts.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O35",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Rosen, Number Theory in Function Fields: a dictionary. Separating facts: the Riemann hypothesis is a theorem for curves over finite fields (Weil) but open for number fields; number fields have archimedean places and Z as prime ring, function fields have a finite field of constants.",
+   "ambiguous": true,
+   "note": "dictionary with proved partial analogues (e.g. Weil's RH), so some would call parts bridges"
+  },
+  {
+   "id": "O36",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Morishita's article presents analogies between knots and primes; no theorem identifies the two settings.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O37",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Baez-Stay present a table of analogies organized by shared categorical frameworks, not an identification theorem.",
+   "ambiguous": true,
+   "note": "shared categorical framework is real structure, but the columns are not identified"
+  },
+  {
+   "id": "O38",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Shared formula -sum p log p. Jaynes (1957) argues for a common basis; the identification is interpretive, and no theorem identifies thermodynamic entropy with Shannon entropy in general. Separating aspect: thermodynamic entropy is a physical state function, Shannon entropy a functional of a distribution.",
+   "ambiguous": true,
+   "note": "contested: some treat it as an identity"
+  },
+  {
+   "id": "O39",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Montgomery's pair correlation is a conjecture (Wikipedia), supported by computation, not proved for zeta.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O40",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Deninger's paper develops analogies; no theorem identifies arithmetic zeta functions with dynamical ones.",
+   "ambiguous": false,
+   "note": ""
+  },
+  {
+   "id": "O41",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Connes' trace formula gives a spectral interpretation, but the correspondence is not a proved identification of the zeros with a spectrum that settles the link; treated as a conjectural program.",
+   "ambiguous": true,
+   "note": "proved trace formula inside the program"
+  },
+  {
+   "id": "O42",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Leinster defines the Euler characteristic of a category and proves it generalizes cardinality and agrees with topological Euler characteristics in stated cases.",
+   "ambiguous": true,
+   "note": "generalization rather than cross-area identification"
+  },
+  {
+   "id": "O43",
+   "truth": "analogy",
+   "y": 0,
+   "source": "Mathlib docstring: the proof is analogous to the covering-space proof; the analogy is between proofs.",
+   "ambiguous": true,
+   "note": "analogy of proofs"
+  },
+  {
+   "id": "O44",
+   "truth": "bridge",
+   "y": 1,
+   "source": "The Zermelo and von Neumann encodings are isomorphic as models of the successor structure; Benacerraf's point concerns identity, not isomorphism.",
+   "ambiguous": true,
+   "note": "isomorphic but not identical; depends on whether bridge requires identity"
+  },
+  {
+   "id": "O45",
+   "truth": "bridge",
+   "y": 1,
+   "source": "Huang-Kuang-Preskill give estimators with proved guarantees. Overlaps conceptually with our earlier classical-shadows bridge E07, so it is not fully independent of the training set.",
+   "ambiguous": true,
+   "note": "overlaps training link E07"
+  }
+ ]
+}
