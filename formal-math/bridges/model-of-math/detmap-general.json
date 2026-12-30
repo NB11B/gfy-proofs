@@ -1,0 +1,8145 @@
+{
+ "title": "Determination map with general centroid and owner",
+ "date": "2026-12-29",
+ "semantics": {
+  "arrow": "A → B: B = f ∘ A for some f (DeterminationMap.det_iff_comp)",
+  "non_arrow": "A ↛ B: an explicit pair x, y with A x = A y and B x ≠ B y",
+  "order": "Higher in the order means more informative. 'join' is the least upper bound in information, i.e. the joint readout.",
+  "counts": "Ordered pairs of distinct nodes; diagonal cells are also certified in Lean but not counted."
+ },
+ "provenance": "The recipe choices marked as ours are Grok Bot's modeling, not the paper's or gfy's. Every cell is certified by matrix_sound in DetMapGeneral.lean.",
+ "lean": {
+  "file": "DetMapGeneral.lean",
+  "theorems": 212,
+  "sorry": 0,
+  "constants": 819,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "recipe": [
+  "The word is read as live moves on one seed, forming a chain of nested fans with one prebound continuation (the shape in the paper's §10). The paper has no centroid or mass and says the moves imply no default continuation, so the roles come from gfy's recipe x = B(a, B(x, b)).",
+  "D halves the open mass. One half is parked and the other continues. Parked halves alternate a, b, a, b by the number of live D fans above. This unrolls gfy's recurrence one D at a time; the order of the two halves is gfy's.",
+  "T gives 2/3 of the open mass to a and 1/3 to b and closes it (gfy's cExactTernary). Ours: later splits continue inside T's first child and keep its owner, so they add leaves but move no mass.",
+  "B moves no mass (paper §04). Ours: B puts a foreign hold on the innermost live fan; with no live fan it bonds the seed and constrains nothing; holds are never released.",
+  "R closes the innermost live fan unless it is held (paper §10). A refused R changes nothing (paper §04).",
+  "Ours: centroidG is reduced to lowest terms, so equal rational weights are equal values.",
+  "Ours: ownerG is present iff a T fan is live and records the mass that T assigned, as reduced relative numerators in gfy's TernaryOwner type."
+ ],
+ "examples": [
+  {
+   "word": "",
+   "chain": "",
+   "raw": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "centroidG": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "D",
+   "chain": "D",
+   "raw": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "centroidG": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "DD",
+   "chain": "DD",
+   "raw": [
+    2,
+    1,
+    1,
+    4
+   ],
+   "centroidG": [
+    2,
+    1,
+    1,
+    4
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "DDD",
+   "chain": "DDD",
+   "raw": [
+    5,
+    2,
+    1,
+    8
+   ],
+   "centroidG": [
+    5,
+    2,
+    1,
+    8
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "DDDD",
+   "chain": "DDDD",
+   "raw": [
+    10,
+    5,
+    1,
+    16
+   ],
+   "centroidG": [
+    10,
+    5,
+    1,
+    16
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "T",
+   "chain": "T",
+   "raw": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "centroidG": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": true
+  },
+  {
+   "word": "DT",
+   "chain": "DT",
+   "raw": [
+    5,
+    1,
+    0,
+    6
+   ],
+   "centroidG": [
+    5,
+    1,
+    0,
+    6
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": true
+  },
+  {
+   "word": "DDT",
+   "chain": "DDT",
+   "raw": [
+    8,
+    4,
+    0,
+    12
+   ],
+   "centroidG": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": true
+  },
+  {
+   "word": "DDDT",
+   "chain": "DDDT",
+   "raw": [
+    17,
+    7,
+    0,
+    24
+   ],
+   "centroidG": [
+    17,
+    7,
+    0,
+    24
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": true
+  },
+  {
+   "word": "TD",
+   "chain": "TD",
+   "raw": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "centroidG": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": true
+  },
+  {
+   "word": "DB",
+   "chain": "D",
+   "raw": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "centroidG": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "BD",
+   "chain": "D",
+   "raw": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "centroidG": [
+    1,
+    0,
+    1,
+    2
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "TR",
+   "chain": "",
+   "raw": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "centroidG": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "ownerG": "none",
+   "legal": true
+  },
+  {
+   "word": "RT",
+   "chain": "T",
+   "raw": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "centroidG": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": false
+  },
+  {
+   "word": "TBR",
+   "chain": "T",
+   "raw": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "centroidG": [
+    2,
+    1,
+    0,
+    3
+   ],
+   "ownerG": "exactThirds 2 1 0",
+   "legal": false
+  }
+ ],
+ "agreement": [
+  {
+   "theorem": "DetMapGeneral.agree_T",
+   "statement": "[T]: centroidG and ownerG equal the table."
+  },
+  {
+   "theorem": "DetMapGeneral.agree_owner",
+   "statement": "ownerG equals the table on [D,B], [B,D] and [T]."
+  },
+  {
+   "theorem": "DetMapGeneral.agree_nil",
+   "statement": "[]: both equal the table's default, which is gfy's depth-0 state."
+  },
+  {
+   "theorem": "DetMapGeneral.named_trees_agree",
+   "statement": "The four trees named in FreezeOrder compute all four fields (centroid, exponent, owner, counts) of cLeftNest, cRightNest, cUnfinishedD1 and cExactTernary."
+  },
+  {
+   "theorem": "DetMapGeneral.table_agrees_with_named_trees",
+   "statement": "The table's three entries equal the trees its comments name."
+  },
+  {
+   "theorem": "DetMapGeneral.freeze_agree",
+   "statement": "conOf [D,D] = cUnfinishedD1 and conOf [T] = cExactTernary, all four fields, using the words FreezeOrder's own counts prescribe."
+  },
+  {
+   "theorem": "DetMapGeneral.freeze_right_agree",
+   "statement": "conOf [D,D] also equals cRightNest, which has the same four fields as cUnfinishedD1."
+  },
+  {
+   "theorem": "DetMapGeneral.agree_BD_via_freeze",
+   "statement": "centroidG [D,D] equals the table value for [B,D]."
+  },
+  {
+   "theorem": "DetMapGeneral.thirds_agree",
+   "statement": "For every n, the word D^(2n) (gfy WP 6.9) gives gfy's Thirds state n and no owner."
+  },
+  {
+   "theorem": "DetMapGeneral.obstruction",
+   "statement": "No readout whose denominator divides 2^#D · 3^#T can match the table on [D,B] or [B,D]."
+  },
+  {
+   "theorem": "DetMapGeneral.disagree_B",
+   "statement": "centroidG is (1,0,1)/2 on both [D,B] and [B,D], so it differs from the table there."
+  },
+  {
+   "theorem": "DetMapGeneral.left_nest_unreachable",
+   "statement": "No word has centroidG (1,1,2)/4, the value of cLeftNest. That construction is covered only by the tree semantics."
+  }
+ ],
+ "findings": {
+  "trajectory_is_join": false,
+  "centroid_determines_owner": true,
+  "owner_determines_centroid": false,
+  "counts_determine_owner": false,
+  "counts_determine_owner_on_legal_words": false,
+  "counts_determine_owner_on_DT_words": true
+ },
+ "changes": {
+  "certificate": "DetMapGeneral.changed_exact",
+  "compared_cells": 306,
+  "changed": [
+   {
+    "old": [
+     "endpoint",
+     "owner"
+    ],
+    "new": [
+     "endpoint",
+     "ownerG"
+    ],
+    "before": "arrow",
+    "after": "non-arrow",
+    "x": "[.T, .R]",
+    "y": "[.R, .T]",
+    "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG"
+   },
+   {
+    "old": [
+     "counts",
+     "owner"
+    ],
+    "new": [
+     "counts",
+     "ownerG"
+    ],
+    "before": "arrow",
+    "after": "non-arrow",
+    "x": "[.T, .R]",
+    "y": "[.R, .T]",
+    "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG"
+   }
+  ],
+  "unchanged": 304
+ },
+ "totals": {
+  "arrows": 136,
+  "non_arrows": 386,
+  "open": 0,
+  "cells": 522,
+  "nodes": 39,
+  "domains": 3
+ },
+ "domains": [
+  {
+   "id": "WireG",
+   "title": "Wire histories with general centroid and owner",
+   "lean_type": "Hist",
+   "domain": "All finite words over {D, T, B, R}, the same domain as DeterminationMap.Wire.",
+   "modeling_choices": "A refused R leaves the chain unchanged.",
+   "certificate": "DetMapGeneral.WireG.matrix_sound",
+   "nodes": [
+    {
+     "id": "history",
+     "desc": "the ordered history itself",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DeterminationMap.Wire.history"
+    },
+    {
+     "id": "trajectory",
+     "desc": "gfy's barycentric trajectory forwardTrajectory",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DeterminationMap.Wire.trajectory"
+    },
+    {
+     "id": "bits",
+     "desc": "two-bit code of each letter (AssumedCircuit.opBits)",
+     "origin": "AssumedCircuit",
+     "lean": "DeterminationMap.Wire.bits"
+    },
+    {
+     "id": "tail",
+     "desc": "trajectory without its first point",
+     "origin": "FrontierMultOne.trajectory_drop_one",
+     "lean": "DeterminationMap.Wire.tail"
+    },
+    {
+     "id": "endpoint",
+     "desc": "last point of the trajectory (step, scaled counts)",
+     "origin": "introduced here",
+     "lean": "DeterminationMap.Wire.endpoint"
+    },
+    {
+     "id": "counts",
+     "desc": "unordered count vector countVec",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DeterminationMap.Wire.counts"
+    },
+    {
+     "id": "len",
+     "desc": "number of letters",
+     "origin": "introduced here",
+     "lean": "DeterminationMap.Wire.len"
+    },
+    {
+     "id": "centroidG",
+     "desc": "general centroid: reduced exact weights of the live chain",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.centroidG"
+    },
+    {
+     "id": "ownerG",
+     "desc": "general ternary ownership record of the live chain",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.ownerG"
+    },
+    {
+     "id": "ratioG",
+     "desc": "gfy's 2:1 ratio frame applied to centroidG",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.ratioG"
+    },
+    {
+     "id": "head",
+     "desc": "first letter",
+     "origin": "introduced here",
+     "lean": "DeterminationMap.Wire.head"
+    },
+    {
+     "id": "startsD",
+     "desc": "whether the history starts with D",
+     "origin": "ClassicalShadows.startsD",
+     "lean": "DeterminationMap.Wire.startsD"
+    },
+    {
+     "id": "numD",
+     "desc": "number of D letters",
+     "origin": "introduced here",
+     "lean": "DeterminationMap.Wire.numD"
+    },
+    {
+     "id": "numT",
+     "desc": "number of T letters",
+     "origin": "introduced here",
+     "lean": "DeterminationMap.Wire.numT"
+    },
+    {
+     "id": "hasD",
+     "desc": "whether any D occurs",
+     "origin": "ClassicalShadows.gfyViews 2",
+     "lean": "DeterminationMap.Wire.hasD"
+    },
+    {
+     "id": "splits",
+     "desc": "the D and T letters in order",
+     "origin": "introduced here",
+     "lean": "DeterminationMap.Wire.splits"
+    },
+    {
+     "id": "splitGain",
+     "desc": "d + 2t over the D and T letters only; B and R ignored",
+     "origin": "introduced here (Theorem 1 weights)",
+     "lean": "DeterminationMap.Wire.splitGain"
+    },
+    {
+     "id": "viewsG",
+     "desc": "(ratioG, whether ownerG is present, hasD)",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.viewsG"
+    },
+    {
+     "id": "chain",
+     "desc": "the live fans from the root down (D or T each)",
+     "origin": "DetMapGeneral",
+     "lean": "DetMapGeneral.WireG.chain"
+    }
+   ],
+   "counts": {
+    "nodes": 19,
+    "cells": 342,
+    "arrows": 80,
+    "non_arrows": 262,
+    "open": 0,
+    "direct_arrows": 27,
+    "basis_separations": 50
+   },
+   "matrix": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "cells": [
+    {
+     "source": "history",
+     "target": "trajectory",
+     "status": "arrow",
+     "via": [
+      "history",
+      "trajectory"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_trajectory"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "bits",
+     "status": "arrow",
+     "via": [
+      "history",
+      "bits"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_bits"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "tail",
+     "status": "arrow",
+     "via": [
+      "history",
+      "trajectory",
+      "tail"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_tail"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "endpoint",
+     "status": "arrow",
+     "via": [
+      "history",
+      "trajectory",
+      "endpoint"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "history",
+      "trajectory",
+      "endpoint",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "len",
+     "status": "arrow",
+     "via": [
+      "history",
+      "trajectory",
+      "endpoint",
+      "counts",
+      "len"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_len"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_chain",
+      "DetMapGeneral.WireG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "viewsG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_ownerG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "viewsG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_ratioG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "head",
+     "status": "arrow",
+     "via": [
+      "history",
+      "head"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_head"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "startsD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "head",
+      "startsD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_head",
+      "DetMapGeneral.WireG.arrow_head_startsD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "splits",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_splits",
+      "DetMapGeneral.WireG.arrow_splits_numD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "history",
+      "splits",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_splits",
+      "DetMapGeneral.WireG.arrow_splits_numT"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "viewsG",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_hasD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "splits",
+     "status": "arrow",
+     "via": [
+      "history",
+      "splits"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_splits"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "splitGain",
+     "status": "arrow",
+     "via": [
+      "history",
+      "splits",
+      "splitGain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_splits",
+      "DetMapGeneral.WireG.arrow_splits_splitGain"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "viewsG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "viewsG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_viewsG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "chain",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_history_chain"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "history",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "bits",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "bits"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_bits"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "tail",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "tail"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_tail"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "endpoint",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "endpoint"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "endpoint",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "len",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "endpoint",
+      "counts",
+      "len"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_len"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_chain",
+      "DetMapGeneral.WireG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "viewsG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_ownerG"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "viewsG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_ratioG"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "head",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "head"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_head"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "startsD",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "head",
+      "startsD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_head",
+      "DetMapGeneral.WireG.arrow_head_startsD"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "endpoint",
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "endpoint",
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "viewsG",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_hasD"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "splits",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "splits"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_splits"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "splitGain",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "endpoint",
+      "counts",
+      "splitGain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_splitGain"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "viewsG",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "viewsG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG"
+     ]
+    },
+    {
+     "source": "trajectory",
+     "target": "chain",
+     "status": "arrow",
+     "via": [
+      "trajectory",
+      "history",
+      "chain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_trajectory_history",
+      "DetMapGeneral.WireG.arrow_history_chain"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "history",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "trajectory",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "trajectory"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_trajectory"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "tail",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "trajectory",
+      "tail"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_tail"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "endpoint",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "trajectory",
+      "endpoint"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "trajectory",
+      "endpoint",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "len",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "trajectory",
+      "endpoint",
+      "counts",
+      "len"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_trajectory",
+      "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_len"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_chain",
+      "DetMapGeneral.WireG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "viewsG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_ownerG"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "viewsG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_ratioG"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "head",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "head"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_head"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "startsD",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "head",
+      "startsD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_head",
+      "DetMapGeneral.WireG.arrow_head_startsD"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "splits",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_splits",
+      "DetMapGeneral.WireG.arrow_splits_numD"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "splits",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_splits",
+      "DetMapGeneral.WireG.arrow_splits_numT"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "viewsG",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG",
+      "DetMapGeneral.WireG.arrow_viewsG_hasD"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "splits",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "splits"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_splits"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "splitGain",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "splits",
+      "splitGain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_splits",
+      "DetMapGeneral.WireG.arrow_splits_splitGain"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "viewsG",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "viewsG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_viewsG"
+     ]
+    },
+    {
+     "source": "bits",
+     "target": "chain",
+     "status": "arrow",
+     "via": [
+      "bits",
+      "history",
+      "chain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_bits_history",
+      "DetMapGeneral.WireG.arrow_history_chain"
+     ]
+    },
+    {
+     "source": "tail",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_len",
+     "x": "[.T]",
+     "y": "[]"
+    },
+    {
+     "source": "tail",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_len",
+     "x": "[.T]",
+     "y": "[]"
+    },
+    {
+     "source": "tail",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_len",
+     "x": "[.T]",
+     "y": "[]"
+    },
+    {
+     "source": "tail",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_len",
+     "x": "[.T]",
+     "y": "[]"
+    },
+    {
+     "source": "tail",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_len",
+     "x": "[.T]",
+     "y": "[]"
+    },
+    {
+     "source": "tail",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_len",
+     "x": "[.T]",
+     "y": "[]"
+    },
+    {
+     "source": "tail",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "tail",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "tail",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "tail",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "tail",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "tail",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_hasD",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "tail",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_numT",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "tail",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_hasD",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "tail",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_numT",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "tail",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_splitGain",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "tail",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "tail",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_tail_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "endpoint",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "endpoint",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "endpoint",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "endpoint",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "endpoint",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "endpoint",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_endpoint_counts"
+     ]
+    },
+    {
+     "source": "endpoint",
+     "target": "len",
+     "status": "arrow",
+     "via": [
+      "endpoint",
+      "counts",
+      "len"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_len"
+     ]
+    },
+    {
+     "source": "endpoint",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "endpoint",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "endpoint",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "endpoint",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "endpoint",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "endpoint",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "endpoint",
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "endpoint",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "endpoint",
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "endpoint",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "endpoint",
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_numD",
+      "DetMapGeneral.WireG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "endpoint",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "endpoint",
+     "target": "splitGain",
+     "status": "arrow",
+     "via": [
+      "endpoint",
+      "counts",
+      "splitGain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_endpoint_counts",
+      "DetMapGeneral.WireG.arrow_counts_splitGain"
+     ]
+    },
+    {
+     "source": "endpoint",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "endpoint",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "counts",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "counts",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "counts",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "counts",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "counts",
+     "target": "endpoint",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "endpoint"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_counts_endpoint"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "len",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "len"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_counts_len"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "counts",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "counts",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "counts",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "counts",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "counts",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_counts_numD",
+      "DetMapGeneral.WireG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "counts",
+     "target": "splitGain",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "splitGain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_counts_splitGain"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "counts",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "len",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "len",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "len",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "len",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "len",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_len_numT",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "len",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_len_numT",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "len",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "len",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "len",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "len",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "len",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "len",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_len_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "len",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_len_numT",
+     "x": "[.T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "len",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_len_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "len",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "len",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_len_splitGain",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "len",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "len",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "centroidG",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "centroidG",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "centroidG",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]"
+    },
+    {
+     "source": "centroidG",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]"
+    },
+    {
+     "source": "centroidG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "centroidG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "centroidG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "centroidG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "centroidG",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_splitGain",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "centroidG",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "centroidG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_ownerG_ratioG",
+     "x": "[.T]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_ownerG_ratioG",
+     "x": "[.T]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ownerG",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ownerG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ownerG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "ownerG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "ownerG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ownerG",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ownerG",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_ownerG_ratioG",
+     "x": "[.T]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "ownerG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_ratioG_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_ratioG_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ratioG",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ratioG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ratioG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "ratioG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "ratioG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ratioG",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "ratioG",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_ratioG_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "ratioG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_centroidG_chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "head",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ratioG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "startsD",
+     "status": "arrow",
+     "via": [
+      "head",
+      "startsD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_head_startsD"
+     ]
+    },
+    {
+     "source": "head",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_hasD",
+     "x": "[.T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "head",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_numT",
+     "x": "[.D, .D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "head",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_hasD",
+     "x": "[.T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "head",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_numT",
+     "x": "[.D, .D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "head",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "head",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "head",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ratioG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_startsD_head",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "startsD",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_hasD",
+     "x": "[.T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "startsD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_numT",
+     "x": "[.D, .D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "startsD",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_hasD",
+     "x": "[.T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "startsD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_numT",
+     "x": "[.D, .D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "startsD",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.D, .T]"
+    },
+    {
+     "source": "startsD",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "startsD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_head_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "numD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numD",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numD",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numD",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numD",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_numT",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "numD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_numT",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "numD",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "numD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numD",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "numD",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "numD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_numT",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "numD",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "numD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "numD",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_splitGain",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "numD",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numT",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numT",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numT",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "numT",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numT_hasD",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numT_hasD",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "numT",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "numT",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "numT",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numT_hasD",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numT_hasD",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "numT",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numT_splitGain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "numT",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "hasD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "hasD",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "hasD",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "hasD",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "hasD",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_numT",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "hasD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_numT",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "hasD",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "hasD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "hasD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "hasD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "hasD",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "hasD",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "hasD",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "hasD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_numT",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "hasD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "hasD",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_numD_splitGain",
+     "x": "[.D, .T]",
+     "y": "[.D]"
+    },
+    {
+     "source": "hasD",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "hasD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "splits",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_tail",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_ratioG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]"
+    },
+    {
+     "source": "splits",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]"
+    },
+    {
+     "source": "splits",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_splits_numD"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_splits_numT"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_splits_numD",
+      "DetMapGeneral.WireG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "splitGain",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "splitGain"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_splits_splitGain"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splits",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splitGain",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "splitGain",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "splitGain",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "splitGain",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]"
+    },
+    {
+     "source": "splitGain",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splitGain",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splitGain",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splits_len",
+     "x": "[.T]",
+     "y": "[.T, .R]"
+    },
+    {
+     "source": "splitGain",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "splitGain",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "splitGain",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "splitGain",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "splitGain",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "splitGain",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splitGain_hasD",
+     "x": "[.T]",
+     "y": "[.D, .D]"
+    },
+    {
+     "source": "splitGain",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splitGain_numT",
+     "x": "[.T]",
+     "y": "[.D, .D]"
+    },
+    {
+     "source": "splitGain",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_splitGain_hasD",
+     "x": "[.T]",
+     "y": "[.D, .D]"
+    },
+    {
+     "source": "splitGain",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "splitGain",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "splitGain",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_endpoint_ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "viewsG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_centroidG",
+     "x": "[.D]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "viewsG",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "viewsG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_viewsG_ownerG"
+     ]
+    },
+    {
+     "source": "viewsG",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "viewsG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_viewsG_ratioG"
+     ]
+    },
+    {
+     "source": "viewsG",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "viewsG",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "viewsG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "viewsG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "viewsG",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "viewsG",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_viewsG_hasD"
+     ]
+    },
+    {
+     "source": "viewsG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "viewsG",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]"
+    },
+    {
+     "source": "viewsG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_viewsG_centroidG",
+     "x": "[.D]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "chain",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "trajectory",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "bits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "tail",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_tail",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "endpoint",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "len",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_len",
+     "x": "[.T]",
+     "y": "[.R, .T]"
+    },
+    {
+     "source": "chain",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_chain_centroidG",
+      "DetMapGeneral.WireG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.WireG.arrow_chain_centroidG",
+      "DetMapGeneral.WireG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "head",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]"
+    },
+    {
+     "source": "chain",
+     "target": "startsD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]"
+    },
+    {
+     "source": "chain",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "chain",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "chain",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    },
+    {
+     "source": "chain",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_numT",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "chain",
+     "target": "splitGain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_splitGain",
+     "x": "[.T, .R]",
+     "y": "[.R]"
+    },
+    {
+     "source": "chain",
+     "target": "viewsG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.WireG.sep_chain_hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]"
+    }
+   ],
+   "direct_arrows": [
+    {
+     "src": "history",
+     "dst": "trajectory",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_history_trajectory",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_history_trajectory"
+    },
+    {
+     "src": "trajectory",
+     "dst": "history",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_trajectory_history",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_trajectory_history"
+    },
+    {
+     "src": "history",
+     "dst": "bits",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_history_bits",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_history_bits"
+    },
+    {
+     "src": "bits",
+     "dst": "history",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_bits_history",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_bits_history"
+    },
+    {
+     "src": "trajectory",
+     "dst": "tail",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_trajectory_tail",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_trajectory_tail"
+    },
+    {
+     "src": "trajectory",
+     "dst": "endpoint",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_trajectory_endpoint",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_trajectory_endpoint"
+    },
+    {
+     "src": "endpoint",
+     "dst": "counts",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_endpoint_counts",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_endpoint_counts"
+    },
+    {
+     "src": "counts",
+     "dst": "endpoint",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_counts_endpoint",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_endpoint"
+    },
+    {
+     "src": "counts",
+     "dst": "len",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_counts_len",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_len"
+    },
+    {
+     "src": "history",
+     "dst": "head",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_history_head",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_history_head"
+    },
+    {
+     "src": "head",
+     "dst": "startsD",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_head_startsD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_head_startsD"
+    },
+    {
+     "src": "counts",
+     "dst": "numD",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_counts_numD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_numD"
+    },
+    {
+     "src": "counts",
+     "dst": "numT",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_counts_numT",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_numT"
+    },
+    {
+     "src": "numD",
+     "dst": "hasD",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_numD_hasD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_numD_hasD"
+    },
+    {
+     "src": "history",
+     "dst": "splits",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_history_splits",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_history_splits"
+    },
+    {
+     "src": "splits",
+     "dst": "numD",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_splits_numD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_numD"
+    },
+    {
+     "src": "splits",
+     "dst": "numT",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_splits_numT",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_numT"
+    },
+    {
+     "src": "counts",
+     "dst": "splitGain",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_counts_splitGain",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_splitGain"
+    },
+    {
+     "src": "splits",
+     "dst": "splitGain",
+     "decoder": null,
+     "thm": "DetMapGeneral.WireG.arrow_splits_splitGain",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_splitGain"
+    },
+    {
+     "src": "history",
+     "dst": "chain",
+     "decoder": "chainOf",
+     "thm": "DetMapGeneral.WireG.arrow_history_chain",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "chain",
+     "dst": "centroidG",
+     "decoder": "centroidOfChain",
+     "thm": "DetMapGeneral.WireG.arrow_chain_centroidG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "centroidG",
+     "dst": "ownerG",
+     "decoder": "ownerFromCentroid",
+     "thm": "DetMapGeneral.WireG.arrow_centroidG_ownerG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "centroidG",
+     "dst": "ratioG",
+     "decoder": "ratioOf",
+     "thm": "DetMapGeneral.WireG.arrow_centroidG_ratioG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "viewsG",
+     "decoder": "DetMapGeneral.viewsG",
+     "thm": "DetMapGeneral.WireG.arrow_history_viewsG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "viewsG",
+     "dst": "ratioG",
+     "decoder": "Prod.fst",
+     "thm": "DetMapGeneral.WireG.arrow_viewsG_ratioG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "viewsG",
+     "dst": "ownerG",
+     "decoder": "fun v => ownerOfFlag v.2.1",
+     "thm": "DetMapGeneral.WireG.arrow_viewsG_ownerG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "viewsG",
+     "dst": "hasD",
+     "decoder": "fun v => v.2.2",
+     "thm": "DetMapGeneral.WireG.arrow_viewsG_hasD",
+     "kind": "explicit decoder"
+    }
+   ],
+   "basis_separations": [
+    {
+     "src": "tail",
+     "dst": "len",
+     "x": "[.T]",
+     "y": "[]",
+     "thm": "DetMapGeneral.WireG.sep_tail_len"
+    },
+    {
+     "src": "tail",
+     "dst": "ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_tail_ownerG"
+    },
+    {
+     "src": "tail",
+     "dst": "ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_tail_ratioG"
+    },
+    {
+     "src": "tail",
+     "dst": "startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_tail_startsD"
+    },
+    {
+     "src": "tail",
+     "dst": "numT",
+     "x": "[.T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_tail_numT"
+    },
+    {
+     "src": "tail",
+     "dst": "hasD",
+     "x": "[.T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_tail_hasD"
+    },
+    {
+     "src": "tail",
+     "dst": "splitGain",
+     "x": "[.T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_tail_splitGain"
+    },
+    {
+     "src": "endpoint",
+     "dst": "tail",
+     "x": "[.T, .B, .R]",
+     "y": "[.T, .R, .B]",
+     "thm": "DetMapGeneral.WireG.sep_endpoint_tail"
+    },
+    {
+     "src": "endpoint",
+     "dst": "ownerG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_endpoint_ownerG"
+    },
+    {
+     "src": "endpoint",
+     "dst": "ratioG",
+     "x": "[.T, .R]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_endpoint_ratioG"
+    },
+    {
+     "src": "endpoint",
+     "dst": "startsD",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_endpoint_startsD"
+    },
+    {
+     "src": "endpoint",
+     "dst": "splits",
+     "x": "[.D, .T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_endpoint_splits"
+    },
+    {
+     "src": "len",
+     "dst": "numT",
+     "x": "[.T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_len_numT"
+    },
+    {
+     "src": "len",
+     "dst": "hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_len_hasD"
+    },
+    {
+     "src": "len",
+     "dst": "splitGain",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_len_splitGain"
+    },
+    {
+     "src": "centroidG",
+     "dst": "chain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_centroidG_chain"
+    },
+    {
+     "src": "ownerG",
+     "dst": "ratioG",
+     "x": "[.T]",
+     "y": "[.D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_ownerG_ratioG"
+    },
+    {
+     "src": "ratioG",
+     "dst": "ownerG",
+     "x": "[.T, .R]",
+     "y": "[.D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_ratioG_ownerG"
+    },
+    {
+     "src": "head",
+     "dst": "tail",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_head_tail"
+    },
+    {
+     "src": "head",
+     "dst": "len",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_head_len"
+    },
+    {
+     "src": "head",
+     "dst": "ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_head_ownerG"
+    },
+    {
+     "src": "head",
+     "dst": "ratioG",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_head_ratioG"
+    },
+    {
+     "src": "head",
+     "dst": "numT",
+     "x": "[.D, .D, .T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_head_numT"
+    },
+    {
+     "src": "head",
+     "dst": "hasD",
+     "x": "[.T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_head_hasD"
+    },
+    {
+     "src": "head",
+     "dst": "splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_head_splitGain"
+    },
+    {
+     "src": "startsD",
+     "dst": "head",
+     "x": "[.T]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_startsD_head"
+    },
+    {
+     "src": "numD",
+     "dst": "numT",
+     "x": "[.D, .T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_numD_numT"
+    },
+    {
+     "src": "numD",
+     "dst": "splitGain",
+     "x": "[.D, .T]",
+     "y": "[.D]",
+     "thm": "DetMapGeneral.WireG.sep_numD_splitGain"
+    },
+    {
+     "src": "numT",
+     "dst": "hasD",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_numT_hasD"
+    },
+    {
+     "src": "numT",
+     "dst": "splitGain",
+     "x": "[.T]",
+     "y": "[.D, .D, .T]",
+     "thm": "DetMapGeneral.WireG.sep_numT_splitGain"
+    },
+    {
+     "src": "splits",
+     "dst": "tail",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_splits_tail"
+    },
+    {
+     "src": "splits",
+     "dst": "len",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_splits_len"
+    },
+    {
+     "src": "splits",
+     "dst": "ownerG",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_splits_ownerG"
+    },
+    {
+     "src": "splits",
+     "dst": "ratioG",
+     "x": "[.T]",
+     "y": "[.T, .R]",
+     "thm": "DetMapGeneral.WireG.sep_splits_ratioG"
+    },
+    {
+     "src": "splits",
+     "dst": "startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]",
+     "thm": "DetMapGeneral.WireG.sep_splits_startsD"
+    },
+    {
+     "src": "splitGain",
+     "dst": "numT",
+     "x": "[.T]",
+     "y": "[.D, .D]",
+     "thm": "DetMapGeneral.WireG.sep_splitGain_numT"
+    },
+    {
+     "src": "splitGain",
+     "dst": "hasD",
+     "x": "[.T]",
+     "y": "[.D, .D]",
+     "thm": "DetMapGeneral.WireG.sep_splitGain_hasD"
+    },
+    {
+     "src": "viewsG",
+     "dst": "tail",
+     "x": "[.T]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_tail"
+    },
+    {
+     "src": "viewsG",
+     "dst": "len",
+     "x": "[.T]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_len"
+    },
+    {
+     "src": "viewsG",
+     "dst": "centroidG",
+     "x": "[.D]",
+     "y": "[.D, .R]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_centroidG"
+    },
+    {
+     "src": "viewsG",
+     "dst": "startsD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_startsD"
+    },
+    {
+     "src": "viewsG",
+     "dst": "numD",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_numD"
+    },
+    {
+     "src": "viewsG",
+     "dst": "numT",
+     "x": "[.T, .R]",
+     "y": "[.R]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_numT"
+    },
+    {
+     "src": "viewsG",
+     "dst": "splitGain",
+     "x": "[.D, .D, .T]",
+     "y": "[.T, .D]",
+     "thm": "DetMapGeneral.WireG.sep_viewsG_splitGain"
+    },
+    {
+     "src": "chain",
+     "dst": "tail",
+     "x": "[.T]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_chain_tail"
+    },
+    {
+     "src": "chain",
+     "dst": "len",
+     "x": "[.T]",
+     "y": "[.R, .T]",
+     "thm": "DetMapGeneral.WireG.sep_chain_len"
+    },
+    {
+     "src": "chain",
+     "dst": "startsD",
+     "x": "[.D]",
+     "y": "[.B, .D]",
+     "thm": "DetMapGeneral.WireG.sep_chain_startsD"
+    },
+    {
+     "src": "chain",
+     "dst": "numT",
+     "x": "[.T, .R]",
+     "y": "[.R]",
+     "thm": "DetMapGeneral.WireG.sep_chain_numT"
+    },
+    {
+     "src": "chain",
+     "dst": "hasD",
+     "x": "[.T, .R]",
+     "y": "[.D, .R]",
+     "thm": "DetMapGeneral.WireG.sep_chain_hasD"
+    },
+    {
+     "src": "chain",
+     "dst": "splitGain",
+     "x": "[.T, .R]",
+     "y": "[.R]",
+     "thm": "DetMapGeneral.WireG.sep_chain_splitGain"
+    }
+   ],
+   "structure": {
+    "equivalence_classes": [
+     [
+      "history",
+      "trajectory",
+      "bits"
+     ],
+     [
+      "tail"
+     ],
+     [
+      "endpoint",
+      "counts"
+     ],
+     [
+      "len"
+     ],
+     [
+      "centroidG"
+     ],
+     [
+      "ownerG"
+     ],
+     [
+      "ratioG"
+     ],
+     [
+      "head"
+     ],
+     [
+      "startsD"
+     ],
+     [
+      "numD"
+     ],
+     [
+      "numT"
+     ],
+     [
+      "hasD"
+     ],
+     [
+      "splits"
+     ],
+     [
+      "splitGain"
+     ],
+     [
+      "viewsG"
+     ],
+     [
+      "chain"
+     ]
+    ],
+    "hasse": [
+     [
+      "history",
+      "tail"
+     ],
+     [
+      "history",
+      "endpoint"
+     ],
+     [
+      "history",
+      "head"
+     ],
+     [
+      "history",
+      "splits"
+     ],
+     [
+      "history",
+      "viewsG"
+     ],
+     [
+      "history",
+      "chain"
+     ],
+     [
+      "endpoint",
+      "len"
+     ],
+     [
+      "endpoint",
+      "numD"
+     ],
+     [
+      "endpoint",
+      "numT"
+     ],
+     [
+      "endpoint",
+      "splitGain"
+     ],
+     [
+      "centroidG",
+      "ownerG"
+     ],
+     [
+      "centroidG",
+      "ratioG"
+     ],
+     [
+      "head",
+      "startsD"
+     ],
+     [
+      "numD",
+      "hasD"
+     ],
+     [
+      "splits",
+      "numD"
+     ],
+     [
+      "splits",
+      "numT"
+     ],
+     [
+      "splits",
+      "splitGain"
+     ],
+     [
+      "viewsG",
+      "ownerG"
+     ],
+     [
+      "viewsG",
+      "ratioG"
+     ],
+     [
+      "viewsG",
+      "hasD"
+     ],
+     [
+      "chain",
+      "centroidG"
+     ]
+    ],
+    "mermaid": "graph TD\n  history[\"history = trajectory = bits\"]\n  tail[\"tail\"]\n  endpoint[\"endpoint = counts\"]\n  len[\"len\"]\n  centroidG[\"centroidG\"]\n  ownerG[\"ownerG\"]\n  ratioG[\"ratioG\"]\n  head[\"head\"]\n  startsD[\"startsD\"]\n  numD[\"numD\"]\n  numT[\"numT\"]\n  hasD[\"hasD\"]\n  splits[\"splits\"]\n  splitGain[\"splitGain\"]\n  viewsG[\"viewsG\"]\n  chain[\"chain\"]\n  history --> tail\n  history --> endpoint\n  history --> head\n  history --> splits\n  history --> viewsG\n  history --> chain\n  endpoint --> len\n  endpoint --> numD\n  endpoint --> numT\n  endpoint --> splitGain\n  centroidG --> ownerG\n  centroidG --> ratioG\n  head --> startsD\n  numD --> hasD\n  splits --> numD\n  splits --> numT\n  splits --> splitGain\n  viewsG --> ownerG\n  viewsG --> ratioG\n  viewsG --> hasD\n  chain --> centroidG\n",
+    "top": "history",
+    "bottom": null,
+    "minimal": [
+     "tail",
+     "len",
+     "ownerG",
+     "ratioG",
+     "startsD",
+     "numT",
+     "hasD",
+     "splitGain"
+    ],
+    "incomparable_pairs": [
+     [
+      "tail",
+      "endpoint"
+     ],
+     [
+      "tail",
+      "len"
+     ],
+     [
+      "tail",
+      "centroidG"
+     ],
+     [
+      "tail",
+      "ownerG"
+     ],
+     [
+      "tail",
+      "ratioG"
+     ],
+     [
+      "tail",
+      "head"
+     ],
+     [
+      "tail",
+      "startsD"
+     ],
+     [
+      "tail",
+      "numD"
+     ],
+     [
+      "tail",
+      "numT"
+     ],
+     [
+      "tail",
+      "hasD"
+     ],
+     [
+      "tail",
+      "splits"
+     ],
+     [
+      "tail",
+      "splitGain"
+     ],
+     [
+      "tail",
+      "viewsG"
+     ],
+     [
+      "tail",
+      "chain"
+     ],
+     [
+      "endpoint",
+      "centroidG"
+     ],
+     [
+      "endpoint",
+      "ownerG"
+     ],
+     [
+      "endpoint",
+      "ratioG"
+     ],
+     [
+      "endpoint",
+      "head"
+     ],
+     [
+      "endpoint",
+      "startsD"
+     ],
+     [
+      "endpoint",
+      "splits"
+     ],
+     [
+      "endpoint",
+      "viewsG"
+     ],
+     [
+      "endpoint",
+      "chain"
+     ],
+     [
+      "len",
+      "centroidG"
+     ],
+     [
+      "len",
+      "ownerG"
+     ],
+     [
+      "len",
+      "ratioG"
+     ],
+     [
+      "len",
+      "head"
+     ],
+     [
+      "len",
+      "startsD"
+     ],
+     [
+      "len",
+      "numD"
+     ],
+     [
+      "len",
+      "numT"
+     ],
+     [
+      "len",
+      "hasD"
+     ],
+     [
+      "len",
+      "splits"
+     ],
+     [
+      "len",
+      "splitGain"
+     ],
+     [
+      "len",
+      "viewsG"
+     ],
+     [
+      "len",
+      "chain"
+     ],
+     [
+      "centroidG",
+      "head"
+     ],
+     [
+      "centroidG",
+      "startsD"
+     ],
+     [
+      "centroidG",
+      "numD"
+     ],
+     [
+      "centroidG",
+      "numT"
+     ],
+     [
+      "centroidG",
+      "hasD"
+     ],
+     [
+      "centroidG",
+      "splits"
+     ],
+     [
+      "centroidG",
+      "splitGain"
+     ],
+     [
+      "centroidG",
+      "viewsG"
+     ],
+     [
+      "ownerG",
+      "ratioG"
+     ],
+     [
+      "ownerG",
+      "head"
+     ],
+     [
+      "ownerG",
+      "startsD"
+     ],
+     [
+      "ownerG",
+      "numD"
+     ],
+     [
+      "ownerG",
+      "numT"
+     ],
+     [
+      "ownerG",
+      "hasD"
+     ],
+     [
+      "ownerG",
+      "splits"
+     ],
+     [
+      "ownerG",
+      "splitGain"
+     ],
+     [
+      "ratioG",
+      "head"
+     ],
+     [
+      "ratioG",
+      "startsD"
+     ],
+     [
+      "ratioG",
+      "numD"
+     ],
+     [
+      "ratioG",
+      "numT"
+     ],
+     [
+      "ratioG",
+      "hasD"
+     ],
+     [
+      "ratioG",
+      "splits"
+     ],
+     [
+      "ratioG",
+      "splitGain"
+     ],
+     [
+      "head",
+      "numD"
+     ],
+     [
+      "head",
+      "numT"
+     ],
+     [
+      "head",
+      "hasD"
+     ],
+     [
+      "head",
+      "splits"
+     ],
+     [
+      "head",
+      "splitGain"
+     ],
+     [
+      "head",
+      "viewsG"
+     ],
+     [
+      "head",
+      "chain"
+     ],
+     [
+      "startsD",
+      "numD"
+     ],
+     [
+      "startsD",
+      "numT"
+     ],
+     [
+      "startsD",
+      "hasD"
+     ],
+     [
+      "startsD",
+      "splits"
+     ],
+     [
+      "startsD",
+      "splitGain"
+     ],
+     [
+      "startsD",
+      "viewsG"
+     ],
+     [
+      "startsD",
+      "chain"
+     ],
+     [
+      "numD",
+      "numT"
+     ],
+     [
+      "numD",
+      "splitGain"
+     ],
+     [
+      "numD",
+      "viewsG"
+     ],
+     [
+      "numD",
+      "chain"
+     ],
+     [
+      "numT",
+      "hasD"
+     ],
+     [
+      "numT",
+      "splitGain"
+     ],
+     [
+      "numT",
+      "viewsG"
+     ],
+     [
+      "numT",
+      "chain"
+     ],
+     [
+      "hasD",
+      "splitGain"
+     ],
+     [
+      "hasD",
+      "chain"
+     ],
+     [
+      "splits",
+      "viewsG"
+     ],
+     [
+      "splits",
+      "chain"
+     ],
+     [
+      "splitGain",
+      "viewsG"
+     ],
+     [
+      "splitGain",
+      "chain"
+     ],
+     [
+      "viewsG",
+      "chain"
+     ]
+    ],
+    "largest_antichain": [
+     "tail",
+     "len",
+     "centroidG",
+     "head",
+     "numD",
+     "numT",
+     "splitGain",
+     "viewsG"
+    ],
+    "longest_chain": [
+     "history",
+     "endpoint",
+     "numD",
+     "hasD"
+    ]
+   },
+   "joins": [
+    {
+     "join": "trajectory",
+     "a": "centroidG",
+     "b": "ownerG",
+     "holds": false,
+     "theorem": "DetMapGeneral.WireG.trajectory_not_join",
+     "note": "The trajectory determines both, but [T] and [D,D,T] share centroid and owner."
+    },
+    {
+     "join": "centroidG",
+     "a": "centroidG",
+     "b": "ownerG",
+     "holds": true,
+     "theorem": "DetMapGeneral.WireG.centroid_is_join",
+     "note": "The centroid already determines the owner."
+    }
+   ],
+   "joint_readouts": [
+    {
+     "theorem": "DetMapGeneral.WireG.trajectory_upper_bound",
+     "statement": "trajectory determines (centroidG, ownerG)"
+    },
+    {
+     "theorem": "DetMapGeneral.WireG.centroid_hasD_views",
+     "statement": "(centroidG, hasD) determines viewsG"
+    },
+    {
+     "theorem": "DetMapGeneral.WireG.counts_centroid_not_history",
+     "statement": "(counts, centroidG) does not determine history: [D,B] and [B,D]"
+    }
+   ]
+  },
+  {
+   "id": "LegalG",
+   "title": "Words with no refused move",
+   "lean_type": "W",
+   "domain": "Words over {D, T, B, R} in which every R closes a live, unheld fan.",
+   "modeling_choices": "Restriction of WireG; a focused set of ten nodes.",
+   "certificate": "DetMapGeneral.LegalG.matrix_sound",
+   "nodes": [
+    {
+     "id": "history",
+     "desc": "the ordered history itself",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DetMapGeneral.LegalG.history"
+    },
+    {
+     "id": "counts",
+     "desc": "unordered count vector countVec",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DetMapGeneral.LegalG.counts"
+    },
+    {
+     "id": "numD",
+     "desc": "number of D letters",
+     "origin": "introduced here",
+     "lean": "DetMapGeneral.LegalG.numD"
+    },
+    {
+     "id": "numT",
+     "desc": "number of T letters",
+     "origin": "introduced here",
+     "lean": "DetMapGeneral.LegalG.numT"
+    },
+    {
+     "id": "hasD",
+     "desc": "whether any D occurs",
+     "origin": "ClassicalShadows.gfyViews 2",
+     "lean": "DetMapGeneral.LegalG.hasD"
+    },
+    {
+     "id": "splits",
+     "desc": "the D and T letters in order",
+     "origin": "introduced here",
+     "lean": "DetMapGeneral.LegalG.splits"
+    },
+    {
+     "id": "chain",
+     "desc": "the live fans from the root down (D or T each)",
+     "origin": "DetMapGeneral",
+     "lean": "DetMapGeneral.LegalG.chain"
+    },
+    {
+     "id": "centroidG",
+     "desc": "general centroid: reduced exact weights of the live chain",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.LegalG.centroidG"
+    },
+    {
+     "id": "ownerG",
+     "desc": "general ternary ownership record of the live chain",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.LegalG.ownerG"
+    },
+    {
+     "id": "ratioG",
+     "desc": "gfy's 2:1 ratio frame applied to centroidG",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.LegalG.ratioG"
+    }
+   ],
+   "counts": {
+    "nodes": 10,
+    "cells": 90,
+    "arrows": 21,
+    "non_arrows": 69,
+    "open": 0,
+    "direct_arrows": 11,
+    "basis_separations": 14
+   },
+   "matrix": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "cells": [
+    {
+     "source": "history",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_counts"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_counts",
+      "DetMapGeneral.LegalG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_counts",
+      "DetMapGeneral.LegalG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_counts",
+      "DetMapGeneral.LegalG.arrow_counts_numD",
+      "DetMapGeneral.LegalG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "splits",
+     "status": "arrow",
+     "via": [
+      "history",
+      "splits"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_splits"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "chain",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_chain"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_chain",
+      "DetMapGeneral.LegalG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain",
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_chain",
+      "DetMapGeneral.LegalG.arrow_chain_centroidG",
+      "DetMapGeneral.LegalG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain",
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_history_chain",
+      "DetMapGeneral.LegalG.arrow_chain_centroidG",
+      "DetMapGeneral.LegalG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_counts_numD",
+      "DetMapGeneral.LegalG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numD_numT",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numD_numT",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "numD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numD_numT",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_hasD_numD",
+     "x": "⟨[.D, .D, .T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_numD_numT",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_splits_counts",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_splits_counts",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_splits_numD"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_splits_numT"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_splits_numD",
+      "DetMapGeneral.LegalG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_splits_ownerG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_splits_ownerG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_splits_ownerG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_splits_ratioG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "chain",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_chain_centroidG",
+      "DetMapGeneral.LegalG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_chain_centroidG",
+      "DetMapGeneral.LegalG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "centroidG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_centroidG_chain",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "centroidG",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.LegalG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "ownerG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_centroidG_chain",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_ownerG_ratioG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_ownerG_ratioG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_chain_numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_centroidG_chain",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_ratioG_ownerG",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.LegalG.sep_ratioG_ownerG",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩"
+    }
+   ],
+   "direct_arrows": [
+    {
+     "src": "counts",
+     "dst": "numD",
+     "decoder": null,
+     "thm": "DetMapGeneral.LegalG.arrow_counts_numD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_numD"
+    },
+    {
+     "src": "counts",
+     "dst": "numT",
+     "decoder": null,
+     "thm": "DetMapGeneral.LegalG.arrow_counts_numT",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_numT"
+    },
+    {
+     "src": "numD",
+     "dst": "hasD",
+     "decoder": null,
+     "thm": "DetMapGeneral.LegalG.arrow_numD_hasD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_numD_hasD"
+    },
+    {
+     "src": "splits",
+     "dst": "numD",
+     "decoder": null,
+     "thm": "DetMapGeneral.LegalG.arrow_splits_numD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_numD"
+    },
+    {
+     "src": "splits",
+     "dst": "numT",
+     "decoder": null,
+     "thm": "DetMapGeneral.LegalG.arrow_splits_numT",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_numT"
+    },
+    {
+     "src": "chain",
+     "dst": "centroidG",
+     "decoder": "centroidOfChain",
+     "thm": "DetMapGeneral.LegalG.arrow_chain_centroidG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "centroidG",
+     "dst": "ownerG",
+     "decoder": "ownerFromCentroid",
+     "thm": "DetMapGeneral.LegalG.arrow_centroidG_ownerG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "centroidG",
+     "dst": "ratioG",
+     "decoder": "DeterminationMap.Wire.ratioOf",
+     "thm": "DetMapGeneral.LegalG.arrow_centroidG_ratioG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "counts",
+     "decoder": "countVec",
+     "thm": "DetMapGeneral.LegalG.arrow_history_counts",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "splits",
+     "decoder": "DeterminationMap.Wire.splitsOf",
+     "thm": "DetMapGeneral.LegalG.arrow_history_splits",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "chain",
+     "decoder": "chainOf",
+     "thm": "DetMapGeneral.LegalG.arrow_history_chain",
+     "kind": "explicit decoder"
+    }
+   ],
+   "basis_separations": [
+    {
+     "src": "counts",
+     "dst": "splits",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_counts_splits"
+    },
+    {
+     "src": "counts",
+     "dst": "ownerG",
+     "x": "⟨[.D, .T, .R], rfl⟩",
+     "y": "⟨[.D, .R, .T], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_counts_ownerG"
+    },
+    {
+     "src": "counts",
+     "dst": "ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_counts_ratioG"
+    },
+    {
+     "src": "numD",
+     "dst": "numT",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_numD_numT"
+    },
+    {
+     "src": "numT",
+     "dst": "hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_numT_hasD"
+    },
+    {
+     "src": "hasD",
+     "dst": "numD",
+     "x": "⟨[.D, .D, .T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_hasD_numD"
+    },
+    {
+     "src": "splits",
+     "dst": "counts",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_splits_counts"
+    },
+    {
+     "src": "splits",
+     "dst": "ownerG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_splits_ownerG"
+    },
+    {
+     "src": "splits",
+     "dst": "ratioG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .R], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_splits_ratioG"
+    },
+    {
+     "src": "chain",
+     "dst": "numT",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_chain_numT"
+    },
+    {
+     "src": "chain",
+     "dst": "hasD",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .R], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_chain_hasD"
+    },
+    {
+     "src": "centroidG",
+     "dst": "chain",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_centroidG_chain"
+    },
+    {
+     "src": "ownerG",
+     "dst": "ratioG",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_ownerG_ratioG"
+    },
+    {
+     "src": "ratioG",
+     "dst": "ownerG",
+     "x": "⟨[.T, .R], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩",
+     "thm": "DetMapGeneral.LegalG.sep_ratioG_ownerG"
+    }
+   ],
+   "structure": {
+    "equivalence_classes": [
+     [
+      "history"
+     ],
+     [
+      "counts"
+     ],
+     [
+      "numD"
+     ],
+     [
+      "numT"
+     ],
+     [
+      "hasD"
+     ],
+     [
+      "splits"
+     ],
+     [
+      "chain"
+     ],
+     [
+      "centroidG"
+     ],
+     [
+      "ownerG"
+     ],
+     [
+      "ratioG"
+     ]
+    ],
+    "hasse": [
+     [
+      "history",
+      "counts"
+     ],
+     [
+      "history",
+      "splits"
+     ],
+     [
+      "history",
+      "chain"
+     ],
+     [
+      "counts",
+      "numD"
+     ],
+     [
+      "counts",
+      "numT"
+     ],
+     [
+      "numD",
+      "hasD"
+     ],
+     [
+      "splits",
+      "numD"
+     ],
+     [
+      "splits",
+      "numT"
+     ],
+     [
+      "chain",
+      "centroidG"
+     ],
+     [
+      "centroidG",
+      "ownerG"
+     ],
+     [
+      "centroidG",
+      "ratioG"
+     ]
+    ],
+    "mermaid": "graph TD\n  history[\"history\"]\n  counts[\"counts\"]\n  numD[\"numD\"]\n  numT[\"numT\"]\n  hasD[\"hasD\"]\n  splits[\"splits\"]\n  chain[\"chain\"]\n  centroidG[\"centroidG\"]\n  ownerG[\"ownerG\"]\n  ratioG[\"ratioG\"]\n  history --> counts\n  history --> splits\n  history --> chain\n  counts --> numD\n  counts --> numT\n  numD --> hasD\n  splits --> numD\n  splits --> numT\n  chain --> centroidG\n  centroidG --> ownerG\n  centroidG --> ratioG\n",
+    "top": "history",
+    "bottom": null,
+    "minimal": [
+     "numT",
+     "hasD",
+     "ownerG",
+     "ratioG"
+    ],
+    "incomparable_pairs": [
+     [
+      "counts",
+      "splits"
+     ],
+     [
+      "counts",
+      "chain"
+     ],
+     [
+      "counts",
+      "centroidG"
+     ],
+     [
+      "counts",
+      "ownerG"
+     ],
+     [
+      "counts",
+      "ratioG"
+     ],
+     [
+      "numD",
+      "numT"
+     ],
+     [
+      "numD",
+      "chain"
+     ],
+     [
+      "numD",
+      "centroidG"
+     ],
+     [
+      "numD",
+      "ownerG"
+     ],
+     [
+      "numD",
+      "ratioG"
+     ],
+     [
+      "numT",
+      "hasD"
+     ],
+     [
+      "numT",
+      "chain"
+     ],
+     [
+      "numT",
+      "centroidG"
+     ],
+     [
+      "numT",
+      "ownerG"
+     ],
+     [
+      "numT",
+      "ratioG"
+     ],
+     [
+      "hasD",
+      "chain"
+     ],
+     [
+      "hasD",
+      "centroidG"
+     ],
+     [
+      "hasD",
+      "ownerG"
+     ],
+     [
+      "hasD",
+      "ratioG"
+     ],
+     [
+      "splits",
+      "chain"
+     ],
+     [
+      "splits",
+      "centroidG"
+     ],
+     [
+      "splits",
+      "ownerG"
+     ],
+     [
+      "splits",
+      "ratioG"
+     ],
+     [
+      "ownerG",
+      "ratioG"
+     ]
+    ],
+    "largest_antichain": [
+     "counts",
+     "splits",
+     "ownerG",
+     "ratioG"
+    ],
+    "longest_chain": [
+     "history",
+     "counts",
+     "numD",
+     "hasD"
+    ]
+   },
+   "joins": [
+    {
+     "join": "history",
+     "a": "centroidG",
+     "b": "ownerG",
+     "holds": false,
+     "theorem": "DetMapGeneral.LegalG.history_not_join",
+     "note": "[T] and [D,D,T] share centroid and owner."
+    },
+    {
+     "join": "centroidG",
+     "a": "centroidG",
+     "b": "ownerG",
+     "holds": true,
+     "theorem": "DetMapGeneral.LegalG.centroid_is_join",
+     "note": "The centroid already determines the owner."
+    }
+   ],
+   "joint_readouts": []
+  },
+  {
+   "id": "SplitG",
+   "title": "Words over D and T only",
+   "lean_type": "W",
+   "domain": "Words over {D, T} only. Every such word is legal (legalFrom_splits).",
+   "modeling_choices": "Restriction of WireG; a focused set of ten nodes.",
+   "certificate": "DetMapGeneral.SplitG.matrix_sound",
+   "nodes": [
+    {
+     "id": "history",
+     "desc": "the ordered history itself",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DetMapGeneral.SplitG.history"
+    },
+    {
+     "id": "counts",
+     "desc": "unordered count vector countVec",
+     "origin": "gfy-proofs ShadowsSpace001Coupling (ported in ReadoutHistory)",
+     "lean": "DetMapGeneral.SplitG.counts"
+    },
+    {
+     "id": "numD",
+     "desc": "number of D letters",
+     "origin": "introduced here",
+     "lean": "DetMapGeneral.SplitG.numD"
+    },
+    {
+     "id": "numT",
+     "desc": "number of T letters",
+     "origin": "introduced here",
+     "lean": "DetMapGeneral.SplitG.numT"
+    },
+    {
+     "id": "hasD",
+     "desc": "whether any D occurs",
+     "origin": "ClassicalShadows.gfyViews 2",
+     "lean": "DetMapGeneral.SplitG.hasD"
+    },
+    {
+     "id": "splits",
+     "desc": "the D and T letters in order",
+     "origin": "introduced here",
+     "lean": "DetMapGeneral.SplitG.splits"
+    },
+    {
+     "id": "chain",
+     "desc": "the live fans from the root down (D or T each)",
+     "origin": "DetMapGeneral",
+     "lean": "DetMapGeneral.SplitG.chain"
+    },
+    {
+     "id": "centroidG",
+     "desc": "general centroid: reduced exact weights of the live chain",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.SplitG.centroidG"
+    },
+    {
+     "id": "ownerG",
+     "desc": "general ternary ownership record of the live chain",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.SplitG.ownerG"
+    },
+    {
+     "id": "ratioG",
+     "desc": "gfy's 2:1 ratio frame applied to centroidG",
+     "origin": "DetMapGeneral (Grok Bot's recipe)",
+     "lean": "DetMapGeneral.SplitG.ratioG"
+    }
+   ],
+   "counts": {
+    "nodes": 10,
+    "cells": 90,
+    "arrows": 35,
+    "non_arrows": 55,
+    "open": 0,
+    "direct_arrows": 14,
+    "basis_separations": 7
+   },
+   "matrix": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "cells": [
+    {
+     "source": "history",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_counts"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numD",
+      "DetMapGeneral.SplitG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "splits",
+     "status": "arrow",
+     "via": [
+      "history",
+      "splits"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_splits"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "chain",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_chain"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_chain",
+      "DetMapGeneral.SplitG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "counts",
+      "numT",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numT",
+      "DetMapGeneral.SplitG.arrow_numT_ownerG"
+     ]
+    },
+    {
+     "source": "history",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "history",
+      "chain",
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_history_chain",
+      "DetMapGeneral.SplitG.arrow_chain_centroidG",
+      "DetMapGeneral.SplitG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_counts_numD",
+      "DetMapGeneral.SplitG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "counts",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "counts",
+      "numT",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_counts_numT",
+      "DetMapGeneral.SplitG.arrow_numT_ownerG"
+     ]
+    },
+    {
+     "source": "counts",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numD_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numD_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "numD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numD_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "numD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "numT",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "numT",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_numT_ownerG"
+     ]
+    },
+    {
+     "source": "numT",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numD_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_hasD_numD",
+     "x": "⟨[.D, .D, .T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numD_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numD_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "hasD",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "splits",
+     "target": "history",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "history"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_history"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "history",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_history",
+      "DetMapGeneral.SplitG.arrow_history_counts"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_numD"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_numT"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_numD",
+      "DetMapGeneral.SplitG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "chain",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "history",
+      "chain"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_history",
+      "DetMapGeneral.SplitG.arrow_history_chain"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "history",
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_history",
+      "DetMapGeneral.SplitG.arrow_history_chain",
+      "DetMapGeneral.SplitG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "numT",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_numT",
+      "DetMapGeneral.SplitG.arrow_numT_ownerG"
+     ]
+    },
+    {
+     "source": "splits",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "splits",
+      "history",
+      "chain",
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_splits_history",
+      "DetMapGeneral.SplitG.arrow_history_chain",
+      "DetMapGeneral.SplitG.arrow_chain_centroidG",
+      "DetMapGeneral.SplitG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "history",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "history"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_history"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "counts",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "history",
+      "counts"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_history",
+      "DetMapGeneral.SplitG.arrow_history_counts"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "numD",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "history",
+      "counts",
+      "numD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_history",
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numD"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "numT",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "history",
+      "counts",
+      "numT"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_history",
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numT"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "hasD",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "history",
+      "counts",
+      "numD",
+      "hasD"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_history",
+      "DetMapGeneral.SplitG.arrow_history_counts",
+      "DetMapGeneral.SplitG.arrow_counts_numD",
+      "DetMapGeneral.SplitG.arrow_numD_hasD"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "splits",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "history",
+      "splits"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_history",
+      "DetMapGeneral.SplitG.arrow_history_splits"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "centroidG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_centroidG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_centroidG",
+      "DetMapGeneral.SplitG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "chain",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "chain",
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_chain_centroidG",
+      "DetMapGeneral.SplitG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "centroidG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "centroidG",
+     "target": "ownerG",
+     "status": "arrow",
+     "via": [
+      "centroidG",
+      "ownerG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_centroidG_ownerG"
+     ]
+    },
+    {
+     "source": "centroidG",
+     "target": "ratioG",
+     "status": "arrow",
+     "via": [
+      "centroidG",
+      "ratioG"
+     ],
+     "proofs": [
+      "DetMapGeneral.SplitG.arrow_centroidG_ratioG"
+     ]
+    },
+    {
+     "source": "ownerG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_numT_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "ownerG",
+     "target": "ratioG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_counts_ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "history",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "counts",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "numD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "numT",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "hasD",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "splits",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "chain",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_centroidG_numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "centroidG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_ratioG_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    },
+    {
+     "source": "ratioG",
+     "target": "ownerG",
+     "status": "non-arrow",
+     "basis": "DetMapGeneral.SplitG.sep_ratioG_ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩"
+    }
+   ],
+   "direct_arrows": [
+    {
+     "src": "counts",
+     "dst": "numD",
+     "decoder": null,
+     "thm": "DetMapGeneral.SplitG.arrow_counts_numD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_numD"
+    },
+    {
+     "src": "counts",
+     "dst": "numT",
+     "decoder": null,
+     "thm": "DetMapGeneral.SplitG.arrow_counts_numT",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_counts_numT"
+    },
+    {
+     "src": "numD",
+     "dst": "hasD",
+     "decoder": null,
+     "thm": "DetMapGeneral.SplitG.arrow_numD_hasD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_numD_hasD"
+    },
+    {
+     "src": "splits",
+     "dst": "numD",
+     "decoder": null,
+     "thm": "DetMapGeneral.SplitG.arrow_splits_numD",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_numD"
+    },
+    {
+     "src": "splits",
+     "dst": "numT",
+     "decoder": null,
+     "thm": "DetMapGeneral.SplitG.arrow_splits_numT",
+     "kind": "reused from DeterminationMap.Wire",
+     "reuses": "DeterminationMap.Wire.arrow_splits_numT"
+    },
+    {
+     "src": "chain",
+     "dst": "centroidG",
+     "decoder": "centroidOfChain",
+     "thm": "DetMapGeneral.SplitG.arrow_chain_centroidG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "centroidG",
+     "dst": "ownerG",
+     "decoder": "ownerFromCentroid",
+     "thm": "DetMapGeneral.SplitG.arrow_centroidG_ownerG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "centroidG",
+     "dst": "ratioG",
+     "decoder": "DeterminationMap.Wire.ratioOf",
+     "thm": "DetMapGeneral.SplitG.arrow_centroidG_ratioG",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "chain",
+     "decoder": "chainOf",
+     "thm": "DetMapGeneral.SplitG.arrow_history_chain",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "chain",
+     "dst": "history",
+     "decoder": "List.map fun t => if t then Op.T else Op.D",
+     "thm": "DetMapGeneral.SplitG.arrow_chain_history",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "counts",
+     "decoder": "countVec",
+     "thm": "DetMapGeneral.SplitG.arrow_history_counts",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "history",
+     "dst": "splits",
+     "decoder": "DeterminationMap.Wire.splitsOf",
+     "thm": "DetMapGeneral.SplitG.arrow_history_splits",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "splits",
+     "dst": "history",
+     "decoder": "id",
+     "thm": "DetMapGeneral.SplitG.arrow_splits_history",
+     "kind": "explicit decoder"
+    },
+    {
+     "src": "numT",
+     "dst": "ownerG",
+     "decoder": "fun t => if 0 < t then .exactThirds 2 1 0 else .none",
+     "thm": "DetMapGeneral.SplitG.arrow_numT_ownerG",
+     "kind": "explicit decoder"
+    }
+   ],
+   "basis_separations": [
+    {
+     "src": "counts",
+     "dst": "ratioG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.T, .D], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_counts_ratioG"
+    },
+    {
+     "src": "numD",
+     "dst": "ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_numD_ownerG"
+    },
+    {
+     "src": "numT",
+     "dst": "hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_numT_hasD"
+    },
+    {
+     "src": "hasD",
+     "dst": "numD",
+     "x": "⟨[.D, .D, .T], rfl⟩",
+     "y": "⟨[.D, .T], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_hasD_numD"
+    },
+    {
+     "src": "centroidG",
+     "dst": "numT",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.T, .T], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_centroidG_numT"
+    },
+    {
+     "src": "centroidG",
+     "dst": "hasD",
+     "x": "⟨[.T], rfl⟩",
+     "y": "⟨[.D, .D, .T], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_centroidG_hasD"
+    },
+    {
+     "src": "ratioG",
+     "dst": "ownerG",
+     "x": "⟨[.D, .T], rfl⟩",
+     "y": "⟨[.D], rfl⟩",
+     "thm": "DetMapGeneral.SplitG.sep_ratioG_ownerG"
+    }
+   ],
+   "structure": {
+    "equivalence_classes": [
+     [
+      "history",
+      "splits",
+      "chain"
+     ],
+     [
+      "counts"
+     ],
+     [
+      "numD"
+     ],
+     [
+      "numT"
+     ],
+     [
+      "hasD"
+     ],
+     [
+      "centroidG"
+     ],
+     [
+      "ownerG"
+     ],
+     [
+      "ratioG"
+     ]
+    ],
+    "hasse": [
+     [
+      "history",
+      "counts"
+     ],
+     [
+      "history",
+      "centroidG"
+     ],
+     [
+      "counts",
+      "numD"
+     ],
+     [
+      "counts",
+      "numT"
+     ],
+     [
+      "numD",
+      "hasD"
+     ],
+     [
+      "numT",
+      "ownerG"
+     ],
+     [
+      "centroidG",
+      "ownerG"
+     ],
+     [
+      "centroidG",
+      "ratioG"
+     ]
+    ],
+    "mermaid": "graph TD\n  history[\"history = splits = chain\"]\n  counts[\"counts\"]\n  numD[\"numD\"]\n  numT[\"numT\"]\n  hasD[\"hasD\"]\n  centroidG[\"centroidG\"]\n  ownerG[\"ownerG\"]\n  ratioG[\"ratioG\"]\n  history --> counts\n  history --> centroidG\n  counts --> numD\n  counts --> numT\n  numD --> hasD\n  numT --> ownerG\n  centroidG --> ownerG\n  centroidG --> ratioG\n",
+    "top": "history",
+    "bottom": null,
+    "minimal": [
+     "hasD",
+     "ownerG",
+     "ratioG"
+    ],
+    "incomparable_pairs": [
+     [
+      "counts",
+      "centroidG"
+     ],
+     [
+      "counts",
+      "ratioG"
+     ],
+     [
+      "numD",
+      "numT"
+     ],
+     [
+      "numD",
+      "centroidG"
+     ],
+     [
+      "numD",
+      "ownerG"
+     ],
+     [
+      "numD",
+      "ratioG"
+     ],
+     [
+      "numT",
+      "hasD"
+     ],
+     [
+      "numT",
+      "centroidG"
+     ],
+     [
+      "numT",
+      "ratioG"
+     ],
+     [
+      "hasD",
+      "centroidG"
+     ],
+     [
+      "hasD",
+      "ownerG"
+     ],
+     [
+      "hasD",
+      "ratioG"
+     ],
+     [
+      "ownerG",
+      "ratioG"
+     ]
+    ],
+    "largest_antichain": [
+     "numD",
+     "numT",
+     "centroidG"
+    ],
+    "longest_chain": [
+     "history",
+     "counts",
+     "numD",
+     "hasD"
+    ]
+   },
+   "joins": [
+    {
+     "join": "history",
+     "a": "centroidG",
+     "b": "ownerG",
+     "holds": false,
+     "theorem": "DetMapGeneral.SplitG.history_not_join",
+     "note": "[T] and [D,D,T] share centroid and owner."
+    },
+    {
+     "join": "centroidG",
+     "a": "centroidG",
+     "b": "ownerG",
+     "holds": true,
+     "theorem": "DetMapGeneral.SplitG.centroid_is_join",
+     "note": "The centroid already determines the owner."
+    }
+   ],
+   "joint_readouts": []
+  }
+ ],
+ "encodings": []
+}

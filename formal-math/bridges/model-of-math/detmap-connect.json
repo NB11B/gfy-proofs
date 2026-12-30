@@ -1,0 +1,1095 @@
+{
+ "title": "Connecting the determination map",
+ "date": "2026-12-29",
+ "lean": "DetMapConnect.lean",
+ "provenance": "Encodings, tiers and the grounding judgment are Grok Bot's modeling choices. The root assumption was not used as evidence.",
+ "criterion": {
+  "formal": "Gate: Corr e A B (same kernel) and A non-constant",
+  "grounding": "e is fixed by the meaning of the objects: execution, serialization, evaluation, or a construction whose image realizes their defining content",
+  "why_both": [
+   "DetMapConnect.loose_criterion_vacuous",
+   "DetMapConnect.gate_by_choice",
+   "DetMapConnect.injection_cheap",
+   "DetMapConnect.cost_route_artificial"
+  ],
+  "transfer": [
+   "DetMapConnect.pull",
+   "DetMapConnect.push"
+  ]
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "status": {
+  "Freeze": "connected (C2)",
+  "Thirds": "connected (C3)",
+  "Shadows": "connected (C4, R1, R2)",
+  "Poly": "connected (C5, R3)",
+  "Cost": "not found. Only a generic letterwise candidate (W3) exists, with obstructions for letterwise maps.",
+  "Donor": "connected (C1). Isolated before under the strict reading.",
+  "Trials": "connected (C6). Isolated before under the strict reading.",
+  "Spectra": "connected only on a subdomain (R4) and through indexed relations (I1, I2). No total pointwise encoding found."
+ },
+ "encodings": [
+  {
+   "id": "C1",
+   "tier": "counted",
+   "source": "Donor",
+   "target": "Route",
+   "scope": "total",
+   "encoding": "DetMapConnect.donorToRoute",
+   "description": "The splits of a plan in preorder (binary node = D, ternary = T).",
+   "grounding": "Executing the plan is a split history with exactly this word (build_splits).",
+   "injective": false,
+   "injectivity_theorem": "DetMapConnect.donorToRoute_not_inj",
+   "correspondences": [
+    {
+     "source_node": "events",
+     "target_node": "len",
+     "relation": "equal"
+    },
+    {
+     "source_node": "size",
+     "target_node": "leafN",
+     "relation": "equal"
+    },
+    {
+     "source_node": "short",
+     "target_node": "distN",
+     "relation": "equal"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.build_splits",
+    "DetMapConnect.donor_route_len",
+    "DetMapConnect.donor_route_leaves",
+    "DetMapConnect.donor_route_dist",
+    "DetMapConnect.donor_route_corr",
+    "DetMapConnect.donor_route_gate",
+    "DetMapConnect.donor_route_transfer"
+   ],
+   "transfers": [
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Donor.events ↛ Donor.size",
+     "to": "Route.len ↛ Route.leafN"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Donor.events ↛ Donor.short",
+     "to": "Route.len ↛ Route.distN"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Donor.size ↛ Donor.events",
+     "to": "Route.leafN ↛ Route.len"
+    },
+    {
+     "kind": "arrow pulled back",
+     "from": "Route.leafN → Route.distN",
+     "to": "Donor.size → Donor.short"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Donor.short ↛ Donor.events",
+     "to": "Route.distN ↛ Route.len"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Donor.short ↛ Donor.size",
+     "to": "Route.distN ↛ Route.leafN"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": "Makes E10 a direct edge between mapped domains."
+  },
+  {
+   "id": "C2",
+   "tier": "counted",
+   "source": "Freeze",
+   "target": "Donor",
+   "scope": "total",
+   "encoding": "DetMapConnect.freezeToDonor",
+   "description": "The nesting trees named in gfy: B(B(a,b),c), B(a,B(b,c)) twice, and one T split.",
+   "grounding": "gfy documents the trees, and conOfPlan recomputes all four records from them.",
+   "injective": false,
+   "injectivity_theorem": "DetMapConnect.freezeToDonor_not_inj",
+   "correspondences": [
+    {
+     "source_node": "whole",
+     "target_node": "plan",
+     "relation": "conOfPlan recomputes the record"
+    },
+    {
+     "source_node": "counts",
+     "target_node": "events",
+     "relation": "d + t"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.freeze_donor_record",
+    "DetMapConnect.freeze_donor_events",
+    "DetMapConnect.freeze_donor_corr",
+    "DetMapConnect.freeze_donor_gate",
+    "DetMapConnect.freeze_donor_size_const",
+    "DetMapConnect.freeze_donor_transfer"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow pulled back",
+     "from": "Donor.plan → Donor.events",
+     "to": "Freeze.whole → Freeze.counts"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Freeze.counts ↛ Freeze.whole",
+     "to": "Donor.events ↛ Donor.plan"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": "Injective on records; cRightNest and cUnfinishedD1 are the same record. Grouping a T split as (2,1,0) is read off gfy's single example. Donor.size is 3 on the whole image."
+  },
+  {
+   "id": "C3",
+   "tier": "counted",
+   "source": "Thirds",
+   "target": "Donor",
+   "scope": "total",
+   "encoding": "DetMapConnect.thirdsToDonor",
+   "description": "The finite unfolding of gfy's x = B(a, B(x, b)).",
+   "grounding": "The dyadic leaf weights of the unfolded plan equal gfy's state and denominator at every depth.",
+   "injective": true,
+   "injectivity_theorem": "DetMapConnect.thirdsToDonor_inj",
+   "correspondences": [
+    {
+     "source_node": "depth",
+     "target_node": "events",
+     "relation": "events = 2n"
+    },
+    {
+     "source_node": "den",
+     "target_node": "size",
+     "relation": "size = 2n+1 where den = 4^n"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.thirds_donor_events",
+    "DetMapConnect.thirds_donor_size",
+    "DetMapConnect.thirds_donor_state",
+    "DetMapConnect.thirds_donor_freeze",
+    "DetMapConnect.thirds_donor_corr",
+    "DetMapConnect.thirds_donor_gate",
+    "DetMapConnect.thirds_donor_restriction"
+   ],
+   "transfers": [
+    {
+     "kind": "no transfer",
+     "from": "Donor.events ↛ Donor.size",
+     "to": "Thirds.depth → Thirds.den"
+    },
+    {
+     "kind": "no transfer",
+     "from": "Donor.size ↛ Donor.events",
+     "to": "Thirds.den → Thirds.depth"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": "The matched mapped nodes are only scalings of n; the substance is the auxiliary state theorem. No informative transfer is possible, because the informative Thirds nodes are all equivalent."
+  },
+  {
+   "id": "C4",
+   "tier": "counted",
+   "source": "Shadows",
+   "target": "Donor",
+   "scope": "total",
+   "encoding": "DetMapConnect.shadowsToDonor",
+   "description": "The plan stored in the receipts below the seed.",
+   "grounding": "Reads the tree the forest stores, and undoes R2.",
+   "injective": false,
+   "injectivity_theorem": "DetMapConnect.shadowsToDonor_not_inj",
+   "correspondences": [
+    {
+     "source_node": "leafN",
+     "target_node": "size",
+     "relation": "equal"
+    },
+    {
+     "source_node": "coarse",
+     "target_node": "size",
+     "relation": "same kernel"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.shadows_donor_size",
+    "DetMapConnect.shadows_donor_corr",
+    "DetMapConnect.shadows_donor_gate",
+    "DetMapConnect.shadows_donor_of_receipts",
+    "DetMapConnect.shadows_donor_retract"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow pulled back",
+     "from": "Donor.size → Donor.size",
+     "to": "Shadows.leafN → Shadows.coarse"
+    },
+    {
+     "kind": "arrow pulled back",
+     "from": "Donor.size → Donor.size",
+     "to": "Shadows.coarse → Shadows.leafN"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": "Forgets the allocator, bonds and addresses. Only one class corresponds, so no arrow or non-arrow transfers."
+  },
+  {
+   "id": "C5",
+   "tier": "counted",
+   "source": "Donor",
+   "target": "Poly",
+   "scope": "total",
+   "encoding": "DetMapConnect.donorToPoly",
+   "description": "Each leaf is the term x and each split is a sum.",
+   "grounding": "Substituting plans multiplies term counts exactly as × does (donor_poly_subst), the product law of §03.",
+   "injective": false,
+   "injectivity_theorem": "DetMapConnect.donorToPoly_not_inj",
+   "correspondences": [
+    {
+     "source_node": "size",
+     "target_node": "leafN",
+     "relation": "equal"
+    },
+    {
+     "source_node": "size",
+     "target_node": "probe0",
+     "relation": "cast ℕ → ℚ"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.donor_poly_leaves",
+    "DetMapConnect.donor_poly_probe0",
+    "DetMapConnect.donor_poly_subst",
+    "DetMapConnect.donor_poly_corr",
+    "DetMapConnect.donor_poly_gate"
+   ],
+   "transfers": [
+    {
+     "kind": "no transfer",
+     "from": "Poly.leafN ↛ Poly.probe0",
+     "to": "Donor.size → Donor.size"
+    },
+    {
+     "kind": "no transfer",
+     "from": "Poly.probe0 ↛ Poly.leafN",
+     "to": "Donor.size → Donor.size"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": "The weakest counted edge: the choice of x is arbitrary and only the count class corresponds. Without it Poly is still attached through R3."
+  },
+  {
+   "id": "C6",
+   "tier": "counted",
+   "source": "Trials",
+   "target": "Records",
+   "scope": "total",
+   "encoding": "DetMapConnect.trialsToRecords",
+   "description": "The observed record as a one-element record list.",
+   "grounding": "Same object type and same estimator.",
+   "injective": false,
+   "injectivity_theorem": "DetMapConnect.trialsToRecords_not_inj",
+   "correspondences": [
+    {
+     "source_node": "record",
+     "target_node": "recs",
+     "relation": "[r]"
+    },
+    {
+     "source_node": "estimate",
+     "target_node": "estSum",
+     "relation": "equal"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.trials_records_est",
+    "DetMapConnect.trials_records_corr",
+    "DetMapConnect.trials_records_gate",
+    "DetMapConnect.trials_records_transfer"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow pulled back",
+     "from": "Records.recs → Records.estSum",
+     "to": "Trials.record → Trials.estimate"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Trials.estimate ↛ Trials.record",
+     "to": "Records.estSum ↛ Records.recs"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": "Makes the E7 link a direct edge."
+  },
+  {
+   "id": "R1",
+   "tier": "restricted",
+   "source": "Route",
+   "target": "Shadows",
+   "scope": "D/T words whose chain forest has allocator ≤ 10",
+   "encoding": "DetMapConnect.routeToShadows",
+   "description": "The chain forest itself.",
+   "grounding": "Identity on the forest.",
+   "injective": true,
+   "injectivity_theorem": "DetMapConnect.routeToShadows_inj",
+   "correspondences": [
+    {
+     "source_node": "chainForest",
+     "target_node": "forest",
+     "relation": "equal"
+    },
+    {
+     "source_node": "word",
+     "target_node": "forest",
+     "relation": "injective"
+    },
+    {
+     "source_node": "leafN",
+     "target_node": "leafN",
+     "relation": "equal"
+    },
+    {
+     "source_node": "leafN",
+     "target_node": "coarse",
+     "relation": "same kernel"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.route_shadows_corr",
+    "DetMapConnect.route_shadows_gate",
+    "DetMapConnect.route_shadows_transfer",
+    "DetMapConnect.route_shadows_roundtrip"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.forest",
+     "to": "Route.chainForest → Route.word (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.leafN",
+     "to": "Route.chainForest → Route.leafN (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Route.chainForest → Route.leafN",
+     "to": "Shadows.forest → Shadows.leafN (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.coarse",
+     "to": "Route.chainForest → Route.leafN (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Route.chainForest → Route.leafN",
+     "to": "Shadows.forest → Shadows.coarse (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.forest",
+     "to": "Route.word → Route.chainForest (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.leafN",
+     "to": "Route.word → Route.leafN (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Route.word → Route.leafN",
+     "to": "Shadows.forest → Shadows.leafN (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.coarse",
+     "to": "Route.word → Route.leafN (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Route.word → Route.leafN",
+     "to": "Shadows.forest → Shadows.coarse (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Route.leafN → Route.leafN",
+     "to": "Shadows.leafN → Shadows.coarse (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Route.leafN → Route.leafN",
+     "to": "Shadows.coarse → Shadows.leafN (on image)"
+    }
+   ],
+   "witnessed_transfers": [
+    "Shadows.coarse ↛ Shadows.forest, from [T] and [D,D]"
+   ],
+   "note": null
+  },
+  {
+   "id": "R2",
+   "tier": "restricted",
+   "source": "Donor",
+   "target": "Shadows",
+   "scope": "plans whose donor forest has allocator ≤ 10",
+   "encoding": "DetMapConnect.donorToShadows",
+   "description": "The executed donor forest itself.",
+   "grounding": "Identity on the forest.",
+   "injective": true,
+   "injectivity_theorem": "DetMapConnect.donorToShadows_inj",
+   "correspondences": [
+    {
+     "source_node": "shape",
+     "target_node": "forest",
+     "relation": "shapeOf f 0"
+    },
+    {
+     "source_node": "size",
+     "target_node": "leafN",
+     "relation": "equal"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.donor_count",
+    "DetMapConnect.donor_shadows_corr",
+    "DetMapConnect.donor_shadows_gate",
+    "DetMapConnect.donor_shadows_transfer",
+    "DetMapConnect.shadows_donor_retract"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow into subdomain",
+     "from": "Shadows.forest → Shadows.leafN",
+     "to": "Donor.shape → Donor.size (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Donor.shape → Donor.size",
+     "to": "Shadows.forest → Shadows.leafN (on image)"
+    }
+   ],
+   "witnessed_transfers": [
+    "Shadows.leafN ↛ Shadows.forest, from the two six-leaf products of §03"
+   ],
+   "note": null
+  },
+  {
+   "id": "R3",
+   "tier": "restricted",
+   "source": "Poly",
+   "target": "Parse",
+   "scope": "compound expressions (a bare variable is an operand, outside the expression sort)",
+   "encoding": "DetMapConnect.polyToParse",
+   "description": "Bind x, y, z to 1/3, 1/2, 2; + is tag D and × is tag B.",
+   "grounding": "Reproduces the paper's words W17, W18 and W19 exactly.",
+   "injective": true,
+   "injectivity_theorem": "DetMapConnect.polyToParse_inj",
+   "correspondences": [
+    {
+     "source_node": "fix",
+     "target_node": "value",
+     "relation": "equal"
+    },
+    {
+     "source_node": "tree",
+     "target_node": "tree",
+     "relation": "injective"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.poly_parse_value",
+    "DetMapConnect.poly_parse_paper",
+    "DetMapConnect.poly_parse_corr",
+    "DetMapConnect.poly_parse_gate",
+    "DetMapConnect.poly_parse_transfer"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow into subdomain",
+     "from": "Parse.tree → Parse.value",
+     "to": "Poly.tree → Poly.fix (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Poly.tree → Poly.fix",
+     "to": "Parse.tree → Parse.value (on image)"
+    }
+   ],
+   "witnessed_transfers": [
+    "Parse.value ↛ Parse.tree, from (x+y)z and xz+yz"
+   ],
+   "note": null
+  },
+  {
+   "id": "R4",
+   "tier": "restricted",
+   "source": "Poly",
+   "target": "Spectra",
+   "scope": "expressions with exactly two roots",
+   "encoding": "DetMapConnect.polyToSpectra",
+   "description": "The two roots as the two eigenvalues.",
+   "grounding": "Roots and spectrum are the same multiset, and psOfChars computes the power sums from the character sequence.",
+   "injective": false,
+   "injectivity_theorem": "DetMapConnect.polyToSpectra_not_inj",
+   "correspondences": [
+    {
+     "source_node": "rootsN",
+     "target_node": "spec",
+     "relation": "cast ℚ → ℂ"
+    },
+    {
+     "source_node": "probe1",
+     "target_node": "tr",
+     "relation": "cast ℚ → ℂ"
+    },
+    {
+     "source_node": "psums",
+     "target_node": "chars",
+     "relation": "psOfChars (chars) = psums"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.poly_spectra_spec",
+    "DetMapConnect.poly_spectra_tr",
+    "DetMapConnect.psOfChars_eq",
+    "DetMapConnect.poly_spectra_psums",
+    "DetMapConnect.poly_spectra_corr",
+    "DetMapConnect.poly_spectra_gate",
+    "DetMapConnect.poly_spectra_transfer"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow into subdomain",
+     "from": "Spectra.spec → Spectra.tr",
+     "to": "Poly.rootsN → Poly.probe1 (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Poly.rootsN → Poly.probe1",
+     "to": "Spectra.spec → Spectra.tr (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Spectra.spec → Spectra.chars",
+     "to": "Poly.rootsN → Poly.psums (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Poly.rootsN → Poly.psums",
+     "to": "Spectra.spec → Spectra.chars (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Spectra.chars → Spectra.spec",
+     "to": "Poly.psums → Poly.rootsN (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Poly.psums → Poly.rootsN",
+     "to": "Spectra.chars → Spectra.spec (on image)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Spectra.chars → Spectra.tr",
+     "to": "Poly.psums → Poly.probe1 (on subdomain)"
+    },
+    {
+     "kind": "arrow into subdomain",
+     "from": "Poly.psums → Poly.probe1",
+     "to": "Spectra.chars → Spectra.tr (on image)"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": null
+  },
+  {
+   "id": "W1",
+   "tier": "weak",
+   "source": "Freeze",
+   "target": "Wire",
+   "scope": "total",
+   "encoding": "DetMapConnect.freezeToWire",
+   "description": "[D,B], [B,D], [B,D], [T], following the comments in gfy's coupling file.",
+   "grounding": "Documented in gfy, but it rests on the lookup tables and contradicts gfy's own counts.",
+   "injective": false,
+   "injectivity_theorem": null,
+   "correspondences": [
+    {
+     "source_node": "centroid",
+     "target_node": "centroid",
+     "relation": "equal"
+    },
+    {
+     "source_node": "owner",
+     "target_node": "owner",
+     "relation": "equal"
+    },
+    {
+     "source_node": "ratio",
+     "target_node": "ratio",
+     "relation": "equal"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.freeze_wire_agree",
+    "DetMapConnect.freeze_wire_corr",
+    "DetMapConnect.freeze_wire_gate",
+    "DetMapConnect.freeze_wire_transfer",
+    "DetMapConnect.freeze_wire_counts_conflict"
+   ],
+   "transfers": [
+    {
+     "kind": "arrow pulled back",
+     "from": "Wire.centroid → Wire.owner",
+     "to": "Freeze.centroid → Freeze.owner"
+    },
+    {
+     "kind": "arrow pulled back",
+     "from": "Wire.centroid → Wire.ratio",
+     "to": "Freeze.centroid → Freeze.ratio"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Freeze.owner ↛ Freeze.centroid",
+     "to": "Wire.owner ↛ Wire.centroid"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Freeze.owner ↛ Freeze.ratio",
+     "to": "Wire.owner ↛ Wire.ratio"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Freeze.ratio ↛ Freeze.centroid",
+     "to": "Wire.ratio ↛ Wire.centroid"
+    },
+    {
+     "kind": "non-arrow pushed forward",
+     "from": "Freeze.ratio ↛ Freeze.owner",
+     "to": "Wire.ratio ↛ Wire.owner"
+    }
+   ],
+   "witnessed_transfers": [],
+   "note": null
+  },
+  {
+   "id": "W2",
+   "tier": "weak",
+   "source": "Thirds",
+   "target": "DTX",
+   "scope": "total",
+   "encoding": "DetMapConnect.thirdsToDTX",
+   "description": "2n doubling moves.",
+   "grounding": "Only the number 4^n is shared; the recurrence for b cannot start at 1.",
+   "injective": true,
+   "injectivity_theorem": "DetMapConnect.thirdsToDTX_inj",
+   "correspondences": [
+    {
+     "source_node": "den",
+     "target_node": "value",
+     "relation": "equal"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.thirds_dtx_value",
+    "DetMapConnect.thirds_dtx_corr",
+    "DetMapConnect.thirds_dtx_gate",
+    "DetMapConnect.thirds_step_from_zero"
+   ],
+   "transfers": [],
+   "witnessed_transfers": [],
+   "note": null
+  },
+  {
+   "id": "W3",
+   "tier": "weak",
+   "source": "Wire",
+   "target": "Cost",
+   "scope": "total",
+   "encoding": "DetMapConnect.wireToCost",
+   "description": "Each letter coded as a request.",
+   "grounding": "Generic list structure; nothing in the sources links the two.",
+   "injective": true,
+   "injectivity_theorem": "DetMapConnect.wireToCost_inj",
+   "correspondences": [
+    {
+     "source_node": "len",
+     "target_node": "len",
+     "relation": "cast"
+    }
+   ],
+   "theorems": [
+    "DetMapConnect.wire_cost_len",
+    "DetMapConnect.wire_cost_corr",
+    "DetMapConnect.wire_cost_gate",
+    "DetMapConnect.wire_cost_hasD"
+   ],
+   "transfers": [],
+   "witnessed_transfers": [],
+   "note": "The distinct view also determines hasD, in one direction only."
+  }
+ ],
+ "derived": [
+  {
+   "source": "Freeze",
+   "target": "Route",
+   "via": "C2 then C1",
+   "encoding": "DetMapConnect.freezeToRoute",
+   "correspondence": "counts = counts",
+   "theorems": [
+    "DetMapConnect.freeze_route_counts",
+    "DetMapConnect.freeze_route_corr",
+    "DetMapConnect.freeze_route_gate",
+    "DetMapConnect.freezeToRoute_not_inj"
+   ]
+  },
+  {
+   "source": "Shadows",
+   "target": "Route",
+   "via": "C4 then C1",
+   "encoding": "DetMapConnect.shadowsToRoute",
+   "correspondence": "leafN = leafN; coarse and chainLeaves share a kernel",
+   "theorems": [
+    "DetMapConnect.shadows_route_leaves",
+    "DetMapConnect.shadows_route_corr",
+    "DetMapConnect.shadows_route_gate",
+    "DetMapConnect.shadowsToRoute_not_inj",
+    "DetMapConnect.shadows_route_lossy"
+   ]
+  }
+ ],
+ "indexed": [
+  {
+   "id": "I1",
+   "source": "Route",
+   "target": "Spectra",
+   "relation": "For one fixed spectrum with (trace, determinant) = (1, −1), chars (gain w) = routes w.",
+   "theorems": [
+    "DetMapConnect.route_spectra_indexed"
+   ]
+  },
+  {
+   "id": "I2",
+   "source": "Thirds",
+   "target": "Spectra",
+   "relation": "For the fixed spectrum {4, 1}, chars n = b(n+1) and 2·chars n = a(n+1).",
+   "theorems": [
+    "DetMapConnect.thirds_spectra_indexed"
+   ]
+  }
+ ],
+ "obstructions": [
+  {
+   "theorem": "DetMapConnect.freeze_route_obstruction",
+   "statement": "No map Freeze → Route keeps the counts exactly and the centroid faithfully on the word."
+  },
+  {
+   "theorem": "DetMapConnect.freeze_wire_obstruction",
+   "statement": "No wire history has both the centroid and the counts of cLeftNest."
+  },
+  {
+   "theorem": "DetMapConnect.thirds_dtx_obstruction",
+   "statement": "No map Thirds → DTX has value = b, since DTX starts at 1."
+  },
+  {
+   "theorem": "DetMapConnect.thirds_freeze_obstruction",
+   "statement": "No map Thirds → Freeze carries depth faithfully."
+  },
+  {
+   "theorem": "DetMapConnect.route_shadows_total_obstruction",
+   "statement": "No total map Route → Shadows keeps the chain forest."
+  },
+  {
+   "theorem": "DetMapConnect.route_shadows_count_obstruction",
+   "statement": "No total map Route → Shadows keeps the leaf count."
+  },
+  {
+   "theorem": "DetMapConnect.shadows_graph_disjoint",
+   "statement": "No Shadows forest (one seed) equals a Graph forest (two seeds)."
+  },
+  {
+   "theorem": "DetMapConnect.poly_spectra_total_obstruction",
+   "statement": "No total map Poly → Spectra carries the roots onto the spectrum."
+  },
+  {
+   "theorem": "DetMapConnect.poly_spectra_ps_obstruction",
+   "statement": "No total map Poly → Spectra carries the power sums through psOfChars."
+  },
+  {
+   "theorem": "DetMapConnect.spectra_no_injection",
+   "statement": "Spectra is uncountable and injects into no countable domain."
+  },
+  {
+   "theorem": "DetMapConnect.cost_shared_bounded",
+   "statement": "On any letterwise image of wires the shared cost is at most 4."
+  },
+  {
+   "theorem": "DetMapConnect.cost_no_unbounded",
+   "statement": "So under a letterwise map no unbounded Wire node corresponds faithfully to the shared cost."
+  },
+  {
+   "theorem": "DetMapConnect.cost_wire_letterwise",
+   "statement": "Any letterwise map of requests into four letters loses the shared cost."
+  },
+  {
+   "theorem": "DetMapConnect.cost_route_obstruction",
+   "statement": "No map Cost → Route carries view and routed cost faithfully onto counts and length."
+  }
+ ],
+ "old_edges": [
+  [
+   "Route",
+   "Wire"
+  ],
+  [
+   "ShortestRouteOnly",
+   "Route"
+  ],
+  [
+   "Route",
+   "DTX"
+  ],
+  [
+   "Graph",
+   "Wire"
+  ],
+  [
+   "Graph",
+   "Cmp"
+  ],
+  [
+   "Records",
+   "Cmp"
+  ],
+  [
+   "Records",
+   "Route"
+  ],
+  [
+   "Parse",
+   "Wire"
+  ]
+ ],
+ "components": {
+  "before": {
+   "label": "Before: earlier encodings between two mapped domains",
+   "count": 9,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Cmp",
+     "Records",
+     "Parse"
+    ],
+    [
+     "Freeze"
+    ],
+    [
+     "Thirds"
+    ],
+    [
+     "Trials"
+    ],
+    [
+     "Cost"
+    ],
+    [
+     "Shadows"
+    ],
+    [
+     "Donor"
+    ],
+    [
+     "Poly"
+    ],
+    [
+     "Spectra"
+    ]
+   ]
+  },
+  "before_loose": {
+   "label": "Before, also reading E7, E10 and E11 as links",
+   "count": 6,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Cmp",
+     "Records",
+     "Trials",
+     "Parse",
+     "Donor",
+     "Spectra"
+    ],
+    [
+     "Freeze"
+    ],
+    [
+     "Thirds"
+    ],
+    [
+     "Cost"
+    ],
+    [
+     "Shadows"
+    ],
+    [
+     "Poly"
+    ]
+   ]
+  },
+  "after_counted": {
+   "label": "After: counted total encodings C1–C6",
+   "count": 3,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Freeze",
+     "Thirds",
+     "Cmp",
+     "Records",
+     "Trials",
+     "Shadows",
+     "Parse",
+     "Donor",
+     "Poly"
+    ],
+    [
+     "Cost"
+    ],
+    [
+     "Spectra"
+    ]
+   ]
+  },
+  "after_counted_restricted": {
+   "label": "After: plus restricted encodings R1–R4",
+   "count": 2,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Freeze",
+     "Thirds",
+     "Cmp",
+     "Records",
+     "Trials",
+     "Shadows",
+     "Parse",
+     "Donor",
+     "Poly",
+     "Spectra"
+    ],
+    [
+     "Cost"
+    ]
+   ]
+  },
+  "after_counted_indexed": {
+   "label": "After: C1–C6 plus indexed relations I1–I2",
+   "count": 2,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Freeze",
+     "Thirds",
+     "Cmp",
+     "Records",
+     "Trials",
+     "Shadows",
+     "Parse",
+     "Donor",
+     "Poly",
+     "Spectra"
+    ],
+    [
+     "Cost"
+    ]
+   ]
+  },
+  "after_all": {
+   "label": "After: everything, including weak candidates W1–W3",
+   "count": 1,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Freeze",
+     "Thirds",
+     "Cmp",
+     "Records",
+     "Trials",
+     "Cost",
+     "Shadows",
+     "Parse",
+     "Donor",
+     "Poly",
+     "Spectra"
+    ]
+   ]
+  },
+  "after_without_C5": {
+   "label": "Sensitivity: C and R without C5",
+   "count": 2,
+   "components": [
+    [
+     "Wire",
+     "Route",
+     "ShortestRouteOnly",
+     "DTX",
+     "Graph",
+     "Freeze",
+     "Thirds",
+     "Cmp",
+     "Records",
+     "Trials",
+     "Shadows",
+     "Parse",
+     "Donor",
+     "Poly",
+     "Spectra"
+    ],
+    [
+     "Cost"
+    ]
+   ]
+  }
+ },
+ "component_theorems": [
+  "DetMapConnect.components_before",
+  "DetMapConnect.components_after"
+ ]
+}

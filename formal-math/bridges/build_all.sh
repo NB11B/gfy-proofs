@@ -53,6 +53,9 @@ CHECKS = {
     "Prereg001Graph": None,
     "Prereg001Other": None,
     "DeterminationMap": "detmap_check.py",
+    "DetMapGeneral": None,
+    "DetMapConnect": None,
+    "DetMapCoupling": None,
 }
 # Umbrella modules that only import other bridges.
 UMBRELLAS = {"FrontierB", "AssumedLinks"}

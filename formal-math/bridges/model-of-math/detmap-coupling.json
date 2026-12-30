@@ -1,0 +1,235 @@
+{
+  "title": "Coupling semantics for centroid and ternary owner",
+  "date": "2026-12-29",
+  "lean": "DetMapCoupling.lean",
+  "semantics": "coupling-midpoint",
+  "provenance": {
+    "D": "open/unfinished halving alternating parked a, b, a, b (paper/Thirds/FreezeOrder)",
+    "B": "Grok Bot modeling choice matching Coupling B(x,y): halves parked a-mass into (a, b) when wa > 0, halves open mass into (a, c) when wa = 0",
+    "T": "exact ternary split (2/3, 1/3, 0) closing open mass (FreezeOrder/Coupling); closed-after-T choice is Grok Bot's",
+    "R": "pops innermost live fan with no holds (Grok Bot choice once B is halving rather than bond)"
+  },
+  "agreement": {
+    "coupling_all_three": "DetMapCoupling.agree_coupling_all",
+    "coupling_DB": "DetMapCoupling.agree_DB",
+    "coupling_BD": "DetMapCoupling.agree_BD",
+    "coupling_T": "DetMapCoupling.agree_T",
+    "coupling_nil": "DetMapCoupling.agree_nil",
+    "freeze_left_nest_reached": "DetMapCoupling.left_nest_reached",
+    "freeze_named_con": "DetMapCoupling.freeze_agree_C",
+    "thirds_all_depths": "DetMapCoupling.thirds_agree_C",
+    "D_B_not_interchangeable": "DetMapCoupling.D_B_not_interchangeable",
+    "no_interchangeable_obstruction": "DetMapCoupling.no_interchangeable_matches_coupling"
+  },
+  "relating_theorems": {
+    "agree_on_B_free": "DetMapCoupling.agree_noB",
+    "agree_leading_B_splits": "DetMapCoupling.agree_leading_B_splits",
+    "semantics_disagree": "DetMapCoupling.semantics_disagree",
+    "neither_centroid_determines_other": [
+      "DetMapCoupling.WireC.centroidC_not_det_centroidG",
+      "DetMapCoupling.WireC.centroidG_not_det_centroidC"
+    ]
+  },
+  "comparison": {
+    "vs_paper_WireG": {
+      "certificate": "DetMapCoupling.changed_vs_general",
+      "compared_cells": 342,
+      "changed_count": 0,
+      "changed": []
+    },
+    "vs_table_Wire": {
+      "certificate": "DetMapCoupling.changed_vs_table",
+      "compared_cells": 306,
+      "changed_count": 2,
+      "changed": [
+        {
+          "old": [
+            "endpoint",
+            "owner"
+          ],
+          "new": [
+            "endpoint",
+            "ownerC"
+          ],
+          "before": "arrow",
+          "after": "non-arrow"
+        },
+        {
+          "old": [
+            "counts",
+            "owner"
+          ],
+          "new": [
+            "counts",
+            "ownerC"
+          ],
+          "before": "arrow",
+          "after": "non-arrow"
+        }
+      ]
+    },
+    "vs_paper_LegalG": {
+      "certificate": "DetMapCoupling.changed_legal",
+      "compared_cells": 90,
+      "changed_count": 0
+    },
+    "vs_paper_SplitG": {
+      "certificate": "DetMapCoupling.changed_split",
+      "compared_cells": 90,
+      "changed_count": 0
+    },
+    "vs_paper_NoR_DTB": {
+      "compared_cells": 90,
+      "changed_count": 5,
+      "changed": [
+        {
+          "pair": [
+            "splits",
+            "chain"
+          ],
+          "paper": "arrow",
+          "coupling": "non-arrow"
+        },
+        {
+          "pair": [
+            "splits",
+            "centroid"
+          ],
+          "paper": "arrow",
+          "coupling": "non-arrow"
+        },
+        {
+          "pair": [
+            "splits",
+            "ratio"
+          ],
+          "paper": "arrow",
+          "coupling": "non-arrow"
+        },
+        {
+          "pair": [
+            "chain",
+            "history"
+          ],
+          "paper": "non-arrow",
+          "coupling": "arrow"
+        },
+        {
+          "pair": [
+            "chain",
+            "counts"
+          ],
+          "paper": "non-arrow",
+          "coupling": "arrow"
+        }
+      ]
+    }
+  },
+  "findings": {
+    "trajectory_is_join": false,
+    "centroid_is_join": true,
+    "centroid_determines_owner": true,
+    "owner_determines_centroid": false,
+    "counts_determine_owner": false,
+    "counts_determine_owner_on_legal_words": false,
+    "counts_determine_owner_on_DT_words": true,
+    "counts_determine_owner_on_DTB_words": true,
+    "centroid_determines_history_on_coupling_witnesses": true,
+    "D_and_B_interchangeable": false
+  },
+  "totals": {
+    "domains": 4,
+    "nodes": 49,
+    "arrows": 166,
+    "non_arrows": 446,
+    "open": 0,
+    "cells": 612
+  },
+  "domains": [
+    {
+      "name": "WireC",
+      "nodes": [
+        "history",
+        "trajectory",
+        "bits",
+        "tail",
+        "endpoint",
+        "counts",
+        "len",
+        "centroidC",
+        "ownerC",
+        "ratioC",
+        "head",
+        "startsD",
+        "numD",
+        "numT",
+        "hasD",
+        "splits",
+        "splitGain",
+        "viewsC",
+        "chainC"
+      ],
+      "arrows": 80,
+      "non_arrows": 262,
+      "open": 0,
+      "seps": 50
+    },
+    {
+      "name": "LegalC",
+      "nodes": [
+        "history",
+        "counts",
+        "numD",
+        "numT",
+        "hasD",
+        "splits",
+        "chainC",
+        "centroidC",
+        "ownerC",
+        "ratioC"
+      ],
+      "arrows": 21,
+      "non_arrows": 69,
+      "open": 0,
+      "seps": 14
+    },
+    {
+      "name": "SplitC",
+      "nodes": [
+        "history",
+        "counts",
+        "numD",
+        "numT",
+        "hasD",
+        "splits",
+        "chainC",
+        "centroidC",
+        "ownerC",
+        "ratioC"
+      ],
+      "arrows": 35,
+      "non_arrows": 55,
+      "open": 0,
+      "seps": 7
+    },
+    {
+      "name": "NoRC",
+      "nodes": [
+        "history",
+        "counts",
+        "numD",
+        "numT",
+        "hasD",
+        "splits",
+        "chainC",
+        "centroidC",
+        "ownerC",
+        "ratioC"
+      ],
+      "arrows": 30,
+      "non_arrows": 60,
+      "open": 0,
+      "seps": 10
+    }
+  ]
+}

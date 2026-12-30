@@ -28,6 +28,9 @@ import CostModelSeparation
 import Prereg001Graph
 import Prereg001Other
 import DeterminationMap
+import DetMapGeneral
+import DetMapConnect
+import DetMapCoupling
 
 /-!
 # All bridges
