@@ -1,0 +1,8 @@
+shadow flag: 527 checks, 0 mismatches
+doubling: 674 checks, 0 mismatches
+bonds: 928 checks, 0 mismatches
+product: 1801 checks, 0 mismatches
+certificates: 4283 checks, 0 mismatches
+ladder operators: 3038 checks, 0 mismatches
+wire grammar: 2858 checks, 0 mismatches
+TOTAL checks: 14109, mismatches: 0

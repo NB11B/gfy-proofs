@@ -37,7 +37,22 @@ CHECKS = {
     "ComparatorModel": "comparator_check.py",
     "FrontierTriple": None,
     "FrontierMultOne": None,
+    "FrontierBIncrement": "frontier2_check.py",
+    "FrontierBUnique": "frontier2_check.py",
+    "FrontierBTiling": "frontier2_check.py",
+    "FrontierB": "frontier2_check.py",
+    "ComparatorReverse": "comparator_reverse.py",
+    "AssumedProduct": "assumed_check.py",
+    "AssumedDoubling": "assumed_check.py",
+    "AssumedShadow": "assumed_check.py",
+    "AssumedBond": "assumed_check.py",
+    "AssumedCert": "assumed_check.py",
+    "AssumedLadder": "assumed_check.py",
+    "AssumedCircuit": "assumed_check.py",
+    "AssumedLinks": "assumed_check.py",
 }
+# Umbrella modules that only import other bridges.
+UMBRELLAS = {"FrontierB", "AssumedLinks"}
 
 lines = []
 failed = False
@@ -73,6 +88,7 @@ def strip(src):
     return "".join(res)
 
 THM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|public)\s+)*(?:theorem|lemma)\s", re.M)
+# Applied to comment-stripped source, so words like "admit" in comments do not count.
 SORRY = re.compile(r"\b(?:sorry|admit|sorryAx)\b")
 
 out("Bridge build and test summary")
@@ -150,7 +166,8 @@ def run_py(c):
     e = dict(os.environ); e.pop("PYTHONOPTIMIZE", None); e["PYTHONDONTWRITEBYTECODE"] = "1"
     r = subprocess.run([sys.executable, os.path.join(D, c)], cwd=D, env=e, capture_output=True, text=True)
     return r.returncode, r.stdout, r.stderr
-checks = sorted(f for f in os.listdir(D) if re.fullmatch(r".*_check\d*\.py", f))
+checks = sorted({f for f in os.listdir(D) if re.fullmatch(r".*_check\d*\.py", f)}
+                | {c for c in CHECKS.values() if c and os.path.isfile(os.path.join(D, c))})
 pypool = ThreadPoolExecutor(max_workers=3)
 pyfut = {c: pypool.submit(run_py, c) for c in checks}
 
@@ -230,7 +247,9 @@ def parse(c, t):
         return n, one(r"^TOTAL MISMATCHES: (\d+)", t)[0]
     if c == "route_check3.py":
         return one(r"^Total targets: (\d+)", t)[0], one(r"^TOTAL MISMATCHES (\d+)", t)[0]
-    if c == "returnduality_check.py":
+    if c == "comparator_reverse.py":
+        return one(r"^TOTAL CHECKS (\d+)", t)[0], one(r"^TOTAL MISMATCHES (\d+)", t)[0]
+    if c in ("returnduality_check.py", "frontier2_check.py", "assumed_check.py"):
         return tuple(one(r"^TOTAL checks: (\d+), mismatches: (\d+)", t))
     if c == "shadows_check.py":
         p = len(re.findall(r"^\[PASS\]", t, re.M)); f = len(re.findall(r"^\[FAIL\]", t, re.M))
@@ -286,7 +305,8 @@ out("expected result. Exploratory runs and deliberate counterexamples are not co
 out("Units differ between scripts (shadows_check counts aggregate assertions).")
 out()
 out("Totals")
-out("  Lean files:   %d (%d bridges + All.lean)" % (len(order), len(bridges)))
+nu = sum(1 for m in bridges if m in UMBRELLAS)
+out("  Lean files:   %d (%d bridges + %d umbrella modules + All.lean)" % (len(order), len(bridges) - nu, nu))
 out("  theorems:     %d" % T)
 out("  sorry:        %d" % S)
 out("  axioms:       %s" % (", ".join(sorted(U)) or "none"))

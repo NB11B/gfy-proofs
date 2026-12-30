@@ -1,5 +1,5 @@
 Bridge build and test summary
-Started: 2026-12-29 18:08:40 EST
+Started: 2026-12-29 20:10:52 EST
 Lean: leanprover/lean4:v4.34.1   Mathlib: d13f23b   gln: 9924a353b78b
 Oleans: built from source in a fresh temporary directory; no earlier oleans used.
 
@@ -15,14 +15,30 @@ ClassicalShadows.lean             96     0  Classical.choice,Quot.sound,propext 
 ComparatorModel.lean             117     0  Classical.choice,Quot.sound,propext           0
 FrontierTriple.lean               37     0  Classical.choice,Quot.sound,propext         n/a
 FrontierMultOne.lean              35     0  Classical.choice,Quot.sound,propext         n/a
+FrontierBIncrement.lean           38     0  Classical.choice,Quot.sound,propext           0
+FrontierBUnique.lean              48     0  Classical.choice,Quot.sound,propext           0
+FrontierBTiling.lean              28     0  Classical.choice,Quot.sound,propext           0
+FrontierB.lean                     0     0  none                                          0
+ComparatorReverse.lean            84     0  Classical.choice,Quot.sound,propext           0
+AssumedProduct.lean               36     0  Classical.choice,Quot.sound,propext           0
+AssumedDoubling.lean              20     0  Classical.choice,Quot.sound,propext           0
+AssumedShadow.lean                20     0  Classical.choice,Quot.sound,propext           0
+AssumedBond.lean                  16     0  Classical.choice,Quot.sound,propext           0
+AssumedCert.lean                  25     0  Classical.choice,Quot.sound,propext           0
+AssumedLadder.lean                22     0  Classical.choice,Quot.sound,propext           0
+AssumedCircuit.lean               32     0  Classical.choice,Quot.sound,propext           0
+AssumedLinks.lean                  0     0  none                                          0
 All.lean                           0     0  none                                        n/a
 All.lean: compiled; all bridges load together without clashes
-Axiom audit covers every constant declared by each module (3073 constants).
+Axiom audit covers every constant declared by each module (4559 constants).
 
 Python checks
 script                          checks mismatches  status
+assumed_check.py                 14109          0  ok
 comparator_check.py              24219          0  ok
+comparator_reverse.py             6064          0  ok
 fanforest_check.py              133438          0  ok
+frontier2_check.py               26669          0  ok
 returnduality_check.py            9668          0  ok
 route_check.py                  115394          0  ok
 route_check2.py                 678179          0  ok
@@ -33,12 +49,12 @@ expected result. Exploratory runs and deliberate counterexamples are not counted
 Units differ between scripts (shadows_check counts aggregate assertions).
 
 Totals
-  Lean files:   11 (10 bridges + All.lean)
-  theorems:     665
+  Lean files:   24 (21 bridges + 2 umbrella modules + All.lean)
+  theorems:     1034
   sorry:        0
   axioms:       Classical.choice, Quot.sound, propext
-  test scripts: 7
-  test checks:  970849
+  test scripts: 10
+  test checks:  1017691
   mismatches:   0
 
 RESULT: PASS

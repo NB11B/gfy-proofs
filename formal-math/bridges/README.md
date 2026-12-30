@@ -33,13 +33,13 @@ cd path/to/gfy-proofs/formal-math/bridges
 BUILD_GLN_DEPS=1 ./build_all.sh
 ```
 
-**Never run a bare `lake build` in gln.** Its default targets build the whole development, which is very large. `BUILD_GLN_DEPS=1` builds only the modules imported here: seven gln modules with a combined closure of 426 gln modules, listed in `gln-deps.json`. Later runs need only `./build_all.sh`.
+**Never run a bare `lake build` in gln.** Its default targets build the whole development, which is very large. `BUILD_GLN_DEPS=1` builds only the modules imported here: 20 gln modules with a combined closure of 532 gln modules, listed in `gln-deps.json`. Later runs need only `./build_all.sh`.
 
-`build_all.sh` compiles every module in dependency order into a fresh temporary directory, compiles `All.lean`, audits the axioms of every declared constant, runs every Python check and writes `build_all.out`. It fails on any `sorry`, any axiom other than `propext`, `Classical.choice` and `Quot.sound`, or any mismatch. `BUILD_JOBS` sets the number of parallel Lean jobs (default 3).
+`build_all.sh` compiles every module in dependency order into a fresh temporary directory, compiles `All.lean`, audits the axioms of every declared constant, runs every Python check and writes `build_all.out`. It fails on any `sorry` or `admit` outside comments, any axiom other than `propext`, `Classical.choice` and `Quot.sound`, or any mismatch. `BUILD_JOBS` sets the number of parallel Lean jobs (default 3).
 
 To compile a single bridge, run its wrapper, for example `./compile_comparator.sh`, or `./compile_one.sh ComparatorModel`.
 
-Recorded result (`results/build_all.out`): 11 Lean files, 665 theorems, 0 `sorry`, only the three standard axioms, 7 Python scripts, 970,849 checks, 0 mismatches. The check total mixes units: routing scripts count targets, and `shadows_check.py` counts 31 aggregate assertions.
+Recorded result (`results/build_all.out`): 24 Lean files (21 bridges, 2 umbrella modules and `All.lean`), 1,034 theorems, 0 `sorry`, only the three standard axioms across 4,559 audited constants, 10 Python scripts, 1,017,691 checks, 0 mismatches. The check total mixes units: routing scripts count targets, and `shadows_check.py` counts 31 aggregate assertions.
 
 ## Status of each bridge
 
@@ -59,8 +59,19 @@ Recorded result (`results/build_all.out`): 11 Lean files, 665 theorems, 0 `sorry
 | `ComparatorModel.lean` | Two-rail comparator and certified bounds | Proved bridge | 117 | Formalizes §09–§10 on the live-graph model. Some layout details are assumptions because shadow_control_ledger.md was unavailable. |
 | `FrontierTriple.lean` | T and gln's symmetric powers | Proved bridge | 37 | Narrow: only the counting of unordered fans in §A.2. |
 | `FrontierMultOne.lean` | Multiplicity one | Analogy with proved separating fact | 35 | A generic uniqueness schema fits both. The almost-everywhere form fails for forests. |
+| `FrontierBIncrement.lean` | T's two-leaf increment and gln's two-step recursion | Created bridge | 38 | gln's Hecke-type recursion equals a weighted count of D/T words. The weighting is Grok Bot's. Leaf counts only. |
+| `FrontierBUnique.lean` | A deeper link for multiplicity one | Created bridge | 48 | For the §A.6 polynomials only, through probe points Grok Bot chose. Forests stay separated. |
+| `FrontierBTiling.lean` | Fan forests and gln's tile arrays | Analogy with proved separating fact | 28 | Only the multiplication of counts agrees. Joining, closing and cycles differ. |
+| `AssumedShadow.lean` | Shadow operator and gln's shadow flag | Analogy with proved separating fact | 20 | gln's shadow keeps the total; a split raises it. |
+| `AssumedDoubling.lean` | D and gln's doubling method | Analogy with proved separating fact | 20 | gln's doubling squares. Partly rests on simplified models of gln definitions. |
+| `AssumedBond.lean` | B and gln's tensor bonds | Analogy with proved separating fact | 16 | One B holds any number of endpoints and its owner matters, unlike a tensor bond. |
+| `AssumedProduct.lean` | Template substitution and theta or tensor products | Proved bridge | 36 | Narrow: replication shape and counts under `tenP`. No faithful encoding keeps both orders. The theta kernel is not covered. |
+| `AssumedCert.lean` | Certified bounds and gln's certificate definitions | Analogy with proved separating fact | 25 | Shared budget rules; gln's error floor and certificate content differ. |
+| `AssumedLadder.lean` | Occurrence identity and ladder operators | Analogy with proved separating fact | 22 | A fermion slot can be refilled; a returned child never comes back. |
+| `AssumedCircuit.lean` | Wire words and gln's circuits | Analogy with proved separating fact | 32 | Unbounded words have no gln code. Also proves Theorem 3. |
+| `ComparatorReverse.lean` | Reverse-engineering the comparator layout | Proved bridge (same link as `ComparatorModel`) | 84 | Which layout details the paper's claims force. The actual layout stays inferred because shadow_control_ledger.md is unavailable. |
 
-`All.lean` imports all ten modules. No names clashed and nothing was renamed.
+`FrontierB.lean` and `AssumedLinks.lean` are umbrella modules with no theorems. `frontier2_check.py` covers the three `FrontierB*` files and `assumed_check.py` the seven `Assumed*` files. `All.lean` imports every module. No names clashed and nothing was renamed.
 
 ### Notes on scope
 
@@ -73,21 +84,25 @@ Recorded result (`results/build_all.out`): 11 Lean files, 665 theorems, 0 `sorry
 - **FrontierTriple**: covers one fan's counting identity. It does not connect Theorem 1 or the increment of two leaves to gln, and says nothing about functoriality.
 - **FrontierMultOne**: `MultiplicityOne.lean` was too large to build, so its local pieces are transcribed or simplified, and `StrongMultiplicityOneLaw` is used only as a hypothesis.
 
-Other comparisons (D, B, template substitution, occurrence identity, wire words, gln's "shadow" and gln's certificate definitions) have no bridge here and remain assumed.
+- **ComparatorReverse**: no claim in the paper refutes a choice in `ComparatorModel`. The paper forces the unmatched hold onto the left token, requires tokens to be fans and the chosen exit to be returned, and its printed checks require reduced fractions. Pairing order, the fate of unmatched right tokens, D versus T and other details are free. Reading the 49 pairs as {0..6}² is Grok Bot's inference. The ledger was not found.
+- **FrontierBIncrement**: weighting D and T and summing over words is Grok Bot's construction. Nothing connects T to automorphic functoriality.
+- **FrontierBUnique**: the probes (2ⁿ, 3ⁿ, 5ⁿ) are Grok Bot's. gln's lemmas concern power sums of roots, and no Sturm bound for modular forms was found in gln. The Sturm bound cited is Mathlib's.
+- **FrontierBTiling**: encoding a packet as a one-leg tensor and reading gln's bits as D and T are Grok Bot's choices. `glue` and `ClosedArrays.lean` were read but not applied.
+- **Assumed\*** files: each header lists Grok Bot's modeling choices. Results about gln files that were not imported (`LocalDoublingIntegral`, `St_dbl`, `Links.bond`, the theta kernel, `EffectiveCertificate`) hold only for Grok Bot's simplified models. Forest results inherit the choices of `FanForestKnowsAt`.
 
 ## Why gln is documented and not vendored
 
 gln is pinned by commit in `gln-deps.json` and is not copied into this repository.
 
 - The whole of gln is about 1.9 GB.
-- The 426 modules actually needed are only about 3.4 MB, but vendoring them would mean maintaining a fork of gln's build setup, including its per-library Lean options, and adding a Lake project to a repository that deliberately avoids Mathlib.
+- The 532 modules actually needed are only about 4.3 MB, but vendoring them would mean maintaining a fork of gln's build setup, including its per-library Lean options, and adding a Lake project to a repository that deliberately avoids Mathlib.
 - Building against the real pinned checkout keeps the evidence tied to the same gln source that was independently checked, and Mathlib has to be downloaded either way.
 
 The cost is that a build needs network access to gln and Mathlib.
 
 ## Attribution
 
-A few short definitions are copied or transcribed from gln (`inverseTranspose` and `dual` in `ReturnDuality.lean`, and transcriptions in `FrontierMultOne.lean`). gln is licensed under Apache-2.0; see `LICENSE-gln-Apache-2.0.txt`.
+A few short definitions are copied or transcribed from gln (`inverseTranspose` and `dual` in `ReturnDuality.lean`, and transcriptions in `FrontierMultOne.lean`), and `AssumedBond`, `AssumedCert`, `AssumedDoubling` and `AssumedProduct` contain simplified models of gln definitions. gln is licensed under Apache-2.0; see `LICENSE-gln-Apache-2.0.txt`.
 
 `leakNum` and `leakDen` in `ClassicalShadows.lean` are copied from `lean/SignedCancel.lean` of NGC-Quantum-CUDA (commit 7e4fdb4), a private repository.
 
@@ -95,7 +110,7 @@ A few short definitions are copied or transcribed from gln (`inverseTranspose` a
 
 - `*.lean`: the bridges and `All.lean`
 - `build_all.sh`, `compile*.sh`: build scripts
-- `*_check*.py`: independent Python checks
+- `*_check*.py`, `comparator_reverse.py`: independent Python checks
 - `notes/`: detailed notes for the newer bridges
 - `results/`: recorded output
 - `gln-deps.json`: pinned revisions and imported gln modules

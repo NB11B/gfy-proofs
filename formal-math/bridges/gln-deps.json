@@ -10,13 +10,26 @@
     "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"
   },
   "gln_modules": [
+    "AbcConjecture.Foundations.Tiling.ClosedArrays.BackwardSummation",
+    "AbcConjecture.Foundations.Tiling.ClosedArrays.Mixed",
+    "AbcConjecture.Foundations.Tiling.ClosedArrays.Words",
     "AbcConjecture.Foundations.Tiling.PatternTensors.Basic",
+    "AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.HeckeEigensystem",
+    "AnabelianGeometry.Foundations.EtaleCohomology.WeightGap.TopModulusRoots",
+    "AutomorphicForms.GeneralLinear.EveryPlace.Statement",
+    "ForMathlib.Circuit.Local",
+    "ForMathlib.Combinatorics.CreationAnnihilationOperators",
+    "ForMathlib.Combinatorics.IdentityTensorDecomposition",
     "ForMathlib.Entropy.Basic",
     "Functoriality.SmallRank.Statements.SymmetricPowerDeduction.FieldAndLocalHypotheses",
+    "Functoriality.SmallRank.Statements.SymmetricPowerDeduction.LocalParameters",
+    "GaussianModel.Foundations.Nullstellensatz.Shadow.Lattice",
     "GaussianModel.Foundations.SlidingFunctions.EllipticCurves.MatrixSymmetricPowers",
     "GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.PartialPeriods.NewtonCompleteSymmetric",
+    "GaussianModel.TensorProducts.Polarisation.FormulaErrors",
+    "Reciprocity.FontaineMazur.Local.Parameters.WeilDeligne.SymmetricPowers",
     "Reciprocity.RegularWeight.Statements.EndStatements.GaloisDefinitions",
     "Results.AllFields.RestrictedTensorProducts.IsotypicModules"
   ],
-  "gln_closure_modules": 426
+  "gln_closure_modules": 532
 }

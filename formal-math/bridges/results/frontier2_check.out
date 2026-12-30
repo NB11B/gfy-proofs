@@ -1,0 +1,25 @@
+words exhaustive: 13
+shortest = ceil(m/2): 13
+parity: 13
+character = weighted words: 130
+character parity: 130
+complete homogeneous: 130
+satakePow: 110
+A.6 candidate count 3477: 1
+A.6 12 trees share the polynomial: 1
+A.6 110 share only the value: 1
+term bound: 3477
+probe = power sum: 3477
+window determines polynomial: 10431
+window Vandermonde full rank: 200
+receipts determine leaves: 7500
+either rail gives verdict: 144
+sum and difference give lanes: 300
+free slots of array: 12
+array cycle at d=3, m=2: 1
+no array cycle at d=2: 1
+replication = Kronecker mass: 16
+replication < power: 12
+gln words index = gain - length: 511
+gln words weight: 45
+TOTAL checks: 26669, mismatches: 0
