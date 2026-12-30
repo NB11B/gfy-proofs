@@ -1,0 +1,18 @@
+family,size,expr,used_ops,target,target_kind,domain_status,basin,matched_x_count,domain_x_count,screening
+C_accum_rec,2,"fold(add, A0=0, t0=1, t'=div(t, n))",add;div,e,constant,constant,"A0=0, t0=1",1,1,original
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=half(sub(t, x)))",avg;half;sub,minus,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=1, t0=1, t'=half(sub(t, x)))",avg;half;sub,minus,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=half(sub(t, x)))",avg;half;sub,minus,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=1, t0=x, t'=half(sub(t, x)))",avg;half;sub,minus,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=mul(t, sub(t, x)))",mul;sub,minus,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,widened
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=sub(t, div(t, x)))",div;sub,minus,unary_op,domain_restricted,x in [1..3] (3/8 dom pts),3,8,widened
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=sub(t, div(t, x)))",add;div;sub,sqr,unary_op,domain_restricted,x in [1..3] (3/8 dom pts),3,8,widened
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, div(n, x)))",add;div,exp,unary_op,domain_restricted,x in [-1..3] (7/8 dom pts),7,8,original
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(n, 1)))",add;div,e,constant,constant,"A0=1, t0=1",1,1,original
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=mul(t, sub(x, t)))",mul;sub,minus,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,widened
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, div(x, t)))",avg;div,sqrt,unary_op,strict_on_grid,x in [0..3] (6/6 dom pts),6,6,original
+C_accum_rec,3,"fold(avg, A0=1, t0=1, t'=avg(t, div(x, t)))",avg;div,sqrt,unary_op,strict_on_grid,x in [0..3] (6/6 dom pts),6,6,original
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=avg(t, div(x, t)))",avg;div,sqrt,unary_op,domain_restricted,x in [1/4..3] (5/6 dom pts),5,6,original
+C_accum_rec,3,"fold(avg, A0=1, t0=x, t'=avg(t, div(x, t)))",avg;div,sqrt,unary_op,domain_restricted,x in [1/4..3] (5/6 dom pts),5,6,original
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=mul(t, div(x, n)))",add;div;mul,exp,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, sub(1, x)))",div;sub,inv,unary_op,domain_restricted,x in [-1..3] (3/7 dom pts),3,7,widened

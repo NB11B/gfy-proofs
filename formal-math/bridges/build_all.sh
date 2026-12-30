@@ -455,6 +455,17 @@ if os.path.isdir(SUB_DIR):
         "SubspaceBridge",
     )
 
+S4_DIR = os.path.join(D, "operator-map-stage4")
+SUB2_DIR = os.path.join(D, "subspace-bridge-2")
+if os.path.isdir(S4_DIR):
+    extra_files += compile_extra("operator-map-stage4", S4_DIR, ["OperatorMapStage4"], "OperatorMapStage4")
+if os.path.isdir(SUB2_DIR):
+    extra_files += compile_extra(
+        "subspace-bridge-2", SUB2_DIR,
+        ["SubspaceBridge2.Base", "SubspaceBridge2.PowerSubspaceIter", "SubspaceBridge2.Perturbation", "SubspaceBridge2.GeometricPhase", "SubspaceBridge2.ComplexShadows", "SubspaceBridge2"],
+        "SubspaceBridge2",
+    )
+
 def run_named(label, script, cwd):
     e = dict(os.environ)
     e.pop("PYTHONOPTIMIZE", None)
@@ -478,6 +489,10 @@ if os.path.isfile(os.path.join(REC_DIR, "verify_recursion_map.py")):
     run_named("verify_recursion_map.py", os.path.join(REC_DIR, "verify_recursion_map.py"), REC_DIR)
 if os.path.isfile(os.path.join(SUB_DIR, "verify_bridge.py")):
     run_named("verify_bridge.py", os.path.join(SUB_DIR, "verify_bridge.py"), SUB_DIR)
+if os.path.isfile(os.path.join(S4_DIR, "verify_stage4.py")):
+    run_named("verify_stage4.py", os.path.join(S4_DIR, "verify_stage4.py"), S4_DIR)
+if os.path.isfile(os.path.join(SUB2_DIR, "verify_bridge.py")):
+    run_named("subspace-bridge-2/verify_bridge.py", os.path.join(SUB2_DIR, "verify_bridge.py"), SUB2_DIR)
 out()
 
 out("Totals")

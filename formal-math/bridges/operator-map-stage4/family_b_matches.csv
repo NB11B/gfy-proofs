@@ -1,0 +1,4 @@
+family,size,expr,used_ops,target,target_kind,domain_status,basin,matched_x_count,domain_x_count,screening
+B_coupled_2var,4,"(avg(a, b), mul(a, div(b, avg(a, b))))",avg;div;mul,sqrt,unary_op_at_y1_common_limit,"x > 0, y > 0 (coupled positive basin)","a0=x>0, b0=1",4,4,original
+B_coupled_2var,3,"(div(b, a), sqr(div(b, a)))",div;sqr,inv,unary_op_at_y1,"x > 0, y > 0 (coupled positive basin)","a0=x>0, b0=1",4,4,widened
+B_coupled_2var,4,"(avg(a, inv(b)), avg(b, inv(a)))",avg;inv,sqrt,unary_op_at_y1,"x > 0, y > 0 (coupled positive basin)","a0=x>0, b0=1",4,4,original

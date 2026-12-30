@@ -1,0 +1,1759 @@
+{
+  "strict_recursive_convention": "A strict recursive route is a recursion, with a declared starting value, that converges to the target value exactly on the target's domain. Outside that domain, or whenever an intermediate operation is undefined, the route is refused: refusal means non-convergence to any real limit or a division by zero.",
+  "initialization": {
+    "free": [
+      "constants 1 and 2",
+      "inputs x and y",
+      "declared starting values 1 and 2",
+      "counter start n = 1"
+    ],
+    "counter": "If a Family C term recurrence uses n, the increment n' = add(n, 1) charges add.",
+    "zero_accumulator": [
+      "sub(1, 1)",
+      "add(1, minus(1))",
+      "avg(1, minus(1))"
+    ],
+    "zero_scope": "The declared zero constructions use only rational operators; other catalog operators, such as ln(1), are not used as zero constructors here."
+  },
+  "generating_sets": {
+    "S3_baseline_proved_strict": {
+      "min_size": 6,
+      "zero_in_degree_in_regime": [
+        "arcsin",
+        "sqrt"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin",
+          "sqrt"
+        ]
+      ],
+      "edge_count": 46,
+      "stage4_edges_included": 0
+    },
+    "S4_recursion_proved_strict": {
+      "min_size": 5,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin"
+        ]
+      ],
+      "edge_count": 57,
+      "stage4_edges_included": 11
+    },
+    "S4_recursion_all_strict": {
+      "min_size": 5,
+      "zero_in_degree_in_regime": [],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "div",
+          "ln",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "div",
+          "ln",
+          "pow",
+          "sin"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "logx",
+          "pow",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "logx",
+          "pow",
+          "sin",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin"
+        ],
+        [
+          "add",
+          "arcsin",
+          "logx",
+          "pow",
+          "sin"
+        ],
+        [
+          "add",
+          "arcsin",
+          "cos",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "avg",
+          "cos",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "avg",
+          "logx",
+          "pow",
+          "sin"
+        ]
+      ],
+      "edge_count": 137,
+      "stage4_edges_included": 11
+    },
+    "D1_baseline_proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ],
+      "edge_count": 51,
+      "stage4_edges_included": 0
+    },
+    "D4_recursion_proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ],
+      "edge_count": 70,
+      "stage4_edges_included": 19
+    },
+    "D4_recursion_all_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ],
+        [
+          "arctan",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arctan",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ],
+      "edge_count": 266,
+      "stage4_edges_included": 96
+    }
+  },
+  "rational_seed_reach": {
+    "S3_baseline_proved_strict": {
+      "all_9_rational": {
+        "seed": [
+          "inv",
+          "half",
+          "minus",
+          "sqr",
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "avg"
+        ],
+        "reached_count": 9,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqrt",
+          "tan",
+          "tanh"
+        ]
+      },
+      "stage1_strict_basis_avg_div_mul_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "mul",
+          "sub"
+        ],
+        "reached_count": 9,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqrt",
+          "tan",
+          "tanh"
+        ]
+      },
+      "stage1_val_basis_avg_div_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "sub"
+        ],
+        "reached_count": 7,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "sub"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add_div_only": {
+        "seed": [
+          "add",
+          "div"
+        ],
+        "reached_count": 5,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "avg_inv_only": {
+        "seed": [
+          "avg",
+          "inv"
+        ],
+        "reached_count": 2,
+        "reached_ops": [
+          "avg",
+          "inv"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "add",
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      }
+    },
+    "S4_recursion_proved_strict": {
+      "all_9_rational": {
+        "seed": [
+          "inv",
+          "half",
+          "minus",
+          "sqr",
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "avg"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_strict_basis_avg_div_mul_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "mul",
+          "sub"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_val_basis_avg_div_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "sub"
+        ],
+        "reached_count": 8,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "sqrt",
+          "sub"
+        ],
+        "non_rational_reached": [
+          "sqrt"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add_div_only": {
+        "seed": [
+          "add",
+          "div"
+        ],
+        "reached_count": 6,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "non_rational_reached": [
+          "sqrt"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "avg_inv_only": {
+        "seed": [
+          "avg",
+          "inv"
+        ],
+        "reached_count": 2,
+        "reached_ops": [
+          "avg",
+          "inv"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "add",
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      }
+    },
+    "S4_recursion_all_strict": {
+      "all_9_rational": {
+        "seed": [
+          "inv",
+          "half",
+          "minus",
+          "sqr",
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "avg"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_strict_basis_avg_div_mul_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "mul",
+          "sub"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_val_basis_avg_div_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "sub"
+        ],
+        "reached_count": 8,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "sqrt",
+          "sub"
+        ],
+        "non_rational_reached": [
+          "sqrt"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add_div_only": {
+        "seed": [
+          "add",
+          "div"
+        ],
+        "reached_count": 6,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "non_rational_reached": [
+          "sqrt"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "avg_inv_only": {
+        "seed": [
+          "avg",
+          "inv"
+        ],
+        "reached_count": 2,
+        "reached_ops": [
+          "avg",
+          "inv"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "add",
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      }
+    },
+    "D1_baseline_proved_all_equiv": {
+      "all_9_rational": {
+        "seed": [
+          "inv",
+          "half",
+          "minus",
+          "sqr",
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "avg"
+        ],
+        "reached_count": 9,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqrt",
+          "tan",
+          "tanh"
+        ]
+      },
+      "stage1_strict_basis_avg_div_mul_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "mul",
+          "sub"
+        ],
+        "reached_count": 9,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqrt",
+          "tan",
+          "tanh"
+        ]
+      },
+      "stage1_val_basis_avg_div_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "sub"
+        ],
+        "reached_count": 9,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqrt",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add_div_only": {
+        "seed": [
+          "add",
+          "div"
+        ],
+        "reached_count": 7,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "mul",
+          "sqr"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "avg_inv_only": {
+        "seed": [
+          "avg",
+          "inv"
+        ],
+        "reached_count": 2,
+        "reached_ops": [
+          "avg",
+          "inv"
+        ],
+        "non_rational_reached": [],
+        "missing_ops": [
+          "add",
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      }
+    },
+    "D4_recursion_proved_all_equiv": {
+      "all_9_rational": {
+        "seed": [
+          "inv",
+          "half",
+          "minus",
+          "sqr",
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "avg"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_strict_basis_avg_div_mul_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "mul",
+          "sub"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_val_basis_avg_div_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "sub"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "add_div_only": {
+        "seed": [
+          "add",
+          "div"
+        ],
+        "reached_count": 9,
+        "reached_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "non_rational_reached": [
+          "hypot",
+          "sqrt"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "exp",
+          "ln",
+          "logx",
+          "minus",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "avg_inv_only": {
+        "seed": [
+          "avg",
+          "inv"
+        ],
+        "reached_count": 3,
+        "reached_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ],
+        "non_rational_reached": [
+          "sqrt"
+        ],
+        "missing_ops": [
+          "add",
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      }
+    },
+    "D4_recursion_all_all_equiv": {
+      "all_9_rational": {
+        "seed": [
+          "inv",
+          "half",
+          "minus",
+          "sqr",
+          "add",
+          "sub",
+          "mul",
+          "div",
+          "avg"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_strict_basis_avg_div_mul_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "mul",
+          "sub"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "stage1_val_basis_avg_div_sub": {
+        "seed": [
+          "avg",
+          "div",
+          "sub"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "add_div_only": {
+        "seed": [
+          "add",
+          "div"
+        ],
+        "reached_count": 16,
+        "reached_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "non_rational_reached": [
+          "cosh",
+          "exp",
+          "hypot",
+          "sigma",
+          "sinh",
+          "sqrt",
+          "tanh"
+        ],
+        "missing_ops": [
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "ln",
+          "logx",
+          "pow",
+          "sin",
+          "tan"
+        ]
+      },
+      "avg_inv_only": {
+        "seed": [
+          "avg",
+          "inv"
+        ],
+        "reached_count": 3,
+        "reached_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ],
+        "non_rational_reached": [
+          "sqrt"
+        ],
+        "missing_ops": [
+          "add",
+          "arccos",
+          "arcosh",
+          "arcsin",
+          "arctan",
+          "arsinh",
+          "artanh",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      }
+    }
+  },
+  "charging_note": "All Stage 4 edges above charge the counter and A0 = 0. The comparison below removes those charges from the same recovered alternatives.",
+  "initialization_sensitivity": {
+    "S4_recursion_proved_strict": {
+      "min_size_without_charges": 5,
+      "example_without_charges": [
+        "arcsin",
+        "cos",
+        "exp",
+        "logx",
+        "mul"
+      ],
+      "rational_seed_reach_without_charges": {
+        "stage1_strict_basis_avg_div_mul_sub": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "all_9_rational": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "add_div_only": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "avg_inv_only": [
+          "avg",
+          "inv"
+        ]
+      }
+    },
+    "D4_recursion_proved_all_equiv": {
+      "min_size_without_charges": 4,
+      "example_without_charges": [
+        "arcsin",
+        "cos",
+        "exp",
+        "logx"
+      ],
+      "rational_seed_reach_without_charges": {
+        "stage1_strict_basis_avg_div_mul_sub": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "all_9_rational": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "add_div_only": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "avg_inv_only": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+family,size,expr,used_ops,target,target_kind,domain_status,basin,matched_x_count,domain_x_count,screening
+A_1var,2,"avg(a, inv(x))",avg;inv,inv,unary_op,strict_on_grid,x in [-2..5] (11/11 dom pts),11,11,original
+A_1var,2,"avg(a, half(x))",avg;half,half,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,2,"avg(a, sqr(x))",avg;sqr,sqr,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"inv(avg(x, inv(a)))",avg;inv,inv,unary_op,domain_restricted,x in [-2..5] (11/11 dom pts),11,11,original
+A_1var,3,"minus(add(x, avg(a, x)))",add;avg;minus,minus,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"div(a, half(div(x, a)))",div;half,half,unary_op,domain_restricted,x in [-2..2] (6/12 dom pts),6,12,widened
+A_1var,3,"avg(a, avg(a, inv(x)))",avg;inv,inv,unary_op,strict_on_grid,x in [-2..5] (11/11 dom pts),11,11,original
+A_1var,3,"avg(a, avg(a, half(x)))",avg;half,half,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"avg(a, avg(a, sqr(x)))",avg;sqr,sqr,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"sub(a, sub(x, inv(a)))",inv;sub,inv,unary_op,domain_restricted,x in [1/4..2] (5/11 dom pts),5,11,original
+A_1var,3,"sub(x, avg(a, half(x)))",avg;half;sub,half,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+B_coupled_2var,4,"(inv(mul(a, b)), sqr(mul(a, b)))",inv;mul;sqr,inv,unary_op_at_y1,"x > 0, y > 0 (coupled positive basin)","a0=x>0, b0=1",4,4,widened
+B_coupled_2var,4,"(avg(a, avg(a, b)), avg(b, avg(a, b)))",avg,avg,binary_op,"x > 0, y > 0","a0=x>0, b0=y>0",6,6,original
+B_coupled_2var,4,"(avg(a, div(a, b)), avg(b, div(a, a)))",avg;div,div,binary_op,"x > 0, y > 0","a0=x>0, b0=y>0",6,6,widened
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, inv(x)))",avg;inv,inv,unary_op,strict_on_grid,x in [-1..3] (7/7 dom pts),7,7,original
+C_accum_rec,3,"fold(avg, A0=1, t0=1, t'=avg(t, inv(x)))",avg;inv,inv,unary_op,strict_on_grid,x in [-1..3] (7/7 dom pts),7,7,original
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=avg(t, inv(x)))",avg;inv,inv,unary_op,strict_on_grid,x in [-1..3] (7/7 dom pts),7,7,original
+C_accum_rec,3,"fold(avg, A0=1, t0=x, t'=avg(t, inv(x)))",avg;inv,inv,unary_op,strict_on_grid,x in [-1..3] (7/7 dom pts),7,7,original
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, half(x)))",avg;half,half,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=1, t0=1, t'=avg(t, half(x)))",avg;half,half,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=avg(t, half(x)))",avg;half,half,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=1, t0=x, t'=avg(t, half(x)))",avg;half,half,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, sqr(x)))",avg;sqr,sqr,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=1, t0=1, t'=avg(t, sqr(x)))",avg;sqr,sqr,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=avg(t, sqr(x)))",avg;sqr,sqr,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original
+C_accum_rec,3,"fold(avg, A0=1, t0=x, t'=avg(t, sqr(x)))",avg;sqr,sqr,unary_op,strict_on_grid,x in [-1..3] (8/8 dom pts),8,8,original

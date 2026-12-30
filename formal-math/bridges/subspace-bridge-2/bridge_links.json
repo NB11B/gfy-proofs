@@ -1,0 +1,155 @@
+{
+  "project": "subspace-bridge-2",
+  "lean_version": "4.34.1",
+  "mathlib_rev": "d13f23b",
+  "modeling_choices": [
+    "Standalone directory formal-math/bridges/subspace-bridge-2/; its Lean modules import only Mathlib and each other.",
+    "Real symmetric matrices are parameterized in explicit spectral form C = U * diag(lam) * U^T with orthogonal U (U^T U = I, U U^T = I) rather than invoking the abstract Mathlib spectral theorem inside every bound; all algebraic/analytic conclusions hold for any real symmetric matrix via its eigenbasis.",
+    "Subspace iteration tracks the exact orthogonal projector P_m = W_m (W_m^T W_m)^{-1} W_m^T onto span(C^m V_0), which equals the projector produced by QR/Gram-Schmidt orthogonal iteration at every step.",
+    "Conditional quadratic remainder bound: Under the separation delta > 0 between the leading k eigenvalues of C and its remaining eigenvalues, the explicit linear map H |-> X_H = sylvesterSol U lam hk H is the unique off-diagonal solution to [C, X_H] = [P, H] and is symmetric for symmetric H. projector_frechet_quadratic_bound assumes a given orthogonal projector P' that commutes with C + H. If, in addition, ||P' - P||_F^2 <= (8 / delta^2) * ||H||_F^2, then ||P' - P - X_H||_F <= (sqrt(160) / delta^2) * ||H||_F^2. The theorem does not prove existence of such a P', nor does it prove unconditional Fréchet differentiability of the spectral-projector map. The bound is derived from the projector equation and the Sylvester equation (no complex contour integration).",
+    "DTBR tetrahedron geometric-phase links use exact normalized centered simplex vertices in (I - J_4/4) R^4 and exact rank-1 antisymmetric edge-mode kernels of pairProj4; existing DTBR Lean files do not discuss geometric phase, so these are labeled Created bridge.",
+    "ClassicalShadows.lean definitions (pauli, sgn, proj, wt, cexp, snap) are copied verbatim into SubspaceBridge2/ComplexShadows.lean to keep this directory standalone."
+  ],
+  "links": [
+    {
+      "id": "P1-power-iteration",
+      "priority": 1,
+      "label": "Created bridge",
+      "title": "General-dimension Fin n power iteration convergence under spectral gap",
+      "description": "For any spectral matrix C = U diag(lam) U^T with |lam_i| <= r * lam_0 (i != 0, 0 <= r < 1) and nonzero overlap c_0 = (U^T v_0)_0, the normalized rank-1 iterate P_m converges to P_0 in chordal distance squared at rate r^(2m) and its Rayleigh quotient converges to lam_0.",
+      "theorems": [
+        "SubspaceBridge2.PowerSubspaceIter.powerIter_chordalSq_bound",
+        "SubspaceBridge2.PowerSubspaceIter.powerIter_chordalSq_tendsto",
+        "SubspaceBridge2.PowerSubspaceIter.powerIter_rayleigh_tendsto"
+      ]
+    },
+    {
+      "id": "P1-subspace-iteration",
+      "priority": 1,
+      "label": "Created bridge",
+      "title": "General-dimension Gr(k, n) subspace (orthogonal) iteration convergence",
+      "description": "For any k <= n with gap |lam_j| <= r * |lam_i| (i < k <= j, 0 <= r < 1) and full-rank top-k eigen-block of V_0, the orthogonal projector P_m onto span(C^m V_0) satisfies chordalSq(P_m, P_k) <= (r^2)^m * frobSq(Z_0) -> 0.",
+      "theorems": [
+        "SubspaceBridge2.PowerSubspaceIter.one_add_gram_posDef",
+        "SubspaceBridge2.PowerSubspaceIter.trace_one_sub_inv_one_add_gram_le",
+        "SubspaceBridge2.PowerSubspaceIter.subspaceIter_convergence"
+      ]
+    },
+    {
+      "id": "P2-davis-kahan-continuity",
+      "priority": 2,
+      "label": "Created bridge",
+      "title": "General-dimension Davis-Kahan sin-Theta Frobenius bound and projector continuity",
+      "description": "For real symmetric matrices C = U diag(lam) U^T and C' = V diag(mu) V^T with orthogonal U and V, let P and P' be their leading k spectral projectors. If delta > 0 and delta <= |lam_i - mu_j| for every i < k <= j, then davis_kahan_frob proves chordalDist(P, P') <= frobNorm(C - C') / delta. Consequently, if a sequence C'_m converges to C in Frobenius norm while maintaining a uniform separation delta > 0, the corresponding leading projectors converge to P in chordal distance (projector_continuous_under_gap).",
+      "theorems": [
+        "SubspaceBridge2.Perturbation.chordalSq_leading_eq_cross_sum",
+        "SubspaceBridge2.Perturbation.davis_kahan_frob_sq",
+        "SubspaceBridge2.Perturbation.davis_kahan_frob",
+        "SubspaceBridge2.Perturbation.projector_continuous_under_gap"
+      ]
+    },
+    {
+      "id": "P2-frechet-differentiability",
+      "priority": 2,
+      "label": "Created bridge",
+      "title": "Conditional quadratic remainder bound for a given nearby projector via the Sylvester equation",
+      "description": "Under the separation delta > 0 between the leading k eigenvalues of C and its remaining eigenvalues, the explicit linear map H |-> X_H = sylvesterSol U lam hk H is the unique off-diagonal solution to [C, X_H] = [P, H] and is symmetric for symmetric H. projector_frechet_quadratic_bound assumes a given orthogonal projector P' that commutes with C + H. If, in addition, ||P' - P||_F^2 <= (8 / delta^2) * ||H||_F^2, then ||P' - P - X_H||_F <= (sqrt(160) / delta^2) * ||H||_F^2. The theorem does not prove existence of such a P', nor does it prove unconditional Fréchet differentiability of the spectral-projector map.",
+      "theorems": [
+        "SubspaceBridge2.Perturbation.sylvesterSol_add",
+        "SubspaceBridge2.Perturbation.sylvesterSol_smul",
+        "SubspaceBridge2.Perturbation.sylvesterSol_isSymm",
+        "SubspaceBridge2.Perturbation.sylvesterSol_off_diagonal",
+        "SubspaceBridge2.Perturbation.sylvesterSol_comm",
+        "SubspaceBridge2.Perturbation.sylvesterSol_unique",
+        "SubspaceBridge2.Perturbation.projector_frechet_quadratic_bound"
+      ]
+    },
+    {
+      "id": "P3-complex-bargmann-pancharatnam",
+      "priority": 3,
+      "label": "Created bridge",
+      "title": "Complex Bargmann invariant, U(1) gauge invariance, and Bloch octant Pancharatnam phase",
+      "description": "Proves tr(|psi1><psi1| |psi2><psi2| |psi3><psi3|) = <psi1|psi2><psi2|psi3><psi3|psi1>, cyclic invariance, reversal conjugation, and the Bloch-sphere octant witness |0> -> |+> -> |+i> giving (1+i)/4 = (sqrt(2)/4) exp(i*pi/4) (phase pi/4 = Omega/2).",
+      "theorems": [
+        "SubspaceBridge2.GeometricPhase.cOuterProd_gauge_inv",
+        "SubspaceBridge2.GeometricPhase.bargmann3_eq_cInner_prod",
+        "SubspaceBridge2.GeometricPhase.bargmann4_eq_cInner_prod",
+        "SubspaceBridge2.GeometricPhase.bargmann3_cyclic",
+        "SubspaceBridge2.GeometricPhase.bargmann3_conj_reverse",
+        "SubspaceBridge2.GeometricPhase.bloch_octant_bargmann3",
+        "SubspaceBridge2.GeometricPhase.bloch_octant_polar_form"
+      ]
+    },
+    {
+      "id": "P3-real-z2-holonomy",
+      "priority": 3,
+      "label": "Created bridge",
+      "title": "Real Z_2 holonomy sign, O(1) gauge invariance, and R^2 3-cycle witness",
+      "description": "Proves real Bargmann invariants for 3- and 4-cycles, O(1)={+/-1} gauge invariance, orientation independence under reversal, and the equilateral R^2 3-cycle witness with Bargmann invariant -1/8 and holonomy sign -1.",
+      "theorems": [
+        "SubspaceBridge2.GeometricPhase.outerProd_sign_inv",
+        "SubspaceBridge2.GeometricPhase.realBargmann3_eq_inner_prod",
+        "SubspaceBridge2.GeometricPhase.realBargmann4_eq_inner_prod",
+        "SubspaceBridge2.GeometricPhase.realBargmann3_reverse",
+        "SubspaceBridge2.GeometricPhase.r2Tri_bargmann3"
+      ]
+    },
+    {
+      "id": "P3-dtbr-tetrahedron-holonomy",
+      "priority": 3,
+      "label": "Created bridge",
+      "title": "DTBR tetrahedron Delta^3 vertex loops and pairProj4 kernel edge loops",
+      "description": "Connects real Z_2 holonomy to the DTBR tetrahedron: every triangular face of centered Delta^3 vertices has Bargmann invariant -1/27 (holonomy -1) while every 4-cycle has +1/81 (holonomy +1); the rank-1 antisymmetric edge modes spanning ker(pairProj4 a b) have triangle Bargmann invariant -1/8 (holonomy -1) and 4-cycle +1/16 (holonomy +1).",
+      "theorems": [
+        "SubspaceBridge2.GeometricPhase.simplexVert_zero_sum",
+        "SubspaceBridge2.GeometricPhase.simplexVert_unit",
+        "SubspaceBridge2.GeometricPhase.simplexVert_inner_ne",
+        "SubspaceBridge2.GeometricPhase.dtbr_face_3cycle_bargmann",
+        "SubspaceBridge2.GeometricPhase.dtbr_coxeter_4cycle_bargmann",
+        "SubspaceBridge2.GeometricPhase.pairProj4_isOrthProj",
+        "SubspaceBridge2.GeometricPhase.pairProj4_kernel_eq_edgeMode",
+        "SubspaceBridge2.GeometricPhase.dtbr_edge_triangle_bargmann",
+        "SubspaceBridge2.GeometricPhase.dtbr_edge_4cycle_bargmann"
+      ]
+    },
+    {
+      "id": "P4-complex-hermitian-core",
+      "priority": 4,
+      "label": "Created bridge",
+      "title": "Complex Hermitian extension of projector, chordal-distance, and coherence identities",
+      "description": "Extends orthogonal projectors, chordal-distance / fidelity identity cChordalSq(P,Q) = (tr P + tr Q)/2 - tr(PQ), Fubini-Study rank-1 distance 1 - |<u|v>|^2, and normalized density-matrix coherence ratio to complex Hermitian matrices.",
+      "theorems": [
+        "SubspaceBridge2.ComplexShadows.isHermOrthProj_compl",
+        "SubspaceBridge2.ComplexShadows.cChordalSq_hermOrthProj",
+        "SubspaceBridge2.ComplexShadows.cChordalSq_rank1",
+        "SubspaceBridge2.ComplexShadows.complexLeadingProj_isHermOrthProj",
+        "SubspaceBridge2.ComplexShadows.complexCoherence_eq_top_sum",
+        "SubspaceBridge2.ComplexShadows.complexCoherence_add_residual",
+        "SubspaceBridge2.ComplexShadows.complexCoherence_normalized_eq_ratio"
+      ]
+    },
+    {
+      "id": "P4-classical-shadows-bridge",
+      "priority": 4,
+      "label": "Proved bridge",
+      "title": "Direct bridge to ClassicalShadows.lean single-qubit Pauli projectors",
+      "description": "Shows every Pauli shadow projector proj r = (1/2)(I + sgn b sigma_a) is a rank-1 complex Hermitian orthogonal projector, identifies (Z+, X+, Y+) with the Bloch-sphere octant projectors (hence Bargmann invariant (1+i)/4), proves mutually unbiased chordal distance squared 1/2 (and antipodal 1), and recovers unbiased shadow reconstruction cexp rho snap = rho.",
+      "theorems": [
+        "SubspaceBridge2.ComplexShadows.pauli_proj_isHermOrthProj",
+        "SubspaceBridge2.ComplexShadows.pauli_proj_eq_bloch_octant",
+        "SubspaceBridge2.ComplexShadows.pauli_octant_bargmann3",
+        "SubspaceBridge2.ComplexShadows.pauli_proj_chordalSq_distinct_axes",
+        "SubspaceBridge2.ComplexShadows.pauli_proj_chordalSq_same_axis_opp",
+        "SubspaceBridge2.ComplexShadows.pauli_shadow_unbiased"
+      ]
+    },
+    {
+      "id": "F1-open-frontier",
+      "priority": 0,
+      "label": "Frontier",
+      "title": "Remaining open frontier items",
+      "description": "1) Full Mathlib HasFDerivAt packaging of projector_frechet_quadratic_bound for the spectral-projector map C |-> P(C) on the open set of gapped symmetric matrices (requires invoking existence of a commuting perturbed projector P' for small ||H||_F, e.g., via implicit function theorem or Riesz contour integral). 2) General m-gon Bargmann invariant for arbitrary-length closed loops and continuous Berry connection limit. 3) Multi-qubit (n-qubit) complex Clifford shadows and full Hermitian Davis-Kahan perturbation bound.",
+      "theorems": []
+    }
+  ]
+}

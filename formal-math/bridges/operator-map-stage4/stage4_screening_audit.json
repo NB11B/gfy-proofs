@@ -1,0 +1,120 @@
+{
+  "A_1var": {
+    "original_admitted": 3667,
+    "additional_admitted": 1984,
+    "matches": [
+      {
+        "expr": "sub(a, sub(x, div(a, x)))",
+        "target": "sqr",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "add(a, sub(1, mul(a, x)))",
+        "target": "inv",
+        "original_outcome": "periodic"
+      },
+      {
+        "expr": "sub(a, sub(1, mul(a, x)))",
+        "target": "inv",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "add(a, add(1, div(a, x)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "add(a, avg(1, div(a, x)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "add(a, add(1, div(x, a)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "sub(a, add(1, div(x, a)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "add(a, avg(1, div(x, a)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "sub(a, avg(1, div(x, a)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "mul(a, add(2, div(a, x)))",
+        "target": "minus",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "div(a, add(2, div(x, a)))",
+        "target": "minus",
+        "original_outcome": "refused"
+      },
+      {
+        "expr": "add(a, sub(2, div(x, a)))",
+        "target": "half",
+        "original_outcome": "divergent"
+      },
+      {
+        "expr": "sub(a, sub(2, div(x, a)))",
+        "target": "half",
+        "original_outcome": "undetermined"
+      },
+      {
+        "expr": "div(sub(a, 1), sub(1, x))",
+        "target": "inv",
+        "original_outcome": "periodic"
+      }
+    ]
+  },
+  "B_coupled_2var": {
+    "original_admitted": 2122,
+    "additional_admitted": 3539,
+    "matches": [
+      {
+        "expr": "(div(b, a), sqr(div(b, a)))",
+        "target": "inv",
+        "original_outcome": "closed_form"
+      }
+    ]
+  },
+  "C_accum_rec": {
+    "original_admitted": 2851,
+    "additional_admitted": 4043,
+    "matches": [
+      {
+        "expr": "fold(sub, A0=0, t0=x, t'=mul(t, sub(t, x)))",
+        "target": "minus",
+        "original_outcome": "closed_form"
+      },
+      {
+        "expr": "fold(sub, A0=0, t0=1, t'=sub(t, div(t, x)))",
+        "target": "minus",
+        "original_outcome": "periodic"
+      },
+      {
+        "expr": "fold(add, A0=0, t0=x, t'=sub(t, div(t, x)))",
+        "target": "sqr",
+        "original_outcome": "periodic"
+      },
+      {
+        "expr": "fold(sub, A0=0, t0=x, t'=mul(t, sub(x, t)))",
+        "target": "minus",
+        "original_outcome": "closed_form"
+      },
+      {
+        "expr": "fold(sub, A0=1, t0=1, t'=div(t, sub(1, x)))",
+        "target": "inv",
+        "original_outcome": "divergent"
+      }
+    ]
+  }
+}

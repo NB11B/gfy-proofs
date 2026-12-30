@@ -1,0 +1,982 @@
+[
+  {
+    "route_id": 1,
+    "target": "minus",
+    "expr": "half(sub(a, x))",
+    "alternatives": [
+      [
+        "avg;sub",
+        "sub(a, avg(a, x))"
+      ],
+      [
+        "div;sub",
+        "div(sub(a, x), 2)"
+      ],
+      [
+        "half;sub",
+        "half(sub(a, x))"
+      ],
+      [
+        "inv;mul;sub",
+        "mul(inv(2), sub(a, x))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 2,
+    "target": "sqrt",
+    "expr": "avg(a, div(x, a))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(add(a, div(x, a)), 2)"
+      ],
+      [
+        "avg;div",
+        "avg(a, div(x, a))"
+      ],
+      [
+        "avg;inv;mul",
+        "avg(a, mul(x, inv(a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 3,
+    "target": "minus",
+    "expr": "sub(a, half(avg(a, x)))",
+    "alternatives": [
+      [
+        "avg;sub",
+        "avg(a, sub(a, avg(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 4,
+    "target": "sqrt",
+    "expr": "avg(a, inv(div(a, x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "avg(a, div(1, div(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 5,
+    "target": "half",
+    "expr": "avg(a, inv(div(2, x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "avg(a, div(1, div(2, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 6,
+    "target": "sqrt",
+    "expr": "avg(a, avg(a, div(x, a)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "avg(a, avg(a, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 7,
+    "target": "sqr",
+    "expr": "avg(a, div(x, inv(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "avg(a, div(x, div(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 8,
+    "target": "sqr",
+    "expr": "add(a, sub(x, div(a, x)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(a, sub(div(a, x), x))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 9,
+    "target": "sqr",
+    "expr": "sub(a, sub(x, div(a, x)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(a, sub(x, div(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 10,
+    "target": "inv",
+    "expr": "add(a, sub(1, mul(a, x)))",
+    "alternatives": [
+      [
+        "mul;sub",
+        "sub(a, sub(mul(a, x), 1))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 11,
+    "target": "inv",
+    "expr": "sub(a, sub(1, mul(a, x)))",
+    "alternatives": [
+      [
+        "mul;sub",
+        "sub(a, sub(1, mul(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 12,
+    "target": "minus",
+    "expr": "add(a, add(1, div(a, x)))",
+    "alternatives": [
+      [
+        "add;div",
+        "add(a, add(1, div(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 13,
+    "target": "minus",
+    "expr": "sub(a, add(1, div(a, x)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(sub(a, 1), div(a, x))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 14,
+    "target": "minus",
+    "expr": "add(a, avg(1, div(a, x)))",
+    "alternatives": [
+      [
+        "add;avg;div",
+        "add(a, avg(1, div(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 15,
+    "target": "minus",
+    "expr": "add(a, add(1, div(x, a)))",
+    "alternatives": [
+      [
+        "add;div",
+        "add(a, add(1, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 16,
+    "target": "minus",
+    "expr": "sub(a, add(1, div(x, a)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(sub(a, 1), div(x, a))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 17,
+    "target": "minus",
+    "expr": "add(a, avg(1, div(x, a)))",
+    "alternatives": [
+      [
+        "add;avg;div",
+        "add(a, avg(1, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 18,
+    "target": "minus",
+    "expr": "sub(a, avg(1, div(x, a)))",
+    "alternatives": [
+      [
+        "avg;div;sub",
+        "sub(a, avg(1, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 19,
+    "target": "inv",
+    "expr": "mul(a, sub(2, mul(a, x)))",
+    "alternatives": [
+      [
+        "mul;sub",
+        "mul(a, sub(2, mul(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 20,
+    "target": "minus",
+    "expr": "mul(a, add(2, div(a, x)))",
+    "alternatives": [
+      [
+        "add;div;mul",
+        "mul(a, add(2, div(a, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 21,
+    "target": "minus",
+    "expr": "div(a, add(2, div(x, a)))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(a, add(2, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 22,
+    "target": "half",
+    "expr": "add(a, sub(2, div(x, a)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(a, sub(div(x, a), 2))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 23,
+    "target": "half",
+    "expr": "sub(a, sub(2, div(x, a)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(a, sub(2, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 24,
+    "target": "sqrt",
+    "expr": "div(x, avg(a, div(x, a)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "div(x, avg(a, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 25,
+    "target": "half",
+    "expr": "div(x, avg(2, div(x, a)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "div(x, avg(2, div(x, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 26,
+    "target": "half",
+    "expr": "div(add(a, x), add(1, 2))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(add(a, x), add(1, 2))"
+      ],
+      [
+        "avg;div",
+        "div(avg(a, x), avg(1, 2))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 27,
+    "target": "inv",
+    "expr": "div(add(a, 1), add(x, 1))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(add(a, 1), add(x, 1))"
+      ],
+      [
+        "avg;div",
+        "div(avg(a, 1), avg(x, 1))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 28,
+    "target": "inv",
+    "expr": "div(sub(a, 1), sub(1, x))",
+    "alternatives": [
+      [
+        "div;sub",
+        "div(sub(a, 1), sub(1, x))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 29,
+    "target": "minus",
+    "expr": "sub(half(avg(a, x)), x)",
+    "alternatives": [
+      [
+        "avg;div;sub",
+        "sub(div(avg(a, x), 2), x)"
+      ],
+      [
+        "avg;half;sub",
+        "sub(half(avg(a, x)), x)"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 30,
+    "target": "minus",
+    "expr": "sub(sqr(avg(a, x)), x)",
+    "alternatives": [
+      [
+        "avg;sqr;sub",
+        "sub(sqr(avg(a, x)), x)"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 31,
+    "target": "sqrt",
+    "expr": "(avg(a, b), mul(a, div(b, avg(a, b))))",
+    "alternatives": [
+      [
+        "avg;div;mul",
+        "(avg(a, b), mul(a, div(b, avg(a, b))))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 32,
+    "target": "inv",
+    "expr": "(div(b, a), sqr(div(b, a)))",
+    "alternatives": [
+      [
+        "div;mul",
+        "(div(b, a), mul(b, div(div(b, a), a)))"
+      ],
+      [
+        "div;sqr",
+        "(div(b, a), sqr(div(b, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 33,
+    "target": "sqrt",
+    "expr": "(avg(a, inv(b)), avg(b, inv(a)))",
+    "alternatives": [
+      [
+        "avg;inv",
+        "(avg(a, inv(b)), avg(b, inv(a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 34,
+    "target": "e",
+    "expr": "fold(add, A0=0, t0=1, t'=div(t, n))",
+    "alternatives": [
+      [
+        "add;div;minus",
+        "fold(add, A0=0, t0=1, t'=div(t, n))"
+      ],
+      [
+        "add;div;sub",
+        "fold(add, A0=0, t0=1, t'=div(t, n))"
+      ],
+      [
+        "add;inv;minus;mul",
+        "fold(add, A0=0, t0=1, t'=mul(t, inv(n)))"
+      ],
+      [
+        "add;inv;mul;sub",
+        "fold(add, A0=0, t0=1, t'=mul(t, inv(n)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 35,
+    "target": "minus",
+    "expr": "fold(avg, A0=0, t0=1, t'=half(sub(t, x)))",
+    "alternatives": [
+      [
+        "avg;sub",
+        "fold(avg, A0=0, t0=1, t'=sub(t, avg(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 36,
+    "target": "minus",
+    "expr": "fold(avg, A0=1, t0=1, t'=half(sub(t, x)))",
+    "alternatives": [
+      [
+        "avg;sub",
+        "fold(avg, A0=1, t0=1, t'=sub(t, avg(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 37,
+    "target": "minus",
+    "expr": "fold(avg, A0=0, t0=x, t'=half(sub(t, x)))",
+    "alternatives": [
+      [
+        "avg;sub",
+        "fold(avg, A0=0, t0=x, t'=sub(t, avg(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 38,
+    "target": "minus",
+    "expr": "fold(avg, A0=1, t0=x, t'=half(sub(t, x)))",
+    "alternatives": [
+      [
+        "avg;sub",
+        "fold(avg, A0=1, t0=x, t'=sub(t, avg(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 39,
+    "target": "minus",
+    "expr": "fold(sub, A0=0, t0=x, t'=mul(t, sub(t, x)))",
+    "alternatives": [
+      [
+        "mul;sub",
+        "fold(sub, A0=0, t0=x, t'=mul(t, sub(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 40,
+    "target": "minus",
+    "expr": "fold(sub, A0=0, t0=1, t'=sub(t, div(t, x)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "fold(sub, A0=0, t0=1, t'=sub(t, div(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 41,
+    "target": "sqr",
+    "expr": "fold(add, A0=0, t0=x, t'=sub(t, div(t, x)))",
+    "alternatives": [
+      [
+        "add;div;sub",
+        "fold(add, A0=0, t0=x, t'=sub(t, div(t, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 42,
+    "target": "exp",
+    "expr": "fold(add, A0=0, t0=1, t'=div(t, div(n, x)))",
+    "alternatives": [
+      [
+        "add;div;minus",
+        "fold(add, A0=0, t0=1, t'=div(t, div(n, x)))"
+      ],
+      [
+        "add;div;sub",
+        "fold(add, A0=0, t0=1, t'=div(t, div(n, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 43,
+    "target": "e",
+    "expr": "fold(add, A0=1, t0=1, t'=div(t, add(n, 1)))",
+    "alternatives": [
+      [
+        "add;div",
+        "fold(add, A0=1, t0=1, t'=div(t, add(n, 1)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 44,
+    "target": "minus",
+    "expr": "fold(sub, A0=0, t0=x, t'=mul(t, sub(x, t)))",
+    "alternatives": [
+      [
+        "mul;sub",
+        "fold(sub, A0=0, t0=x, t'=mul(t, sub(x, t)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 45,
+    "target": "sqrt",
+    "expr": "fold(avg, A0=0, t0=1, t'=avg(t, div(x, t)))",
+    "alternatives": [
+      [
+        "avg;div;minus",
+        "fold(avg, A0=0, t0=1, t'=avg(t, div(x, t)))"
+      ],
+      [
+        "avg;div;sub",
+        "fold(avg, A0=0, t0=1, t'=avg(t, div(x, t)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 46,
+    "target": "sqrt",
+    "expr": "fold(avg, A0=1, t0=1, t'=avg(t, div(x, t)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "fold(avg, A0=1, t0=1, t'=avg(t, div(x, t)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 47,
+    "target": "sqrt",
+    "expr": "fold(avg, A0=0, t0=x, t'=avg(t, div(x, t)))",
+    "alternatives": [
+      [
+        "avg;div;minus",
+        "fold(avg, A0=0, t0=x, t'=avg(t, div(x, t)))"
+      ],
+      [
+        "avg;div;sub",
+        "fold(avg, A0=0, t0=x, t'=avg(t, div(x, t)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 48,
+    "target": "sqrt",
+    "expr": "fold(avg, A0=1, t0=x, t'=avg(t, div(x, t)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "fold(avg, A0=1, t0=x, t'=avg(t, div(x, t)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 49,
+    "target": "exp",
+    "expr": "fold(add, A0=0, t0=1, t'=mul(t, div(x, n)))",
+    "alternatives": [
+      [
+        "add;div;minus;mul",
+        "fold(add, A0=0, t0=1, t'=mul(t, div(x, n)))"
+      ],
+      [
+        "add;div;mul;sub",
+        "fold(add, A0=0, t0=1, t'=mul(t, div(x, n)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 50,
+    "target": "inv",
+    "expr": "fold(sub, A0=1, t0=1, t'=div(t, sub(1, x)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "fold(sub, A0=1, t0=1, t'=div(t, sub(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 51,
+    "target": "inv",
+    "expr": "avg(a, inv(x))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(add(a, div(1, x)), 2)"
+      ],
+      [
+        "avg;div",
+        "avg(a, div(1, x))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 52,
+    "target": "half",
+    "expr": "avg(a, half(x))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(add(a, div(x, 2)), 2)"
+      ],
+      [
+        "avg;div",
+        "avg(a, div(x, 2))"
+      ],
+      [
+        "avg;sub",
+        "avg(a, avg(a, sub(x, a)))"
+      ],
+      [
+        "avg;inv;mul",
+        "avg(a, mul(x, inv(2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 53,
+    "target": "sqr",
+    "expr": "avg(a, sqr(x))",
+    "alternatives": [
+      [
+        "avg;mul",
+        "avg(a, mul(x, x))"
+      ],
+      [
+        "add;div;mul",
+        "div(add(a, mul(x, x)), 2)"
+      ],
+      [
+        "add;half;mul",
+        "half(add(a, mul(x, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 54,
+    "target": "inv",
+    "expr": "inv(avg(x, inv(a)))",
+    "alternatives": [
+      [
+        "add;div",
+        "div(2, add(x, div(1, a)))"
+      ],
+      [
+        "avg;div",
+        "div(1, avg(x, div(1, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 55,
+    "target": "half",
+    "expr": "div(a, half(div(x, a)))",
+    "alternatives": [
+      [
+        "div",
+        "div(a, div(div(x, 2), a))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 56,
+    "target": "inv",
+    "expr": "avg(a, avg(a, inv(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "avg(a, avg(a, div(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 57,
+    "target": "half",
+    "expr": "avg(a, avg(a, half(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "avg(a, avg(a, div(x, 2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 58,
+    "target": "sqr",
+    "expr": "avg(a, avg(a, sqr(x)))",
+    "alternatives": [
+      [
+        "avg;mul",
+        "avg(a, avg(a, mul(x, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 59,
+    "target": "inv",
+    "expr": "sub(a, sub(x, inv(a)))",
+    "alternatives": [
+      [
+        "div;sub",
+        "sub(a, sub(x, div(1, a)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 60,
+    "target": "half",
+    "expr": "sub(x, avg(a, half(x)))",
+    "alternatives": [
+      [
+        "avg;div;sub",
+        "sub(x, avg(a, div(x, 2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 61,
+    "target": "inv",
+    "expr": "fold(avg, A0=0, t0=1, t'=avg(t, inv(x)))",
+    "alternatives": [
+      [
+        "avg;div;minus",
+        "fold(avg, A0=0, t0=1, t'=avg(t, div(1, x)))"
+      ],
+      [
+        "avg;div;sub",
+        "fold(avg, A0=0, t0=1, t'=avg(t, div(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 62,
+    "target": "inv",
+    "expr": "fold(avg, A0=1, t0=1, t'=avg(t, inv(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "fold(avg, A0=1, t0=1, t'=avg(t, div(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 63,
+    "target": "inv",
+    "expr": "fold(avg, A0=0, t0=x, t'=avg(t, inv(x)))",
+    "alternatives": [
+      [
+        "avg;div;minus",
+        "fold(avg, A0=0, t0=x, t'=avg(t, div(1, x)))"
+      ],
+      [
+        "avg;div;sub",
+        "fold(avg, A0=0, t0=x, t'=avg(t, div(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 64,
+    "target": "inv",
+    "expr": "fold(avg, A0=1, t0=x, t'=avg(t, inv(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "fold(avg, A0=1, t0=x, t'=avg(t, div(1, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 65,
+    "target": "half",
+    "expr": "fold(avg, A0=0, t0=1, t'=avg(t, half(x)))",
+    "alternatives": [
+      [
+        "avg;div;minus",
+        "fold(avg, A0=0, t0=1, t'=avg(t, div(x, 2)))"
+      ],
+      [
+        "avg;div;sub",
+        "fold(avg, A0=0, t0=1, t'=avg(t, div(x, 2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 66,
+    "target": "half",
+    "expr": "fold(avg, A0=1, t0=1, t'=avg(t, half(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "fold(avg, A0=1, t0=1, t'=avg(t, div(x, 2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 67,
+    "target": "half",
+    "expr": "fold(avg, A0=0, t0=x, t'=avg(t, half(x)))",
+    "alternatives": [
+      [
+        "avg;div;minus",
+        "fold(avg, A0=0, t0=x, t'=avg(t, div(x, 2)))"
+      ],
+      [
+        "avg;div;sub",
+        "fold(avg, A0=0, t0=x, t'=avg(t, div(x, 2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 68,
+    "target": "half",
+    "expr": "fold(avg, A0=1, t0=x, t'=avg(t, half(x)))",
+    "alternatives": [
+      [
+        "avg;div",
+        "fold(avg, A0=1, t0=x, t'=avg(t, div(x, 2)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 69,
+    "target": "sqr",
+    "expr": "fold(avg, A0=0, t0=1, t'=avg(t, sqr(x)))",
+    "alternatives": [
+      [
+        "avg;minus;mul",
+        "fold(avg, A0=0, t0=1, t'=avg(t, mul(x, x)))"
+      ],
+      [
+        "avg;mul;sub",
+        "fold(avg, A0=0, t0=1, t'=avg(t, mul(x, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 70,
+    "target": "sqr",
+    "expr": "fold(avg, A0=1, t0=1, t'=avg(t, sqr(x)))",
+    "alternatives": [
+      [
+        "avg;mul",
+        "fold(avg, A0=1, t0=1, t'=avg(t, mul(x, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 71,
+    "target": "sqr",
+    "expr": "fold(avg, A0=0, t0=x, t'=avg(t, sqr(x)))",
+    "alternatives": [
+      [
+        "avg;minus;mul",
+        "fold(avg, A0=0, t0=x, t'=avg(t, mul(x, x)))"
+      ],
+      [
+        "avg;mul;sub",
+        "fold(avg, A0=0, t0=x, t'=avg(t, mul(x, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  },
+  {
+    "route_id": 72,
+    "target": "sqr",
+    "expr": "fold(avg, A0=1, t0=x, t'=avg(t, sqr(x)))",
+    "alternatives": [
+      [
+        "avg;mul",
+        "fold(avg, A0=1, t0=x, t'=avg(t, mul(x, x)))"
+      ]
+    ],
+    "different_refusal_candidates": 0
+  }
+]

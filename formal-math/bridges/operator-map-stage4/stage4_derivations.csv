@@ -1,0 +1,116 @@
+regime,seed,step,target,expr,deps,equivalence,evidence_level,lean_theorem,source,initialization,counter_cost
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,1,sqr,"mul(x, x)",mul,strict,proved_lean,OperatorMap.strict_basis_sqr,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,2,ln,"logx(e, x)",exp;logx,strict,proved_lean,OperatorMapStage3.ln_via_logx_exp_one,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,3,div,"logx(exp(y), exp(x))",exp;logx,strict,proved_lean,OperatorMapStage3.div_via_logx_exp,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,4,sub,"ln(div(exp(x), exp(y)))",div;exp;ln,strict,proved_lean,OperatorMapStage3.sub_via_ln_div_exp,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,5,arccos,"sub(arcsin(1), arcsin(x))",arcsin;sub,strict,proved_lean,OperatorMapStage3.arccos_via_sub_arcsin_one,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,6,minus,"div(sub(a, x), 2)",div;sub,strict,proved_lean,OperatorMapStage4.fixed_point_minus_strict,stage4_A_1var,,none
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,7,pow,"exp(mul(y, ln(x)))",exp;ln;mul,strict,proved_lean,OperatorMapStage2.pow_via_exp_mul_ln,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,8,add,"ln(mul(exp(x), exp(y)))",exp;ln;mul,strict,proved_lean,OperatorMapStage2.exp_ln_bridge_add,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,9,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,10,half,"div(x, 2)",div,strict,proved_lean,OperatorMapStage3.half_via_div_two,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,11,avg,"half(add(x, y))",add;half,strict,proved_lean,OperatorMap.strict_rebuild_avg,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,12,sin,"cos(sub(arcsin(1), x))",arcsin;cos;sub,strict,proved_lean,OperatorMapStage3.sin_via_cos_sub_arcsin_one,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,13,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,14,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,15,tan,"div(sin(x), cos(x))",cos;div;sin,strict,proved_lean,OperatorMapStage2.tan_via_div_sin_cos,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,16,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,17,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,18,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,19,arsinh,"ln(add(x, sqrt(add(sqr(x), 1))))",add;ln;sqr;sqrt,strict,proved_lean,OperatorMapStage2.arsinh_via_ln_sqrt,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,20,artanh,"half(ln(div(add(1, x), sub(1, x))))",add;div;half;ln;sub,strict,proved_lean,OperatorMapStage2.artanh_via_half_ln,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,21,arcosh,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",add;ln;mul;sqrt;sub,strict,proved_lean,OperatorMapStage2.arcosh_via_ln_sqrt,stage2,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,22,arctan,"arcsin(div(x, hypot(x, 1)))",arcsin;div;hypot,strict,proved_lean,OperatorMapStage3.arctan_via_arcsin_div_hypot,stage3,,
+S4_recursion_proved_strict,arcsin;cos;exp;logx;mul,23,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,1,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,2,exp,"fold(add, A0=0, t0=1, t'=mul(t, div(x, n)))",add;div;minus;mul,strict,proved_lean,OperatorMapStage4.exp_series_strict,stage4_C_accum_rec,"A0=add(1, minus(1))",add
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,3,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,4,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,5,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,6,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+S4_recursion_proved_strict__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,7,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,1,minus,"sub(a, avg(a, x))",avg;sub,strict,proved_lean,OperatorMapStage4.fixed_point_minus_strict,stage4_A_1var,,none
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,2,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,3,half,"div(avg(a, x), avg(1, 2))",avg;div,strict,proved_lean,OperatorMapStage4.fixed_point_half_strict,stage4_A_1var,,none
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,4,sqr,"mul(x, x)",mul,strict,proved_lean,OperatorMap.strict_basis_sqr,stage2,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,5,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,stage3,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,6,add,"sub(x, minus(y))",minus;sub,strict,proved_lean,OperatorMap.strict_basis_add,stage2,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,7,exp,"fold(add, A0=0, t0=1, t'=mul(t, div(x, n)))",add;div;minus;mul,strict,proved_lean,OperatorMapStage4.exp_series_strict,stage4_C_accum_rec,"A0=add(1, minus(1))",add
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,8,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,9,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,10,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,11,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+S4_recursion_proved_strict__from_rational_basis,avg;div;mul;sub,12,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+S4_recursion_proved_strict__from_stage1_val_basis_avg_div_sub,avg;div;sub,1,minus,"sub(a, avg(a, x))",avg;sub,strict,proved_lean,OperatorMapStage4.fixed_point_minus_strict,stage4_A_1var,,none
+S4_recursion_proved_strict__from_stage1_val_basis_avg_div_sub,avg;div;sub,2,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+S4_recursion_proved_strict__from_stage1_val_basis_avg_div_sub,avg;div;sub,3,half,"div(avg(a, x), avg(1, 2))",avg;div,strict,proved_lean,OperatorMapStage4.fixed_point_half_strict,stage4_A_1var,,none
+S4_recursion_proved_strict__from_stage1_val_basis_avg_div_sub,avg;div;sub,4,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,stage3,,
+S4_recursion_proved_strict__from_stage1_val_basis_avg_div_sub,avg;div;sub,5,add,"sub(x, minus(y))",minus;sub,strict,proved_lean,OperatorMap.strict_basis_add,stage2,,
+S4_recursion_proved_strict__from_add_div_only,add;div,1,sqrt,"div(add(a, div(x, a)), 2)",add;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+S4_recursion_proved_strict__from_add_div_only,add;div,2,half,"div(add(a, x), add(1, 2))",add;div,strict,proved_lean,OperatorMapStage4.fixed_point_half_strict,stage4_A_1var,,none
+S4_recursion_proved_strict__from_add_div_only,add;div,3,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,stage3,,
+S4_recursion_proved_strict__from_add_div_only,add;div,4,avg,"half(add(x, y))",add;half,strict,proved_lean,OperatorMap.strict_rebuild_avg,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,1,ln,"logx(e, x)",exp;logx,strict,proved_lean,OperatorMapStage3.ln_via_logx_exp_one,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,2,div,"logx(exp(y), exp(x))",exp;logx,strict,proved_lean,OperatorMapStage3.div_via_logx_exp,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,3,sub,"ln(div(exp(x), exp(y)))",div;exp;ln,strict,proved_lean,OperatorMapStage3.sub_via_ln_div_exp,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,4,arccos,"sub(arcsin(1), arcsin(x))",arcsin;sub,strict,proved_lean,OperatorMapStage3.arccos_via_sub_arcsin_one,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,5,minus,"div(sub(a, x), 2)",div;sub,strict,proved_lean,OperatorMapStage4.fixed_point_minus_strict,stage4_A_1var,,none
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,6,sqr,"sub(a, sub(div(a, x), x))",div;sub,domain_restricted,proved_lean,OperatorMapStage4.fixed_point_sqr_mul_free,stage4_A_1var,,none
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,7,inv,"div(1, x)",div,strict,proved_lean,OperatorMapStage3.inv_via_div_one,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,8,half,"div(x, 2)",div,strict,proved_lean,OperatorMapStage3.half_via_div_two,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,9,mul,"div(x, inv(y))",div;inv,value_only,proved_lean,OperatorMap.value_only_rebuild_mul,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,10,add,"sub(x, minus(y))",minus;sub,strict,proved_lean,OperatorMap.strict_basis_add,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,11,sqrt,exp(half(ln(x))),exp;half;ln,domain_guarded,proved_lean,OperatorMapStage2.sqrt_via_exp_half_ln,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,12,sin,"cos(sub(arcsin(1), x))",arcsin;cos;sub,strict,proved_lean,OperatorMapStage3.sin_via_cos_sub_arcsin_one,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,13,avg,"sub(x, half(sub(x, y)))",half;sub,strict,proved_lean,OperatorMapStage3.avg_via_sub_half_sub,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,14,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,15,pow,"exp(mul(y, ln(x)))",exp;ln;mul,strict,proved_lean,OperatorMapStage2.pow_via_exp_mul_ln,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,16,tan,"div(sin(x), cos(x))",cos;div;sin,strict,proved_lean,OperatorMapStage2.tan_via_div_sin_cos,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,17,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,18,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,19,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,20,arsinh,"ln(add(x, sqrt(add(sqr(x), 1))))",add;ln;sqr;sqrt,strict,proved_lean,OperatorMapStage2.arsinh_via_ln_sqrt,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,21,artanh,"half(ln(div(add(1, x), sub(1, x))))",add;div;half;ln;sub,strict,proved_lean,OperatorMapStage2.artanh_via_half_ln,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,22,arcosh,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",add;ln;mul;sqrt;sub,strict,proved_lean,OperatorMapStage2.arcosh_via_ln_sqrt,stage2,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,23,arctan,"arcsin(div(x, hypot(x, 1)))",arcsin;div;hypot,strict,proved_lean,OperatorMapStage3.arctan_via_arcsin_div_hypot,stage3,,
+D4_recursion_proved_all_equiv,arcsin;cos;exp;logx,24,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,1,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,2,exp,"fold(add, A0=0, t0=1, t'=div(t, div(n, x)))",add;div;minus,domain_restricted,proved_lean,OperatorMapStage4.exp_series_mul_free_nonzero,stage4_C_accum_rec,"A0=add(1, minus(1))",add
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,3,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,4,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,5,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,6,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+D4_recursion_proved_all_equiv__from_all_9_rational,inv;half;minus;sqr;add;sub;mul;div;avg,7,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,1,minus,"sub(a, avg(a, x))",avg;sub,strict,proved_lean,OperatorMapStage4.fixed_point_minus_strict,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,2,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,3,sqr,"sub(a, sub(div(a, x), x))",div;sub,domain_restricted,proved_lean,OperatorMapStage4.fixed_point_sqr_mul_free,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,4,inv,"mul(a, sub(2, mul(a, x)))",mul;sub,domain_restricted,proved_lean,OperatorMapStage4.newton_schulz_inv,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,5,half,"div(avg(a, x), avg(1, 2))",avg;div,strict,proved_lean,OperatorMapStage4.fixed_point_half_strict,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,6,add,"sub(x, minus(y))",minus;sub,strict,proved_lean,OperatorMap.strict_basis_add,stage2,,
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,7,exp,"fold(add, A0=0, t0=1, t'=div(t, div(n, x)))",add;div;minus,domain_restricted,proved_lean,OperatorMapStage4.exp_series_mul_free_nonzero,stage4_C_accum_rec,"A0=add(1, minus(1))",add
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,8,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,9,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,10,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,11,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+D4_recursion_proved_all_equiv__from_rational_basis,avg;div;mul;sub,12,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,1,minus,"sub(a, avg(a, x))",avg;sub,strict,proved_lean,OperatorMapStage4.fixed_point_minus_strict,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,2,sqrt,"avg(a, div(x, a))",avg;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,3,sqr,"sub(a, sub(div(a, x), x))",div;sub,domain_restricted,proved_lean,OperatorMapStage4.fixed_point_sqr_mul_free,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,4,half,"div(avg(a, x), avg(1, 2))",avg;div,strict,proved_lean,OperatorMapStage4.fixed_point_half_strict,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,5,inv,"div(avg(a, 1), avg(x, 1))",avg;div,domain_restricted,proved_lean,OperatorMapStage4.linear_relax_inv,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,6,mul,"div(x, inv(y))",div;inv,value_only,proved_lean,OperatorMap.value_only_rebuild_mul,stage2,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,7,add,"sub(x, minus(y))",minus;sub,strict,proved_lean,OperatorMap.strict_basis_add,stage2,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,8,exp,"fold(add, A0=0, t0=1, t'=div(t, div(n, x)))",add;div;minus,domain_restricted,proved_lean,OperatorMapStage4.exp_series_mul_free_nonzero,stage4_C_accum_rec,"A0=add(1, minus(1))",add
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,9,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,10,sinh,"half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,strict,proved_lean,OperatorMapStage2.sinh_via_exp,stage2,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,11,cosh,"half(add(exp(x), exp(minus(x))))",add;exp;half;minus,strict,proved_lean,OperatorMapStage2.cosh_via_exp,stage2,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,12,sigma,"inv(add(1, exp(minus(x))))",add;exp;inv;minus,strict,proved_lean,OperatorMapStage3.sigma_via_inv_add_exp_minus,catalog_sigma,,
+D4_recursion_proved_all_equiv__from_stage1_val_basis_avg_div_sub,avg;div;sub,13,tanh,"div(sinh(x), cosh(x))",cosh;div;sinh,strict,proved_lean,OperatorMapStage2.tanh_via_div_sinh_cosh,stage2,,
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,1,sqrt,"div(add(a, div(x, a)), 2)",add;div,strict,proved_lean,OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,2,half,"div(add(a, x), add(1, 2))",add;div,strict,proved_lean,OperatorMapStage4.fixed_point_half_strict,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,3,inv,"div(add(a, 1), add(x, 1))",add;div,domain_restricted,proved_lean,OperatorMapStage4.linear_relax_inv,stage4_A_1var,,none
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,4,sqr,"div(x, inv(x))",div;inv,value_only,proved_lean,OperatorMap.refusal_split_sqr,stage2,,
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,5,mul,"div(x, inv(y))",div;inv,value_only,proved_lean,OperatorMap.value_only_rebuild_mul,stage2,,
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,6,avg,"half(add(x, y))",add;half,strict,proved_lean,OperatorMap.strict_rebuild_avg,stage2,,
+D4_recursion_proved_all_equiv__from_add_div_only,add;div,7,hypot,"sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,strict,proved_lean,OperatorMapStage2.hypot_via_sqrt_add_sqr,stage2,,
+D4_recursion_proved_all_equiv__from_avg_inv_only,avg;inv,1,sqrt,"(avg(a, inv(b)), avg(b, inv(a)))",avg;inv,domain_restricted,proved_lean,OperatorMapStage4.coupled_avg_inv_sqrt,stage4_B_coupled_2var,,none

@@ -1,0 +1,401 @@
+family,size,expr,used_ops,val_at_half,val_at_1,val_at_2,val_at_3
+C_accum_rec,2,"fold(avg, A0=0, t0=1, t'=inv(n))",avg;inv,0.0128249,0.0128249,0.0128249,0.0128249
+C_accum_rec,2,"fold(add, A0=1, t0=1, t'=div(t, n))",add;div,3.71828183,3.71828183,3.71828183,3.71828183
+C_accum_rec,2,"fold(sub, A0=0, t0=1, t'=div(t, n))",div;sub,-2.71828183,-2.71828183,-2.71828183,-2.71828183
+C_accum_rec,2,"fold(sub, A0=1, t0=1, t'=div(t, n))",div;sub,-1.71828183,-1.71828183,-1.71828183,-1.71828183
+C_accum_rec,2,"fold(avg, A0=0, t0=1, t'=avg(t, x))",avg,0.5,1.0,2.0,3.0
+C_accum_rec,2,"fold(avg, A0=0, t0=1, t'=div(x, n))",avg;div,0.01164152,0.02328304,0.04656607,0.06984911
+C_accum_rec,2,"fold(avg, A0=0, t0=1, t'=div(2, n))",avg;div,0.02564981,0.02564981,0.02564981,0.02564981
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=half(half(t)))",add;half,1.33333333,1.33333333,1.33333333,1.33333333
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=half(half(t)))",add;half,2.33333333,2.33333333,2.33333333,2.33333333
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=half(half(t)))",half;sub,-1.33333333,-1.33333333,-1.33333333,-1.33333333
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=half(half(t)))",half;sub,-0.33333333,-0.33333333,-0.33333333,-0.33333333
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=minus(half(t)))",add;half;minus,0.66666667,0.66666667,0.66666667,0.66666667
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=minus(half(t)))",add;half;minus,1.66666667,1.66666667,1.66666667,1.66666667
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=minus(half(t)))",half;minus;sub,-0.66666667,-0.66666667,-0.66666667,-0.66666667
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=minus(half(t)))",half;minus;sub,0.33333333,0.33333333,0.33333333,0.33333333
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=sqr(half(t)))",add;half;sqr,1.26568604,1.26568604,1.26568604,1.26568604
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=sqr(half(t)))",add;half;sqr,2.26568604,2.26568604,2.26568604,2.26568604
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=sqr(half(t)))",half;sqr;sub,-1.26568604,-1.26568604,-1.26568604,-1.26568604
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=sqr(half(t)))",half;sqr;sub,-0.26568604,-0.26568604,-0.26568604,-0.26568604
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=half(sqr(t)))",add;half;sqr,1.63284302,1.63284302,1.63284302,1.63284302
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=half(sqr(t)))",add;half;sqr,2.63284302,2.63284302,2.63284302,2.63284302
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=half(sqr(t)))",half;sqr;sub,-1.63284302,-1.63284302,-1.63284302,-1.63284302
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=half(sqr(t)))",half;sqr;sub,-0.63284302,-0.63284302,-0.63284302,-0.63284302
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=half(inv(n)))",avg;half;inv,0.00641245,0.00641245,0.00641245,0.00641245
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=minus(inv(n)))",avg;inv;minus,-0.0128249,-0.0128249,-0.0128249,-0.0128249
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=sqr(inv(n)))",add;inv;sqr,2.63235562,2.63235562,2.63235562,2.63235562
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=sqr(inv(n)))",add;inv;sqr,3.63235562,3.63235562,3.63235562,3.63235562
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sqr(inv(n)))",avg;inv;sqr,0.00016454,0.00016454,0.00016454,0.00016454
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=sqr(inv(n)))",inv;sqr;sub,-2.63235562,-2.63235562,-2.63235562,-2.63235562
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=sqr(inv(n)))",inv;sqr;sub,-1.63235562,-1.63235562,-1.63235562,-1.63235562
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(t, n)))",add;avg;inv,0.01282277,0.01282277,0.01282277,0.01282277
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(avg(t, n)))",avg;inv,0.02564126,0.02564126,0.02564126,0.02564126
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=half(div(t, n)))",add;div;half,1.64872127,1.64872127,1.64872127,1.64872127
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=half(div(t, n)))",add;div;half,2.64872127,2.64872127,2.64872127,2.64872127
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=half(div(t, n)))",div;half;sub,-1.64872127,-1.64872127,-1.64872127,-1.64872127
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=half(div(t, n)))",div;half;sub,-0.64872127,-0.64872127,-0.64872127,-0.64872127
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=minus(div(t, n)))",add;div;minus,0.36787944,0.36787944,0.36787944,0.36787944
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=minus(div(t, n)))",add;div;minus,1.36787944,1.36787944,1.36787944,1.36787944
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=minus(div(t, n)))",div;minus;sub,-0.36787944,-0.36787944,-0.36787944,-0.36787944
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=minus(div(t, n)))",div;minus;sub,0.63212056,0.63212056,0.63212056,0.63212056
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=sqr(div(t, n)))",add;div;sqr,2.25694746,2.25694746,2.25694746,2.25694746
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=sqr(div(t, n)))",add;div;sqr,3.25694746,3.25694746,3.25694746,3.25694746
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=sqr(div(t, n)))",div;sqr;sub,-2.25694746,-2.25694746,-2.25694746,-2.25694746
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=sqr(div(t, n)))",div;sqr;sub,-1.25694746,-1.25694746,-1.25694746,-1.25694746
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=inv(add(t, x)))",add;inv;mul,1.688e-05,0.0,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(t, x)))",add;avg;inv,0.78077641,0.61803399,0.41421356,0.30277564
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=inv(add(t, x)))",add;inv;mul,1.081e-05,0.0,0.0,0.0
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=half(mul(t, x)))",half;mul,0.0,0.0,1.0,nan
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=half(mul(t, x)))",avg;half;mul,0.0,0.0,2.0,nan
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(avg(t, x)))",avg;inv,1.18614065,1.0,0.73205081,0.56155281
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=inv(avg(t, x)))",avg;inv,1.18614061,1.0,0.73205081,0.56155281
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=half(avg(t, x)))",avg;half,0.16666667,0.33333333,0.66666667,1.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=minus(avg(t, x)))",avg;minus,-0.16666667,-0.33333333,-0.66666667,-1.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(t, 1)))",add;avg;inv,0.61803399,0.61803399,0.61803399,0.61803399
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(t, 2)))",add;avg;inv,0.41421356,0.41421356,0.41421356,0.41421356
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(avg(t, 2)))",avg;inv,0.73205081,0.73205081,0.73205081,0.73205081
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(sub(t, 2)))",avg;inv;sub,-0.41421356,-0.41421356,-0.41421356,-0.41421356
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(n, x)))",add;avg;inv,0.02301477,0.02275263,0.02224588,0.02176124
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(mul(n, x)))",avg;inv;mul,0.04656607,0.02328304,0.01164152,0.00776101
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(avg(n, x)))",avg;inv,0.04602955,0.04550526,0.04449176,0.04352248
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(n, 1)))",add;avg;inv,0.01266245,0.01266245,0.01266245,0.01266245
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(avg(n, 1)))",avg;inv,0.0253249,0.0253249,0.0253249,0.0253249
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(add(n, 2)))",add;avg;inv,0.01250407,0.01250407,0.01250407,0.01250407
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=inv(avg(n, 2)))",avg;inv,0.02500813,0.02500813,0.02500813,0.02500813
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=half(div(x, n)))",avg;div;half,0.00582076,0.01164152,0.02328304,0.03492455
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=minus(div(x, n)))",avg;div;minus,-0.01164152,-0.02328304,-0.04656607,-0.06984911
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=sqr(div(x, n)))",add;div;sqr,1.40561578,2.6224631,7.48985241,15.60216792
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=sqr(div(x, n)))",add;div;sqr,2.40561578,3.6224631,8.48985241,16.60216792
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sqr(div(x, n)))",avg;div;sqr,0.0001357,0.00054279,0.00217116,0.0048851
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=sqr(div(x, n)))",div;sqr;sub,-1.40561578,-2.6224631,-7.48985241,-15.60216792
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=sqr(div(x, n)))",div;sqr;sub,-0.40561578,-1.6224631,-6.48985241,-14.60216792
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=sqr(div(x, n)))",add;div;sqr,0.90561578,2.6224631,8.48985241,17.60216792
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=sqr(div(x, n)))",add;div;sqr,1.90561578,3.6224631,9.48985241,18.60216792
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=sqr(div(x, n)))",div;sqr;sub,-0.90561578,-2.6224631,-8.48985241,-17.60216792
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=sqr(div(x, n)))",div;sqr;sub,0.09438422,-1.6224631,-7.48985241,-16.60216792
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=minus(div(2, n)))",avg;div;minus,-0.02564981,-0.02564981,-0.02564981,-0.02564981
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=sqr(div(2, n)))",add;div;sqr,7.52942247,7.52942247,7.52942247,7.52942247
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=sqr(div(2, n)))",add;div;sqr,8.52942247,8.52942247,8.52942247,8.52942247
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sqr(div(2, n)))",avg;div;sqr,0.00065815,0.00065815,0.00065815,0.00065815
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=sqr(div(2, n)))",div;sqr;sub,-7.52942247,-7.52942247,-7.52942247,-7.52942247
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=sqr(div(2, n)))",div;sqr;sub,-6.52942247,-6.52942247,-6.52942247,-6.52942247
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, inv(n)))",avg;inv,0.01299616,0.01299616,0.01299616,0.01299616
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, half(n)))",add;div;half,7.3890561,7.3890561,7.3890561,7.3890561
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, half(n)))",add;div;half,8.3890561,8.3890561,8.3890561,8.3890561
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, half(n)))",div;half;sub,-7.3890561,-7.3890561,-7.3890561,-7.3890561
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, half(n)))",div;half;sub,-6.3890561,-6.3890561,-6.3890561,-6.3890561
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, sqr(n)))",add;div;sqr,2.2795853,2.2795853,2.2795853,2.2795853
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, sqr(n)))",add;div;sqr,3.2795853,3.2795853,3.2795853,3.2795853
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, sqr(n)))",div;sqr;sub,-2.2795853,-2.2795853,-2.2795853,-2.2795853
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, sqr(n)))",div;sqr;sub,-1.2795853,-1.2795853,-1.2795853,-1.2795853
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, inv(x)))",avg;inv,2.0,1.0,0.5,0.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, half(x)))",avg;half,0.25,0.5,1.0,1.5
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=avg(t, half(x)))",avg;half;mul,0.0,0.0,4.76846206,nan
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, sqr(x)))",avg;sqr,0.25,1.0,4.0,9.0
+C_accum_rec,3,"fold(avg, A0=1, t0=1, t'=avg(t, half(1)))",avg;half,0.5,0.5,0.5,0.5
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(t, n)))",add;div,1.78154633,1.78154633,1.78154633,1.78154633
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(t, n)))",add;div,2.78154633,2.78154633,2.78154633,2.78154633
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(t, n)))",add;div;sub,-1.78154633,-1.78154633,-1.78154633,-1.78154633
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(t, n)))",add;div;sub,-0.78154633,-0.78154633,-0.78154633,-0.78154633
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, avg(t, n)))",add;avg;div,3.29075533,3.29075533,3.29075533,3.29075533
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, avg(t, n)))",add;avg;div,4.29075533,4.29075533,4.29075533,4.29075533
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, avg(t, n)))",avg;div;sub,-3.29075533,-3.29075533,-3.29075533,-3.29075533
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, avg(t, n)))",avg;div;sub,-2.29075533,-2.29075533,-2.29075533,-2.29075533
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=mul(t, div(t, n)))",add;div;mul,2.58507005,2.58507005,2.58507005,2.58507005
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=mul(t, div(t, n)))",add;div;mul,3.58507005,3.58507005,3.58507005,3.58507005
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=mul(t, div(t, n)))",div;mul;sub,-2.58507005,-2.58507005,-2.58507005,-2.58507005
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=mul(t, div(t, n)))",div;mul;sub,-1.58507005,-1.58507005,-1.58507005,-1.58507005
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(t, add(t, x)))",add;avg;div,0.5,0.02275263,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(t, avg(t, x)))",avg;div,1.5,1.0,0.04449176,2e-08
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=div(t, avg(t, x)))",avg;div,1.5,1.0,0.04550526,3e-08
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=mul(t, sub(t, x)))",avg;mul;sub,0.0,0.0,3.0,nan
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=mul(t, sub(t, x)))",add;mul;sub,1.5,2.0,3.0,4.0
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=mul(t, sub(t, x)))",mul;sub,0.5,0.0,-1.0,-2.0
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(t, 2)))",add;div,1.60669515,1.60669515,1.60669515,1.60669515
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(t, 2)))",add;div,2.60669515,2.60669515,2.60669515,2.60669515
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(t, 2)))",add;div;sub,-1.60669515,-1.60669515,-1.60669515,-1.60669515
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(t, 2)))",add;div;sub,-0.60669515,-0.60669515,-0.60669515,-0.60669515
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, sub(t, 2)))",add;div;sub,0.1920055,0.1920055,0.1920055,0.1920055
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, sub(t, 2)))",add;div;sub,1.1920055,1.1920055,1.1920055,1.1920055
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, sub(t, 2)))",div;sub,-0.1920055,-0.1920055,-0.1920055,-0.1920055
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, sub(t, 2)))",div;sub,0.8079945,0.8079945,0.8079945,0.8079945
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(n, x)))",add;div,2.03007847,1.71828183,1.43656366,1.30969097
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(n, x)))",add;div,3.03007847,2.71828183,2.43656366,2.30969097
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(n, x)))",add;div;sub,-2.03007847,-1.71828183,-1.43656366,-1.30969097
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(n, x)))",add;div;sub,-1.03007847,-0.71828183,-0.43656366,-0.30969097
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, add(n, x)))",add;div,1.01503923,1.71828183,2.87312731,3.92907291
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, add(n, x)))",add;div,2.01503923,2.71828183,3.87312731,4.92907291
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, add(n, x)))",add;div;sub,-1.01503923,-1.71828183,-2.87312731,-3.92907291
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, add(n, x)))",add;div;sub,-0.01503923,-0.71828183,-1.87312731,-2.92907291
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, mul(n, x)))",add;div;mul,7.3890561,2.71828183,1.64872127,1.39561243
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, mul(n, x)))",add;div;mul,8.3890561,3.71828183,2.64872127,2.39561243
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, mul(n, x)))",div;mul;sub,-7.3890561,-2.71828183,-1.64872127,-1.39561243
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, mul(n, x)))",div;mul;sub,-6.3890561,-1.71828183,-0.64872127,-0.39561243
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, mul(n, x)))",add;div;mul,3.69452805,2.71828183,3.29744254,4.18683728
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, mul(n, x)))",add;div;mul,4.69452805,3.71828183,4.29744254,5.18683728
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, mul(n, x)))",div;mul;sub,-3.69452805,-2.71828183,-3.29744254,-4.18683728
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, mul(n, x)))",div;mul;sub,-2.69452805,-1.71828183,-2.29744254,-3.18683728
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, avg(n, x)))",add;avg;div,4.41971962,3.19452805,2.19452805,1.79179207
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, avg(n, x)))",add;avg;div,5.41971962,4.19452805,3.19452805,2.79179207
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, avg(n, x)))",avg;div;sub,-4.41971962,-3.19452805,-2.19452805,-1.79179207
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, avg(n, x)))",avg;div;sub,-3.41971962,-2.19452805,-1.19452805,-0.79179207
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, avg(n, x)))",add;avg;div,2.20985981,3.19452805,4.3890561,5.37537622
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, avg(n, x)))",add;avg;div,3.20985981,4.19452805,5.3890561,6.37537622
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, avg(n, x)))",avg;div;sub,-2.20985981,-3.19452805,-4.3890561,-5.37537622
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, avg(n, x)))",avg;div;sub,-1.20985981,-2.19452805,-3.3890561,-4.37537622
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, div(n, x)))",add;div,2.64872127,3.71828183,8.3890561,21.08553692
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, div(n, x)))",div;sub,-1.64872127,-2.71828183,-7.3890561,-20.08553692
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, div(n, x)))",div;sub,-0.64872127,-1.71828183,-6.3890561,-19.08553692
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, div(n, x)))",add;div,0.82436064,2.71828183,14.7781122,60.25661077
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, div(n, x)))",add;div,1.82436064,3.71828183,15.7781122,61.25661077
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, div(n, x)))",div;sub,-0.82436064,-2.71828183,-14.7781122,-60.25661077
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, div(n, x)))",div;sub,0.17563936,-1.71828183,-13.7781122,-59.25661077
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(n, 1)))",add;div,1.71828183,1.71828183,1.71828183,1.71828183
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(n, 1)))",add;div;sub,-0.71828183,-0.71828183,-0.71828183,-0.71828183
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, avg(n, 1)))",add;avg;div,3.19452805,3.19452805,3.19452805,3.19452805
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, avg(n, 1)))",add;avg;div,4.19452805,4.19452805,4.19452805,4.19452805
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, avg(n, 1)))",avg;div;sub,-3.19452805,-3.19452805,-3.19452805,-3.19452805
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, avg(n, 1)))",avg;div;sub,-2.19452805,-2.19452805,-2.19452805,-2.19452805
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(n, 2)))",add;div,1.43656366,1.43656366,1.43656366,1.43656366
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(n, 2)))",add;div,2.43656366,2.43656366,2.43656366,2.43656366
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(n, 2)))",add;div;sub,-1.43656366,-1.43656366,-1.43656366,-1.43656366
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(n, 2)))",add;div;sub,-0.43656366,-0.43656366,-0.43656366,-0.43656366
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, avg(n, 2)))",add;avg;div,2.19452805,2.19452805,2.19452805,2.19452805
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, avg(n, 2)))",avg;div;sub,-1.19452805,-1.19452805,-1.19452805,-1.19452805
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=mul(t, sub(x, t)))",avg;mul;sub,-0.5,0.0,1.0,2.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, div(x, n)))",avg;div,0.01193416,0.02386832,0.04773665,0.07160497
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, add(x, x)))",add;avg,1.0,2.0,4.0,6.0
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=avg(t, div(x, x)))",avg;div;mul,0.2887881,1.0,4.76846206,14.30538617
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(t, div(x, x)))",avg;div,3.46274662,1.0,0.20971122,0.06990374
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(t, add(x, 1)))",add;avg;div,3e-08,0.0,0.0,0.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(t, add(x, 1)))",add;avg;div,8e-08,0.0,0.0,0.0
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(x, 1)))",add;div,2.99999996,2.0,1.5,1.33333333
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(x, 1)))",add;div,3.99999996,3.0,2.5,2.33333333
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(x, 1)))",add;div;sub,-2.99999996,-2.0,-1.5,-1.33333333
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(x, 1)))",add;div;sub,-1.99999996,-1.0,-0.5,-0.33333333
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, add(x, 1)))",add;div,1.49999998,2.0,3.0,4.0
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, add(x, 1)))",add;div,2.49999998,3.0,4.0,5.0
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=div(t, add(x, 1)))",add;avg;div,2e-08,0.0,0.0,0.0
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, add(x, 1)))",add;div;sub,-1.49999998,-2.0,-3.0,-4.0
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, add(x, 1)))",add;div;sub,-0.49999998,-1.0,-2.0,-3.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, avg(x, 1)))",avg,0.75,1.0,1.5,2.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, add(x, 2)))",add;avg,2.5,3.0,4.0,5.0
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(x, 2)))",add;div,1.66666667,1.5,1.33333333,1.25
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(x, 2)))",add;div,2.66666667,2.5,2.33333333,2.25
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(x, 2)))",add;div;sub,-1.66666667,-1.5,-1.33333333,-1.25
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(x, 2)))",add;div;sub,-0.66666667,-0.5,-0.33333333,-0.25
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, add(x, 2)))",add;div,0.83333333,1.5,2.66666667,3.75
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, add(x, 2)))",add;div,1.83333333,2.5,3.66666667,4.75
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, add(x, 2)))",add;div;sub,-0.83333333,-1.5,-2.66666667,-3.75
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, add(x, 2)))",add;div;sub,0.16666667,-0.5,-1.66666667,-2.75
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, avg(x, 2)))",avg,1.25,1.5,2.0,2.5
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(t, avg(x, 2)))",avg;div,6.697e-05,3e-08,0.0,0.0
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, avg(x, 2)))",add;avg;div,4.99978222,2.99999996,2.0,1.66666667
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, avg(x, 2)))",add;avg;div,5.99978222,3.99999996,3.0,2.66666667
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(t, avg(x, 2)))",avg;div,7.259e-05,4e-08,0.0,0.0
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, avg(x, 2)))",avg;div;sub,-4.99978222,-2.99999996,-2.0,-1.66666667
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, avg(x, 2)))",avg;div;sub,-3.99978222,-1.99999996,-1.0,-0.66666667
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(t, avg(x, 2)))",add;avg;div,2.49989111,2.99999996,4.0,5.0
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(t, avg(x, 2)))",add;avg;div,3.49989111,3.99999996,5.0,6.0
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=div(t, avg(x, 2)))",avg;div,3.63e-05,4e-08,0.0,0.0
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(t, avg(x, 2)))",avg;div;sub,-2.49989111,-2.99999996,-4.0,-5.0
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(t, avg(x, 2)))",avg;div;sub,-1.49989111,-1.99999996,-3.0,-4.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, sub(x, 2)))",avg;sub,-1.5,-1.0,0.0,1.0
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(t, add(1, 2)))",add;div,1.5,1.5,1.5,1.5
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(t, add(1, 2)))",add;div,2.5,2.5,2.5,2.5
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(t, add(1, 2)))",add;div;sub,-1.5,-1.5,-1.5,-1.5
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(t, add(1, 2)))",add;div;sub,-0.5,-0.5,-0.5,-0.5
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, div(2, t)))",avg;div,1.41421356,1.41421356,1.41421356,1.41421356
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, div(2, n)))",avg;div,0.02599231,0.02599231,0.02599231,0.02599231
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, sub(2, x)))",avg;sub,1.5,1.0,0.0,-1.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(t, div(2, x)))",avg;div,4.0,2.0,1.0,0.66666667
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(t, div(2, x)))",avg;div,0.0,0.0,0.20971122,nan
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=div(n, add(t, n)))",add;div;mul,0.01953058,0.01953058,0.01953058,0.01953058
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, add(t, n)))",add;avg;div,0.98749593,0.98749593,0.98749593,0.98749593
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, avg(t, n)))",avg;div,1.95118971,1.95118971,1.95118971,1.95118971
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=div(n, add(n, x)))",add;div;mul,0.13247839,0.02222222,0.00096618,6.167e-05
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, add(n, x)))",add;avg;div,0.98849261,0.97724737,0.95550824,0.93471629
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=div(n, add(n, x)))",add;div;mul,0.06623919,0.02222222,0.00193237,0.00018501
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, avg(n, x)))",avg;div,1.97698523,1.95449474,1.91101648,1.86943257
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=div(n, add(n, 1)))",add;div;mul,0.0125,0.0125,0.0125,0.0125
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, add(n, 1)))",add;avg;div,0.98733755,0.98733755,0.98733755,0.98733755
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, avg(n, 1)))",avg;div,1.9746751,1.9746751,1.9746751,1.9746751
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=div(n, add(n, 2)))",add;div;mul,0.00030864,0.00030864,0.00030864,0.00030864
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, add(n, 2)))",add;avg;div,0.97499187,0.97499187,0.97499187,0.97499187
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(n, avg(n, 2)))",avg;div,1.94998374,1.94998374,1.94998374,1.94998374
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, inv(t)))",add;avg;inv,1.28077641,1.61803399,2.41421356,3.30277564
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=add(x, inv(t)))",add;avg;inv,1.28077641,1.61803399,2.41421356,3.30277564
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=add(x, inv(t)))",add;div;inv,2.347e-05,0.0,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, inv(t)))",avg;inv,0.84307034,1.0,1.3660254,1.78077641
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=avg(x, inv(t)))",avg;inv,0.84307031,1.0,1.3660254,1.78077641
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, half(t)))",avg;half,0.33333333,0.66666667,1.33333333,2.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, inv(n)))",add;avg;inv,0.52328304,1.02328304,2.02328304,3.02328304
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, inv(n)))",avg;inv,0.26164152,0.51164152,1.01164152,1.51164152
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(x, inv(n)))",avg;inv;sub,0.47671696,0.97671696,1.97671696,2.97671696
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, half(n)))",avg;div;half,0.02328304,0.04656607,0.09313215,0.13969822
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(x, sqr(n)))",add;div;sqr,1.81123155,2.6224631,4.2449262,5.86738931
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(x, sqr(n)))",add;div;sqr,2.81123155,3.6224631,5.2449262,6.86738931
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, sqr(n)))",avg;div;sqr,0.00027139,0.00054279,0.00108558,0.00162837
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(x, sqr(n)))",div;sqr;sub,-1.81123155,-2.6224631,-4.2449262,-5.86738931
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(x, sqr(n)))",div;sqr;sub,-0.81123155,-1.6224631,-3.2449262,-4.86738931
+C_accum_rec,3,"fold(add, A0=0, t0=x, t'=div(x, sqr(n)))",add;div;sqr,1.31123155,2.6224631,5.2449262,7.86738931
+C_accum_rec,3,"fold(add, A0=1, t0=x, t'=div(x, sqr(n)))",add;div;sqr,2.31123155,3.6224631,6.2449262,8.86738931
+C_accum_rec,3,"fold(sub, A0=0, t0=x, t'=div(x, sqr(n)))",div;sqr;sub,-1.31123155,-2.6224631,-5.2449262,-7.86738931
+C_accum_rec,3,"fold(sub, A0=1, t0=x, t'=div(x, sqr(n)))",div;sqr;sub,-0.31123155,-1.6224631,-4.2449262,-6.86738931
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(t, n)))",add;avg;div,0.01163828,0.02327008,0.04651429,0.06973274
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, n)))",avg;div,0.02327008,0.04651429,0.0929255,0.13923432
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, div(t, n)))",add;avg;div,0.51192638,1.02385276,2.04770553,3.07155829
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, div(t, n)))",avg;div,0.25294555,0.50589109,1.01178218,1.51767327
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(x, div(t, n)))",avg;div;sub,0.48862972,0.97725945,1.9545189,2.93177835
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(t, x)))",add;avg;div,0.5,0.61803399,0.73205081,0.79128785
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, avg(t, x)))",add;avg,1.5,3.0,6.0,9.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, x)))",avg;div,0.78077641,1.0,1.23606798,1.37228132
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(x, div(t, x)))",avg;div,0.0,1.0,3.47e-06,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(t, 1)))",add;avg;div,0.3660254,0.61803399,1.0,1.30277564
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=div(x, add(t, 1)))",add;div;mul,0.0,0.0,1.5,nan
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, avg(t, 1)))",add;avg,2.0,3.0,5.0,7.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, avg(t, 1)))",avg,0.66666667,1.0,1.66666667,2.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(x, avg(t, 1)))",avg;sub,0.0,0.33333333,1.0,1.66666667
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=sub(x, avg(t, 1)))",avg;mul;sub,0.0,0.0,1.13739789,nan
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, 1)))",avg;div,0.61803399,1.0,1.56155281,1.99999999
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(t, 2)))",add;avg;div,0.22474487,0.41421356,0.73205081,1.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, avg(t, 2)))",add;avg,3.0,4.0,6.0,8.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, avg(t, 2)))",avg,1.0,1.33333333,2.0,2.66666667
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(x, avg(t, 2)))",avg;sub,-0.33333333,0.0,0.66666667,1.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, 2)))",avg;div,0.41421356,0.73205081,1.23606798,1.64575131
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, sub(t, 2)))",avg;div;sub,-0.22474487,-0.41421356,-0.73205081,-1.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(n, x)))",add;avg;div,0.01150739,0.02275263,0.04449176,0.06528371
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, mul(n, x)))",avg;div;mul,0.02328304,0.02328304,0.02328304,0.02328304
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(n, x)))",avg;div,0.02301477,0.04550526,0.08898352,0.13056743
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, div(n, x)))",avg;div,0.00582076,0.02328304,0.09313215,0.20954733
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(n, 1)))",add;avg;div,0.01137631,0.02275263,0.04550526,0.06825789
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(n, 1)))",avg;div,0.02275263,0.04550526,0.09101052,0.13651578
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, add(n, 2)))",add;avg;div,0.01112294,0.02224588,0.04449176,0.06673764
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(x, avg(n, 2)))",avg;div,0.02224588,0.04449176,0.08898352,0.13347528
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, div(x, t)))",add;avg;div,1.0,1.61803399,2.73205081,3.79128785
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, div(x, t)))",avg;div,0.6403882,1.0,1.61803399,2.18614066
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, div(x, n)))",add;avg;div,0.51164152,1.02328304,2.04656607,3.06984911
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, div(x, n)))",avg;div,0.25582076,0.51164152,1.02328304,1.53492455
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(x, div(x, n)))",avg;div;sub,0.48835848,0.97671696,1.95343393,2.93015089
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, sub(1, t)))",avg;sub,0.5,0.66666667,1.0,1.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, sub(2, t)))",avg;sub,0.83333333,1.0,1.33333333,1.66666667
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, div(2, t)))",add;avg;div,1.68614061,2.0,2.73205081,3.56155281
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=add(x, div(2, t)))",add;avg;div,1.68614055,2.0,2.73205081,3.56155281
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, div(2, t)))",avg;div,1.13278147,1.28077641,1.61803399,2.0
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(x, div(2, t)))",avg;div,0.00391749,1.688e-05,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=avg(x, div(2, t)))",avg;div,1.13277739,1.28077641,1.61803399,2.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(x, div(2, t)))",avg;div,0.00533404,1.688e-05,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(x, div(2, n)))",add;avg;div,0.54656607,1.04656607,2.04656607,3.04656607
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(x, div(2, n)))",avg;div,0.27328304,0.52328304,1.02328304,1.52328304
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(x, div(2, n)))",avg;div;sub,0.45343393,0.95343393,1.95343393,2.95343393
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(1, inv(t)))",add;avg;inv,1.61803399,1.61803399,1.61803399,1.61803399
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(1, inv(n)))",add;avg;inv,1.0128249,1.0128249,1.0128249,1.0128249
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(1, inv(n)))",avg;inv,0.50641245,0.50641245,0.50641245,0.50641245
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(1, inv(n)))",avg;inv;sub,0.9871751,0.9871751,0.9871751,0.9871751
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(1, div(t, n)))",add;avg;div,1.01299381,1.01299381,1.01299381,1.01299381
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=add(1, div(t, n)))",add;div,0.00506852,0.00506852,0.00506852,0.00506852
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(1, div(t, n)))",avg;div,0.5032272,0.5032272,0.5032272,0.5032272
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(1, div(t, n)))",avg;div;sub,0.98733961,0.98733961,0.98733961,0.98733961
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(1, avg(t, x)))",avg;sub,0.5,0.33333333,0.0,-0.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(1, div(x, t)))",add;avg;div,1.3660254,1.61803399,2.0,2.30277564
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=add(1, div(x, t)))",add;div,1.02e-06,0.0,0.0,0.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=add(1, div(x, t)))",add;div,1.6e-06,0.0,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(1, div(x, t)))",avg;div,0.80901699,1.0,1.28077641,1.5
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(1, div(x, n)))",add;avg;div,1.01164152,1.02328304,1.04656607,1.06984911
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=add(1, div(x, n)))",add;div,0.26495677,0.02222222,0.00048309,2.056e-05
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(1, div(x, n)))",avg;div,0.50582076,0.51164152,0.52328304,0.53492455
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=sub(1, div(x, n)))",div;mul;sub,0.0848135,0.0,-0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(1, div(x, n)))",avg;div;sub,0.98835848,0.97671696,0.95343393,0.93015089
+C_accum_rec,3,"fold(mul, A0=1, t0=x, t'=sub(1, div(x, n)))",div;mul;sub,0.04240675,0.0,-0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(1, div(2, t)))",avg;div,1.28077641,1.28077641,1.28077641,1.28077641
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(1, div(2, n)))",add;avg;div,1.02564981,1.02564981,1.02564981,1.02564981
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(1, div(2, n)))",avg;div,0.5128249,0.5128249,0.5128249,0.5128249
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(1, div(2, n)))",avg;div;sub,0.97435019,0.97435019,0.97435019,0.97435019
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, inv(t)))",add;avg;inv,2.41421356,2.41421356,2.41421356,2.41421356
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(2, inv(t)))",avg;inv,1.3660254,1.3660254,1.3660254,1.3660254
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, inv(n)))",add;avg;inv,2.0128249,2.0128249,2.0128249,2.0128249
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(2, inv(n)))",avg;inv,1.00641245,1.00641245,1.00641245,1.00641245
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(2, inv(n)))",avg;div;inv,0.09923812,0.09923812,0.09923812,0.09923812
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(2, inv(n)))",avg;inv;sub,1.9871751,1.9871751,1.9871751,1.9871751
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, half(n)))",avg;div;half,0.05129962,0.05129962,0.05129962,0.05129962
+C_accum_rec,3,"fold(add, A0=0, t0=1, t'=div(2, sqr(n)))",add;div;sqr,4.26471123,4.26471123,4.26471123,4.26471123
+C_accum_rec,3,"fold(add, A0=1, t0=1, t'=div(2, sqr(n)))",add;div;sqr,5.26471123,5.26471123,5.26471123,5.26471123
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, sqr(n)))",avg;div;sqr,0.00032907,0.00032907,0.00032907,0.00032907
+C_accum_rec,3,"fold(sub, A0=0, t0=1, t'=div(2, sqr(n)))",div;sqr;sub,-4.26471123,-4.26471123,-4.26471123,-4.26471123
+C_accum_rec,3,"fold(sub, A0=1, t0=1, t'=div(2, sqr(n)))",div;sqr;sub,-3.26471123,-3.26471123,-3.26471123,-3.26471123
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(t, n)))",avg;div,0.05126544,0.05126544,0.05126544,0.05126544
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, div(t, n)))",add;avg;div,2.02598761,2.02598761,2.02598761,2.02598761
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(2, div(t, n)))",avg;div,1.0064544,1.0064544,1.0064544,1.0064544
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(2, div(t, n)))",avg;div,0.07850135,0.07850135,0.07850135,0.07850135
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(2, div(t, n)))",avg;div;sub,1.97467921,1.97467921,1.97467921,1.97467921
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(2, mul(t, x)))",avg;div;mul,3.47e-06,0.0,0.0,0.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(2, mul(t, x)))",avg;div;mul,7.95e-06,0.0,0.0,0.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=sub(2, mul(t, x)))",div;mul;sub,5.48e-06,1.0,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, avg(t, x)))",add;avg,4.5,5.0,6.0,7.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(2, avg(t, x)))",avg,1.5,1.66666667,2.0,2.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(2, avg(t, x)))",avg;sub,1.16666667,1.0,0.66666667,0.33333333
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(t, x)))",avg;div,1.76555949,1.56155281,1.23606798,1.0
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=div(2, avg(t, x)))",avg;div,0.0,0.0,8.445e-05,1.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=div(2, avg(t, x)))",avg;div,0.0,0.0,5.219e-05,0.46666667
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(t, 1)))",avg;div,1.56155281,1.56155281,1.56155281,1.56155281
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(t, 2)))",avg;div,1.23606798,1.23606798,1.23606798,1.23606798
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, sub(t, 2)))",avg;div;sub,-0.73205081,-0.73205081,-0.73205081,-0.73205081
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, mul(n, x)))",avg;div;mul,0.09313215,0.04656607,0.02328304,0.01552202
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(n, x)))",avg;div,0.09205909,0.09101052,0.08898352,0.08704495
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(n, 1)))",avg;div,0.05064981,0.05064981,0.05064981,0.05064981
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(2, avg(n, 2)))",avg;div,0.05001626,0.05001626,0.05001626,0.05001626
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, div(x, t)))",add;avg;div,2.22474487,2.41421356,2.73205081,3.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(2, div(x, t)))",avg;div,1.20710678,1.3660254,1.61803399,1.82287566
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(2, div(x, t)))",avg;div,0.00024559,1.02e-06,0.0,0.0
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(2, div(x, t)))",avg;div,0.00041925,1.02e-06,0.0,0.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, div(x, n)))",add;avg;div,2.01164152,2.02328304,2.04656607,2.06984911
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=avg(2, div(x, n)))",avg;div,1.00582076,1.01164152,1.02328304,1.03492455
+C_accum_rec,3,"fold(div, A0=1, t0=1, t'=avg(2, div(x, n)))",avg;div,0.35069082,0.13247839,0.02222222,0.00436742
+C_accum_rec,3,"fold(div, A0=1, t0=x, t'=avg(2, div(x, n)))",avg;div,0.70138164,0.13247839,0.01111111,0.00145581
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(2, div(x, n)))",avg;div;sub,1.98835848,1.97671696,1.95343393,1.93015089
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, div(2, t)))",add;avg;div,2.73205081,2.73205081,2.73205081,2.73205081
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=add(2, div(2, n)))",add;avg;div,2.02564981,2.02564981,2.02564981,2.02564981
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(2, div(2, n)))",avg;div;sub,1.97435019,1.97435019,1.97435019,1.97435019
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(inv(t), 2))",avg;inv;sub,-2.41421356,-2.41421356,-2.41421356,-2.41421356
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(half(t), x))",avg;half;sub,-1.0,-2.0,-4.0,-6.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(inv(n), x))",avg;inv;sub,-0.47671696,-0.97671696,-1.97671696,-2.97671696
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(inv(n), 1))",avg;inv;sub,-0.9871751,-0.9871751,-0.9871751,-0.9871751
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(inv(n), 2))",avg;inv;sub,-1.9871751,-1.9871751,-1.9871751,-1.9871751
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(t, n), n))",avg;div;sub,-1.01299381,-1.01299381,-1.01299381,-1.01299381
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(div(t, n), x))",avg;div;sub,-0.51192638,-1.02385276,-2.04770553,-3.07155829
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(div(t, n), 2))",avg;div;sub,-2.02598761,-2.02598761,-2.02598761,-2.02598761
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(add(t, x), n))",add;avg;div,0.01192638,0.02385276,0.04770553,0.07155829
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(avg(t, x), n))",avg;div,0.00589109,0.01178218,0.02356436,0.03534655
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(avg(t, x), 2))",avg;sub,-3.5,-3.0,-2.0,-1.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(t, x), n))",avg;div;sub,-0.01192638,-0.02385276,-0.04770553,-0.07155829
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(add(t, 1), n))",add;avg;div,0.01299381,0.01299381,0.01299381,0.01299381
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(avg(t, 1), n))",avg;div,0.0064544,0.0064544,0.0064544,0.0064544
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(avg(t, 1), x))",avg;sub,0.0,-1.0,-3.0,-5.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(t, 1), n))",avg;div;sub,-0.01299381,-0.01299381,-0.01299381,-0.01299381
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(add(t, 2), n))",add;avg;div,0.02598761,0.02598761,0.02598761,0.02598761
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(avg(t, 2), n))",avg;div,0.01290879,0.01290879,0.01290879,0.01290879
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(avg(t, 2), x))",avg;sub,1.0,0.0,-2.0,-4.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(t, 2), n))",avg;div;sub,-0.02598761,-0.02598761,-0.02598761,-0.02598761
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(x, t), n))",avg;div;sub,0.01137028,0.02274055,0.0454811,0.06822165
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=sub(div(x, t), 2))",avg;div;sub,-2.22474487,-2.41421356,-2.73205081,-3.0
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(x, n), n))",avg;div;sub,-0.98835848,-0.97671696,-0.95343393,-0.93015089
+C_accum_rec,3,"fold(mul, A0=1, t0=1, t'=sub(div(x, n), t))",div;mul;sub,1e-08,-0.0,-0.0,nan
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(div(x, n), x))",avg;div;sub,-0.48835848,-0.97671696,-1.95343393,-2.93015089
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(div(x, n), 2))",avg;div;sub,-1.98835848,-1.97671696,-1.95343393,-1.93015089
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(add(x, 1), n))",add;avg;div,0.03492455,0.04656607,0.06984911,0.09313215
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(avg(x, 1), n))",avg;div,0.01746228,0.02328304,0.03492455,0.04656607
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(x, 1), n))",avg;div;sub,-0.01164152,0.0,0.02328304,0.04656607
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(add(x, 2), n))",add;avg;div,0.05820759,0.06984911,0.09313215,0.11641518
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(avg(x, 2), n))",avg;div,0.0291038,0.03492455,0.04656607,0.05820759
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(x, 2), n))",avg;div;sub,-0.03492455,-0.02328304,0.0,0.02328304
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(1, t), n))",avg;div;sub,0.01266039,0.01266039,0.01266039,0.01266039
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(1, x), n))",avg;div;sub,0.01164152,0.0,-0.02328304,-0.04656607
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(add(1, 2), n))",add;avg;div,0.03847471,0.03847471,0.03847471,0.03847471
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(avg(1, 2), n))",avg;div,0.01923736,0.01923736,0.01923736,0.01923736
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(2, t), n))",avg;div;sub,0.02532079,0.02532079,0.02532079,0.02532079
+C_accum_rec,3,"fold(avg, A0=0, t0=x, t'=sub(div(2, t), x))",avg;div;sub,-1.68614015,1.0,-2.73205081,-3.56155281
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(2, n), n))",avg;div;sub,-0.97435019,-0.97435019,-0.97435019,-0.97435019
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(div(2, n), x))",avg;div;sub,-0.45343393,-0.95343393,-1.95343393,-2.95343393
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=sub(div(2, n), 2))",avg;div;sub,-1.97435019,-1.97435019,-1.97435019,-1.97435019
+C_accum_rec,3,"fold(avg, A0=0, t0=1, t'=div(sub(2, x), n))",avg;div;sub,0.03492455,0.02328304,0.0,-0.02328304

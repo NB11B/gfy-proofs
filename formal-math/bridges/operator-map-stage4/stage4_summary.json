@@ -1,0 +1,66 @@
+{
+  "family_a": {
+    "raw_counts": {
+      "0": 4,
+      "1": 78,
+      "2": 1376,
+      "3": 24296
+    },
+    "distinct_with_a": 7278,
+    "outcome_counts": {
+      "periodic": 855,
+      "closed_form": 1026,
+      "convergent": 3667,
+      "refused": 235,
+      "divergent": 988,
+      "undetermined": 507
+    },
+    "elapsed_s": 28.42
+  },
+  "family_b": {
+    "raw_counts": {
+      "0": 2,
+      "1": 25,
+      "2": 342,
+      "3": 4424
+    },
+    "pairs_enumerated": 18742,
+    "outcome_counts": {
+      "divergent": 8592,
+      "convergent": 2122,
+      "closed_form": 804,
+      "refused": 3531,
+      "undetermined": 3337,
+      "periodic": 356
+    },
+    "elapsed_s": 16.99
+  },
+  "family_c": {
+    "raw_counts": {
+      "0": 5,
+      "1": 115,
+      "2": 2769
+    },
+    "term_recurrences": 1142,
+    "total_instances": 17380,
+    "outcome_counts": {
+      "divergent": 8288,
+      "closed_form": 3355,
+      "convergent": 2851,
+      "periodic": 57,
+      "undetermined": 1269,
+      "refused": 1560
+    },
+    "elapsed_s": 6.56
+  },
+  "total_matches": 50,
+  "matches_by_target": {
+    "minus": 20,
+    "sqrt": 10,
+    "half": 5,
+    "sqr": 4,
+    "inv": 7,
+    "e": 2,
+    "exp": 2
+  }
+}

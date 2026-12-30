@@ -1,0 +1,31 @@
+family,size,expr,used_ops,target,target_kind,domain_status,basin,matched_x_count,domain_x_count,screening
+A_1var,2,"half(sub(a, x))",half;sub,minus,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,2,"avg(a, div(x, a))",avg;div,sqrt,unary_op,strict_on_grid,x in [0..5] (8/8 dom pts),8,8,original
+A_1var,3,"sub(a, half(avg(a, x)))",avg;half;sub,minus,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"avg(a, inv(div(a, x)))",avg;div;inv,sqrt,unary_op,domain_restricted,x in [1/4..5] (7/8 dom pts),7,8,original
+A_1var,3,"avg(a, inv(div(2, x)))",avg;div;inv,half,unary_op,domain_restricted,x in [-2..5] (11/12 dom pts),11,12,original
+A_1var,3,"avg(a, avg(a, div(x, a)))",avg;div,sqrt,unary_op,strict_on_grid,x in [0..5] (8/8 dom pts),8,8,original
+A_1var,3,"avg(a, div(x, inv(x)))",avg;div;inv,sqr,unary_op,domain_restricted,x in [-2..5] (11/12 dom pts),11,12,original
+A_1var,3,"add(a, sub(x, div(a, x)))",add;div;sub,sqr,unary_op,domain_restricted,x in [-1..5] (8/12 dom pts),8,12,original
+A_1var,3,"sub(a, sub(x, div(a, x)))",div;sub,sqr,unary_op,domain_restricted,x in [-2..1] (5/12 dom pts),5,12,widened
+A_1var,3,"add(a, sub(1, mul(a, x)))",add;mul;sub,inv,unary_op,domain_restricted,x in [1/4..2] (5/11 dom pts),5,11,widened
+A_1var,3,"sub(a, sub(1, mul(a, x)))",mul;sub,inv,unary_op,domain_restricted,x in [-1..2] (6/11 dom pts),6,11,widened
+A_1var,3,"add(a, add(1, div(a, x)))",add;div,minus,unary_op,domain_restricted,x in [-2..-1/4] (4/12 dom pts),4,12,widened
+A_1var,3,"sub(a, add(1, div(a, x)))",add;div;sub,minus,unary_op,domain_restricted,x in [-2..5] (9/12 dom pts),9,12,original
+A_1var,3,"add(a, avg(1, div(a, x)))",add;avg;div,minus,unary_op,domain_restricted,x in [-2..-1/4] (4/12 dom pts),4,12,widened
+A_1var,3,"add(a, add(1, div(x, a)))",add;div,minus,unary_op,domain_restricted,x in [-2..-1/4] (4/12 dom pts),4,12,widened
+A_1var,3,"sub(a, add(1, div(x, a)))",add;div;sub,minus,unary_op,domain_restricted,x in [-2..5] (11/12 dom pts),11,12,widened
+A_1var,3,"add(a, avg(1, div(x, a)))",add;avg;div,minus,unary_op,domain_restricted,x in [-2..-1/4] (4/12 dom pts),4,12,widened
+A_1var,3,"sub(a, avg(1, div(x, a)))",avg;div;sub,minus,unary_op,domain_restricted,x in [-2..5] (11/12 dom pts),11,12,widened
+A_1var,3,"mul(a, sub(2, mul(a, x)))",mul;sub,inv,unary_op,domain_restricted,x in [1/4..5] (7/11 dom pts),7,11,original
+A_1var,3,"mul(a, add(2, div(a, x)))",add;div;mul,minus,unary_op,domain_restricted,x in [-2..-1/4] (4/12 dom pts),4,12,widened
+A_1var,3,"div(a, add(2, div(x, a)))",add;div,minus,unary_op,domain_restricted,x in [-2..0] (5/12 dom pts),5,12,widened
+A_1var,3,"add(a, sub(2, div(x, a)))",add;div;sub,half,unary_op,domain_restricted,x in [1/2..5] (4/12 dom pts),4,12,widened
+A_1var,3,"sub(a, sub(2, div(x, a)))",div;sub,half,unary_op,domain_restricted,x in [-2..5] (11/12 dom pts),11,12,widened
+A_1var,3,"div(x, avg(a, div(x, a)))",avg;div,sqrt,unary_op,domain_restricted,x in [1/4..5] (7/8 dom pts),7,8,original
+A_1var,3,"div(x, avg(2, div(x, a)))",avg;div,half,unary_op,domain_restricted,x in [-2..5] (11/12 dom pts),11,12,original
+A_1var,3,"div(add(a, x), add(1, 2))",add;div,half,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"div(add(a, 1), add(x, 1))",add;div,inv,unary_op,domain_restricted,x in [1/4..5] (7/11 dom pts),7,11,original
+A_1var,3,"div(sub(a, 1), sub(1, x))",div;sub,inv,unary_op,domain_restricted,x in [-2..5] (8/11 dom pts),8,11,widened
+A_1var,3,"sub(half(avg(a, x)), x)",avg;half;sub,minus,unary_op,strict_on_grid,x in [-2..5] (12/12 dom pts),12,12,original
+A_1var,3,"sub(sqr(avg(a, x)), x)",avg;sqr;sub,minus,unary_op,domain_restricted,x in [-2..3] (11/12 dom pts),11,12,original
