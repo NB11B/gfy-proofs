@@ -52,6 +52,7 @@ CHECKS = {
     "AssumedLinks": "assumed_check.py",
     "Prereg001Graph": None,
     "Prereg001Other": None,
+    "DeterminationMap": "detmap_check.py",
 }
 # Umbrella modules that only import other bridges.
 UMBRELLAS = {"FrontierB", "AssumedLinks"}
@@ -251,7 +252,7 @@ def parse(c, t):
         return one(r"^Total targets: (\d+)", t)[0], one(r"^TOTAL MISMATCHES (\d+)", t)[0]
     if c == "comparator_reverse.py":
         return one(r"^TOTAL CHECKS (\d+)", t)[0], one(r"^TOTAL MISMATCHES (\d+)", t)[0]
-    if c in ("returnduality_check.py", "frontier2_check.py", "assumed_check.py"):
+    if c in ("returnduality_check.py", "frontier2_check.py", "assumed_check.py", "detmap_check.py"):
         return tuple(one(r"^TOTAL checks: (\d+), mismatches: (\d+)", t))
     if c == "shadows_check.py":
         p = len(re.findall(r"^\[PASS\]", t, re.M)); f = len(re.findall(r"^\[FAIL\]", t, re.M))
