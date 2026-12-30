@@ -1,0 +1,37 @@
+{
+  "max_n": 4,
+  "levels": [
+    {
+      "n": 1,
+      "raw": 86,
+      "distinct": 50,
+      "candidates": 0,
+      "matches": 0,
+      "elapsed_s": 0.001
+    },
+    {
+      "n": 2,
+      "raw": 1700,
+      "distinct": 822,
+      "candidates": 42,
+      "matches": 2,
+      "elapsed_s": 0.044
+    },
+    {
+      "n": 3,
+      "raw": 36773,
+      "distinct": 16323,
+      "candidates": 2831,
+      "matches": 12,
+      "elapsed_s": 1.103
+    },
+    {
+      "n": 4,
+      "raw": 842682,
+      "distinct": 356046,
+      "candidates": 114676,
+      "matches": 104,
+      "elapsed_s": 40.621
+    }
+  ]
+}

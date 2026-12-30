@@ -1,0 +1,22 @@
+{
+  "A_1var": [
+    {"n": 1, "raw": 78, "distinct": 43, "candidates": 22, "matches": 1, "elapsed_s": 0.00},
+    {"n": 2, "raw": 1376, "distinct": 555, "candidates": 380, "matches": 8, "elapsed_s": 0.00},
+    {"n": 3, "raw": 24296, "distinct": 8563, "candidates": 6876, "matches": 49, "elapsed_s": 0.04},
+    {"n": 4, "raw": 441071, "distinct": 145378, "candidates": 127402, "matches": 317, "elapsed_s": 0.94},
+    {"n": 5, "raw": 8308479, "distinct": 2634689, "candidates": 2429598, "matches": 3006, "elapsed_s": 22.92}
+  ],
+  "B_coupled_2var": [
+    {"n": 2, "pairs": 42, "matches": 0, "elapsed_s": 0.00},
+    {"n": 3, "pairs": 1638, "matches": 2, "elapsed_s": 0.00},
+    {"n": 4, "pairs": 35762, "matches": 9, "elapsed_s": 0.01},
+    {"n": 5, "pairs": 664890, "matches": 15, "elapsed_s": 0.26},
+    {"n": 6, "pairs": 11373704, "matches": 112, "elapsed_s": 4.84}
+  ],
+  "C_accum_rec": [
+    {"n": 1, "raw": 115, "distinct": 71, "term_recurrences": 50, "instances": 640, "matches": 1, "elapsed_s": 0.00},
+    {"n": 2, "raw": 2769, "distinct": 1267, "term_recurrences": 1092, "instances": 16740, "matches": 30, "elapsed_s": 0.01},
+    {"n": 3, "raw": 67163, "distinct": 26864, "term_recurrences": 25177, "instances": 423410, "matches": 208, "elapsed_s": 0.20},
+    {"n": 4, "raw": 1677395, "distinct": 626879, "term_recurrences": 608920, "instances": 10817790, "matches": 2591, "elapsed_s": 5.78}
+  ]
+}

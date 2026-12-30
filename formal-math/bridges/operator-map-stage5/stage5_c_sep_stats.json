@@ -1,0 +1,6 @@
+{"C_sep": [
+  {"n": 5, "term_recurrences": 9811, "matches": 1169, "elapsed_s": 0.01},
+  {"n": 6, "term_recurrences": 96486, "matches": 7828, "elapsed_s": 0.03},
+  {"n": 7, "term_recurrences": 1028462, "matches": 67621, "elapsed_s": 0.30},
+  {"n": 8, "term_recurrences": 8276072, "matches": 589394, "elapsed_s": 2.12}
+]}

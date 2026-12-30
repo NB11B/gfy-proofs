@@ -387,7 +387,10 @@ def compile_extra(label, root, mods, umbrella):
     src_e = {}
     olean_e = os.path.join(work, "oleans_" + label)
     os.makedirs(olean_e, exist_ok=True)
-    env_e = dict(os.environ, LEAN_PATH=":".join([olean_e] + base))
+    extra_e = []
+    if label == "operator-map-stage5-recheck":
+        extra_e = [os.path.join(work, "oleans_operator-map-stage5"), os.path.join(work, "oleans_operator-map-stage4")]
+    env_e = dict(os.environ, LEAN_PATH=":".join([olean_e] + extra_e + base))
     for m in mods:
         rel = m.replace(".", "/") + ".lean"
         pth = os.path.join(root, rel)
@@ -456,9 +459,15 @@ if os.path.isdir(SUB_DIR):
     )
 
 S4_DIR = os.path.join(D, "operator-map-stage4")
+S5_DIR = os.path.join(D, "operator-map-stage5")
 SUB2_DIR = os.path.join(D, "subspace-bridge-2")
 if os.path.isdir(S4_DIR):
     extra_files += compile_extra("operator-map-stage4", S4_DIR, ["OperatorMapStage4"], "OperatorMapStage4")
+if os.path.isdir(S5_DIR):
+    extra_files += compile_extra("operator-map-stage5", S5_DIR, ["OperatorMapStage5"], "OperatorMapStage5")
+RC_DIR = os.path.join(S5_DIR, "recheck")
+if os.path.isdir(RC_DIR):
+    extra_files += compile_extra("operator-map-stage5-recheck", RC_DIR, ["RecheckStage5"], "RecheckStage5")
 if os.path.isdir(SUB2_DIR):
     extra_files += compile_extra(
         "subspace-bridge-2", SUB2_DIR,
@@ -466,11 +475,13 @@ if os.path.isdir(SUB2_DIR):
         "SubspaceBridge2",
     )
 
-def run_named(label, script, cwd):
+def run_named(label, script, cwd, extra_env=None):
     e = dict(os.environ)
     e.pop("PYTHONOPTIMIZE", None)
     e["PYTHONDONTWRITEBYTECODE"] = "1"
     e["GLN_REPO"] = G
+    if extra_env:
+        e.update(extra_env)
     rr = subprocess.run([sys.executable, script], cwd=cwd, env=e, capture_output=True, text=True)
     ok = rr.returncode == 0
     out("%-36s %s" % (label, "ok" if ok else "FAIL"))
@@ -491,8 +502,18 @@ if os.path.isfile(os.path.join(SUB_DIR, "verify_bridge.py")):
     run_named("verify_bridge.py", os.path.join(SUB_DIR, "verify_bridge.py"), SUB_DIR)
 if os.path.isfile(os.path.join(S4_DIR, "verify_stage4.py")):
     run_named("verify_stage4.py", os.path.join(S4_DIR, "verify_stage4.py"), S4_DIR)
+if os.path.isfile(os.path.join(S5_DIR, "verify_stage5.py")):
+    s5_lp = ":".join([
+        os.path.join(work, "oleans_operator-map-stage5"),
+        os.path.join(work, "oleans_operator-map-stage4"),
+        os.path.join(work, "oleans_opmap"),
+    ])
+    run_named("verify_stage5.py", os.path.join(S5_DIR, "verify_stage5.py"), S5_DIR,
+              extra_env={"STAGE5_EXTRA_LEAN_PATH": s5_lp})
 if os.path.isfile(os.path.join(SUB2_DIR, "verify_bridge.py")):
     run_named("subspace-bridge-2/verify_bridge.py", os.path.join(SUB2_DIR, "verify_bridge.py"), SUB2_DIR)
+if os.path.isfile(os.path.join(D, "verify_all_connections.py")):
+    run_named("verify_all_connections.py", os.path.join(D, "verify_all_connections.py"), D)
 out()
 
 out("Totals")

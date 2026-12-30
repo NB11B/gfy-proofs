@@ -1,0 +1,402 @@
+[
+  {
+    "target": "minus",
+    "ops": "avg;sub",
+    "eq": "strict",
+    "src": "stage4_n2",
+    "expr": "sub(a, avg(a, x))",
+    "lean_theorem": "OperatorMapStage4.fixed_point_minus_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "minus",
+    "ops": "div;sub",
+    "eq": "strict",
+    "src": "stage4_n2",
+    "expr": "div(sub(a, x), 2)",
+    "lean_theorem": "OperatorMapStage4.fixed_point_minus_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "minus",
+    "ops": "half;sub",
+    "eq": "strict",
+    "src": "stage4_n2",
+    "expr": "half(sub(a, x))",
+    "lean_theorem": "OperatorMapStage4.fixed_point_minus_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "sqrt",
+    "ops": "avg;div",
+    "eq": "strict",
+    "src": "stage4_n2",
+    "expr": "avg(a, div(x, a))",
+    "lean_theorem": "OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "exp",
+    "ops": "add;div;minus",
+    "eq": "domain_restricted",
+    "src": "stage4_n2",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=1, t'=div(t, div(k, x)))",
+    "lean_theorem": "OperatorMapStage4.exp_series_mul_free_nonzero",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "exp",
+    "ops": "add;div;sub",
+    "eq": "domain_restricted",
+    "src": "stage4_n2",
+    "expr": "fold(add, A0=sub(1, 1), t0=1, t'=div(t, div(k, x)))",
+    "lean_theorem": "OperatorMapStage4.exp_series_mul_free_nonzero",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "exp",
+    "ops": "add;div;minus;mul",
+    "eq": "strict",
+    "src": "stage4_n2",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=1, t'=mul(t, div(x, k)))",
+    "lean_theorem": "OperatorMapStage4.exp_series_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "exp",
+    "ops": "add;div;mul;sub",
+    "eq": "strict",
+    "src": "stage4_n2",
+    "expr": "fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(x, k)))",
+    "lean_theorem": "OperatorMapStage4.exp_series_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "minus",
+    "ops": "inv;mul;sub",
+    "eq": "strict",
+    "src": "stage4_n3",
+    "expr": "mul(inv(2), sub(a, x))",
+    "lean_theorem": "OperatorMapStage4.fixed_point_minus_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "sqrt",
+    "ops": "add;div",
+    "eq": "strict",
+    "src": "stage4_n3",
+    "expr": "div(add(a, div(x, a)), 2)",
+    "lean_theorem": "OperatorMapStage4.heron_add_div_sqrt_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "sqrt",
+    "ops": "avg;inv;mul",
+    "eq": "strict",
+    "src": "stage4_n3",
+    "expr": "avg(a, mul(x, inv(a)))",
+    "lean_theorem": "OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "sqr",
+    "ops": "div;sub",
+    "eq": "domain_restricted",
+    "src": "stage4_n3",
+    "expr": "sub(a, sub(div(a, x), x))",
+    "lean_theorem": "OperatorMapStage4.fixed_point_sqr_mul_free",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "inv",
+    "ops": "mul;sub",
+    "eq": "domain_restricted",
+    "src": "stage4_n3",
+    "expr": "mul(a, sub(2, mul(a, x)))",
+    "lean_theorem": "OperatorMapStage4.newton_schulz_inv",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "half",
+    "ops": "add;div",
+    "eq": "strict",
+    "src": "stage4_n3",
+    "expr": "div(add(a, x), add(1, 2))",
+    "lean_theorem": "OperatorMapStage4.fixed_point_half_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "half",
+    "ops": "avg;div",
+    "eq": "strict",
+    "src": "stage4_n3",
+    "expr": "div(avg(a, x), avg(1, 2))",
+    "lean_theorem": "OperatorMapStage4.fixed_point_half_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "inv",
+    "ops": "add;div",
+    "eq": "domain_restricted",
+    "src": "stage4_n3",
+    "expr": "div(add(a, 1), add(x, 1))",
+    "lean_theorem": "OperatorMapStage4.linear_relax_inv",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "inv",
+    "ops": "avg;div",
+    "eq": "domain_restricted",
+    "src": "stage4_n3",
+    "expr": "div(avg(a, 1), avg(x, 1))",
+    "lean_theorem": "OperatorMapStage4.linear_relax_inv",
+    "provenance": "enumerated",
+    "enumerator_output": "stage4_alternative_routes.csv"
+  },
+  {
+    "target": "exp",
+    "ops": "add;div;mul",
+    "eq": "strict",
+    "src": "stage5_n3_complete",
+    "expr": "fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",
+    "lean_theorem": "OperatorMapStage5.exp_series_a0_one_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "exp",
+    "ops": "add;div",
+    "eq": "domain_guarded",
+    "src": "stage5_n3_complete",
+    "expr": "fold(add, A0=1, t0=x, t'=div(t, div(add(k, 1), x)))",
+    "lean_theorem": "OperatorMapStage5.exp_series_a0_one_mul_free",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "sqrt",
+    "ops": "avg;div;mul",
+    "eq": "domain_restricted",
+    "src": "stage4_n4",
+    "expr": "(avg(a, b), mul(a, div(b, avg(a, b))))",
+    "lean_theorem": "OperatorMapStage4.coupled_ahm_sqrt",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "sqrt",
+    "ops": "avg;inv",
+    "eq": "domain_restricted",
+    "src": "stage4_n4",
+    "expr": "(avg(a, inv(b)), avg(b, inv(a)))",
+    "lean_theorem": "OperatorMapStage4.coupled_avg_inv_sqrt",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_complete_matches_raw.csv"
+  },
+  {
+    "target": "cos",
+    "ops": "add;div;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",
+    "lean_theorem": "OperatorMapStage5.cos_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "cosh",
+    "ops": "add;div;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",
+    "lean_theorem": "OperatorMapStage5.cosh_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "sinh",
+    "ops": "add;div;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",
+    "lean_theorem": "OperatorMapStage5.sinh_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "artanh",
+    "ops": "add;half;inv;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",
+    "lean_theorem": "OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "cos",
+    "ops": "add;div;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",
+    "lean_theorem": "OperatorMapStage5.cos_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "cosh",
+    "ops": "add;div;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",
+    "lean_theorem": "OperatorMapStage5.cosh_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "sinh",
+    "ops": "add;div;minus;mul;sqr",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",
+    "lean_theorem": "OperatorMapStage5.sinh_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "artanh",
+    "ops": "add;half;inv;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",
+    "lean_theorem": "OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "cos",
+    "ops": "add;avg;div;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=avg(1, minus(1)), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",
+    "lean_theorem": "OperatorMapStage5.cos_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "cosh",
+    "ops": "add;avg;div;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=avg(1, minus(1)), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",
+    "lean_theorem": "OperatorMapStage5.cosh_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "sinh",
+    "ops": "add;avg;div;minus;mul;sqr",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=avg(1, minus(1)), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",
+    "lean_theorem": "OperatorMapStage5.sinh_series_n7_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "artanh",
+    "ops": "add;avg;half;inv;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n7_csep",
+    "expr": "fold(add, A0=avg(1, minus(1)), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",
+    "lean_theorem": "OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "sin",
+    "ops": "add;div;minus;mul;sqr;sub",
+    "eq": "strict",
+    "src": "stage5_n8_csep",
+    "expr": "fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",
+    "lean_theorem": "OperatorMapStage5.sin_series_n8_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "sin",
+    "ops": "add;div;minus;mul;sqr",
+    "eq": "strict",
+    "src": "stage5_n8_csep",
+    "expr": "fold(add, A0=add(1, minus(1)), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",
+    "lean_theorem": "OperatorMapStage5.sin_series_n8_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "sin",
+    "ops": "add;avg;div;minus;mul;sqr",
+    "eq": "strict",
+    "src": "stage5_n8_csep",
+    "expr": "fold(add, A0=avg(1, minus(1)), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",
+    "lean_theorem": "OperatorMapStage5.sin_series_n8_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_c_sep_matches_extract.csv"
+  },
+  {
+    "target": "ln",
+    "ops": "artanh;avg;inv;mul;sub",
+    "eq": "strict",
+    "src": "composition_n7",
+    "expr": "mul(2, artanh(sub(1, inv(avg(x, 1)))))",
+    "lean_theorem": "OperatorMapStage5.composition_ln_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_composition_matches.csv"
+  },
+  {
+    "target": "ln",
+    "ops": "artanh;avg;inv;mul;sub",
+    "eq": "strict",
+    "src": "composition_n8",
+    "expr": "mul(2, artanh(sub(1, inv(avg(x, 1)))))",
+    "lean_theorem": "OperatorMapStage5.composition_ln_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_composition_matches.csv"
+  },
+  {
+    "target": "ln",
+    "ops": "add;artanh;div;mul;sub",
+    "eq": "strict",
+    "src": "hand_supplied",
+    "expr": "mul(2, artanh(div(sub(x, 1), add(x, 1))))",
+    "lean_theorem": "OperatorMapStage5.ln_via_artanh_strict;OperatorMapStage5.ln_via_artanh_value",
+    "provenance": "hand_supplied",
+    "enumerator_output": ""
+  },
+  {
+    "target": "ln",
+    "ops": "div;exp;sub",
+    "eq": "strict",
+    "src": "extension_e1",
+    "expr": "sub(a, sub(1, div(x, exp(a))))",
+    "lean_theorem": "OperatorMapStage5.extension_e1_enumerated_newton_ln_strict",
+    "provenance": "enumerated",
+    "enumerator_output": "stage5_extension_e1_matches.csv"
+  }
+]

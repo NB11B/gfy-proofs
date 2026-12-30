@@ -11,8 +11,9 @@ FORBIDDEN_PATTERNS = [
     (r'\bunsafe\b', 'unsafe'),
 ]
 
-def run_compile(rel_path):
-    p = subprocess.run([os.path.join(ROOT, 'compile.sh'), rel_path], capture_output=True, text=True)
+def run_compile(rel_path, force=False):
+    cmd = [os.path.join(ROOT, 'compile.sh')] + (['--force'] if force else []) + [rel_path]
+    p = subprocess.run(cmd, capture_output=True, text=True)
     if p.returncode != 0:
         print(f'FAIL: compile {rel_path}\n{p.stdout}\n{p.stderr}')
         sys.exit(1)
@@ -44,7 +45,7 @@ def main():
         sys.exit(1)
     print('[ok] SubspaceBridge2.lean compiled cleanly')
 
-    out = run_compile('AuditAxioms.lean')
+    out = run_compile('AuditAxioms.lean', force=True)
     # Parse multiline #print axioms output
     audited = {}
     for m in re.finditer(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", out, flags=re.DOTALL):

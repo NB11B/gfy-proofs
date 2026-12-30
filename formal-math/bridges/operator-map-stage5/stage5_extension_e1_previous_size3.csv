@@ -1,0 +1,10 @@
+size,target,expr,used_ops,matched_x_count,domain_x_count,domain_status
+2,inv,"sqrt(div(a, x))",div;sqrt,7,9,domain_restricted
+2,sqr,"mul(x, sqrt(a))",mul;sqrt,7,9,domain_restricted
+3,half,"sqrt(div(a, div(2, x)))",div;sqrt,7,9,domain_restricted
+3,minus,"sub(a, sqrt(add(a, x)))",add;sqrt;sub,4,9,domain_restricted
+3,inv,"avg(a, sqrt(div(a, x)))",avg;div;sqrt,7,9,domain_restricted
+3,sqr,"add(a, sub(x, sqrt(a)))",add;sqrt;sub,6,9,domain_restricted
+3,ln,"add(a, sub(x, exp(a)))",add;exp;sub,5,7,domain_restricted
+3,sqr,"div(a, div(sqrt(a), x))",div;sqrt,7,9,domain_restricted
+3,sigma,"sub(1, div(a, exp(x)))",div;exp;sub,7,9,domain_restricted

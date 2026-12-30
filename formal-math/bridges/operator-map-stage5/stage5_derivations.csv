@@ -1,0 +1,620 @@
+level,regime,seed,step,target,deps,source,equivalence,expr,lean_theorem,provenance
+n=1_complete,proved_strict,avg;div;mul;sub,1,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=1_complete,proved_strict,avg;div;mul;sub,2,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=1_complete,proved_strict,avg;div;mul;sub,3,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=1_complete,proved_strict,avg;div;mul;sub,4,minus,sub,stage2,strict,"sub(sub(x, x), x)",OperatorMap.strict_basis_minus,inherited_enumerated
+n=1_complete,proved_strict,avg;div;mul;sub,5,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=1_complete,proved_all_equiv,avg;div;mul;sub,1,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=1_complete,proved_all_equiv,avg;div;mul;sub,2,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=1_complete,proved_all_equiv,avg;div;mul;sub,3,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=1_complete,proved_all_equiv,avg;div;mul;sub,4,minus,sub,stage2,strict,"sub(sub(x, x), x)",OperatorMap.strict_basis_minus,inherited_enumerated
+n=1_complete,proved_all_equiv,avg;div;mul;sub,5,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=1_complete,proved_strict,add;div;mul,1,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=1_complete,proved_strict,add;div;mul,2,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=1_complete,proved_strict,add;div;mul,3,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=1_complete,proved_strict,add;div;mul,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div;mul,1,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div;mul,2,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div;mul,3,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div;mul,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=1_complete,proved_strict,add;div,1,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=1_complete,proved_strict,add;div,2,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=1_complete,proved_strict,add;div,3,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div,1,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div,2,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div,3,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div,4,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+n=1_complete,proved_all_equiv,add;div,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,5,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,7,exp,add;div;mul;sub,stage4_n2,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(x, k)))",OperatorMapStage4.exp_series_strict,enumerated
+n=2_complete,proved_strict,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=2_complete,proved_strict,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+n=2_complete,proved_strict,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+n=2_complete,proved_strict,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+n=2_complete,proved_strict,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=2_complete,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,5,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;sub,stage4_n2,domain_restricted,"fold(add, A0=sub(1, 1), t0=1, t'=div(t, div(k, x)))",OperatorMapStage4.exp_series_mul_free_nonzero,enumerated
+n=2_complete,proved_all_equiv,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=2_complete,proved_all_equiv,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+n=2_complete,proved_all_equiv,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+n=2_complete,proved_all_equiv,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+n=2_complete,proved_all_equiv,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=2_complete,proved_strict,add;div;mul,1,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=2_complete,proved_strict,add;div;mul,2,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=2_complete,proved_strict,add;div;mul,3,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=2_complete,proved_strict,add;div;mul,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=2_complete,proved_strict,add;div;mul,5,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=2_complete,proved_strict,add;div;mul,6,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=2_complete,proved_all_equiv,add;div;mul,1,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div;mul,2,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div;mul,3,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div;mul,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div;mul,5,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=2_complete,proved_all_equiv,add;div;mul,6,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=2_complete,proved_strict,add;div,1,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=2_complete,proved_strict,add;div,2,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=2_complete,proved_strict,add;div,3,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=2_complete,proved_strict,add;div,4,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=2_complete,proved_all_equiv,add;div,1,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div,2,half,div,stage3,strict,"div(x, 2)",OperatorMapStage3.half_via_div_two,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div,3,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div,4,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=2_complete,proved_all_equiv,add;div,6,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=2_complete,proved_all_equiv,add;div,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=3_complete,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=3_complete,proved_strict,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=3_complete,proved_strict,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+n=3_complete,proved_strict,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+n=3_complete,proved_strict,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+n=3_complete,proved_strict,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=3_complete,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=3_complete,proved_all_equiv,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=3_complete,proved_all_equiv,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+n=3_complete,proved_all_equiv,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+n=3_complete,proved_all_equiv,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+n=3_complete,proved_all_equiv,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=3_complete,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=3_complete,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=3_complete,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=3_complete,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=3_complete,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=3_complete,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=3_complete,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=3_complete,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=3_complete,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=3_complete,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=3_complete,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=3_complete,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=3_complete,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=3_complete,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=3_complete,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=3_complete,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=3_complete,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=3_complete,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=3_complete,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=3_complete,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=3_complete,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=3_complete,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+n=3_complete,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+n=3_complete,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=3_complete,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=3_complete,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=4_5_complete,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=4_5_complete,proved_strict,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=4_5_complete,proved_strict,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+n=4_5_complete,proved_strict,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+n=4_5_complete,proved_strict,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+n=4_5_complete,proved_strict,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+n=4_5_complete,proved_all_equiv,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=4_5_complete,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=4_5_complete,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=4_5_complete,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=4_5_complete,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=4_5_complete,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=4_5_complete,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=4_5_complete,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=4_5_complete,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=4_5_complete,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=4_5_complete,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=4_5_complete,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=4_5_complete,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=4_5_complete,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=4_5_complete,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=4_5_complete,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=4_5_complete,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=4_5_complete,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=4_5_complete,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=4_5_complete,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=4_5_complete,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=4_5_complete,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=4_5_complete,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+n=4_5_complete,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+n=4_5_complete,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=4_5_complete,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=4_5_complete,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=4_5_complete,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,13,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=7_csep_restricted,proved_strict,avg;div;mul;sub,14,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,13,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=7_csep_restricted,proved_all_equiv,avg;div;mul;sub,14,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=7_csep_restricted,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=7_csep_restricted,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=7_csep_restricted,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=7_csep_restricted,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=7_csep_restricted,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=7_csep_restricted,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=7_csep_restricted,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=7_csep_restricted,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,12,sin,add;div;minus;mul;sqr;sub,stage5_n8_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",OperatorMapStage5.sin_series_n8_strict,enumerated
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,13,tan,cos;div;sin,stage2,strict,"div(sin(x), cos(x))",OperatorMapStage2.tan_via_div_sin_cos,inherited_catalog_lowering
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,14,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,15,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=8_csep_restricted,proved_strict,avg;div;mul;sub,16,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,12,sin,add;div;minus;mul;sqr;sub,stage5_n8_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",OperatorMapStage5.sin_series_n8_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,13,tan,cos;div;sin,stage2,strict,"div(sin(x), cos(x))",OperatorMapStage2.tan_via_div_sin_cos,inherited_catalog_lowering
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,14,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,15,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=8_csep_restricted,proved_all_equiv,avg;div;mul;sub,16,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=8_csep_restricted,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=8_csep_restricted,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=8_csep_restricted,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=8_csep_restricted,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=8_csep_restricted,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+n=8_csep_restricted,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+n=8_csep_restricted,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+n=8_csep_restricted,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+composition_n7_separate,proved_strict,avg;div;mul;sub,13,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n7_separate,proved_strict,avg;div;mul;sub,14,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,15,ln,artanh;avg;inv;mul;sub,composition_n7,strict,"mul(2, artanh(sub(1, inv(avg(x, 1)))))",OperatorMapStage5.composition_ln_strict,enumerated
+composition_n7_separate,proved_strict,avg;div;mul;sub,16,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+composition_n7_separate,proved_strict,avg;div;mul;sub,17,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+composition_n7_separate,proved_strict,avg;div;mul;sub,18,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+composition_n7_separate,proved_strict,avg;div;mul;sub,19,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,13,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,14,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,15,ln,artanh;avg;inv;mul;sub,composition_n7,strict,"mul(2, artanh(sub(1, inv(avg(x, 1)))))",OperatorMapStage5.composition_ln_strict,enumerated
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,16,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,17,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,18,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;div;mul;sub,19,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+composition_n7_separate,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n7_separate,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n7_separate,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+composition_n7_separate,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+composition_n7_separate,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n7_separate,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n7_separate,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n7_separate,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n7_separate,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+composition_n7_separate,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+composition_n7_separate,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n7_separate,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n7_separate,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n7_separate,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n7_separate,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n7_separate,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+composition_n7_separate,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n7_separate,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n7_separate,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n7_separate,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+composition_n7_separate,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+composition_n7_separate,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+composition_n7_separate,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n7_separate,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n7_separate,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n7_separate,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,12,sin,add;div;minus;mul;sqr;sub,stage5_n8_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",OperatorMapStage5.sin_series_n8_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,13,tan,cos;div;sin,stage2,strict,"div(sin(x), cos(x))",OperatorMapStage2.tan_via_div_sin_cos,inherited_catalog_lowering
+composition_n8_separate,proved_strict,avg;div;mul;sub,14,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+composition_n8_separate,proved_strict,avg;div;mul;sub,15,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n8_separate,proved_strict,avg;div;mul;sub,16,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,17,ln,artanh;avg;inv;mul;sub,composition_n8,strict,"mul(2, artanh(sub(1, inv(avg(x, 1)))))",OperatorMapStage5.composition_ln_strict,enumerated
+composition_n8_separate,proved_strict,avg;div;mul;sub,18,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+composition_n8_separate,proved_strict,avg;div;mul;sub,19,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+composition_n8_separate,proved_strict,avg;div;mul;sub,20,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+composition_n8_separate,proved_strict,avg;div;mul;sub,21,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,12,sin,add;div;minus;mul;sqr;sub,stage5_n8_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",OperatorMapStage5.sin_series_n8_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,13,tan,cos;div;sin,stage2,strict,"div(sin(x), cos(x))",OperatorMapStage2.tan_via_div_sin_cos,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,14,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,15,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,16,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,17,ln,artanh;avg;inv;mul;sub,composition_n8,strict,"mul(2, artanh(sub(1, inv(avg(x, 1)))))",OperatorMapStage5.composition_ln_strict,enumerated
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,18,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,19,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,20,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;div;mul;sub,21,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+composition_n8_separate,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n8_separate,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n8_separate,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+composition_n8_separate,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+composition_n8_separate,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n8_separate,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n8_separate,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n8_separate,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n8_separate,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+composition_n8_separate,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+composition_n8_separate,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n8_separate,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n8_separate,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n8_separate,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n8_separate,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n8_separate,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+composition_n8_separate,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n8_separate,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+composition_n8_separate,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+composition_n8_separate,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+composition_n8_separate,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+composition_n8_separate,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+composition_n8_separate,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+composition_n8_separate,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+composition_n8_separate,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+composition_n8_separate,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,13,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,14,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,15,ln,add;artanh;div;mul;sub,hand_supplied,strict,"mul(2, artanh(div(sub(x, 1), add(x, 1))))",OperatorMapStage5.ln_via_artanh_strict;OperatorMapStage5.ln_via_artanh_value,hand_supplied
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,16,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,17,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,18,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,avg;div;mul;sub,19,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,12,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,13,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,14,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,15,ln,add;artanh;div;mul;sub,hand_supplied,strict,"mul(2, artanh(div(sub(x, 1), add(x, 1))))",OperatorMapStage5.ln_via_artanh_strict;OperatorMapStage5.ln_via_artanh_value,hand_supplied
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,16,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,17,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,18,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;div;mul;sub,19,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n7_separate,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n7_separate,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n7_separate,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n7_separate,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n7_separate,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+hand_bridge_n7_separate,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n7_separate,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n7_separate,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,12,sin,add;div;minus;mul;sqr;sub,stage5_n8_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",OperatorMapStage5.sin_series_n8_strict,enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,13,tan,cos;div;sin,stage2,strict,"div(sin(x), cos(x))",OperatorMapStage2.tan_via_div_sin_cos,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,14,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,15,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,16,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,17,ln,add;artanh;div;mul;sub,hand_supplied,strict,"mul(2, artanh(div(sub(x, 1), add(x, 1))))",OperatorMapStage5.ln_via_artanh_strict;OperatorMapStage5.ln_via_artanh_value,hand_supplied
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,18,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,19,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,20,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,avg;div;mul;sub,21,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,8,artanh,add;half;inv;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",OperatorMapStage5.artanh_series_n7_strict;OperatorMapStage5.artanh_series_n7_tendsto,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,9,cos,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",OperatorMapStage5.cos_series_n7_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,10,sinh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",OperatorMapStage5.sinh_series_n7_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,11,cosh,add;div;mul;sqr;sub,stage5_n7_csep,strict,"fold(add, A0=sub(1, 1), t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",OperatorMapStage5.cosh_series_n7_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,12,sin,add;div;minus;mul;sqr;sub,stage5_n8_csep,strict,"fold(add, A0=sub(1, 1), t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",OperatorMapStage5.sin_series_n8_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,13,tan,cos;div;sin,stage2,strict,"div(sin(x), cos(x))",OperatorMapStage2.tan_via_div_sin_cos,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,14,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,15,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,16,sigma,avg;half;tanh,stage3,strict,"avg(1, tanh(half(x)))",OperatorMapStage3.sigma_via_avg_tanh_half,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,17,ln,add;artanh;div;mul;sub,hand_supplied,strict,"mul(2, artanh(div(sub(x, 1), add(x, 1))))",OperatorMapStage5.ln_via_artanh_strict;OperatorMapStage5.ln_via_artanh_value,hand_supplied
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,18,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,19,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,20,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;div;mul;sub,21,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n8_separate,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n8_separate,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n8_separate,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n8_separate,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n8_separate,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+hand_bridge_n8_separate,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+hand_bridge_n8_separate,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+hand_bridge_n8_separate,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,3,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,5,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+extension_e1_separate,proved_strict,avg;div;mul;sub,12,ln,div;exp;sub,extension_e1,strict,"sub(a, sub(1, div(x, exp(a))))",OperatorMapStage5.extension_e1_enumerated_newton_ln_strict,enumerated
+extension_e1_separate,proved_strict,avg;div;mul;sub,13,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,14,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,15,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,16,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,17,artanh,add;div;half;ln;sub,stage2,strict,"half(ln(div(add(1, x), sub(1, x))))",OperatorMapStage2.artanh_via_half_ln,inherited_catalog_lowering
+extension_e1_separate,proved_strict,avg;div;mul;sub,18,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,1,minus,avg;sub,stage4_n2,strict,"sub(a, avg(a, x))",OperatorMapStage4.fixed_point_minus_strict,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,2,sqrt,avg;div,stage4_n2,strict,"avg(a, div(x, a))",OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,3,sqr,div;sub,stage4_n3,domain_restricted,"sub(a, sub(div(a, x), x))",OperatorMapStage4.fixed_point_sqr_mul_free,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,4,inv,mul;sub,stage4_n3,domain_restricted,"mul(a, sub(2, mul(a, x)))",OperatorMapStage4.newton_schulz_inv,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,5,half,avg;div,stage4_n3,strict,"div(avg(a, x), avg(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,6,add,minus;sub,stage2,strict,"sub(x, minus(y))",OperatorMap.strict_basis_add,inherited_enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,9,sinh,exp;half;minus;sub,stage2,strict,"half(sub(exp(x), exp(minus(x))))",OperatorMapStage2.sinh_via_exp,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,10,cosh,add;exp;half;minus,stage2,strict,"half(add(exp(x), exp(minus(x))))",OperatorMapStage2.cosh_via_exp,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,11,sigma,add;exp;inv;minus,catalog_sigma,strict,"inv(add(1, exp(minus(x))))",OperatorMapStage3.sigma_via_inv_add_exp_minus,inherited_catalog_bridge
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,12,ln,div;exp;sub,extension_e1,strict,"sub(a, sub(1, div(x, exp(a))))",OperatorMapStage5.extension_e1_enumerated_newton_ln_strict,enumerated
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,13,logx,div;ln,stage2,strict,"div(ln(y), ln(x))",OperatorMapStage2.logx_via_div_ln,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,14,pow,exp;ln;mul,stage2,strict,"exp(mul(y, ln(x)))",OperatorMapStage2.pow_via_exp_mul_ln,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,15,tanh,cosh;div;sinh,stage2,strict,"div(sinh(x), cosh(x))",OperatorMapStage2.tanh_via_div_sinh_cosh,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,16,arsinh,add;ln;sqr;sqrt,stage2,strict,"ln(add(x, sqrt(add(sqr(x), 1))))",OperatorMapStage2.arsinh_via_ln_sqrt,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,17,artanh,add;div;half;ln;sub,stage2,strict,"half(ln(div(add(1, x), sub(1, x))))",OperatorMapStage2.artanh_via_half_ln,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;div;mul;sub,18,arcosh,add;ln;mul;sqrt;sub,stage2,strict,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",OperatorMapStage2.arcosh_via_ln_sqrt,inherited_catalog_lowering
+extension_e1_separate,proved_strict,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+extension_e1_separate,proved_strict,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+extension_e1_separate,proved_strict,add;div;mul,3,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+extension_e1_separate,proved_strict,add;div;mul,4,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+extension_e1_separate,proved_strict,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+extension_e1_separate,proved_strict,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+extension_e1_separate,proved_strict,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,add;div;mul,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+extension_e1_separate,proved_all_equiv,add;div;mul,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+extension_e1_separate,proved_all_equiv,add;div;mul,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+extension_e1_separate,proved_all_equiv,add;div;mul,4,sqr,mul,stage2,strict,"mul(x, x)",OperatorMap.strict_basis_sqr,inherited_enumerated
+extension_e1_separate,proved_all_equiv,add;div;mul,5,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+extension_e1_separate,proved_all_equiv,add;div;mul,6,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+extension_e1_separate,proved_all_equiv,add;div;mul,7,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+extension_e1_separate,proved_strict,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+extension_e1_separate,proved_strict,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+extension_e1_separate,proved_strict,add;div,3,inv,div,stage3,strict,"div(1, x)",OperatorMapStage3.inv_via_div_one,inherited_enumerated
+extension_e1_separate,proved_strict,add;div,4,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+extension_e1_separate,proved_all_equiv,add;div,1,sqrt,add;div,stage4_n3,strict,"div(add(a, div(x, a)), 2)",OperatorMapStage4.heron_add_div_sqrt_strict,enumerated
+extension_e1_separate,proved_all_equiv,add;div,2,half,add;div,stage4_n3,strict,"div(add(a, x), add(1, 2))",OperatorMapStage4.fixed_point_half_strict,enumerated
+extension_e1_separate,proved_all_equiv,add;div,3,inv,add;div,stage4_n3,domain_restricted,"div(add(a, 1), add(x, 1))",OperatorMapStage4.linear_relax_inv,enumerated
+extension_e1_separate,proved_all_equiv,add;div,4,sqr,div;inv,stage2,value_only,"div(x, inv(x))",OperatorMap.refusal_split_sqr,inherited_enumerated
+extension_e1_separate,proved_all_equiv,add;div,5,mul,div;inv,stage2,value_only,"div(x, inv(y))",OperatorMap.value_only_rebuild_mul,inherited_enumerated
+extension_e1_separate,proved_all_equiv,add;div,6,avg,add;half,stage2,strict,"half(add(x, y))",OperatorMap.strict_rebuild_avg,inherited_enumerated
+extension_e1_separate,proved_all_equiv,add;div,7,exp,add;div;mul,stage5_n3_complete,strict,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",OperatorMapStage5.exp_series_a0_one_strict,enumerated
+extension_e1_separate,proved_all_equiv,add;div,8,hypot,add;sqr;sqrt,stage2,strict,"sqrt(add(sqr(x), sqr(y)))",OperatorMapStage2.hypot_via_sqrt_add_sqr,inherited_catalog_lowering
+extension_e1_separate,proved_all_equiv,avg;inv,1,sqrt,avg;inv,stage4_n4,domain_restricted,"(avg(a, inv(b)), avg(b, inv(a)))",OperatorMapStage4.coupled_avg_inv_sqrt,enumerated

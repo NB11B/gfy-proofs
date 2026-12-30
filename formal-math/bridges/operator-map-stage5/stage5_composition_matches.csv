@@ -1,0 +1,812 @@
+family,n,size,expr,used_ops,target,domain_status,matched_x_count,domain_x_count,validation_matches,outside_domain_count
+composition_n7,7,3,"add(cosh(x), sinh(x))",add;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,3,"div(sinh(x), cosh(x))",div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,4,"inv(sub(cosh(x), sinh(x)))",inv;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"inv(div(cosh(x), sinh(x)))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,4,"avg(x, sub(artanh(x), artanh(x)))",avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,4,"avg(x, div(sub(x, x), artanh(x)))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,4,"mul(1, add(cosh(x), sinh(x)))",add;mul;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(1, sub(cosh(x), sinh(x)))",sub;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(1, div(cosh(x), sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,4,"mul(1, div(sinh(x), cosh(x)))",mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,4,"mul(2, avg(cosh(x), sinh(x)))",mul;avg;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(cos(x), add(x, cos(x)))",add;sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(cos(x), mul(x, cos(x)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(cos(x), sub(x, cos(x)))",avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(cosh(x), sinh(minus(x)))",minus;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(cosh(x), add(x, cosh(x)))",add;sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(cosh(x), mul(x, cosh(x)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(cosh(x), sub(x, cosh(x)))",avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"mul(sinh(x), inv(cosh(x)))",inv;mul;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(sinh(x), minus(cosh(x)))",minus;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(sinh(x), add(x, sinh(x)))",add;sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(sinh(x), mul(x, sinh(x)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(sinh(x), sub(x, sinh(x)))",avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(artanh(x), add(x, artanh(x)))",add;sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,4,"div(artanh(x), mul(x, artanh(x)))",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,4,"avg(artanh(x), sub(x, artanh(x)))",avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,4,"sub(cos(1), add(x, cos(1)))",add;sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(cos(1), mul(x, cos(1)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(cos(1), sub(x, cos(1)))",avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(cosh(1), add(x, cosh(1)))",add;sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(cosh(1), mul(x, cosh(1)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(cosh(1), sub(x, cosh(1)))",avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(sinh(1), add(x, sinh(1)))",add;sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(sinh(1), mul(x, sinh(1)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(sinh(1), sub(x, sinh(1)))",avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(cos(2), add(x, cos(2)))",add;sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(cos(2), mul(x, cos(2)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(cos(2), sub(x, cos(2)))",avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(cosh(2), add(x, cosh(2)))",add;sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(cosh(2), mul(x, cosh(2)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(cosh(2), sub(x, cosh(2)))",avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(sinh(2), add(x, sinh(2)))",add;sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(sinh(2), mul(x, sinh(2)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"avg(sinh(2), sub(x, sinh(2)))",avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(sub(cos(x), x), cos(x))",sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(cos(x), x), cos(x))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(cosh(x), x), cosh(x))",sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(cosh(x), x), cosh(x))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(sinh(x), x), sinh(x))",sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(sinh(x), x), sinh(x))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(artanh(x), x), artanh(x))",sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,4,"div(div(artanh(x), x), artanh(x))",div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,4,"sub(sub(cos(1), x), cos(1))",sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(cos(1), x), cos(1))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(cosh(1), x), cosh(1))",sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(cosh(1), x), cosh(1))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(sinh(1), x), sinh(1))",sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(sinh(1), x), sinh(1))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(cos(2), x), cos(2))",sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(cos(2), x), cos(2))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(cosh(2), x), cosh(2))",sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(cosh(2), x), cosh(2))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"sub(sub(sinh(2), x), sinh(2))",sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(sinh(2), x), sinh(2))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,4,"div(add(cosh(x), sinh(x)), 1)",add;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,4,"div(div(sinh(x), cosh(x)), 1)",div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,4,"sub(sub(artanh(x), artanh(x)), x)",sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,4,"div(div(artanh(x), artanh(x)), x)",div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,4,"sub(div(sub(x, x), artanh(x)), x)",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n7,7,5,"minus(minus(add(cosh(x), sinh(x))))",minus;add;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"minus(minus(div(sinh(x), cosh(x))))",minus;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"artanh(sub(1, inv(avg(1, sqr(x)))))",inv;sqr;avg;sub;artanh,ln,domain_restricted,5,5,6,5
+composition_n7,7,5,"inv(add(1, sub(cosh(x), sinh(x))))",inv;add;sub;cosh;sinh,sigma,strict_on_grid,9,9,8,0
+composition_n7,7,5,"half(mul(2, add(cosh(x), sinh(x))))",half;add;mul;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"half(div(2, div(cosh(x), sinh(x))))",half;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"half(mul(2, div(sinh(x), cosh(x))))",half;mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"artanh(div(sinh(x), add(1, cosh(x))))",add;div;cosh;sinh;artanh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"artanh(div(sub(cosh(x), 1), sinh(x)))",sub;div;cosh;sinh;artanh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"artanh(sub(div(x, avg(x, inv(x))), 1))",inv;avg;sub;div;artanh,ln,domain_restricted,5,5,6,5
+composition_n7,7,5,"add(x, div(x, sqr(sinh(artanh(x)))))",sqr;add;div;sinh;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"sub(x, sub(x, add(cosh(x), sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(x, div(x, add(cosh(x), sinh(x))))",add;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(x, mul(x, div(cosh(x), sinh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(x, sub(x, div(sinh(x), cosh(x))))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(x, add(x, sub(artanh(x), artanh(x))))",add;mul;sub;artanh,sqr,domain_restricted,6,9,4,0
+composition_n7,7,5,"sub(x, avg(x, sub(artanh(x), artanh(x))))",avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"mul(x, mul(x, div(artanh(x), artanh(x))))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n7,7,5,"sub(x, avg(x, div(sub(x, x), artanh(x))))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"mul(x, avg(1, sub(artanh(x), artanh(x))))",mul;avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"div(x, add(1, div(artanh(x), artanh(x))))",add;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(x, add(2, sub(artanh(x), artanh(x))))",add;sub;div;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"add(x, sub(cosh(x), sub(x, sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(x, div(sinh(x), mul(x, cosh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(x, div(artanh(x), mul(x, artanh(x))))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n7,7,5,"mul(x, sub(artanh(x), add(1, artanh(x))))",add;mul;sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,5,"div(x, sub(artanh(x), add(1, artanh(x))))",add;sub;div;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,5,"avg(x, mul(sub(x, x), artanh(inv(x))))",inv;mul;avg;sub;artanh,half,domain_restricted,3,9,3,0
+composition_n7,7,5,"avg(x, mul(sub(x, x), artanh(add(x, x))))",add;mul;avg;sub;artanh,half,domain_restricted,3,9,2,0
+composition_n7,7,5,"avg(x, mul(sub(x, x), artanh(add(x, 1))))",add;mul;avg;sub;artanh,half,domain_restricted,3,9,1,0
+composition_n7,7,5,"avg(x, mul(sub(x, x), artanh(avg(x, 1))))",mul;avg;sub;artanh,half,domain_restricted,7,9,4,0
+composition_n7,7,5,"avg(x, mul(sub(x, x), artanh(sub(x, 1))))",mul;avg;sub;artanh,half,domain_restricted,4,9,4,0
+composition_n7,7,5,"mul(x, div(add(cosh(x), sinh(x)), x))",add;mul;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"add(x, sub(div(sinh(x), cosh(x)), x))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(1, inv(div(cosh(x), sinh(x))))",inv;mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(1, add(x, sub(artanh(x), artanh(x))))",add;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"mul(1, avg(x, sub(artanh(x), artanh(x))))",mul;avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"sub(1, add(x, div(artanh(x), artanh(x))))",add;sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(1, mul(x, div(artanh(x), artanh(x))))",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"avg(1, sub(x, div(artanh(x), artanh(x))))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"mul(1, avg(x, div(sub(x, x), artanh(x))))",mul;avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"sub(1, sub(1, add(cosh(x), sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(1, add(1, sub(cosh(x), sinh(x))))",add;sub;div;cosh;sinh,sigma,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(1, sub(1, div(sinh(x), cosh(x))))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(1, sub(cosh(x), sub(1, sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(1, div(sinh(x), add(1, cosh(x))))",add;avg;div;cosh;sinh,sigma,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(1, sub(artanh(x), add(x, artanh(x))))",add;mul;sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,5,"mul(1, div(artanh(x), mul(x, artanh(x))))",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"avg(1, div(sub(cosh(x), 1), sinh(x)))",avg;sub;div;cosh;sinh,sigma,domain_restricted,8,9,8,0
+composition_n7,7,5,"add(1, sub(div(sinh(x), cosh(x)), 1))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(1, sub(div(sub(x, x), artanh(x)), x))",mul;sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n7,7,5,"mul(2, artanh(sub(1, inv(avg(x, 1)))))",inv;mul;avg;sub;artanh,ln,strict_on_grid,5,5,6,0
+composition_n7,7,5,"div(2, inv(avg(cosh(x), sinh(x))))",inv;avg;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(2, half(div(sinh(x), cosh(x))))",half;mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(2, sub(2, add(cosh(x), sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(2, mul(2, div(cosh(x), sinh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(2, sub(2, div(sinh(x), cosh(x))))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(2, sub(cosh(x), sub(2, sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(2, sub(div(sinh(x), cosh(x)), 2))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cos(x), mul(x, div(x, cos(x))))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cos(x), div(x, div(cos(x), x)))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cos(x), div(2, div(x, cos(x))))",div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(cos(x), sub(div(2, x), cos(x)))",avg;sub;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"add(cosh(x), sinh(inv(inv(x))))",inv;add;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(cosh(x), mul(x, div(x, cosh(x))))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cosh(x), div(x, div(cosh(x), x)))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cosh(x), div(2, div(x, cosh(x))))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(cosh(x), sub(div(2, x), cosh(x)))",avg;sub;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"add(sinh(x), cosh(inv(inv(x))))",inv;add;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(sinh(x), cosh(inv(inv(x))))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(sinh(x), div(x, mul(x, cosh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(sinh(x), mul(x, div(x, sinh(x))))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(sinh(x), div(2, div(x, sinh(x))))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(sinh(x), sub(div(2, x), sinh(x)))",avg;sub;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"mul(artanh(x), mul(x, div(x, artanh(x))))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(artanh(x), div(2, div(x, artanh(x))))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"avg(artanh(x), sub(div(2, x), artanh(x)))",avg;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"div(minus(1), sub(sinh(x), cosh(x)))",minus;sub;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(cos(1), add(x, cos(div(x, x))))",add;sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cos(1), mul(x, cos(div(x, x))))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"avg(cos(1), sub(x, cos(div(x, x))))",avg;sub;div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(cos(1), mul(x, div(x, cos(1))))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cos(1), div(x, div(cos(1), x)))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cos(1), div(2, div(x, cos(1))))",div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(cos(1), sub(div(2, x), cos(1)))",avg;sub;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"sub(cosh(1), add(x, cosh(div(x, x))))",add;sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cosh(1), mul(x, cosh(div(x, x))))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"avg(cosh(1), sub(x, cosh(div(x, x))))",avg;sub;div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(cosh(1), mul(x, div(x, cosh(1))))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cosh(1), div(x, div(cosh(1), x)))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cosh(1), div(2, div(x, cosh(1))))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(cosh(1), sub(div(2, x), cosh(1)))",avg;sub;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"sub(sinh(1), add(x, sinh(div(x, x))))",add;sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(sinh(1), mul(x, sinh(div(x, x))))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"avg(sinh(1), sub(x, sinh(div(x, x))))",avg;sub;div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(sinh(1), mul(x, div(x, sinh(1))))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(sinh(1), div(x, div(sinh(1), x)))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(sinh(1), div(2, div(x, sinh(1))))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(sinh(1), sub(div(2, x), sinh(1)))",avg;sub;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"mul(cos(2), mul(x, div(x, cos(2))))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cos(2), div(x, div(cos(2), x)))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cos(2), div(2, div(x, cos(2))))",div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(cos(2), sub(div(2, x), cos(2)))",avg;sub;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"mul(cosh(2), mul(x, div(x, cosh(2))))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(cosh(2), div(x, div(cosh(2), x)))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cosh(2), div(2, div(x, cosh(2))))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(cosh(2), sub(div(2, x), cosh(2)))",avg;sub;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"mul(sinh(2), mul(x, div(x, sinh(2))))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(sinh(2), div(x, div(sinh(2), x)))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(sinh(2), div(2, div(x, sinh(2))))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(sinh(2), sub(div(2, x), sinh(2)))",avg;sub;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"add(sub(x, x), add(cosh(x), sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(sub(x, x), div(sinh(x), cosh(x)))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(div(x, x), add(cosh(x), sinh(x)))",add;mul;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, x), sub(cosh(x), sinh(x)))",sub;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, x), div(cosh(x), sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(div(x, x), div(sinh(x), cosh(x)))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(sub(x, 1), div(artanh(x), artanh(x)))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"sub(avg(x, 2), div(artanh(x), artanh(x)))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"sub(sub(1, x), div(artanh(x), artanh(x)))",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n7,7,5,"avg(div(2, x), sub(artanh(x), artanh(x)))",avg;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"avg(div(2, x), div(sub(x, x), artanh(x)))",avg;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"div(sinh(minus(x)), minus(cosh(x)))",minus;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(sinh(minus(x)), add(x, sinh(x)))",minus;add;avg;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(artanh(minus(x)), add(x, artanh(x)))",minus;add;avg;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"avg(minus(cos(x)), add(x, cos(x)))",minus;add;avg;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(inv(cosh(x)), inv(sinh(x)))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"avg(minus(cosh(x)), add(x, cosh(x)))",minus;add;avg;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(half(sinh(x)), half(cosh(x)))",half;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(half(sinh(x)), div(2, cosh(x)))",half;mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(cosh(artanh(x)), sinh(artanh(x)))",div;cosh;sinh;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"avg(sinh(minus(1)), add(x, sinh(1)))",minus;add;avg;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(minus(cos(1)), add(x, cos(1)))",minus;add;avg;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(minus(cosh(1)), add(x, cosh(1)))",minus;add;avg;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(sinh(minus(2)), add(x, sinh(2)))",minus;add;avg;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(minus(cos(2)), add(x, cos(2)))",minus;add;avg;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(minus(cosh(2)), add(x, cosh(2)))",minus;add;avg;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(sinh(add(x, x)), mul(2, sinh(x)))",add;mul;div;sinh,cosh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(cos(div(x, x)), add(x, cos(1)))",add;sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cos(div(x, x)), mul(x, cos(1)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"avg(cos(div(x, x)), sub(x, cos(1)))",avg;sub;div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(cosh(div(x, x)), add(x, cosh(1)))",add;sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cosh(div(x, x)), mul(x, cosh(1)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"avg(cosh(div(x, x)), sub(x, cosh(1)))",avg;sub;div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(sinh(div(x, x)), add(x, sinh(1)))",add;sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(sinh(div(x, x)), mul(x, sinh(1)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"avg(sinh(div(x, x)), sub(x, sinh(1)))",avg;sub;div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(mul(x, cos(x)), div(x, cos(x)))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cos(x)), mul(2, cos(x)))",mul;div;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cos(x)), div(cos(x), x))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cos(x)), div(2, cos(x)))",div;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(add(x, cosh(x)), sub(x, sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(add(x, cosh(x)), sub(sinh(x), x))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(mul(x, cosh(x)), div(x, cosh(x)))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cosh(x)), mul(2, cosh(x)))",mul;div;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cosh(x)), div(cosh(x), x))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cosh(x)), div(x, sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cosh(x)), div(2, cosh(x)))",div;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(div(x, cosh(x)), div(sinh(x), x))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(add(x, sinh(x)), sub(x, cosh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(add(x, sinh(x)), sub(cosh(x), x))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(x)), mul(x, cosh(x)))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(mul(x, sinh(x)), div(x, sinh(x)))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(x)), mul(2, sinh(x)))",mul;div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(x)), div(sinh(x), x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, sinh(x)), div(2, sinh(x)))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"mul(mul(x, artanh(x)), div(x, artanh(x)))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(mul(x, artanh(x)), mul(2, artanh(x)))",mul;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(mul(x, artanh(x)), div(artanh(x), x))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(div(x, artanh(x)), div(2, artanh(x)))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"mul(mul(x, cos(1)), div(x, cos(1)))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cos(1)), mul(2, cos(1)))",mul;div;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cos(1)), div(cos(1), x))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cos(1)), div(2, cos(1)))",div;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(mul(x, cosh(1)), div(x, cosh(1)))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cosh(1)), mul(2, cosh(1)))",mul;div;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cosh(1)), div(cosh(1), x))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cosh(1)), div(2, cosh(1)))",div;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(mul(x, sinh(1)), div(x, sinh(1)))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(1)), mul(2, sinh(1)))",mul;div;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(1)), div(sinh(1), x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, sinh(1)), div(2, sinh(1)))",div;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(mul(x, cos(2)), div(x, cos(2)))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cos(2)), mul(2, cos(2)))",mul;div;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cos(2)), div(cos(2), x))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cos(2)), div(2, cos(2)))",div;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(mul(x, cosh(2)), div(x, cosh(2)))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cosh(2)), mul(2, cosh(2)))",mul;div;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, cosh(2)), div(cosh(2), x))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, cosh(2)), div(2, cosh(2)))",div;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"mul(mul(x, sinh(2)), div(x, sinh(2)))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(2)), mul(2, sinh(2)))",mul;div;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, sinh(2)), div(sinh(2), x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, sinh(2)), div(2, sinh(2)))",div;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(add(1, cosh(x)), sub(1, sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(add(1, cosh(x)), sub(sinh(x), 1))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(add(1, sinh(x)), sub(1, cosh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(add(1, sinh(x)), sub(cosh(x), 1))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(add(2, cosh(x)), sub(2, sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(add(2, cosh(x)), sub(sinh(x), 2))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"avg(mul(2, cosh(x)), mul(2, sinh(x)))",mul;avg;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(2, cosh(x)), div(2, sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(add(2, sinh(x)), sub(2, cosh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"add(add(2, sinh(x)), sub(cosh(x), 2))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(2, sinh(x)), mul(2, cosh(x)))",mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(sinh(x), x), div(cosh(x), x))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(sub(cos(1), x), cos(div(x, x)))",sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(cos(1), x), cos(div(x, x)))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"sub(sub(cosh(1), x), cosh(div(x, x)))",sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(cosh(1), x), cosh(div(x, x)))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"sub(sub(sinh(1), x), sinh(div(x, x)))",sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(sinh(1), x), sinh(div(x, x)))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n7,7,5,"div(sinh(inv(inv(x))), cosh(x))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(half(sinh(add(x, x))), sinh(x))",half;add;div;sinh,cosh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, cos(x))), cos(x))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, cosh(x))), cosh(x))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, sinh(x))), sinh(x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, artanh(x))), artanh(x))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(mul(x, mul(x, cos(1))), cos(1))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, cosh(1))), cosh(1))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, sinh(1))), sinh(1))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, cos(2))), cos(2))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, cosh(2))), cosh(2))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, mul(x, sinh(2))), sinh(2))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, cos(x))), cos(x))",mul;avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, cosh(x))), cosh(x))",mul;avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, sinh(x))), sinh(x))",mul;avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(x, div(2, sinh(x))), sinh(x))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, artanh(x))), artanh(x))",mul;avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"div(div(x, div(2, artanh(x))), artanh(x))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"sub(avg(x, mul(2, cos(1))), cos(1))",mul;avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, cosh(1))), cosh(1))",mul;avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, sinh(1))), sinh(1))",mul;avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, cos(2))), cos(2))",mul;avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, cosh(2))), cosh(2))",mul;avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(avg(x, mul(2, sinh(2))), sinh(2))",mul;avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(cos(x), div(2, x)), cos(x))",div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(add(cosh(x), sinh(x)), sub(x, x))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(add(cosh(x), sinh(x)), div(x, x))",add;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(avg(cosh(x), sinh(x)), half(1))",half;avg;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(cosh(x), div(2, x)), cosh(x))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(div(sinh(x), cosh(x)), sub(x, x))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(sinh(x), cosh(x)), div(x, x))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(div(artanh(x), artanh(x)), add(x, 1))",add;sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(div(artanh(x), artanh(x)), div(2, x))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(div(cos(1), div(2, x)), cos(1))",div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(cosh(1), div(2, x)), cosh(1))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(sinh(1), div(2, x)), sinh(1))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(cos(2), div(2, x)), cos(2))",div;cos,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(cosh(2), div(2, x)), cosh(2))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(sinh(2), div(2, x)), sinh(2))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(sub(cos(div(x, x)), x), cos(1))",sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(sub(cosh(div(x, x)), x), cosh(1))",sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(sub(sinh(div(x, x)), x), sinh(1))",sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(inv(div(cosh(x), sinh(x))), 1)",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(cos(sub(artanh(x), artanh(x))), x)",sub;div;cos;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"sub(add(x, add(cosh(x), sinh(x))), x)",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, add(cosh(x), sinh(x))), x)",add;mul;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(div(x, div(cosh(x), sinh(x))), x)",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(add(x, div(sinh(x), cosh(x))), x)",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(x, div(sinh(x), cosh(x))), x)",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"div(add(x, sub(artanh(x), artanh(x))), 2)",add;sub;div;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"div(avg(x, sub(artanh(x), artanh(x))), 1)",avg;sub;div;artanh,half,domain_restricted,6,9,4,0
+composition_n7,7,5,"div(mul(x, div(artanh(x), artanh(x))), 2)",mul;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(avg(x, div(sub(x, x), artanh(x))), 1)",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n7,7,5,"sub(add(1, add(cosh(x), sinh(x))), 1)",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(add(1, div(sinh(x), cosh(x))), 1)",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"sub(add(2, add(cosh(x), sinh(x))), 2)",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(2, add(cosh(x), sinh(x))), 2)",add;mul;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(div(2, div(cosh(x), sinh(x))), 2)",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n7,7,5,"sub(add(2, div(sinh(x), cosh(x))), 2)",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(mul(2, div(sinh(x), cosh(x))), 2)",mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n7,7,5,"div(sub(artanh(x), add(x, artanh(x))), 1)",add;sub;div;artanh,minus,domain_restricted,6,9,4,0
+composition_n7,7,5,"div(div(artanh(x), mul(x, artanh(x))), 1)",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n7,7,5,"sub(mul(sub(x, x), artanh(inv(x))), x)",inv;mul;sub;artanh,minus,domain_restricted,3,9,3,0
+composition_n7,7,5,"sub(mul(sub(x, x), artanh(half(x))), x)",half;mul;sub;artanh,minus,domain_restricted,8,9,5,0
+composition_n7,7,5,"sub(div(sub(x, x), artanh(half(x))), x)",half;sub;div;artanh,minus,domain_restricted,7,9,5,0
+composition_n7,7,5,"sub(mul(sub(x, x), artanh(add(x, x))), x)",add;mul;sub;artanh,minus,domain_restricted,3,9,2,0
+composition_n7,7,5,"sub(mul(sub(x, x), artanh(add(x, 1))), x)",add;mul;sub;artanh,minus,domain_restricted,3,9,1,0
+composition_n7,7,5,"sub(mul(sub(x, x), artanh(avg(x, 1))), x)",mul;avg;sub;artanh,minus,domain_restricted,7,9,4,0
+composition_n7,7,5,"sub(mul(sub(x, x), artanh(sub(x, 1))), x)",mul;sub;artanh,minus,domain_restricted,4,9,4,0
+composition_n7,7,5,"sub(sub(div(artanh(x), artanh(x)), x), 1)",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n7,7,5,"div(sub(div(sub(x, x), artanh(x)), x), 1)",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,3,"add(cosh(x), sinh(x))",add;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,3,"div(sinh(x), cosh(x))",div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,3,"div(sin(x), cos(x))",div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,4,"inv(div(cos(x), sin(x)))",inv;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,4,"inv(sub(cosh(x), sinh(x)))",inv;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"inv(div(cosh(x), sinh(x)))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,4,"avg(x, sub(artanh(x), artanh(x)))",avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,4,"avg(x, div(sub(x, x), artanh(x)))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,4,"div(1, div(cos(x), sin(x)))",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,4,"mul(1, add(cosh(x), sinh(x)))",add;mul;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(1, sub(cosh(x), sinh(x)))",sub;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(1, div(cosh(x), sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,4,"mul(1, div(sinh(x), cosh(x)))",mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,4,"mul(1, div(sin(x), cos(x)))",mul;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,4,"mul(2, avg(cosh(x), sinh(x)))",mul;avg;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cos(x), add(x, cos(x)))",add;sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(cos(x), mul(x, cos(x)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(cos(x), sub(x, cos(x)))",avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cosh(x), sinh(minus(x)))",minus;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cosh(x), add(x, cosh(x)))",add;sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(cosh(x), mul(x, cosh(x)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(cosh(x), sub(x, cosh(x)))",avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"mul(sinh(x), inv(cosh(x)))",inv;mul;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sinh(x), minus(cosh(x)))",minus;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sinh(x), add(x, sinh(x)))",add;sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(sinh(x), mul(x, sinh(x)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(sinh(x), sub(x, sinh(x)))",avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(artanh(x), add(x, artanh(x)))",add;sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,4,"div(artanh(x), mul(x, artanh(x)))",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,4,"avg(artanh(x), sub(x, artanh(x)))",avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,4,"mul(sin(x), inv(cos(x)))",inv;mul;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sin(x), add(x, sin(x)))",add;sub;sin,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(sin(x), mul(x, sin(x)))",mul;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(sin(x), sub(x, sin(x)))",avg;sub;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cos(1), add(x, cos(1)))",add;sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(cos(1), mul(x, cos(1)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(cos(1), sub(x, cos(1)))",avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cosh(1), add(x, cosh(1)))",add;sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(cosh(1), mul(x, cosh(1)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(cosh(1), sub(x, cosh(1)))",avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sinh(1), add(x, sinh(1)))",add;sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(sinh(1), mul(x, sinh(1)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(sinh(1), sub(x, sinh(1)))",avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sin(1), add(x, sin(1)))",add;sub;sin,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(sin(1), mul(x, sin(1)))",mul;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(sin(1), sub(x, sin(1)))",avg;sub;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cos(2), add(x, cos(2)))",add;sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(cos(2), mul(x, cos(2)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(cos(2), sub(x, cos(2)))",avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(cosh(2), add(x, cosh(2)))",add;sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(cosh(2), mul(x, cosh(2)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(cosh(2), sub(x, cosh(2)))",avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sinh(2), add(x, sinh(2)))",add;sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(sinh(2), mul(x, sinh(2)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(sinh(2), sub(x, sinh(2)))",avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sin(2), add(x, sin(2)))",add;sub;sin,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(sin(2), mul(x, sin(2)))",mul;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"avg(sin(2), sub(x, sin(2)))",avg;sub;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sub(cos(x), x), cos(x))",sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(cos(x), x), cos(x))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(cosh(x), x), cosh(x))",sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(cosh(x), x), cosh(x))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(sinh(x), x), sinh(x))",sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sinh(x), x), sinh(x))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(artanh(x), x), artanh(x))",sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,4,"div(div(artanh(x), x), artanh(x))",div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,4,"sub(sub(sin(x), x), sin(x))",sub;sin,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sin(x), x), sin(x))",div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(cos(1), x), cos(1))",sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(cos(1), x), cos(1))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(cosh(1), x), cosh(1))",sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(cosh(1), x), cosh(1))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(sinh(1), x), sinh(1))",sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sinh(1), x), sinh(1))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(sin(1), x), sin(1))",sub;sin,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sin(1), x), sin(1))",div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(cos(2), x), cos(2))",sub;cos,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(cos(2), x), cos(2))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(cosh(2), x), cosh(2))",sub;cosh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(cosh(2), x), cosh(2))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(sinh(2), x), sinh(2))",sub;sinh,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sinh(2), x), sinh(2))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"sub(sub(sin(2), x), sin(2))",sub;sin,minus,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sin(2), x), sin(2))",div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,4,"div(add(cosh(x), sinh(x)), 1)",add;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,4,"div(div(sinh(x), cosh(x)), 1)",div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(sub(artanh(x), artanh(x)), x)",sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,4,"div(div(artanh(x), artanh(x)), x)",div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,4,"div(div(sin(x), cos(x)), 1)",div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,4,"sub(div(sub(x, x), artanh(x)), x)",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,5,"minus(minus(add(cosh(x), sinh(x))))",minus;add;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"minus(minus(div(sinh(x), cosh(x))))",minus;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"minus(minus(div(sin(x), cos(x))))",minus;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"artanh(sub(1, inv(avg(1, sqr(x)))))",inv;sqr;avg;sub;artanh,ln,domain_restricted,5,5,6,5
+composition_n8,8,5,"inv(add(1, sub(cosh(x), sinh(x))))",inv;add;sub;cosh;sinh,sigma,strict_on_grid,9,9,8,0
+composition_n8,8,5,"half(div(2, div(cos(x), sin(x))))",half;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"half(mul(2, add(cosh(x), sinh(x))))",half;add;mul;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"half(div(2, div(cosh(x), sinh(x))))",half;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"half(mul(2, div(sinh(x), cosh(x))))",half;mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"half(mul(2, div(sin(x), cos(x))))",half;mul;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"artanh(div(sinh(x), add(1, cosh(x))))",add;div;cosh;sinh;artanh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"artanh(div(sub(cosh(x), 1), sinh(x)))",sub;div;cosh;sinh;artanh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"artanh(sub(div(x, avg(x, inv(x))), 1))",inv;avg;sub;div;artanh,ln,domain_restricted,5,5,6,5
+composition_n8,8,5,"add(x, div(x, sqr(sinh(artanh(x)))))",sqr;add;div;sinh;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"div(x, mul(x, div(cos(x), sin(x))))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(x, sub(x, add(cosh(x), sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(x, div(x, add(cosh(x), sinh(x))))",add;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(x, mul(x, div(cosh(x), sinh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(x, sub(x, div(sinh(x), cosh(x))))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(x, add(x, sub(artanh(x), artanh(x))))",add;mul;sub;artanh,sqr,domain_restricted,6,9,4,0
+composition_n8,8,5,"sub(x, avg(x, sub(artanh(x), artanh(x))))",avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"mul(x, mul(x, div(artanh(x), artanh(x))))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(x, sub(x, div(sin(x), cos(x))))",sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(x, avg(x, div(sub(x, x), artanh(x))))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"mul(x, avg(1, sub(artanh(x), artanh(x))))",mul;avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(x, add(1, div(artanh(x), artanh(x))))",add;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(x, add(2, sub(artanh(x), artanh(x))))",add;sub;div;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"add(x, sub(cosh(x), sub(x, sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(x, div(sinh(x), mul(x, cosh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(x, div(artanh(x), mul(x, artanh(x))))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n8,8,5,"mul(x, sub(artanh(x), add(1, artanh(x))))",add;mul;sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(x, sub(artanh(x), add(1, artanh(x))))",add;sub;div;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,5,"mul(x, div(sin(x), mul(x, cos(x))))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(x, mul(sub(x, x), artanh(inv(x))))",inv;mul;avg;sub;artanh,half,domain_restricted,3,9,3,0
+composition_n8,8,5,"avg(x, mul(sub(x, x), artanh(add(x, x))))",add;mul;avg;sub;artanh,half,domain_restricted,3,9,2,0
+composition_n8,8,5,"avg(x, mul(sub(x, x), artanh(add(x, 1))))",add;mul;avg;sub;artanh,half,domain_restricted,3,9,1,0
+composition_n8,8,5,"avg(x, mul(sub(x, x), artanh(avg(x, 1))))",mul;avg;sub;artanh,half,domain_restricted,7,9,4,0
+composition_n8,8,5,"avg(x, mul(sub(x, x), artanh(sub(x, 1))))",mul;avg;sub;artanh,half,domain_restricted,4,9,4,0
+composition_n8,8,5,"mul(x, div(add(cosh(x), sinh(x)), x))",add;mul;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"add(x, sub(div(sinh(x), cosh(x)), x))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(x, sub(div(sin(x), cos(x)), x))",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(1, inv(div(cos(x), sin(x))))",inv;mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(1, inv(div(cosh(x), sinh(x))))",inv;mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(1, add(x, sub(artanh(x), artanh(x))))",add;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"mul(1, avg(x, sub(artanh(x), artanh(x))))",mul;avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"sub(1, add(x, div(artanh(x), artanh(x))))",add;sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(1, mul(x, div(artanh(x), artanh(x))))",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"avg(1, sub(x, div(artanh(x), artanh(x))))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"mul(1, avg(x, div(sub(x, x), artanh(x))))",mul;avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(1, sub(1, add(cosh(x), sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(1, add(1, sub(cosh(x), sinh(x))))",add;sub;div;cosh;sinh,sigma,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(1, sub(1, div(sinh(x), cosh(x))))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(1, sub(1, div(sin(x), cos(x))))",sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(1, sub(cosh(x), sub(1, sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(1, div(sinh(x), add(1, cosh(x))))",add;avg;div;cosh;sinh,sigma,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(1, sub(artanh(x), add(x, artanh(x))))",add;mul;sub;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,5,"mul(1, div(artanh(x), mul(x, artanh(x))))",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"avg(1, div(sub(cosh(x), 1), sinh(x)))",avg;sub;div;cosh;sinh,sigma,domain_restricted,8,9,8,0
+composition_n8,8,5,"add(1, sub(div(sinh(x), cosh(x)), 1))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(1, sub(div(sin(x), cos(x)), 1))",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(1, sub(div(sub(x, x), artanh(x)), x))",mul;sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,5,"mul(2, artanh(sub(1, inv(avg(x, 1)))))",inv;mul;avg;sub;artanh,ln,strict_on_grid,5,5,6,0
+composition_n8,8,5,"div(2, inv(avg(cosh(x), sinh(x))))",inv;avg;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(2, half(div(sinh(x), cosh(x))))",half;mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(2, half(div(sin(x), cos(x))))",half;mul;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(2, mul(2, div(cos(x), sin(x))))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(2, sub(2, add(cosh(x), sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(2, mul(2, div(cosh(x), sinh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(2, sub(2, div(sinh(x), cosh(x))))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(2, sub(2, div(sin(x), cos(x))))",sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(2, sub(cosh(x), sub(2, sinh(x))))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(2, sub(div(sinh(x), cosh(x)), 2))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(2, sub(div(sin(x), cos(x)), 2))",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cos(x), mul(x, div(x, cos(x))))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cos(x), div(x, div(cos(x), x)))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cos(x), div(2, div(x, cos(x))))",div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(cos(x), sub(div(2, x), cos(x)))",avg;sub;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"add(cosh(x), sinh(inv(inv(x))))",inv;add;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(cosh(x), mul(x, div(x, cosh(x))))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cosh(x), div(x, div(cosh(x), x)))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cosh(x), div(2, div(x, cosh(x))))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(cosh(x), sub(div(2, x), cosh(x)))",avg;sub;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"add(sinh(x), cosh(inv(inv(x))))",inv;add;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sinh(x), cosh(inv(inv(x))))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(sinh(x), div(x, mul(x, cosh(x))))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(sinh(x), mul(x, div(x, sinh(x))))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sinh(x), div(2, div(x, sinh(x))))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sinh(x), sub(div(2, x), sinh(x)))",avg;sub;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"mul(artanh(x), mul(x, div(x, artanh(x))))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(artanh(x), div(2, div(x, artanh(x))))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"avg(artanh(x), sub(div(2, x), artanh(x)))",avg;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"div(sin(x), cos(inv(inv(x))))",inv;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(sin(x), div(x, mul(x, cos(x))))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(sin(x), mul(x, div(x, sin(x))))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(x), div(2, div(x, sin(x))))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sin(x), sub(div(2, x), sin(x)))",avg;sub;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"div(minus(1), sub(sinh(x), cosh(x)))",minus;sub;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(cos(1), add(x, cos(div(x, x))))",add;sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cos(1), mul(x, cos(div(x, x))))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(cos(1), sub(x, cos(div(x, x))))",avg;sub;div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(cos(1), mul(x, div(x, cos(1))))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cos(1), div(x, div(cos(1), x)))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cos(1), div(2, div(x, cos(1))))",div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(cos(1), sub(div(2, x), cos(1)))",avg;sub;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"sub(cosh(1), add(x, cosh(div(x, x))))",add;sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cosh(1), mul(x, cosh(div(x, x))))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(cosh(1), sub(x, cosh(div(x, x))))",avg;sub;div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(cosh(1), mul(x, div(x, cosh(1))))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cosh(1), div(x, div(cosh(1), x)))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cosh(1), div(2, div(x, cosh(1))))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(cosh(1), sub(div(2, x), cosh(1)))",avg;sub;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"sub(sinh(1), add(x, sinh(div(x, x))))",add;sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sinh(1), mul(x, sinh(div(x, x))))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(sinh(1), sub(x, sinh(div(x, x))))",avg;sub;div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(sinh(1), mul(x, div(x, sinh(1))))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(sinh(1), div(x, div(sinh(1), x)))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sinh(1), div(2, div(x, sinh(1))))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sinh(1), sub(div(2, x), sinh(1)))",avg;sub;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"sub(sin(1), add(x, sin(div(x, x))))",add;sub;div;sin,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(1), mul(x, sin(div(x, x))))",mul;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(sin(1), sub(x, sin(div(x, x))))",avg;sub;div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(sin(1), mul(x, div(x, sin(1))))",mul;div;sin,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(sin(1), div(x, div(sin(1), x)))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(1), div(2, div(x, sin(1))))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sin(1), sub(div(2, x), sin(1)))",avg;sub;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"mul(cos(2), mul(x, div(x, cos(2))))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cos(2), div(x, div(cos(2), x)))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cos(2), div(2, div(x, cos(2))))",div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(cos(2), sub(div(2, x), cos(2)))",avg;sub;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"mul(cosh(2), mul(x, div(x, cosh(2))))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(cosh(2), div(x, div(cosh(2), x)))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cosh(2), div(2, div(x, cosh(2))))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(cosh(2), sub(div(2, x), cosh(2)))",avg;sub;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"mul(sinh(2), mul(x, div(x, sinh(2))))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(sinh(2), div(x, div(sinh(2), x)))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sinh(2), div(2, div(x, sinh(2))))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sinh(2), sub(div(2, x), sinh(2)))",avg;sub;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"mul(sin(2), mul(x, div(x, sin(2))))",mul;div;sin,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(sin(2), div(x, div(sin(2), x)))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(2), div(2, div(x, sin(2))))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sin(2), sub(div(2, x), sin(2)))",avg;sub;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"add(sub(x, x), add(cosh(x), sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(sub(x, x), div(sinh(x), cosh(x)))",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(sub(x, x), div(sin(x), cos(x)))",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(x, x), div(cos(x), sin(x)))",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(div(x, x), add(cosh(x), sinh(x)))",add;mul;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, x), sub(cosh(x), sinh(x)))",sub;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, x), div(cosh(x), sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(div(x, x), div(sinh(x), cosh(x)))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(div(x, x), div(sin(x), cos(x)))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(sub(x, 1), div(artanh(x), artanh(x)))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(avg(x, 2), div(artanh(x), artanh(x)))",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(sub(1, x), div(artanh(x), artanh(x)))",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,5,"avg(div(2, x), sub(artanh(x), artanh(x)))",avg;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"avg(div(2, x), div(sub(x, x), artanh(x)))",avg;sub;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"div(sinh(minus(x)), minus(cosh(x)))",minus;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(sinh(minus(x)), add(x, sinh(x)))",minus;add;avg;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(artanh(minus(x)), add(x, artanh(x)))",minus;add;avg;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(sin(minus(x)), minus(cos(x)))",minus;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(sin(minus(x)), add(x, sin(x)))",minus;add;avg;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(inv(cos(x)), inv(sin(x)))",inv;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(minus(cos(x)), add(x, cos(x)))",minus;add;avg;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(inv(cosh(x)), inv(sinh(x)))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"avg(minus(cosh(x)), add(x, cosh(x)))",minus;add;avg;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(half(sinh(x)), half(cosh(x)))",half;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(half(sinh(x)), div(2, cosh(x)))",half;mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(cosh(artanh(x)), sinh(artanh(x)))",div;cosh;sinh;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"div(half(sin(x)), half(cos(x)))",half;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(half(sin(x)), div(2, cos(x)))",half;mul;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(sinh(minus(1)), add(x, sinh(1)))",minus;add;avg;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(sin(minus(1)), add(x, sin(1)))",minus;add;avg;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(minus(cos(1)), add(x, cos(1)))",minus;add;avg;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(minus(cosh(1)), add(x, cosh(1)))",minus;add;avg;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(sinh(minus(2)), add(x, sinh(2)))",minus;add;avg;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(sin(minus(2)), add(x, sin(2)))",minus;add;avg;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(minus(cos(2)), add(x, cos(2)))",minus;add;avg;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(minus(cosh(2)), add(x, cosh(2)))",minus;add;avg;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(sinh(add(x, x)), mul(2, sinh(x)))",add;mul;div;sinh,cosh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(add(x, x)), mul(2, sin(x)))",add;mul;div;sin,cos,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(cos(div(x, x)), add(x, cos(1)))",add;sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cos(div(x, x)), mul(x, cos(1)))",mul;div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(cos(div(x, x)), sub(x, cos(1)))",avg;sub;div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(cosh(div(x, x)), add(x, cosh(1)))",add;sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cosh(div(x, x)), mul(x, cosh(1)))",mul;div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(cosh(div(x, x)), sub(x, cosh(1)))",avg;sub;div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sinh(div(x, x)), add(x, sinh(1)))",add;sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sinh(div(x, x)), mul(x, sinh(1)))",mul;div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(sinh(div(x, x)), sub(x, sinh(1)))",avg;sub;div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sin(div(x, x)), add(x, sin(1)))",add;sub;div;sin,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(div(x, x)), mul(x, sin(1)))",mul;div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"avg(sin(div(x, x)), sub(x, sin(1)))",avg;sub;div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(mul(x, cos(x)), div(x, cos(x)))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cos(x)), mul(2, cos(x)))",mul;div;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cos(x)), div(cos(x), x))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cos(x)), div(x, sin(x)))",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cos(x)), div(2, cos(x)))",div;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(div(x, cos(x)), div(sin(x), x))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(x, cosh(x)), sub(x, sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(add(x, cosh(x)), sub(sinh(x), x))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, cosh(x)), div(x, cosh(x)))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cosh(x)), mul(2, cosh(x)))",mul;div;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cosh(x)), div(cosh(x), x))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cosh(x)), div(x, sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cosh(x)), div(2, cosh(x)))",div;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(div(x, cosh(x)), div(sinh(x), x))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(x, sinh(x)), sub(x, cosh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(add(x, sinh(x)), sub(cosh(x), x))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(x)), mul(x, cosh(x)))",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(mul(x, sinh(x)), div(x, sinh(x)))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(x)), mul(2, sinh(x)))",mul;div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(x)), div(sinh(x), x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, sinh(x)), div(2, sinh(x)))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(mul(x, artanh(x)), div(x, artanh(x)))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(mul(x, artanh(x)), mul(2, artanh(x)))",mul;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(mul(x, artanh(x)), div(artanh(x), x))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(div(x, artanh(x)), div(2, artanh(x)))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(mul(x, sin(x)), mul(x, cos(x)))",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(mul(x, sin(x)), div(x, sin(x)))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, sin(x)), mul(2, sin(x)))",mul;div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, sin(x)), div(sin(x), x))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, sin(x)), div(2, sin(x)))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"mul(mul(x, cos(1)), div(x, cos(1)))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cos(1)), mul(2, cos(1)))",mul;div;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cos(1)), div(cos(1), x))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cos(1)), div(2, cos(1)))",div;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, cosh(1)), div(x, cosh(1)))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cosh(1)), mul(2, cosh(1)))",mul;div;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cosh(1)), div(cosh(1), x))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cosh(1)), div(2, cosh(1)))",div;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, sinh(1)), div(x, sinh(1)))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(1)), mul(2, sinh(1)))",mul;div;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(1)), div(sinh(1), x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, sinh(1)), div(2, sinh(1)))",div;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, sin(1)), div(x, sin(1)))",mul;div;sin,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sin(1)), mul(2, sin(1)))",mul;div;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sin(1)), div(sin(1), x))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, sin(1)), div(2, sin(1)))",div;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, cos(2)), div(x, cos(2)))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cos(2)), mul(2, cos(2)))",mul;div;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cos(2)), div(cos(2), x))",mul;div;cos,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cos(2)), div(2, cos(2)))",div;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, cosh(2)), div(x, cosh(2)))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cosh(2)), mul(2, cosh(2)))",mul;div;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, cosh(2)), div(cosh(2), x))",mul;div;cosh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, cosh(2)), div(2, cosh(2)))",div;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, sinh(2)), div(x, sinh(2)))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(2)), mul(2, sinh(2)))",mul;div;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sinh(2)), div(sinh(2), x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, sinh(2)), div(2, sinh(2)))",div;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"mul(mul(x, sin(2)), div(x, sin(2)))",mul;div;sin,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sin(2)), mul(2, sin(2)))",mul;div;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, sin(2)), div(sin(2), x))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, sin(2)), div(2, sin(2)))",div;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(add(1, cosh(x)), sub(1, sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(add(1, cosh(x)), sub(sinh(x), 1))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(add(1, sinh(x)), sub(1, cosh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(add(1, sinh(x)), sub(cosh(x), 1))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(2, cos(x)), div(2, sin(x)))",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(2, cosh(x)), sub(2, sinh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(add(2, cosh(x)), sub(sinh(x), 2))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"avg(mul(2, cosh(x)), mul(2, sinh(x)))",mul;avg;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(2, cosh(x)), div(2, sinh(x)))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(2, sinh(x)), sub(2, cosh(x)))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"add(add(2, sinh(x)), sub(cosh(x), 2))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(2, sinh(x)), mul(2, cosh(x)))",mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(2, sin(x)), mul(2, cos(x)))",mul;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(sinh(x), x), div(cosh(x), x))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sin(x), x), div(cos(x), x))",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sub(cos(1), x), cos(div(x, x)))",sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(cos(1), x), cos(div(x, x)))",div;cos,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"sub(sub(cosh(1), x), cosh(div(x, x)))",sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(cosh(1), x), cosh(div(x, x)))",div;cosh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"sub(sub(sinh(1), x), sinh(div(x, x)))",sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sinh(1), x), sinh(div(x, x)))",div;sinh,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"sub(sub(sin(1), x), sin(div(x, x)))",sub;div;sin,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sin(1), x), sin(div(x, x)))",div;sin,inv,strict_on_grid,8,8,8,0
+composition_n8,8,5,"div(sinh(inv(inv(x))), cosh(x))",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(sin(inv(inv(x))), cos(x))",inv;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(half(sinh(add(x, x))), sinh(x))",half;add;div;sinh,cosh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(half(sin(add(x, x))), sin(x))",half;add;div;sin,cos,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, cos(x))), cos(x))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, cosh(x))), cosh(x))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, sinh(x))), sinh(x))",mul;div;sinh,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, artanh(x))), artanh(x))",mul;div;artanh,sqr,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(mul(x, mul(x, sin(x))), sin(x))",mul;div;sin,sqr,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, cos(1))), cos(1))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, cosh(1))), cosh(1))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, sinh(1))), sinh(1))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, sin(1))), sin(1))",mul;div;sin,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, cos(2))), cos(2))",mul;div;cos,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, cosh(2))), cosh(2))",mul;div;cosh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, sinh(2))), sinh(2))",mul;div;sinh,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, mul(x, sin(2))), sin(2))",mul;div;sin,sqr,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, cos(x))), cos(x))",mul;avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, cosh(x))), cosh(x))",mul;avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, sinh(x))), sinh(x))",mul;avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(x, div(2, sinh(x))), sinh(x))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, artanh(x))), artanh(x))",mul;avg;sub;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(div(x, div(2, artanh(x))), artanh(x))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(avg(x, mul(2, sin(x))), sin(x))",mul;avg;sub;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(x, div(2, sin(x))), sin(x))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, cos(1))), cos(1))",mul;avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, cosh(1))), cosh(1))",mul;avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, sinh(1))), sinh(1))",mul;avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, sin(1))), sin(1))",mul;avg;sub;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, cos(2))), cos(2))",mul;avg;sub;cos,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, cosh(2))), cosh(2))",mul;avg;sub;cosh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, sinh(2))), sinh(2))",mul;avg;sub;sinh,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(avg(x, mul(2, sin(2))), sin(2))",mul;avg;sub;sin,half,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(cos(x), div(2, x)), cos(x))",div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(cosh(x), sinh(x)), sub(x, x))",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(add(cosh(x), sinh(x)), div(x, x))",add;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(avg(cosh(x), sinh(x)), half(1))",half;avg;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(cosh(x), div(2, x)), cosh(x))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(div(sinh(x), cosh(x)), sub(x, x))",sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(sinh(x), cosh(x)), div(x, x))",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(div(artanh(x), artanh(x)), add(x, 1))",add;sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(div(artanh(x), artanh(x)), div(2, x))",div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(div(sin(x), cos(x)), sub(x, x))",sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(sin(x), cos(x)), div(x, x))",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(cos(1), div(2, x)), cos(1))",div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(cosh(1), div(2, x)), cosh(1))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sinh(1), div(2, x)), sinh(1))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sin(1), div(2, x)), sin(1))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(cos(2), div(2, x)), cos(2))",div;cos,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(cosh(2), div(2, x)), cosh(2))",div;cosh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sinh(2), div(2, x)), sinh(2))",div;sinh,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(sin(2), div(2, x)), sin(2))",div;sin,half,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sub(cos(div(x, x)), x), cos(1))",sub;div;cos,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sub(cosh(div(x, x)), x), cosh(1))",sub;div;cosh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sub(sinh(div(x, x)), x), sinh(1))",sub;div;sinh,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(sub(sin(div(x, x)), x), sin(1))",sub;div;sin,minus,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(inv(div(cos(x), sin(x))), 1)",inv;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(inv(div(cosh(x), sinh(x))), 1)",inv;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(cos(sub(artanh(x), artanh(x))), x)",sub;div;cos;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"div(div(x, div(cos(x), sin(x))), x)",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(x, add(cosh(x), sinh(x))), x)",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, add(cosh(x), sinh(x))), x)",add;mul;div;cosh;sinh,exp,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(div(x, div(cosh(x), sinh(x))), x)",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(x, div(sinh(x), cosh(x))), x)",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, div(sinh(x), cosh(x))), x)",mul;div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(add(x, sub(artanh(x), artanh(x))), 2)",add;sub;div;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(avg(x, sub(artanh(x), artanh(x))), 1)",avg;sub;div;artanh,half,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(mul(x, div(artanh(x), artanh(x))), 2)",mul;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(add(x, div(sin(x), cos(x))), x)",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(x, div(sin(x), cos(x))), x)",mul;div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"div(avg(x, div(sub(x, x), artanh(x))), 1)",avg;sub;div;artanh,half,domain_restricted,5,9,4,0
+composition_n8,8,5,"sub(add(1, add(cosh(x), sinh(x))), 1)",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(add(1, div(sinh(x), cosh(x))), 1)",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(add(1, div(sin(x), cos(x))), 1)",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(2, div(cos(x), sin(x))), 2)",div;cos;sin,tan,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(2, add(cosh(x), sinh(x))), 2)",add;sub;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(2, add(cosh(x), sinh(x))), 2)",add;mul;div;cosh;sinh,exp,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(div(2, div(cosh(x), sinh(x))), 2)",div;cosh;sinh,tanh,domain_restricted,8,9,8,0
+composition_n8,8,5,"sub(add(2, div(sinh(x), cosh(x))), 2)",add;sub;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(2, div(sinh(x), cosh(x))), 2)",mul;div;cosh;sinh,tanh,strict_on_grid,9,9,8,0
+composition_n8,8,5,"sub(add(2, div(sin(x), cos(x))), 2)",add;sub;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(mul(2, div(sin(x), cos(x))), 2)",mul;div;cos;sin,tan,strict_on_grid,9,9,8,0
+composition_n8,8,5,"div(sub(artanh(x), add(x, artanh(x))), 1)",add;sub;div;artanh,minus,domain_restricted,6,9,4,0
+composition_n8,8,5,"div(div(artanh(x), mul(x, artanh(x))), 1)",mul;div;artanh,inv,domain_restricted,5,8,4,0
+composition_n8,8,5,"sub(mul(sub(x, x), artanh(inv(x))), x)",inv;mul;sub;artanh,minus,domain_restricted,3,9,3,0
+composition_n8,8,5,"sub(mul(sub(x, x), artanh(half(x))), x)",half;mul;sub;artanh,minus,domain_restricted,8,9,5,0
+composition_n8,8,5,"sub(div(sub(x, x), artanh(half(x))), x)",half;sub;div;artanh,minus,domain_restricted,7,9,5,0
+composition_n8,8,5,"sub(mul(sub(x, x), artanh(add(x, x))), x)",add;mul;sub;artanh,minus,domain_restricted,3,9,2,0
+composition_n8,8,5,"sub(mul(sub(x, x), artanh(add(x, 1))), x)",add;mul;sub;artanh,minus,domain_restricted,3,9,1,0
+composition_n8,8,5,"sub(mul(sub(x, x), artanh(avg(x, 1))), x)",mul;avg;sub;artanh,minus,domain_restricted,7,9,4,0
+composition_n8,8,5,"sub(mul(sub(x, x), artanh(sub(x, 1))), x)",mul;sub;artanh,minus,domain_restricted,4,9,4,0
+composition_n8,8,5,"sub(sub(div(artanh(x), artanh(x)), x), 1)",sub;div;artanh,minus,domain_restricted,5,9,4,0
+composition_n8,8,5,"div(sub(div(sub(x, x), artanh(x)), x), 1)",sub;div;artanh,minus,domain_restricted,5,9,4,0

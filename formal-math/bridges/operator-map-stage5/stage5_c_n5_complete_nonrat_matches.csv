@@ -1,0 +1,665 @@
+family,n,expr,used_ops,target,target_kind,domain_status,matched_x_count,domain_x_count
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=inv(avg(t, inv(div(t, sub(2, x))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=inv(avg(t, inv(div(t, sub(2, x))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=half(avg(t, div(add(1, 2), div(t, x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=half(avg(t, div(add(1, 2), div(t, x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=half(avg(t, div(add(1, 2), div(t, x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=half(avg(t, div(add(1, 2), div(t, x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=inv(sub(t, div(sub(x, div(x, x)), t))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=inv(sub(t, div(sub(x, div(x, x)), t))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(add, A0=0, t0=1, t'=inv(avg(k, div(k, div(t, sub(2, t))))))",add;avg;div;inv;sub,e,constant,constant,1,1
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=inv(avg(1, div(t, div(x, sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=inv(avg(1, div(t, div(x, sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=inv(avg(1, div(t, div(x, sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=inv(avg(1, div(t, div(x, sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=inv(avg(1, mul(t, div(sub(2, t), x)))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=inv(avg(1, mul(t, div(sub(2, t), x)))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=inv(sub(inv(t), sub(x, sqr(t)))))",avg;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=inv(sub(inv(t), sub(x, sqr(t)))))",avg;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=inv(avg(sqr(t), sub(div(2, t), x))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=inv(avg(sqr(t), sub(div(2, t), x))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=inv(div(avg(t, avg(t, div(x, t))), x)))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=inv(div(avg(t, avg(t, div(x, t))), x)))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=inv(div(avg(t, avg(t, div(x, t))), x)))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=inv(div(avg(t, avg(t, div(x, t))), x)))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, sqr(avg(t, sub(2, div(x, t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, sqr(avg(t, sub(2, div(x, t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, inv(sub(t, div(sub(x, 1), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, inv(sub(t, div(sub(x, 1), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, inv(avg(t, div(sub(2, x), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, inv(avg(t, div(sub(2, x), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, sqr(mul(k, sub(x, sqr(t))))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, sqr(mul(k, sub(x, sqr(t))))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, half(sub(x, sqr(div(x, t))))))",avg;div;half;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, half(sub(x, sqr(div(x, t))))))",avg;div;half;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, half(mul(x, sub(t, div(x, t))))))",avg;div;half;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, half(mul(x, sub(t, div(x, t))))))",avg;div;half;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, half(mul(x, sub(x, sqr(t))))))",add;avg;half;mul;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, half(mul(x, sub(x, sqr(t))))))",add;avg;half;mul;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, inv(add(x, sub(1, sqr(t))))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, inv(add(x, sub(1, sqr(t))))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, inv(add(x, sub(1, sqr(t))))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, inv(add(x, sub(1, sqr(t))))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(t, sqr(add(x, sub(1, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(t, sqr(add(x, sub(1, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, half(sub(1, div(x, sqr(t))))))",avg;div;half;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, half(sub(1, div(x, sqr(t))))))",avg;div;half;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, half(sub(1, div(x, sqr(t))))))",avg;div;half;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, half(sub(1, div(x, sqr(t))))))",avg;div;half;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, sqr(avg(2, sub(sqr(t), x)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, sqr(avg(2, sub(sqr(t), x)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(t, sqr(avg(2, sub(div(x, t), t)))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(t, sqr(avg(2, sub(div(x, t), t)))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, half(sub(inv(t), div(t, x)))))",add;avg;div;half;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, half(sub(inv(t), div(t, x)))))",add;avg;div;half;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, inv(avg(inv(t), div(t, x)))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, inv(avg(inv(t), div(t, x)))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, inv(avg(inv(t), div(t, x)))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, inv(avg(inv(t), div(t, x)))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(add, A0=1, t0=1, t'=avg(t, div(t, sqr(mul(k, add(t, 2))))))",add;avg;div;mul;sqr,pi,constant,constant,1,1
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, avg(t, avg(t, inv(div(t, x))))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, avg(t, avg(t, inv(div(t, x))))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(t, avg(t, inv(div(t, x))))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(t, avg(t, inv(div(t, x))))))",avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(t, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(t, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(t, add(t, sub(1, div(x, t))))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(t, add(t, sub(1, div(x, t))))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(t, avg(t, sub(2, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(t, avg(t, sub(2, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(t, avg(x, mul(t, sub(2, t))))))",avg;mul;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(t, avg(x, mul(t, sub(2, t))))))",avg;mul;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(t, mul(x, sub(x, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(t, mul(x, sub(x, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, add(t, sub(1, inv(div(t, x))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, add(t, sub(1, inv(div(t, x))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, add(t, sub(1, inv(div(t, x))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, add(t, sub(1, inv(div(t, x))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, avg(t, sub(2, inv(div(t, x))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, avg(t, sub(2, inv(div(t, x))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(t, sub(2, inv(div(t, x))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(t, sub(2, inv(div(t, x))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(t, sub(2, avg(t, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(t, sub(2, avg(t, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(t, mul(2, sub(x, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(t, mul(2, sub(x, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(t, sub(2, div(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(t, sub(2, div(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(t, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(t, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, sub(t, div(sub(x, 1), add(t, 1)))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, sub(t, div(sub(x, 1), add(t, 1)))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, avg(t, div(sqr(div(x, t)), t))))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, avg(t, div(sqr(div(x, t)), t))))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(t, div(sqr(div(x, t)), t))))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(t, div(sqr(div(x, t)), t))))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, sub(t, div(sub(x, div(x, t)), t))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, sub(t, div(sub(x, div(x, t)), t))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(sub, A0=0, t0=1, t'=div(t, sub(k, div(k, sub(k, half(1))))))",div;half;sub,e,constant,constant,1,1
+C_accum_rec,5,"fold(add, A0=0, t0=1, t'=div(t, avg(k, div(k, div(x, sub(2, x))))))",add;avg;div;sub,exp,unary_op,domain_restricted,8,10
+C_accum_rec,5,"fold(add, A0=1, t0=1, t'=div(t, add(k, div(sub(t, 2), sub(t, 2)))))",add;div;sub,e,constant,constant,1,1
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, sub(x, sqr(inv(div(t, x))))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, sub(x, sqr(inv(div(t, x))))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, sub(x, sqr(inv(div(t, x))))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, sub(x, sqr(inv(div(t, x))))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, mul(x, sub(t, inv(div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, mul(x, sub(t, inv(div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, mul(x, sub(t, inv(div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, mul(x, sub(t, inv(div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, sub(x, div(t, inv(sub(t, 1))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, sub(x, div(t, inv(sub(t, 1))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(x, div(t, inv(sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(x, div(t, inv(sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(x, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(x, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(x, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(x, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(x, sub(t, sub(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(x, sub(t, sub(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(t, div(x, add(t, sub(x, div(x, t))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(t, div(x, add(t, sub(x, div(x, t))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(t, div(x, add(t, sub(x, div(x, t))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(t, div(x, add(t, sub(x, div(x, t))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, mul(x, sub(t, div(sub(x, 1), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, mul(x, sub(t, div(sub(x, 1), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, mul(x, sub(t, div(sub(x, 1), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, mul(x, sub(t, div(sub(x, 1), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, mul(x, sub(x, sqr(div(x, t))))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, mul(x, sub(x, sqr(div(x, t))))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, mul(x, mul(x, sub(t, div(x, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, mul(x, mul(x, sub(t, div(x, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(x, avg(x, mul(t, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(x, avg(x, mul(t, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, avg(x, div(x, div(t, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, avg(x, div(x, div(t, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(x, div(x, div(t, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(x, div(x, div(t, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(t, div(x, avg(x, avg(x, sqr(t))))))",avg;div;mul;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(t, div(x, avg(x, avg(x, sqr(t))))))",avg;div;mul;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(t, div(x, avg(x, avg(x, sqr(t))))))",avg;div;mul;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(t, div(x, avg(x, avg(x, sqr(t))))))",avg;div;mul;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, add(x, sub(1, sqr(div(x, t))))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, add(x, sub(1, sqr(div(x, t))))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(x, sub(2, sqr(div(x, t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(x, sub(2, sqr(div(x, t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(x, mul(2, sub(x, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(x, mul(2, sub(x, sqr(t))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(x, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(x, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(x, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(x, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, mul(x, sub(div(add(x, 1), t), t))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, mul(x, sub(div(add(x, 1), t), t))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, mul(x, sub(div(add(x, 1), t), t))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, mul(x, sub(div(add(x, 1), t), t))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, sub(1, inv(mul(t, div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, sub(1, inv(mul(t, div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, sub(1, inv(mul(t, div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, sub(1, inv(mul(t, div(t, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, avg(1, div(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, avg(1, div(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(1, div(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(1, div(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, sub(1, div(t, avg(t, div(x, t))))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, sub(1, div(t, avg(t, div(x, t))))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, sub(1, div(t, avg(t, div(x, t))))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, sub(1, div(t, avg(t, div(x, t))))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, avg(1, mul(t, sub(2, div(t, x))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, avg(1, mul(t, sub(2, div(t, x))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(1, mul(t, sub(2, div(t, x))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(1, mul(t, sub(2, div(t, x))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, add(1, mul(x, sub(t, div(x, t))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, add(1, mul(x, sub(t, div(x, t))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, avg(1, avg(1, mul(t, div(t, x))))))",avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, avg(1, avg(1, mul(t, div(t, x))))))",avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(1, avg(1, mul(t, div(t, x))))))",avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(1, avg(1, mul(t, div(t, x))))))",avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, avg(1, sub(2, div(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, avg(1, sub(2, div(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(1, avg(2, sub(sqr(t), x)))))",avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(1, avg(2, sub(sqr(t), x)))))",avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, sub(1, sub(inv(t), div(t, x)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, sub(1, sub(inv(t), div(t, x)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, sub(1, sub(inv(t), div(t, x)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, sub(1, sub(inv(t), div(t, x)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, add(1, div(sub(x, div(x, t)), t))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, add(1, div(sub(x, div(x, t)), t))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(t, avg(2, mul(t, sub(x, sqr(t))))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(t, avg(2, mul(t, sub(x, sqr(t))))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(2, div(k, sub(t, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(2, div(k, sub(t, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, avg(2, mul(x, sub(t, div(x, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, avg(2, mul(x, sub(t, div(x, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(t, avg(2, sub(div(t, x), inv(t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(t, avg(2, sub(div(t, x), inv(t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, sub(sqr(t), sub(x, div(x, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, sub(sqr(t), sub(x, div(x, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(add, A0=0, t0=x, t'=div(t, add(inv(k), mul(x, add(x, x)))))",add;div;inv;mul,arcsin,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, sub(inv(x), sqr(inv(t)))))",avg;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, sub(inv(x), sqr(inv(t)))))",avg;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, sub(inv(x), sqr(inv(t)))))",avg;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, sub(inv(x), sqr(inv(t)))))",avg;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, sub(inv(x), sqr(div(t, x)))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, sub(inv(x), sqr(div(t, x)))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, sub(inv(x), sqr(div(t, x)))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, sub(inv(x), sqr(div(t, x)))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, sub(sqr(x), sqr(sqr(t)))))",add;avg;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, sub(sqr(x), sqr(sqr(t)))))",add;avg;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, sub(sqr(x), sqr(sqr(t)))))",add;avg;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, sub(sqr(x), sqr(sqr(t)))))",add;avg;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(add(t, x), add(t, div(x, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(add(t, x), add(t, div(x, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(add(t, x), add(t, div(x, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(add(t, x), add(t, div(x, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, mul(add(t, x), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, mul(add(t, x), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(add(t, x), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(add(t, x), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, mul(sub(t, x), sub(t, div(x, t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, mul(sub(t, x), sub(t, div(x, t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, mul(sub(t, x), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, mul(sub(t, x), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, add(div(t, x), div(sub(x, 1), t))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, add(div(t, x), div(sub(x, 1), t))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, add(div(t, x), div(sub(x, 1), t))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, add(div(t, x), div(sub(x, 1), t))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(add(t, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(add(t, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(add(t, 1), add(1, div(t, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(add(t, 1), add(1, div(t, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(add(t, 1), add(1, div(t, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(add(t, 1), add(1, div(t, x)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, mul(sub(t, 1), sub(x, sqr(t)))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, mul(sub(t, 1), sub(x, sqr(t)))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, mul(avg(t, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, mul(avg(t, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(t, div(sub(t, 2), sub(div(x, t), 2))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(t, div(sub(t, 2), sub(div(x, t), 2))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, avg(div(x, t), avg(t, div(x, t)))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, avg(div(x, t), avg(t, div(x, t)))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, avg(div(x, t), avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, avg(div(x, t), avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(add(x, 1), add(t, inv(t)))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(add(x, 1), add(t, inv(t)))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, mul(add(x, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, mul(add(x, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(add(x, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(add(x, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(avg(x, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(avg(x, 1), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, mul(sub(x, 1), sub(x, sqr(t)))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, mul(sub(x, 1), sub(x, sqr(t)))))",avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(add(x, 2), add(t, div(2, t)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(add(x, 2), add(t, div(2, t)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, mul(avg(x, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, mul(avg(x, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(avg(x, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(avg(x, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, div(sub(x, 2), sub(sqr(t), 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, div(sub(x, 2), sub(sqr(t), 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, mul(avg(1, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, mul(avg(1, 2), sub(x, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, sub(div(2, x), div(2, sqr(t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, sub(div(2, x), div(2, sqr(t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, sub(div(2, x), div(2, sqr(t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, sub(div(2, x), div(2, sqr(t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(add(t, half(x)), avg(t, 2))))",add;avg;div;half,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(add(t, half(x)), avg(t, 2))))",add;avg;div;half,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(t, div(x, t)), sub(t, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(t, div(x, t)), sub(t, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(t, div(x, t)), sub(t, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(t, div(x, t)), sub(t, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(k, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(k, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(k, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(k, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(k, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(k, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(k, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(k, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(x, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(x, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(x, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(x, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(x, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(x, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(x, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(x, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(x, 2))))",add;avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(x, 2))))",add;avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(x, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(x, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(x, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(x, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(x, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(x, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(t, div(x, t)), sub(x, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(t, div(x, t)), sub(x, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(t, div(x, t)), sub(x, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(t, div(x, t)), sub(x, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(1, 2))))",add;avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(1, 2))))",add;avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(1, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(1, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(1, 2))))",avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(1, 2))))",avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(1, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(1, 2))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), sqr(t))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), sqr(t))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), sqr(t))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), sqr(t))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), div(2, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), div(2, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), div(2, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), div(2, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), sqr(x))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), sqr(x))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), sqr(x))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), sqr(x))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, k))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, k))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, k))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, k))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(t, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(t, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(t, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(t, 1))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), avg(t, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), avg(t, 1))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(t, 2))))",add;avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(t, div(x, t)), add(t, 2))))",add;avg;div;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(t, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(t, div(x, t)), add(t, 2))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(x, sqr(t)), inv(x))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(x, sqr(t)), inv(x))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), inv(x))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), inv(x))))",add;avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(x, sqr(t)), avg(t, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(x, sqr(t)), avg(t, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(t, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(t, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(t, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(t, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(t, div(sub(x, sqr(t)), sub(t, 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(t, div(sub(x, sqr(t)), sub(t, 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(x, sqr(t)), sub(t, 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(x, sqr(t)), sub(t, 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(k, x))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(k, x))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(x, sqr(t)), add(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(x, sqr(t)), add(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), add(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), add(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(x, sqr(t)), avg(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(x, sqr(t)), avg(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(x, 1))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), add(x, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), add(x, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(x, sqr(t)), avg(x, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(x, sqr(t)), avg(x, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(x, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(x, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(t, div(sub(x, sqr(t)), sub(x, 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(t, div(sub(x, sqr(t)), sub(x, 2))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), add(1, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), add(1, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(1, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), avg(1, 2))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(t, div(sub(x, sqr(t)), div(2, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(t, div(sub(x, sqr(t)), div(2, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(t, div(sub(x, sqr(t)), div(2, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(t, div(sub(x, sqr(t)), div(2, x))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(t, div(sub(2, div(x, t)), sub(2, t))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(t, div(sub(2, div(x, t)), sub(2, t))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, sub(div(add(x, 1), t), div(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, sub(div(add(x, 1), t), div(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, sub(div(add(x, 1), t), div(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, sub(div(add(x, 1), t), div(t, x))))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(sqr(avg(t, div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(sqr(avg(t, div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(sqr(avg(t, div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(sqr(avg(t, div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(avg(x, sqr(div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(avg(x, sqr(div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(avg(x, sqr(div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(avg(x, sqr(div(x, t))), t)))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(t, div(sub(x, sub(t, div(x, t))), t)))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(t, div(sub(x, sub(t, div(x, t))), t)))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(t, div(sub(x, sub(t, div(x, t))), t)))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(t, div(sub(x, sub(t, div(x, t))), t)))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(add, A0=0, t0=x, t'=mul(t, sub(avg(2, div(sub(x, 1), k)), x)))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, inv(sub(t, div(sub(x, 1), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, inv(sub(t, div(sub(x, 1), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, inv(sub(t, div(sub(x, 1), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, inv(sub(t, div(sub(x, 1), t)))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, avg(t, inv(div(t, sub(2, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, avg(t, inv(div(t, sub(2, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, avg(t, inv(div(t, sub(2, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, avg(t, inv(div(t, sub(2, x))))))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(x, add(t, div(t, inv(sub(t, 2))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(x, add(t, div(t, inv(sub(t, 2))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(x, add(t, div(t, inv(sub(t, 2))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(x, add(t, div(t, inv(sub(t, 2))))))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(x, mul(t, sub(t, mul(t, div(t, x))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(x, mul(t, sub(t, mul(t, div(t, x))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(t, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(t, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(t, avg(t, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, div(t, avg(t, sub(2, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, div(t, avg(t, sub(2, div(x, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, sub(t, sub(x, sqr(div(x, t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, sub(t, sub(x, sqr(div(x, t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(t, div(x, avg(t, div(x, t))))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, avg(x, mul(t, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(t, avg(x, mul(t, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(t, avg(x, mul(t, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(t, avg(x, mul(t, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(x, div(t, div(x, mul(x, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(x, div(t, div(x, mul(x, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(x, div(t, div(x, mul(x, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(x, div(t, div(x, mul(x, sub(2, t))))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, sub(t, sub(1, div(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, sub(t, sub(1, div(x, sqr(t))))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, add(t, sub(2, mul(t, add(t, t))))))",add;avg;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, add(t, sub(2, mul(t, add(t, t))))))",add;avg;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, add(t, sub(2, mul(t, add(t, t))))))",add;avg;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, add(t, sub(2, mul(t, add(t, t))))))",add;avg;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, avg(sqr(t), avg(t, 1)))))",avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(t, avg(sqr(t), avg(t, 1)))))",avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(t, avg(sqr(t), avg(t, 1)))))",avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(t, avg(sqr(t), avg(t, 1)))))",avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(t, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(t, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(t, div(add(t, x), add(t, 1)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(t, div(avg(t, 1), sub(2, t)))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(t, div(avg(t, 1), sub(2, t)))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(t, div(avg(t, 1), sub(2, t)))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(t, div(avg(t, 1), sub(2, t)))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, sub(t, div(sub(x, div(x, x)), t))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, sub(t, div(sub(x, div(x, x)), t))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, sub(t, div(sub(x, div(x, x)), t))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, sub(t, div(sub(x, div(x, x)), t))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(add, A0=0, t0=1, t'=div(x, avg(k, div(k, div(t, sub(2, t))))))",add;avg;div;sub,exp,unary_op,domain_restricted,8,10
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(x, div(t, inv(sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(x, div(t, inv(sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(x, div(t, inv(sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(x, div(t, inv(sub(2, t))))))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(x, div(x, avg(t, div(x, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(x, div(x, avg(t, div(x, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(x, div(x, avg(t, div(x, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(x, div(x, avg(t, div(x, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, mul(x, avg(t, div(sub(2, x), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, mul(x, avg(t, div(sub(2, x), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, mul(x, avg(t, div(sub(2, x), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, mul(x, avg(t, div(sub(2, x), t)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(x, div(x, sub(x, avg(1, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(x, div(x, sub(x, avg(1, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(x, div(x, sub(x, avg(1, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(x, div(x, sub(x, avg(1, sub(2, t))))))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(add, A0=0, t0=1, t'=sub(x, mul(x, sub(sqr(x), div(t, k)))))",add;div;mul;sqr;sub,exp,unary_op,domain_restricted,3,10
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(1, sqr(add(t, sub(t, 1))))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(1, sqr(add(t, sub(t, 1))))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(1, sqr(add(t, sub(t, 1))))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(1, sqr(add(t, sub(t, 1))))))",add;avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, avg(1, mul(t, add(t, sub(t, 1))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, avg(1, mul(t, add(t, sub(t, 1))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, avg(1, mul(t, add(t, sub(t, 1))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, avg(1, mul(t, add(t, sub(t, 1))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, sub(2, sqr(add(t, sub(t, 1))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, sub(2, sqr(add(t, sub(t, 1))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, sub(2, sqr(add(t, sub(t, 1))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, sub(2, sqr(add(t, sub(t, 1))))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, sub(inv(t), sub(x, sqr(t)))))",avg;inv;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, sub(inv(t), sub(x, sqr(t)))))",avg;inv;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, sub(inv(t), sub(x, sqr(t)))))",avg;inv;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, sub(inv(t), sub(x, sqr(t)))))",avg;inv;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, sub(sqr(t), sub(x, div(x, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, sub(sqr(t), sub(x, div(x, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, sub(sqr(t), sub(x, div(x, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, sub(sqr(t), sub(x, div(x, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, avg(sqr(t), sub(div(2, t), x))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, avg(sqr(t), sub(div(2, t), x))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(add, A0=0, t0=1, t'=mul(x, sub(sqr(x), sub(1, div(t, k)))))",add;div;mul;sqr;sub,exp,unary_op,domain_restricted,3,10
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(x, sub(avg(t, x), mul(t, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(x, sub(avg(t, x), mul(t, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(x, sub(avg(t, x), mul(t, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(x, sub(avg(t, x), mul(t, sqr(t)))))",add;avg;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, div(add(t, 2), add(t, add(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, div(add(t, 2), add(t, add(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, div(add(t, 2), add(t, add(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, div(add(t, 2), add(t, add(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(x, mul(sub(2, t), avg(t, div(x, t)))))",avg;div;mul;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(x, mul(sub(2, t), avg(t, div(x, t)))))",avg;div;mul;sub,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(x, div(sub(2, div(x, t)), div(t, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(x, div(sub(2, div(x, t)), div(t, x))))",avg;div;sub,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, sub(inv(sub(avg(1, 2), t)), t)))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, sub(inv(sub(avg(1, 2), t)), t)))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, sub(inv(sub(avg(1, 2), t)), t)))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, sub(inv(sub(avg(1, 2), t)), t)))",avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=mul(x, sub(div(2, inv(sub(2, t))), 1)))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=mul(x, sub(div(2, inv(sub(2, t))), 1)))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=mul(x, sub(div(2, inv(sub(2, t))), 1)))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=mul(x, sub(div(2, inv(sub(2, t))), 1)))",avg;div;inv;mul;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(x, sub(div(add(t, 1), sub(2, t)), t)))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(x, sub(div(add(t, 1), sub(2, t)), t)))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(x, sub(div(add(t, 1), sub(2, t)), t)))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(x, sub(div(add(t, 1), sub(2, t)), t)))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(1, div(sub(t, x), avg(t, div(x, t)))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(1, div(sub(t, x), avg(t, div(x, t)))))",avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(2, mul(t, div(t, div(x, sub(t, 2))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(2, mul(t, div(t, div(x, sub(t, 2))))))",add;avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(sqr(t), sub(x, inv(div(t, x)))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(sqr(t), sub(x, inv(div(t, x)))))",avg;div;inv;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(sqr(t), div(x, div(t, sub(2, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(sqr(t), div(x, div(t, sub(2, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,5,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(sqr(t), div(x, div(t, sub(2, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(sqr(t), div(x, div(t, sub(2, t)))))",avg;div;sqr;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, x), add(t, div(x, sqr(t)))))",add;avg;div;sqr,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, x), add(t, div(x, sqr(t)))))",add;avg;div;sqr,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, x), avg(t, add(2, div(x, t)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, x), avg(t, add(2, div(x, t)))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, 2), add(1, div(t, half(x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, 2), add(1, div(t, half(x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, 2), add(1, div(t, half(x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, 2), add(1, div(t, half(x)))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(div(x, t), avg(t, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(div(x, t), avg(t, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(div(x, t), avg(t, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(div(x, t), avg(t, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(x, t), mul(t, sub(x, sqr(t)))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(x, t), mul(t, sub(x, sqr(t)))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(div(x, t), div(x, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(div(x, t), div(x, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(div(x, t), div(x, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(div(x, t), div(x, avg(t, div(x, t)))))",avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(div(x, t), sub(1, mul(t, div(t, x)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(div(x, t), sub(1, mul(t, div(t, x)))))",avg;div;mul;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=avg(div(x, t), div(add(t, x), add(t, 1))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=avg(div(x, t), div(add(t, x), add(t, 1))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(div(x, t), div(add(t, x), add(t, 1))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(div(x, t), div(add(t, x), add(t, 1))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(x, 1), add(t, div(x, mul(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(x, 1), add(t, div(x, mul(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(x, 1), add(t, div(x, mul(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(x, 1), add(t, div(x, mul(t, x)))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(x, 1), avg(t, div(add(x, 2), t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(x, 1), avg(t, div(add(x, 2), t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(x, 1), add(div(t, x), div(x, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(x, 1), add(div(t, x), div(x, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(x, 1), add(div(t, x), div(x, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(x, 1), add(div(t, x), div(x, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(1, 2), add(div(t, x), div(2, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(1, 2), add(div(t, x), div(2, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(1, 2), add(div(t, x), div(2, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(1, 2), add(div(t, x), div(2, t))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=avg(sqr(div(x, t)), mul(t, sub(2, t))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=avg(sqr(div(x, t)), mul(t, sub(2, t))))",avg;div;mul;sqr;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, inv(t)), add(1, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, inv(t)), add(1, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, inv(t)), add(1, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, inv(t)), add(1, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, sqr(x)), add(1, mul(t, x))))",add;avg;div;mul;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, sqr(x)), add(1, mul(t, x))))",add;avg;div;mul;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, half(1)), avg(2, div(t, x))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, half(1)), avg(2, div(t, x))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, half(1)), avg(2, div(t, x))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, half(1)), avg(2, div(t, x))))",add;avg;div;half,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, avg(t, x)), avg(t, add(1, 2))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, avg(t, x)), avg(t, add(1, 2))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, add(x, x)), add(t, add(t, 1))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, add(x, x)), add(t, add(t, 1))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, div(2, t)), add(1, div(2, x))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, div(2, t)), add(1, div(2, x))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, div(2, t)), add(1, div(2, x))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, div(2, t)), add(1, div(2, x))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=add(div(x, add(t, x)), div(x, add(t, 1))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=add(div(x, add(t, x)), div(x, add(t, 1))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=add(div(x, add(t, x)), div(x, add(t, 1))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=add(div(x, add(t, x)), div(x, add(t, 1))))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(x, avg(t, x)), add(t, avg(t, 1))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(x, avg(t, x)), add(t, avg(t, 1))))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(x, div(t, x)), add(t, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(x, div(t, x)), add(t, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(x, div(t, x)), add(t, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(x, div(t, x)), add(t, inv(x))))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(1, mul(t, x)), add(x, div(t, x))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(1, mul(t, x)), add(x, div(t, x))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(1, mul(t, x)), add(x, div(t, x))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(1, mul(t, x)), add(x, div(t, x))))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, sqr(div(x, t))), add(t, 1)))",add;avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, sqr(div(x, t))), add(t, 1)))",add;avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, inv(div(2, x))), avg(t, 2)))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, inv(div(2, x))), avg(t, 2)))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, inv(div(2, x))), avg(t, 2)))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, inv(div(2, x))), avg(t, 2)))",add;avg;div;inv,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, div(x, div(t, x))), add(x, 1)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, div(x, div(t, x))), add(x, 1)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, div(x, div(t, x))), add(x, 1)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, div(x, div(t, x))), add(x, 1)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, add(x, div(x, t))), add(t, 2)))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, add(x, div(x, t))), add(t, 2)))",add;avg;div,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, add(x, div(x, t))), add(t, 2)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, add(x, div(x, t))), add(t, 2)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, mul(x, div(x, t))), add(x, 1)))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, mul(x, div(x, t))), add(x, 1)))",add;avg;div;mul,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(add(t, div(2, div(t, x))), add(1, 2)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(add(t, div(2, div(t, x))), add(1, 2)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(t, div(2, div(t, x))), add(1, 2)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(t, div(2, div(t, x))), add(1, 2)))",add;avg;div,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(add(x, mul(t, sqr(t))), add(t, x)))",add;avg;div;mul;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(add(x, mul(t, sqr(t))), add(t, x)))",add;avg;div;mul;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(sqr(avg(t, avg(t, div(x, t)))), t))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(sqr(avg(t, avg(t, div(x, t)))), t))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(sqr(avg(t, avg(t, div(x, t)))), t))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(sqr(avg(t, avg(t, div(x, t)))), t))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(sqr(div(add(t, x), add(t, 1))), t))",add;avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(sqr(div(add(t, x), add(t, 1))), t))",add;avg;div;sqr,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(div(t, avg(t, sub(avg(t, 1), x))), t))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(div(t, avg(t, sub(avg(t, 1), x))), t))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=div(avg(x, avg(x, avg(x, sqr(t)))), t))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=div(avg(x, avg(x, avg(x, sqr(t)))), t))",avg;div;sqr,sqrt,unary_op,strict_on_grid,7,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=div(avg(x, avg(x, avg(x, sqr(t)))), t))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=div(avg(x, avg(x, avg(x, sqr(t)))), t))",avg;div;sqr,sqrt,unary_op,domain_restricted,6,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(2, avg(t, div(sub(2, x), t))), t))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(2, avg(t, div(sub(2, x), t))), t))",avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(div(add(t, x), avg(t, div(x, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(div(add(t, x), avg(t, div(x, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(add(t, x), avg(t, div(x, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(add(t, x), avg(t, div(x, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(add(t, x), avg(t, div(x, t))), 1))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(add(t, x), avg(t, div(x, t))), 1))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(div(add(t, 1), avg(1, div(t, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(div(add(t, 1), avg(1, div(t, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(add(t, 1), avg(1, div(t, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(add(t, 1), avg(1, div(t, x))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=0, t0=1, t'=sub(div(add(x, 1), avg(t, inv(t))), t))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=1, t'=sub(div(add(x, 1), avg(t, inv(t))), t))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(add(x, 1), avg(t, inv(t))), t))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(add(x, 1), avg(t, inv(t))), t))",add;avg;div;inv;sub,sqrt,unary_op,domain_restricted,3,7
+C_accum_rec,5,"fold(avg, A0=0, t0=x, t'=sub(div(add(x, 2), avg(t, div(2, t))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7
+C_accum_rec,5,"fold(avg, A0=1, t0=x, t'=sub(div(add(x, 2), avg(t, div(2, t))), t))",add;avg;div;sub,sqrt,unary_op,domain_restricted,4,7

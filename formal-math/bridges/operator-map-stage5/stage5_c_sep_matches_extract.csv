@@ -1,0 +1,8 @@
+family,n,expr,used_ops,target,target_kind,domain_status,matched_x_count,domain_x_count
+C_sep,7,"fold(add, A0=0, t0=1, t'=mul(t, div(sqr(x), add(k, sub(k, sqr(add(k, k)))))))",add;div;mul;sqr;sub,cos,unary_op,strict_on_grid,10,10
+C_sep,7,"fold(add, A0=0, t0=x, t'=mul(t, div(sqr(x), add(k, add(k, sqr(add(k, k)))))))",add;div;mul;sqr,sinh,unary_op,strict_on_grid,10,10
+C_sep,7,"fold(add, A0=0, t0=1, t'=mul(t, div(sqr(x), mul(k, mul(2, add(k, sub(k, 1)))))))",add;div;mul;sqr;sub,cosh,unary_op,strict_on_grid,10,10
+C_sep,7,"fold(add, A0=0, t0=x, t'=mul(t, mul(sqr(x), sub(1, inv(add(k, half(1)))))))",add;half;inv;mul;sqr;sub,artanh,unary_op,strict_on_grid,5,5
+C_sep,7,"fold(add, A0=0, t0=x, t'=mul(t, mul(sqr(x), sub(1, div(k, avg(k, half(1)))))))",add;avg;div;half;mul;sqr;sub,arctan,unary_op,domain_restricted,5,10
+C_sep,7,"fold(add, A0=0, t0=x, t'=mul(t, div(sqr(x), sub(inv(sub(half(1), k)), 1))))",add;div;half;inv;mul;sqr;sub,arctan,unary_op,domain_restricted,5,10
+C_sep,8,"fold(add, A0=0, t0=x, t'=mul(t, div(sqr(x), minus(add(k, add(k, sqr(add(k, k))))))))",add;div;minus;mul;sqr,sin,unary_op,strict_on_grid,10,10

@@ -1,0 +1,119 @@
+size,target,expr,used_ops,matched_x_count,domain_x_count,domain_status
+2,inv,"sqrt(div(a, x))",div;sqrt,7,9,domain_restricted
+2,sqr,"mul(x, sqrt(a))",mul;sqrt,7,9,domain_restricted
+3,half,"sqrt(sqr(sub(a, x)))",sqr;sqrt;sub,3,9,domain_restricted
+3,half,"sqr(sqrt(sub(x, a)))",sqr;sqrt;sub,3,9,domain_restricted
+3,half,"sqrt(div(a, div(2, x)))",div;sqrt,7,9,domain_restricted
+3,minus,"sub(a, sqrt(add(a, x)))",add;sqrt;sub,4,9,domain_restricted
+3,minus,"sub(a, sqrt(avg(a, x)))",avg;sqrt;sub,3,9,domain_restricted
+3,inv,"avg(a, sqrt(div(a, x)))",avg;div;sqrt,7,9,domain_restricted
+3,sqr,"add(a, sub(x, sqrt(a)))",add;sqrt;sub,6,9,domain_restricted
+3,ln,"add(a, sub(x, exp(a)))",add;exp;sub,5,7,domain_restricted
+3,sqr,"div(a, div(sqrt(a), x))",div;sqrt,7,9,domain_restricted
+3,half,"sub(x, sqrt(sqr(a)))",sqr;sqrt;sub,3,9,domain_restricted
+3,half,"sub(x, sqr(sqrt(a)))",sqr;sqrt;sub,3,9,domain_restricted
+3,sigma,"sub(1, div(a, exp(x)))",div;exp;sub,7,9,domain_restricted
+4,inv,"sqrt(sqr(sub(a, div(2, x))))",div;sqr;sqrt;sub,3,9,domain_restricted
+4,inv,"sqrt(mul(a, sqrt(div(a, x))))",div;mul;sqrt,7,9,domain_restricted
+4,sqr,"sqrt(mul(a, mul(x, sqrt(a))))",mul;sqrt,7,9,domain_restricted
+4,inv,"sqrt(mul(a, sub(div(2, x), a)))",div;mul;sqrt;sub,7,9,domain_restricted
+4,half,"sqrt(add(x, mul(a, sub(a, 2))))",add;mul;sqrt;sub,5,9,domain_restricted
+4,half,"sqrt(avg(x, mul(a, sub(x, 2))))",avg;mul;sqrt;sub,6,9,domain_restricted
+4,inv,"sqrt(div(sqrt(div(a, x)), x))",div;sqrt,7,9,domain_restricted
+4,half,"sqrt(sub(mul(a, add(a, 2)), x))",add;mul;sqrt;sub,3,9,domain_restricted
+4,inv,"sqrt(sub(div(add(a, 1), x), a))",add;div;sqrt;sub,6,9,domain_restricted
+4,minus,"sub(a, sqrt(sqrt(add(a, x))))",add;sqrt;sub,4,9,domain_restricted
+4,inv,"div(a, sqr(sqrt(mul(a, x))))",div;mul;sqr;sqrt,7,9,domain_restricted
+4,half,"avg(a, sqrt(sqr(sub(a, x))))",avg;sqr;sqrt;sub,7,9,domain_restricted
+4,half,"avg(a, sqr(sqrt(sub(x, a))))",avg;sqr;sqrt;sub,7,9,domain_restricted
+4,half,"add(a, sqrt(add(a, sub(a, x))))",add;sqrt;sub,3,9,domain_restricted
+4,half,"sub(a, sqrt(add(a, sub(a, x))))",add;sqrt;sub,3,9,domain_restricted
+4,half,"avg(a, sqrt(mul(a, sub(x, a))))",avg;mul;sqrt;sub,7,9,domain_restricted
+4,sqrt,"div(a, exp(sub(a, div(x, a))))",div;exp;sub,4,7,domain_restricted
+4,half,"avg(a, sqrt(div(a, div(2, x))))",avg;div;sqrt,7,9,domain_restricted
+4,sqrt,"mul(a, exp(sub(x, sqr(a))))",exp;mul;sqr;sub,4,7,domain_restricted
+4,ln,"add(a, half(sub(x, exp(a))))",add;exp;half;sub,7,7,strict_on_grid
+4,half,"add(a, sqrt(sub(x, add(a, a))))",add;sqrt;sub,3,9,domain_restricted
+4,half,"sub(a, sqrt(sub(x, add(a, a))))",add;sqrt;sub,3,9,domain_restricted
+4,sqr,"add(a, sqrt(sub(x, div(a, x))))",add;div;sqrt;sub,4,9,domain_restricted
+4,sqr,"sub(a, sqrt(sub(x, div(a, x))))",div;sqrt;sub,4,9,domain_restricted
+4,inv,"mul(a, exp(sub(1, mul(a, x))))",exp;mul;sub,7,9,domain_restricted
+4,minus,"sub(a, sqrt(avg(1, div(a, x))))",avg;div;sqrt;sub,3,9,domain_restricted
+4,minus,"sub(a, sqrt(add(1, div(x, a))))",add;div;sqrt;sub,3,9,domain_restricted
+4,minus,"sub(a, sqrt(avg(1, div(x, a))))",avg;div;sqrt;sub,3,9,domain_restricted
+4,minus,"sub(a, sqrt(mul(2, add(a, x))))",add;mul;sqrt;sub,4,9,domain_restricted
+4,inv,"mul(a, sqrt(sub(2, mul(a, x))))",mul;sqrt;sub,7,9,domain_restricted
+4,half,"add(a, sqrt(sub(2, div(x, a))))",add;div;sqrt;sub,3,9,domain_restricted
+4,half,"sub(a, sqrt(sub(2, div(x, a))))",div;sqrt;sub,3,9,domain_restricted
+4,half,"mul(a, exp(sub(2, div(x, a))))",div;exp;mul;sub,3,9,domain_restricted
+4,half,"div(a, exp(sub(2, div(x, a))))",div;exp;sub,3,9,domain_restricted
+4,sqr,"div(a, sqrt(div(sqrt(a), x)))",div;sqrt,7,9,domain_restricted
+4,sqr,"add(a, sqrt(sub(div(a, x), x)))",add;div;sqrt;sub,4,9,domain_restricted
+4,sqr,"sub(a, sqrt(sub(div(a, x), x)))",div;sqrt;sub,4,9,domain_restricted
+4,half,"add(a, sqrt(sub(div(x, a), 2)))",add;div;sqrt;sub,3,9,domain_restricted
+4,half,"sub(a, sqrt(sub(div(x, a), 2)))",div;sqrt;sub,3,9,domain_restricted
+4,sqr,"avg(a, div(a, div(sqrt(a), x)))",avg;div;sqrt,7,9,domain_restricted
+4,half,"avg(a, sub(x, sqrt(sqr(a))))",avg;sqr;sqrt;sub,7,9,domain_restricted
+4,half,"avg(a, sub(x, sqr(sqrt(a))))",avg;sqr;sqrt;sub,7,9,domain_restricted
+4,sqr,"mul(a, div(x, avg(x, sqrt(a))))",avg;div;mul;sqrt,7,9,domain_restricted
+4,sqr,"add(a, mul(x, sub(x, sqrt(a))))",add;mul;sqrt;sub,7,9,domain_restricted
+4,minus,"add(a, sub(1, exp(add(a, x))))",add;exp;sub,8,9,domain_restricted
+4,inv,"div(a, avg(1, sqrt(mul(a, x))))",avg;div;mul;sqrt,7,9,domain_restricted
+4,minus,"add(a, sub(1, exp(avg(a, x))))",add;avg;exp;sub,9,9,strict_on_grid
+4,sigma,"avg(a, sub(1, div(a, exp(x))))",avg;div;exp;sub,9,9,strict_on_grid
+4,ln,"sub(a, sub(1, div(x, exp(a))))",div;exp;sub,7,7,strict_on_grid
+4,sqr,"div(a, avg(1, div(sqrt(a), x)))",avg;div;sqrt,7,9,domain_restricted
+4,ln,"add(a, sub(1, div(exp(a), x)))",add;div;exp;sub,7,7,domain_restricted
+4,minus,"sub(a, mul(2, sqrt(add(a, x))))",add;mul;sqrt;sub,3,9,domain_restricted
+4,inv,"mul(a, sub(2, sqrt(mul(a, x))))",mul;sqrt;sub,7,9,domain_restricted
+4,sqr,"add(a, mul(2, sub(x, sqrt(a))))",add;mul;sqrt;sub,6,9,domain_restricted
+4,ln,"add(a, mul(2, sub(x, exp(a))))",add;exp;mul;sub,3,7,domain_restricted
+4,sqr,"add(a, sub(sqrt(a), div(a, x)))",add;div;sqrt;sub,6,9,domain_restricted
+4,minus,"sub(a, mul(sqrt(x), add(a, x)))",add;mul;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(a, mul(sqrt(x), avg(a, x)))",avg;mul;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(a, mul(exp(x), add(a, x)))",add;exp;mul;sub,4,9,domain_restricted
+4,minus,"sub(a, mul(exp(x), avg(a, x)))",avg;exp;mul;sub,6,9,domain_restricted
+4,sigma,"avg(a, mul(exp(x), sub(1, a)))",avg;exp;mul;sub,6,9,domain_restricted
+4,minus,"sub(a, mul(exp(1), avg(a, x)))",avg;exp;mul;sub,9,9,strict_on_grid
+4,minus,"sub(a, mul(sqrt(2), add(a, x)))",add;mul;sqrt;sub,9,9,strict_on_grid
+4,minus,"sub(a, mul(sqrt(2), avg(a, x)))",avg;mul;sqrt;sub,9,9,strict_on_grid
+4,minus,"sub(a, div(add(a, x), sqrt(x)))",add;div;sqrt;sub,6,9,domain_restricted
+4,minus,"sub(a, div(add(a, x), exp(1)))",add;div;exp;sub,9,9,strict_on_grid
+4,minus,"sub(a, div(add(a, x), exp(2)))",add;div;exp;sub,9,9,strict_on_grid
+4,minus,"sub(a, div(avg(a, x), sqrt(x)))",avg;div;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(a, div(avg(a, x), exp(1)))",avg;div;exp;sub,9,9,strict_on_grid
+4,minus,"sub(a, div(avg(a, x), sqrt(2)))",avg;div;sqrt;sub,9,9,strict_on_grid
+4,minus,"sub(a, div(sqrt(avg(a, x)), a))",avg;div;sqrt;sub,3,9,domain_restricted
+4,half,"sub(x, sqrt(div(a, div(2, x))))",div;sqrt;sub,7,9,domain_restricted
+4,sqr,"mul(x, sqrt(mul(x, sqrt(a))))",mul;sqrt,7,9,domain_restricted
+4,half,"avg(x, sqrt(sub(x, add(a, a))))",add;avg;sqrt;sub,3,9,domain_restricted
+4,half,"div(x, sqrt(add(2, div(x, a))))",add;div;sqrt,9,9,domain_restricted
+4,half,"avg(x, sqrt(sub(div(x, a), 2)))",avg;div;sqrt;sub,3,9,domain_restricted
+4,sqr,"mul(x, mul(x, div(x, sqrt(a))))",div;mul;sqrt,7,9,domain_restricted
+4,sqr,"mul(x, div(x, div(sqrt(a), x)))",div;mul;sqrt,7,9,domain_restricted
+4,sqr,"add(x, mul(sqrt(a), sub(x, 1)))",add;mul;sqrt;sub,6,9,domain_restricted
+4,half,"avg(x, sub(sqrt(sqr(a)), a))",avg;sqr;sqrt;sub,7,9,domain_restricted
+4,minus,"mul(x, sub(exp(add(a, x)), 2))",add;exp;mul;sub,4,9,domain_restricted
+4,minus,"mul(x, sub(exp(avg(a, x)), 2))",avg;exp;mul;sub,6,9,domain_restricted
+4,minus,"sub(1, add(x, exp(avg(a, x))))",add;avg;exp;sub,9,9,strict_on_grid
+4,sigma,"sub(div(x, x), div(a, exp(x)))",div;exp;sub,7,9,domain_restricted
+4,inv,"sub(div(2, x), sqrt(sqr(a)))",div;sqr;sqrt;sub,3,9,domain_restricted
+4,inv,"sub(div(2, x), sqrt(div(a, x)))",div;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(sqrt(sqr(a)), add(x, x))",add;sqr;sqrt;sub,3,9,domain_restricted
+4,minus,"sub(exp(avg(a, x)), add(x, 1))",add;avg;exp;sub,8,9,domain_restricted
+4,minus,"sub(sqrt(mul(a, avg(a, x))), x)",avg;mul;sqrt;sub,5,9,domain_restricted
+4,half,"sub(sqrt(mul(a, add(x, x))), a)",add;mul;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(avg(a, sqrt(sqr(a))), x)",avg;sqr;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(mul(a, sqrt(add(a, x))), x)",add;mul;sqrt;sub,3,9,domain_restricted
+4,minus,"sub(mul(a, sqrt(avg(a, x))), x)",avg;mul;sqrt;sub,3,9,domain_restricted
+4,inv,"sub(mul(2, sqrt(div(a, x))), a)",div;mul;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(mul(sqrt(x), avg(a, x)), x)",avg;mul;sqrt;sub,7,9,domain_restricted
+4,minus,"sub(mul(exp(x), avg(a, x)), x)",avg;exp;mul;sub,4,9,domain_restricted
+4,minus,"sub(mul(sqrt(2), avg(a, x)), x)",avg;mul;sqrt;sub,9,9,strict_on_grid
+4,minus,"sub(div(add(a, x), exp(x)), x)",add;div;exp;sub,9,9,domain_restricted
+4,minus,"sub(div(add(a, x), exp(1)), x)",add;div;exp;sub,9,9,strict_on_grid
+4,minus,"sub(div(add(a, x), exp(2)), x)",add;div;exp;sub,9,9,strict_on_grid
+4,minus,"sub(div(avg(a, x), exp(x)), x)",avg;div;exp;sub,9,9,domain_restricted
+4,minus,"sub(div(avg(a, x), exp(1)), x)",avg;div;exp;sub,9,9,strict_on_grid
+4,minus,"sub(div(avg(a, x), sqrt(2)), x)",avg;div;sqrt;sub,9,9,strict_on_grid
+4,minus,"sub(div(avg(a, x), exp(2)), x)",avg;div;exp;sub,9,9,strict_on_grid

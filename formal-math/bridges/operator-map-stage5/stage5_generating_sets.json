@@ -1,0 +1,1882 @@
+{
+  "n=1_complete": {
+    "proved_strict": {
+      "min_size": 6,
+      "zero_in_degree_in_regime": [
+        "arcsin",
+        "sqrt"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow",
+          "sqrt"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin",
+          "sqrt"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 9,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ],
+        "proved_all_equiv_count": 9,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "minus",
+          "mul",
+          "sqr",
+          "sub"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 7,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "mul",
+          "sqr"
+        ],
+        "proved_all_equiv_count": 7,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "mul",
+          "sqr"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 5,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv"
+        ],
+        "proved_all_equiv_count": 7,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "mul",
+          "sqr"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 2,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv"
+        ]
+      }
+    }
+  },
+  "n=2_complete": {
+    "proved_strict": {
+      "min_size": 5,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 16,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 16,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 9,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 9,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 9,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 2,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv"
+        ]
+      }
+    }
+  },
+  "n=3_complete": {
+    "proved_strict": {
+      "min_size": 5,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 16,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 16,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 2,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv"
+        ]
+      }
+    }
+  },
+  "n=4_5_complete": {
+    "proved_strict": {
+      "min_size": 5,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 16,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 16,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "n=7_csep_restricted": {
+    "proved_strict": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 3,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 18,
+        "proved_strict_ops": [
+          "add",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 18,
+        "proved_all_equiv_ops": [
+          "add",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "n=8_csep_restricted": {
+    "proved_strict": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 3,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 20,
+        "proved_strict_ops": [
+          "add",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 20,
+        "proved_all_equiv_ops": [
+          "add",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "minus",
+          "mul",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "composition_n7_separate": {
+    "proved_strict": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "inv",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 3,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 23,
+        "proved_strict_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 23,
+        "proved_all_equiv_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "composition_n8_separate": {
+    "proved_strict": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "inv",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 3,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 25,
+        "proved_strict_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 25,
+        "proved_all_equiv_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "hand_bridge_n7_separate": {
+    "proved_strict": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "inv",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 3,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 23,
+        "proved_strict_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 23,
+        "proved_all_equiv_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "hand_bridge_n8_separate": {
+    "proved_strict": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "inv",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 3,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "div",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 25,
+        "proved_strict_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 25,
+        "proved_all_equiv_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cos",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sin",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tan",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  },
+  "extension_e1_separate": {
+    "proved_strict": {
+      "min_size": 5,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "div",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "inv",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "div",
+          "mul",
+          "sin",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "inv",
+          "mul",
+          "sin",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "mul"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "mul",
+          "sin"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx",
+          "pow"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "pow",
+          "sin"
+        ]
+      ]
+    },
+    "proved_all_equiv": {
+      "min_size": 4,
+      "zero_in_degree_in_regime": [
+        "arcsin"
+      ],
+      "sample_sets": [
+        [
+          "arcsin",
+          "cos",
+          "div",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "div",
+          "sin",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "mul",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "mul",
+          "sin",
+          "sub"
+        ],
+        [
+          "arcsin",
+          "cos",
+          "exp",
+          "logx"
+        ],
+        [
+          "arcsin",
+          "exp",
+          "logx",
+          "sin"
+        ]
+      ]
+    },
+    "rational_seeds": {
+      "avg;div;mul;sub": {
+        "proved_strict_count": 22,
+        "proved_strict_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ],
+        "proved_all_equiv_count": 22,
+        "proved_all_equiv_ops": [
+          "add",
+          "arcosh",
+          "arsinh",
+          "artanh",
+          "avg",
+          "cosh",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "ln",
+          "logx",
+          "minus",
+          "mul",
+          "pow",
+          "sigma",
+          "sinh",
+          "sqr",
+          "sqrt",
+          "sub",
+          "tanh"
+        ]
+      },
+      "add;div;mul": {
+        "proved_strict_count": 10,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "add;div": {
+        "proved_strict_count": 6,
+        "proved_strict_ops": [
+          "add",
+          "avg",
+          "div",
+          "half",
+          "inv",
+          "sqrt"
+        ],
+        "proved_all_equiv_count": 10,
+        "proved_all_equiv_ops": [
+          "add",
+          "avg",
+          "div",
+          "exp",
+          "half",
+          "hypot",
+          "inv",
+          "mul",
+          "sqr",
+          "sqrt"
+        ]
+      },
+      "avg;inv": {
+        "proved_strict_count": 2,
+        "proved_strict_ops": [
+          "avg",
+          "inv"
+        ],
+        "proved_all_equiv_count": 3,
+        "proved_all_equiv_ops": [
+          "avg",
+          "inv",
+          "sqrt"
+        ]
+      }
+    }
+  }
+}

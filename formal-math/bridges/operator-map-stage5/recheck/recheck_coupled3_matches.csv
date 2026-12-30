@@ -1,0 +1,3 @@
+total_size,target,f_A,f_t,f_k,init,used_ops,matched_x_count,domain_x_count,domain_status
+4,exp,"add(A, t)","div(t, div(k, x))","add(k, 1)","(0, 1, 1)",add;div,9,10,domain_restricted
+4,exp,"add(A, t)","mul(t, div(x, k))","add(k, 1)","(0, 1, 1)",add;mul;div,10,10,strict_on_grid

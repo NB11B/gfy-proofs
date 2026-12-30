@@ -1,0 +1,5 @@
+n,target,expr,fast_matches,slow_matches
+2,exp,"fold(add, A0=0, t0=1, t'=div(t, div(k, x)))",9,0
+2,exp,"fold(add, A0=0, t0=1, t'=mul(t, div(x, k)))",10,0
+3,exp,"fold(add, A0=1, t0=x, t'=mul(t, div(x, add(k, 1))))",10,0
+3,exp,"fold(add, A0=1, t0=x, t'=div(t, div(add(k, 1), x)))",9,0
