@@ -1,5 +1,5 @@
 Bridge build and test summary
-Started: 2026-12-29 20:10:52 EST
+Started: 2026-12-29 20:43:20 EST
 Lean: leanprover/lean4:v4.34.1   Mathlib: d13f23b   gln: 9924a353b78b
 Oleans: built from source in a fresh temporary directory; no earlier oleans used.
 
@@ -28,9 +28,13 @@ AssumedCert.lean                  25     0  Classical.choice,Quot.sound,propext 
 AssumedLadder.lean                22     0  Classical.choice,Quot.sound,propext           0
 AssumedCircuit.lean               32     0  Classical.choice,Quot.sound,propext           0
 AssumedLinks.lean                  0     0  none                                          0
+ModelOfMath.lean                  19     0  Classical.choice,Quot.sound,propext         n/a
+CostModelSeparation.lean          10     0  Classical.choice,Quot.sound,propext         n/a
+PredictedBridges.lean             12     0  Classical.choice,Quot.sound,propext         n/a
+PredictedUntested.lean             6     0  Classical.choice,Quot.sound,propext         n/a
 All.lean                           0     0  none                                        n/a
 All.lean: compiled; all bridges load together without clashes
-Axiom audit covers every constant declared by each module (4559 constants).
+Axiom audit covers every constant declared by each module (4670 constants).
 
 Python checks
 script                          checks mismatches  status
@@ -49,8 +53,8 @@ expected result. Exploratory runs and deliberate counterexamples are not counted
 Units differ between scripts (shadows_check counts aggregate assertions).
 
 Totals
-  Lean files:   24 (21 bridges + 2 umbrella modules + All.lean)
-  theorems:     1034
+  Lean files:   28 (25 bridges + 2 umbrella modules + All.lean)
+  theorems:     1081
   sorry:        0
   axioms:       Classical.choice, Quot.sound, propext
   test scripts: 10

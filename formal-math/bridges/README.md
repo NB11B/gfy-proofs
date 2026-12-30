@@ -39,7 +39,7 @@ BUILD_GLN_DEPS=1 ./build_all.sh
 
 To compile a single bridge, run its wrapper, for example `./compile_comparator.sh`, or `./compile_one.sh ComparatorModel`.
 
-Recorded result (`results/build_all.out`): 24 Lean files (21 bridges, 2 umbrella modules and `All.lean`), 1,034 theorems, 0 `sorry`, only the three standard axioms across 4,559 audited constants, 10 Python scripts, 1,017,691 checks, 0 mismatches. The check total mixes units: routing scripts count targets, and `shadows_check.py` counts 31 aggregate assertions.
+Recorded result (`results/build_all.out`): 28 Lean files (25 bridges, 2 umbrella modules and `All.lean`), 1,081 theorems, 0 `sorry`, only the three standard axioms across 4,670 audited constants, 10 Python scripts, 1,017,691 checks, 0 mismatches. The check total mixes units: routing scripts count targets, and `shadows_check.py` counts 31 aggregate assertions.
 
 ## Status of each bridge
 
@@ -70,6 +70,10 @@ Recorded result (`results/build_all.out`): 24 Lean files (21 bridges, 2 umbrella
 | `AssumedLadder.lean` | Occurrence identity and ladder operators | Analogy with proved separating fact | 22 | A fermion slot can be refilled; a returned child never comes back. |
 | `AssumedCircuit.lean` | Wire words and gln's circuits | Analogy with proved separating fact | 32 | Unbounded words have no gln code. Also proves Theorem 3. |
 | `ComparatorReverse.lean` | Reverse-engineering the comparator layout | Proved bridge (same link as `ComparatorModel`) | 84 | Which layout details the paper's claims force. The actual layout stays inferred because shadow_control_ledger.md is unavailable. |
+| `ModelOfMath.lean` | General facts behind the factor-through law | Supporting theorems | 19 | Known-from-a-view in several vocabularies, direction, transport obstruction, reversibility, and that the structure can be generic. |
+| `PredictedBridges.lean` | Predictions P1, P2, P4 of the model of mathematics | Created bridges (P1, P2 weak); analogy (P4) | 12 | See `model-of-math/predictions.md`. |
+| `PredictedUntested.lean` | Predictions P3 and P5 | Created bridge (P3, weak); analogy (P5) | 6 | See `model-of-math/predictions.md`. |
+| `CostModelSeparation.lean` | Schönhage SMMs and multitape Turing machines, integer multiplication | Analogy with proved separating fact | 10 | Toy cost models only. Does not formalize SMMs, Turing machines or the cited bounds. See `notes/cost-model-separation.md`. |
 
 `FrontierB.lean` and `AssumedLinks.lean` are umbrella modules with no theorems. `frontier2_check.py` covers the three `FrontierB*` files and `assumed_check.py` the seven `Assumed*` files. `All.lean` imports every module. No names clashed and nothing was renamed.
 
@@ -89,6 +93,10 @@ Recorded result (`results/build_all.out`): 24 Lean files (21 bridges, 2 umbrella
 - **FrontierBUnique**: the probes (2ⁿ, 3ⁿ, 5ⁿ) are Grok Bot's. gln's lemmas concern power sums of roots, and no Sturm bound for modular forms was found in gln. The Sturm bound cited is Mathlib's.
 - **FrontierBTiling**: encoding a packet as a one-leg tensor and reading gln's bits as D and T are Grok Bot's choices. `glue` and `ClosedArrays.lean` were read but not applied.
 - **Assumed\*** files: each header lists Grok Bot's modeling choices. Results about gln files that were not imported (`LocalDoublingIntegral`, `St_dbl`, `Links.bond`, the theta kernel, `EffectiveCertificate`) hold only for Grok Bot's simplified models. Forest results inherit the choices of `FanForestKnowsAt`.
+
+## Model of mathematics
+
+`model-of-math/` holds a graph of the labeled links (`graph.json`), the hand-coded features, and `fit_model.py`, which scores the candidate law "a connection exists where a shared factor-through structure exists" and a refined law, with leave-one-out checks. With 21 edges the proposed law scores 12/21 and the refined law 20/21; the refined law partly restates how the analogy label was defined. `book-summary.md` is Grok Bot's short summary of the inference chapters of Gershenfeld's *The Nature of Mathematical Modeling*; the book itself is not included.
 
 ## Why gln is documented and not vendored
 

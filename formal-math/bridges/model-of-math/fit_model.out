@@ -1,0 +1,88 @@
+Model of mathematics: scoring the candidate law
+Data: 21 labeled links, 11 bridges (Proved or Created), 10 analogies with a proved separating fact.
+
+Feature table (1 = yes)
+id   y  ft exact generic dmism rmism mismatch specific  label
+E01  1   1   0     0      0     0      0       1     Proved bridge
+E02  1   0   1     0      0     0      0       1     Proved bridge
+E03  1   0   1     0      0     0      0       1     Proved bridge
+E04  1   0   1     0      0     0      0       1     Proved bridge
+E05  1   1   0     0      0     0      0       1     Proved bridge
+E06  0   0   0     1      1     1      1       0     Analogy with proved separating fact
+E07  1   1   0     0      0     0      0       1     Created bridge
+E08  1   1   0     0      0     0      0       1     Proved bridge
+E09  1   0   1     0      0     0      0       1     Proved bridge
+E10  0   1   0     1      1     0      1       0     Analogy with proved separating fact
+E11  1   0   1     0      0     0      0       1     Created bridge
+E12  1   1   0     0      0     0      0       1     Created bridge
+E13  0   0   0     0      1     1      1       0     Analogy with proved separating fact
+E14  0   1   0     1      0     1      1       0     Analogy with proved separating fact
+E15  0   0   0     0      1     1      1       0     Analogy with proved separating fact
+E16  0   1   0     0      1     0      1       1     Analogy with proved separating fact
+E17  1   0   1     0      1     0      1       1     Proved bridge
+E18  0   0   0     1      0     0      0       0     Analogy with proved separating fact
+E19  0   0   0     0      1     1      1       0     Analogy with proved separating fact
+E20  0   0   0     1      1     0      1       0     Analogy with proved separating fact
+E21  0   0   0     0      0     0      0       0     Analogy with proved separating fact
+
+Baseline: always predict the majority class
+  confusion matrix (rows = actual, columns = predicted)
+                 pred bridge   pred non-bridge
+  bridge            11               0
+  non-bridge        10               0
+  accuracy 11/21 = 0.52
+  misses: E06, E10, E13, E14, E15, E16, E18, E19, E20, E21
+
+Law L0 (as proposed): predict a bridge iff the shared relation is factor-through
+  confusion matrix (rows = actual, columns = predicted)
+                 pred bridge   pred non-bridge
+  bridge             5               6
+  non-bridge         3               7
+  accuracy 12/21 = 0.57
+  misses: E02, E03, E04, E09, E10, E11, E14, E16, E17
+
+Law L1 (refined, Grok Bot): predict a bridge iff the shared relation is factor-through or an exact shared invariant, and the shared shape is not generic
+  confusion matrix (rows = actual, columns = predicted)
+                 pred bridge   pred non-bridge
+  bridge            11               0
+  non-bridge         1               9
+  accuracy 20/21 = 0.95
+  misses: E16
+
+Law L2: predict a bridge iff no direction or reversibility mismatch is recorded
+  confusion matrix (rows = actual, columns = predicted)
+                 pred bridge   pred non-bridge
+  bridge            10               1
+  non-bridge         2               8
+  accuracy 18/21 = 0.86
+  misses: E17, E18, E21
+
+Law L3: L1 and no direction or reversibility mismatch
+  confusion matrix (rows = actual, columns = predicted)
+                 pred bridge   pred non-bridge
+  bridge            10               1
+  non-bridge         0              10
+  accuracy 20/21 = 0.95
+  misses: E17
+
+Logistic regression with L2 penalty (lambda = 1), leave-one-out
+  features ['ft']: LOO accuracy 5/21, LOO log loss 0.764, full-data weights [bias, ...] = [-0.04, 0.36]
+  features ['specific']: LOO accuracy 20/21, LOO log loss 0.378, full-data weights [bias, ...] = [-1.15, 2.17]
+  features ['ft', 'mismatch']: LOO accuracy 18/21, LOO log loss 0.548, full-data weights [bias, ...] = [0.69, 0.31, -1.67]
+  features ['specific', 'mismatch']: LOO accuracy 19/21, LOO log loss 0.320, full-data weights [bias, ...] = [-0.47, 1.87, -1.2]
+  features ['ft', 'exact', 'generic', 'mismatch']: LOO accuracy 19/21, LOO log loss 0.379, full-data weights [bias, ...] = [0.3, 0.63, 1.29, -0.97, -1.36]
+
+Boolean rules searched: 182 (single literals, AND/OR of two literals on different features)
+Best in-sample rules:
+  specific: 20/21
+  (exact or specific): 20/21
+  (not generic and specific): 20/21
+  (not mismatch and specific): 20/21
+  (specific and not dmismatch): 20/21
+LOO accuracy when the rule itself is selected on the other links: 19/21
+Rules chosen across folds: {'specific': 20, '(not mismatch and specific)': 1}
+
+Caveats: about 20 points, features coded by hand by the same agent that assigned the labels,
+so in-sample scores are optimistic. Leave-one-out reduces but does not remove this.
+The three routing edges E02-E04 are one construction in three extensions, so they are
+not independent.

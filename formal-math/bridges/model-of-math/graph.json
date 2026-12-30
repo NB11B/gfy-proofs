@@ -1,0 +1,446 @@
+{
+  "title": "Model of mathematics: bridge graph",
+  "created_by": "Grok Bot",
+  "modeling_choices": "Nodes, relation classes, feature codings and the candidate law are Grok Bot's modeling choices, not claims of the paper, gln, gfy-proofs or Gershenfeld's book. The root assumption that all of math is connected guided the search and is not used as evidence.",
+  "label_meaning": {
+    "Proved bridge": "checked in Lean; formalizes the paper's own construction or identifies the same mathematical relation on both sides, within the stated scope",
+    "Created bridge": "built on purpose by Grok Bot between systems the paper does not relate; consequences checked in Lean for the chosen encoding",
+    "Analogy with proved separating fact": "both sides fit a generic shared shape, and Lean proves a substantive difference",
+    "Assumed": "not yet tested",
+    "Frontier": "open"
+  },
+  "positive_class": "Proved bridge or Created bridge (a connection that held)",
+  "negative_class": "Analogy with proved separating fact (a candidate connection that failed)",
+  "nodes": [
+    {
+      "id": "paper.history_readout",
+      "branch": "shadow operators (paper / gfy-proofs)",
+      "object": "wire histories and their readouts"
+    },
+    {
+      "id": "paper.shortest_word",
+      "branch": "shadow operators (paper)",
+      "object": "shortest D/T word, Theorem 1"
+    },
+    {
+      "id": "paper.fan_forest",
+      "branch": "shadow operators (paper)",
+      "object": "live fan forests and the Return guard"
+    },
+    {
+      "id": "paper.return",
+      "branch": "shadow operators (paper)",
+      "object": "Return (R)"
+    },
+    {
+      "id": "paper.comparator",
+      "branch": "shadow operators (paper)",
+      "object": "two-rail comparator and certified loop for e"
+    },
+    {
+      "id": "paper.tripling",
+      "branch": "shadow operators (paper)",
+      "object": "unordered D/T fan counting, §A.2"
+    },
+    {
+      "id": "paper.increment",
+      "branch": "shadow operators (paper)",
+      "object": "T adds two leaves; D/T words by leaf gain"
+    },
+    {
+      "id": "paper.polynomials",
+      "branch": "shadow operators (paper)",
+      "object": "§A.6 expression polynomials"
+    },
+    {
+      "id": "paper.substitution",
+      "branch": "shadow operators (paper)",
+      "object": "template substitution / replication, §05"
+    },
+    {
+      "id": "paper.shadow_ops",
+      "branch": "shadow operators (paper)",
+      "object": "shadow operators as splits"
+    },
+    {
+      "id": "paper.D",
+      "branch": "shadow operators (paper)",
+      "object": "D (doubling split)"
+    },
+    {
+      "id": "paper.B",
+      "branch": "shadow operators (paper)",
+      "object": "B (bonds)"
+    },
+    {
+      "id": "paper.occurrence",
+      "branch": "shadow operators (paper)",
+      "object": "occurrence identity and receipts"
+    },
+    {
+      "id": "paper.wire_words",
+      "branch": "shadow operators (paper)",
+      "object": "wire grammar, §08"
+    },
+    {
+      "id": "paper.certified_bounds",
+      "branch": "shadow operators (paper)",
+      "object": "certified enclosures, §09-§10"
+    },
+    {
+      "id": "paper.uniqueness",
+      "branch": "shadow operators (paper)",
+      "object": "determination inside the paper (cheapest word, receipts, guards)"
+    },
+    {
+      "id": "gfy.routing",
+      "branch": "graph algorithms (encoding by Grok Bot)",
+      "object": "shortest paths on leaf counts"
+    },
+    {
+      "id": "gln.entropy",
+      "branch": "gln: entropy",
+      "object": "Finset.entropy, entropy_le_of_factorsThrough"
+    },
+    {
+      "id": "gln.knowsat",
+      "branch": "gln: tiling / pattern tensors",
+      "object": "KnowsAt"
+    },
+    {
+      "id": "gln.duality",
+      "branch": "gln: L-functions",
+      "object": "functional-equation duality, dualP"
+    },
+    {
+      "id": "gln.symmetric_powers",
+      "branch": "gln: automorphic forms",
+      "object": "complete symmetric functions, Sym^n"
+    },
+    {
+      "id": "gln.multiplicity_one",
+      "branch": "gln: automorphic forms",
+      "object": "multiplicity one, strong multiplicity one"
+    },
+    {
+      "id": "gln.hecke",
+      "branch": "gln: Hecke / symmetric powers",
+      "object": "two-step recursion character"
+    },
+    {
+      "id": "gln.tile_arrays",
+      "branch": "gln: tiling",
+      "object": "tile arrays, closed arrays"
+    },
+    {
+      "id": "gln.shadow_flag",
+      "branch": "gln: Nullstellensatz",
+      "object": "IsShadow, shadowOf"
+    },
+    {
+      "id": "gln.doubling",
+      "branch": "gln: automorphic forms",
+      "object": "doubling method, tensor square"
+    },
+    {
+      "id": "gln.bonds",
+      "branch": "gln: combinatorics",
+      "object": "tensor bonds"
+    },
+    {
+      "id": "gln.tensor",
+      "branch": "gln: functoriality",
+      "object": "tensor products tenP, ten"
+    },
+    {
+      "id": "gln.certificates",
+      "branch": "gln: tensor products",
+      "object": "Certified, Sums, EffectiveCertificate"
+    },
+    {
+      "id": "gln.ladders",
+      "branch": "gln: combinatorics",
+      "object": "fermion ladder operators"
+    },
+    {
+      "id": "gln.circuits",
+      "branch": "gln: circuits",
+      "object": "Circuit.Computes, IsLocal"
+    },
+    {
+      "id": "quantum.classical_shadows",
+      "branch": "quantum information",
+      "object": "classical shadows (Huang-Kueng-Preskill)"
+    },
+    {
+      "id": "smm.schonhage",
+      "branch": "models of computation",
+      "object": "Schönhage storage modification machines (pointer machines), integer multiplication"
+    },
+    {
+      "id": "tm.multitape",
+      "branch": "models of computation",
+      "object": "multitape Turing machines, integer multiplication"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "source": "paper.history_readout",
+      "target": "gln.entropy",
+      "label": "Proved bridge",
+      "relation": "information: readout factors through history; entropy cannot grow",
+      "relation_class": "factor_through",
+      "directionality": "one-way (history determines readout, not conversely)",
+      "reversibility": "irreversible in general",
+      "file": "ReadoutHistory.lean"
+    },
+    {
+      "id": "E02",
+      "source": "paper.shortest_word",
+      "target": "gfy.routing",
+      "label": "Proved bridge",
+      "relation": "shortest D/T word = shortest path on the leaf-count graph",
+      "relation_class": "shortest_path",
+      "directionality": "directed graph (forward splits only)",
+      "reversibility": "not reversible; symDist is an added symmetrization",
+      "file": "ShortestRoute.lean"
+    },
+    {
+      "id": "E03",
+      "source": "paper.shortest_word",
+      "target": "gfy.routing",
+      "label": "Proved bridge",
+      "relation": "shortest word with blockers, tolls or extra moves = constrained shortest path",
+      "relation_class": "shortest_path",
+      "directionality": "directed",
+      "reversibility": "not reversible",
+      "file": "ShortestRouteBlockers.lean"
+    },
+    {
+      "id": "E04",
+      "source": "paper.shortest_word",
+      "target": "gfy.routing",
+      "label": "Proved bridge",
+      "relation": "blockers, tolls and weighted moves in one shortest-path program",
+      "relation_class": "shortest_path",
+      "directionality": "directed",
+      "reversibility": "not reversible",
+      "file": "UnifiedRoute.lean"
+    },
+    {
+      "id": "E05",
+      "source": "paper.fan_forest",
+      "target": "gln.knowsat",
+      "label": "Proved bridge",
+      "relation": "KnowsAt iff FactorsThrough the view at a point",
+      "relation_class": "factor_through",
+      "directionality": "one-way (records determine guard, not conversely)",
+      "reversibility": "irreversible in general",
+      "file": "FanForestKnowsAt.lean"
+    },
+    {
+      "id": "E06",
+      "source": "paper.return",
+      "target": "gln.duality",
+      "label": "Analogy with proved separating fact",
+      "relation": "shared generic shape: a step that can be undone",
+      "relation_class": "undo",
+      "directionality": "mismatch: Return is guarded and one-directional; duality is two-sided",
+      "reversibility": "mismatch: Return is not self-inverse; duality is an involution",
+      "file": "ReturnDuality.lean",
+      "note": "notes/return-duality.md"
+    },
+    {
+      "id": "E07",
+      "source": "paper.history_readout",
+      "target": "quantum.classical_shadows",
+      "label": "Created bridge",
+      "relation": "unbiased estimator from a deterministic readout iff the quantity factors through it",
+      "relation_class": "factor_through",
+      "directionality": "one-way for a single record; the snapshot distribution determines the state",
+      "reversibility": "single snapshot irreversible; averaged channel invertible",
+      "file": "ClassicalShadows.lean",
+      "note": "notes/classical-shadows.md"
+    },
+    {
+      "id": "E08",
+      "source": "paper.comparator",
+      "target": "gln.knowsat",
+      "label": "Proved bridge",
+      "relation": "verdict known from observed records iff it factors through them (KnowsAt)",
+      "relation_class": "factor_through",
+      "directionality": "one-way (records give verdict; verdict does not recover inputs)",
+      "reversibility": "irreversible",
+      "file": "ComparatorModel.lean",
+      "note": "notes/comparator.md; ComparatorReverse.lean studies the same link"
+    },
+    {
+      "id": "E09",
+      "source": "paper.tripling",
+      "target": "gln.symmetric_powers",
+      "label": "Proved bridge",
+      "relation": "same counting polynomial: unordered fan terms = complete homogeneous h2, h3 = Sym^2, Sym^3 characters",
+      "relation_class": "counting_identity",
+      "directionality": "symmetric identity",
+      "reversibility": "not applicable (identity of counts)",
+      "file": "FrontierTriple.lean",
+      "note": "notes/frontier.md"
+    },
+    {
+      "id": "E10",
+      "source": "paper.uniqueness",
+      "target": "gln.multiplicity_one",
+      "label": "Analogy with proved separating fact",
+      "relation": "generic rigidity schema; rigidity up to equality iff factorsThrough / KnowsAt",
+      "relation_class": "factor_through",
+      "directionality": "mismatch in tolerance: almost-everywhere agreement is vacuous on finite forests",
+      "reversibility": "not applicable",
+      "file": "FrontierMultOne.lean",
+      "note": "notes/frontier.md"
+    },
+    {
+      "id": "E11",
+      "source": "paper.increment",
+      "target": "gln.hecke",
+      "label": "Created bridge",
+      "relation": "two-step recursion = weighted count of D/T words by leaf gain",
+      "relation_class": "counting_identity",
+      "directionality": "symmetric identity",
+      "reversibility": "not applicable",
+      "file": "FrontierBIncrement.lean",
+      "note": "notes/frontier2.md"
+    },
+    {
+      "id": "E12",
+      "source": "paper.polynomials",
+      "target": "gln.multiplicity_one",
+      "label": "Created bridge",
+      "relation": "finite set of probes determines the §A.6 polynomial (determination = factor-through)",
+      "relation_class": "factor_through",
+      "directionality": "one-way (probes fix the polynomial, not the tree)",
+      "reversibility": "irreversible",
+      "file": "FrontierBUnique.lean",
+      "note": "notes/frontier2.md"
+    },
+    {
+      "id": "E13",
+      "source": "paper.fan_forest",
+      "target": "gln.tile_arrays",
+      "label": "Analogy with proved separating fact",
+      "relation": "multiplication of counts only",
+      "relation_class": "product",
+      "directionality": "mismatch: gln joining forces equal labels; B keeps endpoints distinct",
+      "reversibility": "mismatch: closing sums hidden labels away; Return is guarded",
+      "file": "FrontierBTiling.lean",
+      "note": "notes/frontier2.md"
+    },
+    {
+      "id": "E14",
+      "source": "paper.shadow_ops",
+      "target": "gln.shadow_flag",
+      "label": "Analogy with proved separating fact",
+      "relation": "through the coarsest observer the shadow is the count readout",
+      "relation_class": "factor_through",
+      "directionality": "observer-dependent",
+      "reversibility": "mismatch: shadow is idempotent and keeps the total; a split raises it",
+      "file": "AssumedShadow.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E15",
+      "source": "paper.D",
+      "target": "gln.doubling",
+      "label": "Analogy with proved separating fact",
+      "relation": "doubling of a size",
+      "relation_class": "doubling",
+      "directionality": "mismatch: D adds leaves; tensor square multiplies parameters",
+      "reversibility": "mismatch: no bijection joins leaves before and after D",
+      "file": "AssumedDoubling.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E16",
+      "source": "paper.B",
+      "target": "gln.bonds",
+      "label": "Analogy with proved separating fact",
+      "relation": "Return guard across holds factors through one bit; tensor bond is a summed index",
+      "relation_class": "factor_through",
+      "directionality": "mismatch: owner of a B matters; tensor bond states can be relabelled",
+      "reversibility": "not applicable",
+      "file": "AssumedBond.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E17",
+      "source": "paper.substitution",
+      "target": "gln.tensor",
+      "label": "Proved bridge",
+      "relation": "replication shape: tensor multiplies dimensions as substitution multiplies counts (narrow)",
+      "relation_class": "product",
+      "directionality": "mismatch of order: tenP is commutative, substitution is not",
+      "reversibility": "not applicable",
+      "file": "AssumedProduct.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E18",
+      "source": "paper.certified_bounds",
+      "target": "gln.certificates",
+      "label": "Analogy with proved separating fact",
+      "relation": "shared budget rules (nonnegative, relaxable, additive)",
+      "relation_class": "budget",
+      "directionality": "not applicable",
+      "reversibility": "not applicable",
+      "file": "AssumedCert.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E19",
+      "source": "paper.occurrence",
+      "target": "gln.ladders",
+      "label": "Analogy with proved separating fact",
+      "relation": "one occupant per slot",
+      "relation_class": "occupancy",
+      "directionality": "mismatch: unsigned moves vs signed ladder operators",
+      "reversibility": "mismatch: a fermion slot can be refilled; a returned child never comes back",
+      "file": "AssumedLadder.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E20",
+      "source": "paper.wire_words",
+      "target": "gln.circuits",
+      "label": "Analogy with proved separating fact",
+      "relation": "composition and recognition of well-formed blocks (generic)",
+      "relation_class": "computation",
+      "directionality": "mismatch: circuits see input-output behaviour; the grammar keeps TB and DDB apart",
+      "reversibility": "not applicable",
+      "file": "AssumedCircuit.lean",
+      "note": "notes/assumed.md"
+    },
+    {
+      "id": "E21",
+      "source": "smm.schonhage",
+      "target": "tm.multitape",
+      "label": "Analogy with proved separating fact",
+      "relation": "both multiply integers; the running time differs with the cost model (which primitives are charged). External facts: an SMM multiplies in linear time (Schönhage 1980); a multitape TM achieves n(1+log n)^(1/2+o(1)) with an Ω(n√log n) lower bound under variable-count Weak ETH (OpenAI preprint, Nov 24 2026, not peer reviewed).",
+      "relation_class": "cost_model",
+      "directionality": "not applicable",
+      "reversibility": "not applicable",
+      "separation": "toy: with shared lookups free, k identical requests cost the same as one; when each routing step is charged, they cost k. The shared cost is known from the set of distinct operand pairs, the routed cost is not.",
+      "file": "CostModelSeparation.lean",
+      "external_sources": [
+        "A. Schönhage, Storage Modification Machines, SIAM J. Comput. 9(3), 1980",
+        "OpenAI preprint, The logarithmic exponent of integer multiplication on tapes, November 24, 2026 (not peer reviewed), https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026"
+      ],
+      "scope": "The Lean toy captures only the mechanism that routing/lookup cost depends on the cost model. It does not formalize SMMs, Turing machines, or either bound. The cost-model framing is Grok Bot's modeling choice."
+    }
+  ],
+  "not_counted_separately": [
+    {
+      "file": "ComparatorReverse.lean",
+      "reason": "same link as ComparatorModel.lean (E08)"
+    }
+  ]
+}
