@@ -1,0 +1,35 @@
+name,tag,arity,family,domain
+inv,RDTDTD,1,rational,x != 0
+half,RDTDTT,1,rational,all R
+minus,RDTTDD,1,rational,all R
+sqr,RDTTTD,1,rational,all R
+exp,RDTDDD,1,exp_log,all R
+ln,RDTDDT,1,exp_log,x > 0
+sqrt,RDTTDT,1,exp_log,x >= 0
+sigma,RDTTTT,1,exp_log,all R
+sin,RTDDDD,1,trig,all R
+cos,RTDDDT,1,trig,all R
+tan,RTDDTD,1,trig,cos(x) != 0
+arcsin,RTDDTT,1,inv_trig,-1 <= x <= 1
+arccos,RTDTDD,1,inv_trig,-1 <= x <= 1
+arctan,RTDTDT,1,inv_trig,all R
+sinh,RTDTTD,1,hyperbolic,all R
+cosh,RTDTTT,1,hyperbolic,all R
+tanh,RTTDDD,1,hyperbolic,all R
+arsinh,RTTDDT,1,inv_hyp,all R
+arcosh,RTTDTD,1,inv_hyp,x >= 1
+artanh,RTTDTT,1,inv_hyp,-1 < x < 1
+add,BD,2,rational,all R^2
+sub,BT,2,rational,all R^2
+mul,BB,2,rational,all R^2
+div,BR,2,rational,y != 0
+avg,RTTTTD,2,rational,all R^2
+logx,RTTTDD,2,exp_log,"x > 0, y > 0, x != 1"
+pow,RTTTDT,2,exp_log,x > 0 (principal)
+hypot,RTTTTT,2,exp_log,all R^2
+1,RDDTDD,0,real,unit seed
+-1,RDDDTT,0,real,NEG(1)
+2,RDDTDT,0,real,D(1)
+i,RDDDTD,0,complex,"complex chart (0,1); excluded from real main grid; underlies complex trig/inv-trig lowerings"
+e,RDDDDT,0,real,exp(1)
+pi,RDDDDD,0,real,4*(arctan(1/2) + arctan(1/3))

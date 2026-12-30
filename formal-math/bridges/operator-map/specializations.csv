@@ -1,0 +1,16 @@
+from_id,from_expr,to_id,to_expr,identification
+T04,"b1(b2(x, x), x)",T03,"b1(b1(x, x), x)",b2 := b1
+T07,"b1(x, b2(x, x))",T06,"b1(x, b1(x, x))",b2 := b1
+T11,u1(u2(x)),T10,u1(u1(x)),u2 := u1
+T20,"b1(b2(x, x), y)",T14,"b1(b1(x, x), y)",b2 := b1
+T21,"b1(b2(x, y), x)",T15,"b1(b1(x, y), x)",b2 := b1
+T22,"b1(b2(x, y), y)",T16,"b1(b1(x, y), y)",b2 := b1
+T23,"b1(b2(y, x), x)",T17,"b1(b1(y, x), x)",b2 := b1
+T24,"b1(b2(y, x), y)",T18,"b1(b1(y, x), y)",b2 := b1
+T25,"b1(b2(y, y), x)",T19,"b1(b1(y, y), x)",b2 := b1
+T31,"b1(x, b2(x, y))",T28,"b1(x, b1(x, y))",b2 := b1
+T32,"b1(x, b2(y, x))",T29,"b1(x, b1(y, x))",b2 := b1
+T33,"b1(x, b2(y, y))",T30,"b1(x, b1(y, y))",b2 := b1
+T38,"b1(y, b2(x, x))",T35,"b1(y, b1(x, x))",b2 := b1
+T39,"b1(y, b2(x, y))",T36,"b1(y, b1(x, y))",b2 := b1
+T40,"b1(y, b2(y, x))",T37,"b1(y, b1(y, x))",b2 := b1

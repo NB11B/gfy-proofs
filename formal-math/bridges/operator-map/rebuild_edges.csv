@@ -1,0 +1,76 @@
+arity,template_id,template_expr,size,filling,used_ops,target,equivalence,refusal_domain,genuine_synthesis
+1,T01,"b1(x, x)",1,b1=mul,mul,sqr,strict,none (total),True
+1,T01,"b1(x, x)",1,b1=avg,avg,id,strict,none (total),True
+1,T03,"b1(b1(x, x), x)",2,b1=sub,sub,minus,strict,none (total),True
+1,T03,"b1(b1(x, x), x)",2,b1=div,div,inv,strict,x=0,True
+1,T03,"b1(b1(x, x), x)",2,b1=avg,avg,id,strict,none (total),True
+1,T04,"b1(b2(x, x), x)",2,"b1=add, b2=sub",add;sub,id,strict,none (total),True
+1,T04,"b1(b2(x, x), x)",2,"b1=sub, b2=add",add;sub,id,strict,none (total),True
+1,T04,"b1(b2(x, x), x)",2,"b1=sub, b2=sub",sub,minus,strict,none (total),True
+1,T04,"b1(b2(x, x), x)",2,"b1=mul, b2=div",div;mul,id,value_only,x=0,True
+1,T04,"b1(b2(x, x), x)",2,"b1=mul, b2=avg",avg;mul,sqr,strict,none (total),True
+1,T04,"b1(b2(x, x), x)",2,"b1=div, b2=mul",div;mul,id,value_only,x=0,True
+1,T04,"b1(b2(x, x), x)",2,"b1=div, b2=div",div,inv,strict,x=0,True
+1,T04,"b1(b2(x, x), x)",2,"b1=avg, b2=sub",avg;sub,half,strict,none (total),True
+1,T04,"b1(b2(x, x), x)",2,"b1=avg, b2=avg",avg,id,strict,none (total),True
+1,T05,"b1(u1(x), x)",2,"u1=sqr, b1=div",div;sqr,id,value_only,x=0,True
+1,T06,"b1(x, b1(x, x))",2,b1=sub,sub,id,strict,none (total),True
+1,T06,"b1(x, b1(x, x))",2,b1=div,div,id,value_only,x=0,True
+1,T06,"b1(x, b1(x, x))",2,b1=avg,avg,id,strict,none (total),True
+1,T07,"b1(x, b2(x, x))",2,"b1=add, b2=sub",add;sub,id,strict,none (total),True
+1,T07,"b1(x, b2(x, x))",2,"b1=sub, b2=add",add;sub,minus,strict,none (total),True
+1,T07,"b1(x, b2(x, x))",2,"b1=sub, b2=sub",sub,id,strict,none (total),True
+1,T07,"b1(x, b2(x, x))",2,"b1=mul, b2=div",div;mul,id,value_only,x=0,True
+1,T07,"b1(x, b2(x, x))",2,"b1=mul, b2=avg",avg;mul,sqr,strict,none (total),True
+1,T07,"b1(x, b2(x, x))",2,"b1=div, b2=mul",div;mul,inv,strict,x=0,True
+1,T07,"b1(x, b2(x, x))",2,"b1=div, b2=div",div,id,value_only,x=0,True
+1,T07,"b1(x, b2(x, x))",2,"b1=avg, b2=sub",avg;sub,half,strict,none (total),True
+1,T07,"b1(x, b2(x, x))",2,"b1=avg, b2=avg",avg,id,strict,none (total),True
+1,T08,"b1(x, u1(x))",2,"u1=inv, b1=div",div;inv,sqr,value_only,x=0,True
+1,T08,"b1(x, u1(x))",2,"u1=half, b1=sub",half;sub,half,strict,none (total),False
+1,T08,"b1(x, u1(x))",2,"u1=sqr, b1=div",div;sqr,inv,strict,x=0,True
+1,T09,"u1(b1(x, x))",2,"u1=inv, b1=avg",avg;inv,inv,strict,x=0,False
+1,T09,"u1(b1(x, x))",2,"u1=half, b1=add",add;half,id,strict,none (total),True
+1,T09,"u1(b1(x, x))",2,"u1=half, b1=avg",avg;half,half,strict,none (total),False
+1,T09,"u1(b1(x, x))",2,"u1=minus, b1=avg",avg;minus,minus,strict,none (total),False
+1,T09,"u1(b1(x, x))",2,"u1=sqr, b1=avg",avg;sqr,sqr,strict,none (total),False
+1,T10,u1(u1(x)),2,u1=inv,inv,id,value_only,x=0,True
+1,T10,u1(u1(x)),2,u1=minus,minus,id,strict,none (total),True
+1,T11,u1(u2(x)),2,"u1=inv, u2=inv",inv,id,value_only,x=0,True
+1,T11,u1(u2(x)),2,"u1=minus, u2=minus",minus,id,strict,none (total),True
+1,T11,u1(u2(x)),2,"u1=sqr, u2=minus",minus;sqr,sqr,strict,none (total),False
+2,T13,"b1(y, x)",1,b1=add,add,add,strict,none (total),False
+2,T13,"b1(y, x)",1,b1=mul,mul,mul,strict,none (total),False
+2,T13,"b1(y, x)",1,b1=avg,avg,avg,strict,none (total),False
+2,T14,"b1(b1(x, x), y)",2,b1=avg,avg,avg,strict,none (total),False
+2,T19,"b1(b1(y, y), x)",2,b1=avg,avg,avg,strict,none (total),False
+2,T20,"b1(b2(x, x), y)",2,"b1=add, b2=avg",add;avg,add,strict,none (total),False
+2,T20,"b1(b2(x, x), y)",2,"b1=sub, b2=avg",avg;sub,sub,strict,none (total),False
+2,T20,"b1(b2(x, x), y)",2,"b1=mul, b2=avg",avg;mul,mul,strict,none (total),False
+2,T20,"b1(b2(x, x), y)",2,"b1=div, b2=avg",avg;div,div,strict,y=0,False
+2,T20,"b1(b2(x, x), y)",2,"b1=avg, b2=avg",avg,avg,strict,none (total),False
+2,T25,"b1(b2(y, y), x)",2,"b1=add, b2=avg",add;avg,add,strict,none (total),False
+2,T25,"b1(b2(y, y), x)",2,"b1=mul, b2=avg",avg;mul,mul,strict,none (total),False
+2,T25,"b1(b2(y, y), x)",2,"b1=avg, b2=avg",avg,avg,strict,none (total),False
+2,T27,"b1(u1(y), x)",2,"u1=inv, b1=mul",inv;mul,div,strict,y=0,True
+2,T27,"b1(u1(y), x)",2,"u1=minus, b1=add",add;minus,sub,strict,none (total),True
+2,T30,"b1(x, b1(y, y))",2,b1=avg,avg,avg,strict,none (total),False
+2,T33,"b1(x, b2(y, y))",2,"b1=add, b2=avg",add;avg,add,strict,none (total),False
+2,T33,"b1(x, b2(y, y))",2,"b1=sub, b2=avg",avg;sub,sub,strict,none (total),False
+2,T33,"b1(x, b2(y, y))",2,"b1=mul, b2=avg",avg;mul,mul,strict,none (total),False
+2,T33,"b1(x, b2(y, y))",2,"b1=div, b2=avg",avg;div,div,strict,y=0,False
+2,T33,"b1(x, b2(y, y))",2,"b1=avg, b2=avg",avg,avg,strict,none (total),False
+2,T34,"b1(x, u1(y))",2,"u1=inv, b1=mul",inv;mul,div,strict,y=0,True
+2,T34,"b1(x, u1(y))",2,"u1=inv, b1=div",div;inv,mul,value_only,y=0,True
+2,T34,"b1(x, u1(y))",2,"u1=minus, b1=add",add;minus,sub,strict,none (total),True
+2,T34,"b1(x, u1(y))",2,"u1=minus, b1=sub",minus;sub,add,strict,none (total),True
+2,T35,"b1(y, b1(x, x))",2,b1=avg,avg,avg,strict,none (total),False
+2,T38,"b1(y, b2(x, x))",2,"b1=add, b2=avg",add;avg,add,strict,none (total),False
+2,T38,"b1(y, b2(x, x))",2,"b1=mul, b2=avg",avg;mul,mul,strict,none (total),False
+2,T38,"b1(y, b2(x, x))",2,"b1=avg, b2=avg",avg,avg,strict,none (total),False
+2,T41,"b1(y, u1(x))",2,"u1=inv, b1=div",div;inv,mul,value_only,x=0,True
+2,T41,"b1(y, u1(x))",2,"u1=minus, b1=sub",minus;sub,add,strict,none (total),True
+2,T42,"u1(b1(x, y))",2,"u1=half, b1=add",add;half,avg,strict,none (total),True
+2,T43,"u1(b1(y, x))",2,"u1=inv, b1=div",div;inv,div,value_only,"x=0, y=0",False
+2,T43,"u1(b1(y, x))",2,"u1=half, b1=add",add;half,avg,strict,none (total),True
+2,T43,"u1(b1(y, x))",2,"u1=minus, b1=sub",minus;sub,sub,strict,none (total),False

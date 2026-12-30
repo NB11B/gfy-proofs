@@ -1,0 +1,521 @@
+{
+  "stage": 1,
+  "boundary": {
+    "operator_pool": [
+      "inv",
+      "half",
+      "minus",
+      "sqr",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "avg"
+    ],
+    "max_size": 2,
+    "exact_symbolic": true,
+    "sampled_parts": "none",
+    "guard_basis": [
+      "x=0",
+      "y=0",
+      "x+y=0",
+      "x-y=0",
+      "ALL"
+    ]
+  },
+  "counts": {
+    "templates_total": 43,
+    "templates_unary": 11,
+    "templates_binary": 32,
+    "templates_strict_classes": 43,
+    "templates_value_classes": 43,
+    "concrete_fillings_total": 639,
+    "strict_behaviors_total": 194,
+    "strict_behaviors_unary": 44,
+    "strict_behaviors_binary": 150,
+    "value_classes_total": 179,
+    "value_classes_unary": 41,
+    "value_classes_binary": 138,
+    "refusal_split_value_classes": 11,
+    "rebuild_edges_total": 75,
+    "rebuild_edges_strict": 63,
+    "rebuild_edges_value_only": 12,
+    "specialization_edges": 15
+  },
+  "generators_strict": {
+    "unrebuildable_at_size_le_2": [
+      "mul"
+    ],
+    "minimal_1step_generators": [
+      [
+        "add",
+        "avg",
+        "div",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "avg",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "half",
+        "inv",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "half",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "avg",
+        "div",
+        "minus",
+        "mul",
+        "sub"
+      ],
+      [
+        "avg",
+        "inv",
+        "minus",
+        "mul",
+        "sub"
+      ]
+    ],
+    "minimal_closure_generators": [
+      [
+        "avg",
+        "div",
+        "mul",
+        "sub"
+      ],
+      [
+        "avg",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "div",
+        "half",
+        "mul",
+        "sub"
+      ],
+      [
+        "half",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "avg",
+        "div",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "avg",
+        "inv",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "half",
+        "inv",
+        "minus",
+        "mul"
+      ]
+    ]
+  },
+  "generators_value_only": {
+    "unrebuildable_at_size_le_2": [],
+    "minimal_1step_generators": [
+      [
+        "add",
+        "avg",
+        "div",
+        "inv",
+        "sub"
+      ],
+      [
+        "add",
+        "avg",
+        "div",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "avg",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "inv",
+        "minus"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "inv",
+        "sub"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "half",
+        "inv",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "half",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "avg",
+        "div",
+        "inv",
+        "minus",
+        "sub"
+      ],
+      [
+        "avg",
+        "div",
+        "minus",
+        "mul",
+        "sub"
+      ],
+      [
+        "avg",
+        "inv",
+        "minus",
+        "mul",
+        "sub"
+      ]
+    ],
+    "minimal_closure_generators": [
+      [
+        "avg",
+        "div",
+        "sub"
+      ],
+      [
+        "div",
+        "half",
+        "sub"
+      ],
+      [
+        "add",
+        "avg",
+        "div",
+        "minus"
+      ],
+      [
+        "add",
+        "div",
+        "half",
+        "minus"
+      ],
+      [
+        "avg",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "half",
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "add",
+        "avg",
+        "inv",
+        "minus",
+        "mul"
+      ],
+      [
+        "add",
+        "half",
+        "inv",
+        "minus",
+        "mul"
+      ]
+    ]
+  },
+  "unique_behavior_counts_per_op": {
+    "inv": 26,
+    "half": 12,
+    "minus": 9,
+    "sqr": 9,
+    "add": 34,
+    "sub": 65,
+    "mul": 26,
+    "div": 76,
+    "avg": 34
+  },
+  "refusal_splits": [
+    {
+      "value_class_id": "V1_002",
+      "arity": 1,
+      "expr": "0",
+      "variants": [
+        {
+          "id": "B1_002",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(x, x) [b1=sub]"
+        },
+        {
+          "id": "B1_018",
+          "refusal_domain": "x=0",
+          "shortest": "b1(b2(x, x), x) [b1=div, b2=sub]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V1_003",
+      "arity": 1,
+      "expr": "x^2",
+      "variants": [
+        {
+          "id": "B1_003",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(x, x) [b1=mul]"
+        },
+        {
+          "id": "B1_037",
+          "refusal_domain": "x=0",
+          "shortest": "b1(x, u1(x)) [u1=inv, b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V1_005",
+      "arity": 1,
+      "expr": "x",
+      "variants": [
+        {
+          "id": "B1_005",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(x, x) [b1=avg]"
+        },
+        {
+          "id": "B1_016",
+          "refusal_domain": "x=0",
+          "shortest": "b1(b2(x, x), x) [b1=mul, b2=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_044",
+      "arity": 2,
+      "expr": "x*y",
+      "variants": [
+        {
+          "id": "B2_003",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(x, y) [b1=mul]"
+        },
+        {
+          "id": "B2_123",
+          "refusal_domain": "y=0",
+          "shortest": "b1(x, u1(y)) [u1=inv, b1=div]"
+        },
+        {
+          "id": "B2_136",
+          "refusal_domain": "x=0",
+          "shortest": "b1(y, u1(x)) [u1=inv, b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_045",
+      "arity": 2,
+      "expr": "x/y",
+      "variants": [
+        {
+          "id": "B2_004",
+          "refusal_domain": "y=0",
+          "shortest": "b1(x, y) [b1=div]"
+        },
+        {
+          "id": "B2_149",
+          "refusal_domain": "x=0, y=0",
+          "shortest": "u1(b1(y, x)) [u1=inv, b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_048",
+      "arity": 2,
+      "expr": "y/x",
+      "variants": [
+        {
+          "id": "B2_007",
+          "refusal_domain": "x=0",
+          "shortest": "b1(y, x) [b1=div]"
+        },
+        {
+          "id": "B2_139",
+          "refusal_domain": "x=0, y=0",
+          "shortest": "u1(b1(x, y)) [u1=inv, b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_063",
+      "arity": 2,
+      "expr": "y",
+      "variants": [
+        {
+          "id": "B2_022",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(b2(x, x), y) [b1=add, b2=sub]"
+        },
+        {
+          "id": "B2_030",
+          "refusal_domain": "x=0",
+          "shortest": "b1(b2(x, x), y) [b1=mul, b2=div]"
+        },
+        {
+          "id": "B2_110",
+          "refusal_domain": "x=0, y=0",
+          "shortest": "b1(x, b1(x, y)) [b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_070",
+      "arity": 2,
+      "expr": "0",
+      "variants": [
+        {
+          "id": "B2_029",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(b2(x, x), y) [b1=mul, b2=sub]"
+        },
+        {
+          "id": "B2_032",
+          "refusal_domain": "y=0",
+          "shortest": "b1(b2(x, x), y) [b1=div, b2=sub]"
+        },
+        {
+          "id": "B2_089",
+          "refusal_domain": "x=0",
+          "shortest": "b1(b2(y, y), x) [b1=div, b2=sub]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_072",
+      "arity": 2,
+      "expr": "x^2/y",
+      "variants": [
+        {
+          "id": "B2_033",
+          "refusal_domain": "y=0",
+          "shortest": "b1(b2(x, x), y) [b1=div, b2=mul]"
+        },
+        {
+          "id": "B2_111",
+          "refusal_domain": "x=0, y=0",
+          "shortest": "b1(x, b1(y, x)) [b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_092",
+      "arity": 2,
+      "expr": "x",
+      "variants": [
+        {
+          "id": "B2_053",
+          "refusal_domain": "none (total)",
+          "shortest": "b1(b2(x, y), y) [b1=add, b2=sub]"
+        },
+        {
+          "id": "B2_062",
+          "refusal_domain": "y=0",
+          "shortest": "b1(b2(x, y), y) [b1=mul, b2=div]"
+        },
+        {
+          "id": "B2_125",
+          "refusal_domain": "x=0, y=0",
+          "shortest": "b1(y, b1(y, x)) [b1=div]"
+        }
+      ]
+    },
+    {
+      "value_class_id": "V2_118",
+      "arity": 2,
+      "expr": "y^2/x",
+      "variants": [
+        {
+          "id": "B2_080",
+          "refusal_domain": "x=0",
+          "shortest": "b1(b2(y, x), y) [b1=mul, b2=div]"
+        },
+        {
+          "id": "B2_124",
+          "refusal_domain": "x=0, y=0",
+          "shortest": "b1(y, b1(x, y)) [b1=div]"
+        }
+      ]
+    }
+  ]
+}

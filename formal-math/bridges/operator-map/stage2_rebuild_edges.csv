@@ -1,0 +1,147 @@
+stage,arity,source_kind,size,template_expr,filling,used_ops,target,equivalence,genuine_synthesis,evidence_level,domain_note
+1,1,size_le_2_enum,1,"b1(x, x)",b1=mul,mul,sqr,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,1,"b1(x, x)",b1=avg,avg,id,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b1(x, x), x)",b1=sub,sub,minus,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b1(x, x), x)",b1=div,div,inv,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b1(x, x), x)",b1=avg,avg,id,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=add, b2=sub",add;sub,id,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=sub, b2=add",add;sub,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=sub, b2=sub",sub,minus,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=mul, b2=div",div;mul,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=mul, b2=avg",avg;mul,sqr,strict,True,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=mul, b2=logx",logx;mul,id,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=div, b2=mul",div;mul,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=div, b2=div",div,inv,strict,True,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=div, b2=logx",div;logx,inv,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=avg, b2=sub",avg;sub,half,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=avg, b2=avg",avg,id,strict,True,exact_symbolic_stage1,matching real grid domain
+2,1,size_le_2_enum,2,"b1(b2(x, x), x)","b1=logx, b2=pow",logx;pow,inv,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(u1(x), x)","u1=sqr, b1=div",div;sqr,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, b1(x, x))",b1=sub,sub,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b1(x, x))",b1=div,div,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, b1(x, x))",b1=avg,avg,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=add, b2=sub",add;sub,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=sub, b2=add",add;sub,minus,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=sub, b2=sub",sub,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=mul, b2=div",div;mul,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=mul, b2=avg",avg;mul,sqr,strict,True,exact_symbolic_stage1,matching real grid domain
+2,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=mul, b2=logx",logx;mul,id,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=div, b2=mul",div;mul,inv,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=div, b2=div",div,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=div, b2=logx",div;logx,id,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=avg, b2=sub",avg;sub,half,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=avg, b2=avg",avg,id,strict,True,exact_symbolic_stage1,matching real grid domain
+2,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=logx, b2=pow",logx;pow,id,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=pow, b2=div",div;pow,id,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,"b1(x, b2(x, x))","b1=pow, b2=logx",logx;pow,id,value_only,True,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, u1(x))","u1=inv, b1=div",div;inv,sqr,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"b1(x, u1(x))","u1=half, b1=sub",half;sub,half,strict,False,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"b1(x, u1(x))","u1=sqr, b1=div",div;sqr,inv,strict,True,exact_symbolic_stage1,matching real grid domain
+2,1,size_le_2_enum,2,"b1(x, u1(x))","u1=sqrt, b1=div",div;sqrt,sqrt,value_only,False,numerical_grid,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,"u1(b1(x, x))","u1=inv, b1=avg",avg;inv,inv,strict,False,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"u1(b1(x, x))","u1=half, b1=add",add;half,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"u1(b1(x, x))","u1=half, b1=avg",avg;half,half,strict,False,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"u1(b1(x, x))","u1=minus, b1=avg",avg;minus,minus,strict,False,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,"u1(b1(x, x))","u1=sqr, b1=avg",avg;sqr,sqr,strict,False,exact_symbolic_stage1,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=exp, b1=avg",avg;exp,exp,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=ln, b1=avg",avg;ln,ln,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=sqrt, b1=avg",avg;sqrt,sqrt,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=sigma, b1=avg",avg;sigma,sigma,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=sin, b1=avg",avg;sin,sin,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=cos, b1=avg",avg;cos,cos,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=tan, b1=avg",avg;tan,tan,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=arcsin, b1=avg",arcsin;avg,arcsin,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=arccos, b1=avg",arccos;avg,arccos,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=arctan, b1=avg",arctan;avg,arctan,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=sinh, b1=avg",avg;sinh,sinh,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=cosh, b1=avg",avg;cosh,cosh,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=tanh, b1=avg",avg;tanh,tanh,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=arsinh, b1=avg",arsinh;avg,arsinh,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=arcosh, b1=avg",arcosh;avg,arcosh,strict,False,numerical_grid,matching real grid domain
+2,1,size_le_2_enum,2,"u1(b1(x, x))","u1=artanh, b1=avg",artanh;avg,artanh,strict,False,numerical_grid,matching real grid domain
+1,1,size_le_2_enum,2,u1(u1(x)),u1=inv,inv,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,u1(u1(x)),u1=minus,minus,id,strict,True,proved_lean,matching real grid domain
+1,1,size_le_2_enum,2,u1(u2(x)),"u1=inv, u2=inv",inv,id,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,1,size_le_2_enum,2,u1(u2(x)),"u1=minus, u2=minus",minus,id,strict,True,exact_symbolic_stage1,matching real grid domain
+1,1,size_le_2_enum,2,u1(u2(x)),"u1=sqr, u2=minus",minus;sqr,sqr,strict,False,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=sqr, u2=sqrt",sqr;sqrt,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=exp, u2=ln",exp;ln,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=ln, u2=exp",exp;ln,id,strict,True,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=sin, u2=arcsin",arcsin;sin,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=cos, u2=minus",cos;minus,cos,strict,False,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=cos, u2=arccos",arccos;cos,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=tan, u2=arctan",arctan;tan,id,strict,True,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=sinh, u2=arsinh",arsinh;sinh,id,strict,True,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=cosh, u2=minus",cosh;minus,cosh,strict,False,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=cosh, u2=arcosh",arcosh;cosh,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=tanh, u2=artanh",artanh;tanh,id,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=arsinh, u2=sinh",arsinh;sinh,id,strict,True,proved_lean,matching real grid domain
+2,1,size_le_2_enum,2,u1(u2(x)),"u1=artanh, u2=tanh",artanh;tanh,id,strict,True,proved_lean,matching real grid domain
+1,2,size_le_2_enum,1,"b1(y, x)",b1=add,add,add,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,1,"b1(y, x)",b1=mul,mul,mul,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,1,"b1(y, x)",b1=avg,avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,1,"b1(y, x)",b1=hypot,hypot,hypot,strict,False,numerical_grid,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b1(x, x), y)",b1=avg,avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b1(y, y), x)",b1=avg,avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=add, b2=avg",add;avg,add,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=sub, b2=avg",avg;sub,sub,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=mul, b2=avg",avg;mul,mul,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=div, b2=avg",avg;div,div,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=avg, b2=avg",avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=logx, b2=avg",avg;logx,logx,strict,False,numerical_grid,matching real grid domain
+2,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=pow, b2=avg",avg;pow,pow,strict,False,numerical_grid,matching real grid domain
+2,2,size_le_2_enum,2,"b1(b2(x, x), y)","b1=hypot, b2=avg",avg;hypot,hypot,strict,False,numerical_grid,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(y, y), x)","b1=add, b2=avg",add;avg,add,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(y, y), x)","b1=mul, b2=avg",avg;mul,mul,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(b2(y, y), x)","b1=avg, b2=avg",avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,2,"b1(b2(y, y), x)","b1=hypot, b2=avg",avg;hypot,hypot,strict,False,numerical_grid,matching real grid domain
+2,2,size_le_2_enum,2,"b1(u1(x), y)","u1=minus, b1=hypot",hypot;minus,hypot,strict,False,proved_lean,matching real grid domain
+1,2,size_le_2_enum,2,"b1(u1(y), x)","u1=inv, b1=mul",inv;mul,div,strict,True,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(u1(y), x)","u1=minus, b1=add",add;minus,sub,strict,True,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,2,"b1(u1(y), x)","u1=minus, b1=hypot",hypot;minus,hypot,strict,False,numerical_grid,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, b1(y, y))",b1=avg,avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=add, b2=avg",add;avg,add,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=sub, b2=avg",avg;sub,sub,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=mul, b2=avg",avg;mul,mul,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=div, b2=avg",avg;div,div,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=avg, b2=avg",avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=logx, b2=avg",avg;logx,logx,strict,False,numerical_grid,matching real grid domain
+2,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=pow, b2=avg",avg;pow,pow,strict,False,numerical_grid,matching real grid domain
+2,2,size_le_2_enum,2,"b1(x, b2(y, y))","b1=hypot, b2=avg",avg;hypot,hypot,strict,False,numerical_grid,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, u1(y))","u1=inv, b1=mul",inv;mul,div,strict,True,proved_lean,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, u1(y))","u1=inv, b1=div",div;inv,mul,value_only,True,proved_lean,sub-domain / refusal-restricted on real grid
+1,2,size_le_2_enum,2,"b1(x, u1(y))","u1=minus, b1=add",add;minus,sub,strict,True,proved_lean,matching real grid domain
+1,2,size_le_2_enum,2,"b1(x, u1(y))","u1=minus, b1=sub",minus;sub,add,strict,True,proved_lean,matching real grid domain
+2,2,size_le_2_enum,2,"b1(x, u1(y))","u1=minus, b1=hypot",hypot;minus,hypot,strict,False,proved_lean,matching real grid domain
+1,2,size_le_2_enum,2,"b1(y, b1(x, x))",b1=avg,avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(y, b2(x, x))","b1=add, b2=avg",add;avg,add,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(y, b2(x, x))","b1=mul, b2=avg",avg;mul,mul,strict,False,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"b1(y, b2(x, x))","b1=avg, b2=avg",avg,avg,strict,False,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,2,"b1(y, b2(x, x))","b1=hypot, b2=avg",avg;hypot,hypot,strict,False,numerical_grid,matching real grid domain
+1,2,size_le_2_enum,2,"b1(y, u1(x))","u1=inv, b1=div",div;inv,mul,value_only,True,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+1,2,size_le_2_enum,2,"b1(y, u1(x))","u1=minus, b1=sub",minus;sub,add,strict,True,exact_symbolic_stage1,matching real grid domain
+2,2,size_le_2_enum,2,"b1(y, u1(x))","u1=minus, b1=hypot",hypot;minus,hypot,strict,False,numerical_grid,matching real grid domain
+1,2,size_le_2_enum,2,"u1(b1(x, y))","u1=half, b1=add",add;half,avg,strict,True,proved_lean,matching real grid domain
+1,2,size_le_2_enum,2,"u1(b1(y, x))","u1=inv, b1=div",div;inv,div,value_only,False,exact_symbolic_stage1,sub-domain / refusal-restricted on real grid
+2,2,size_le_2_enum,2,"u1(b1(y, x))","u1=inv, b1=logx",inv;logx,logx,value_only,False,proved_lean,sub-domain / refusal-restricted on real grid
+1,2,size_le_2_enum,2,"u1(b1(y, x))","u1=half, b1=add",add;half,avg,strict,True,exact_symbolic_stage1,matching real grid domain
+1,2,size_le_2_enum,2,"u1(b1(y, x))","u1=minus, b1=sub",minus;sub,sub,strict,False,exact_symbolic_stage1,matching real grid domain
+2,1,catalog_lowering,0,exp(half(ln(x))),exp(half(ln(x))),exp;half;ln,sqrt,domain_guarded,True,proved_lean,x > 0 (plus exact 0 -> 0)
+2,1,catalog_lowering,0,"inv(add(1, exp(minus(x))))","inv(add(1, exp(minus(x))))",add;exp;inv;minus,sigma,domain_guarded,True,proved_lean,all R (uses const 1)
+2,1,catalog_lowering,0,"div(sin(x), cos(x))","div(sin(x), cos(x))",cos;div;sin,tan,domain_guarded,True,proved_lean,cos(x) != 0
+2,1,catalog_lowering,0,"half(sub(exp(x), exp(minus(x))))","half(sub(exp(x), exp(minus(x))))",exp;half;minus;sub,sinh,domain_guarded,True,proved_lean,all R
+2,1,catalog_lowering,0,"half(add(exp(x), exp(minus(x))))","half(add(exp(x), exp(minus(x))))",add;exp;half;minus,cosh,domain_guarded,True,proved_lean,all R
+2,1,catalog_lowering,0,"div(sinh(x), cosh(x))","div(sinh(x), cosh(x))",cosh;div;sinh,tanh,domain_guarded,True,proved_lean,all R
+2,1,catalog_lowering,0,"ln(add(x, sqrt(add(sqr(x), 1))))","ln(add(x, sqrt(add(sqr(x), 1))))",add;ln;sqr;sqrt,arsinh,domain_guarded,True,proved_lean,all R (uses const 1)
+2,1,catalog_lowering,0,"ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))","ln(add(x, mul(sqrt(sub(x,1)), sqrt(add(x,1)))))",add;ln;mul;sqrt;sub,arcosh,domain_guarded,True,proved_lean,x >= 1 (uses const 1)
+2,1,catalog_lowering,0,"half(ln(div(add(1, x), sub(1, x))))","half(ln(div(add(1, x), sub(1, x))))",add;div;half;ln;sub,artanh,domain_guarded,True,proved_lean,-1 < x < 1 (uses const 1)
+2,2,catalog_lowering,0,"div(ln(y), ln(x))","div(ln(y), ln(x))",div;ln,logx,domain_guarded,True,proved_lean,"x > 0, y > 0, x != 1"
+2,2,catalog_lowering,0,"exp(mul(y, ln(x)))","exp(mul(y, ln(x)))",exp;ln;mul,pow,domain_guarded,True,proved_lean,x > 0
+2,2,catalog_lowering,0,"sqrt(add(sqr(x), sqr(y)))","sqrt(add(sqr(x), sqr(y)))",add;sqr;sqrt,hypot,domain_guarded,True,proved_lean,all R^2
+2,1,catalog_lowering,0,"div(sub(exp(i*x), exp(-i*x)), 2*i)","div(sub(exp(i*x), exp(-i*x)), 2*i)",div;exp;minus;mul;sub,sin,domain_guarded,True,catalog_recipe,"complex chart (requires i, 2)"
+2,1,catalog_lowering,0,"half(add(exp(i*x), exp(-i*x)))","half(add(exp(i*x), exp(-i*x)))",add;exp;half;minus;mul,cos,domain_guarded,True,catalog_recipe,complex chart (requires i)
+2,1,catalog_lowering,0,IM(ln(sqrt(1-x^2) + i*x)),IM(ln(sqrt(1-x^2) + i*x)),add;ln;mul;sqr;sqrt;sub,arcsin,domain_guarded,True,catalog_recipe,-1 <= x <= 1 (complex chart i)
+2,1,catalog_lowering,0,IM(ln(x + i*sqrt(1-x^2))),IM(ln(x + i*sqrt(1-x^2))),add;ln;mul;sqr;sqrt;sub,arccos,domain_guarded,True,catalog_recipe,-1 <= x <= 1 (complex chart i)
+2,1,catalog_lowering,0,IM(ln(1 + i*x)),IM(ln(1 + i*x)),add;ln;mul,arctan,domain_guarded,True,catalog_recipe,all R (complex chart i)
+2,2,catalog_lowering,0,"ln(mul(exp(x), exp(y)))","ln(mul(exp(x), exp(y)))",exp;ln;mul,add,domain_guarded,True,proved_lean,all R^2 (bridges mult -> add)
+2,2,catalog_lowering,0,"exp(add(ln(x), ln(y)))","exp(add(ln(x), ln(y)))",add;exp;ln,mul,domain_guarded,True,proved_lean,"x > 0, y > 0 (bridges add->mult)"

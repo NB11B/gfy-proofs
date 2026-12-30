@@ -1,0 +1,195 @@
+id,arity,value_class_id,expr,refusal_domain,strict_catalog_op,value_only_catalog_op,shortest_size,shortest_template,shortest_template_expr,shortest_filling,all_witness_count
+B1_001,1,V1_001,2*x,none (total),,,1,T01,"b1(x, x)",b1=add,4
+B1_002,1,V1_002,0,none (total),,,1,T01,"b1(x, x)",b1=sub,12
+B1_003,1,V1_003,x^2,none (total),sqr,sqr,1,T01,"b1(x, x)",b1=mul,6
+B1_004,1,V1_004,1,x=0,,,1,T01,"b1(x, x)",b1=div,7
+B1_005,1,V1_005,x,none (total),id,id,1,T01,"b1(x, x)",b1=avg,13
+B1_006,1,V1_006,1/x,x=0,inv,inv,1,T02,u1(x),u1=inv,6
+B1_007,1,V1_007,(1/2)*x,none (total),half,half,1,T02,u1(x),u1=half,5
+B1_008,1,V1_008,-x,none (total),minus,minus,1,T02,u1(x),u1=minus,5
+B1_009,1,V1_009,3*x,none (total),,,2,T03,"b1(b1(x, x), x)",b1=add,4
+B1_010,1,V1_010,x^3,none (total),,,2,T03,"b1(b1(x, x), x)",b1=mul,6
+B1_011,1,V1_011,x^2 + x,none (total),,,2,T04,"b1(b2(x, x), x)","b1=add, b2=mul",4
+B1_012,1,V1_012,x + 1,x=0,,,2,T04,"b1(b2(x, x), x)","b1=add, b2=div",2
+B1_013,1,V1_013,x^2 - x,none (total),,,2,T04,"b1(b2(x, x), x)","b1=sub, b2=mul",2
+B1_014,1,V1_014,-x + 1,x=0,,,2,T04,"b1(b2(x, x), x)","b1=sub, b2=div",1
+B1_015,1,V1_015,2*x^2,none (total),,,2,T04,"b1(b2(x, x), x)","b1=mul, b2=add",2
+B1_016,1,V1_005,x,x=0,,id,2,T04,"b1(b2(x, x), x)","b1=mul, b2=div",8
+B1_017,1,V1_016,2,x=0,,,2,T04,"b1(b2(x, x), x)","b1=div, b2=add",2
+B1_018,1,V1_002,0,x=0,,,2,T04,"b1(b2(x, x), x)","b1=div, b2=sub",1
+B1_019,1,V1_017,(3/2)*x,none (total),,,2,T04,"b1(b2(x, x), x)","b1=avg, b2=add",4
+B1_020,1,V1_018,(1/2)*x^2 + (1/2)*x,none (total),,,2,T04,"b1(b2(x, x), x)","b1=avg, b2=mul",4
+B1_021,1,V1_019,(1/2)*x + (1/2),x=0,,,2,T04,"b1(b2(x, x), x)","b1=avg, b2=div",2
+B1_022,1,V1_020,(x^2 + 1)/x,x=0,,,2,T05,"b1(u1(x), x)","u1=inv, b1=add",2
+B1_023,1,V1_021,(-x^2 + 1)/x,x=0,,,2,T05,"b1(u1(x), x)","u1=inv, b1=sub",1
+B1_024,1,V1_022,1/(x^2),x=0,,,2,T05,"b1(u1(x), x)","u1=inv, b1=div",4
+B1_025,1,V1_023,((1/2)*x^2 + (1/2))/x,x=0,,,2,T05,"b1(u1(x), x)","u1=inv, b1=avg",2
+B1_026,1,V1_024,-(1/2)*x,none (total),,,2,T05,"b1(u1(x), x)","u1=half, b1=sub",3
+B1_027,1,V1_025,(1/2)*x^2,none (total),,,2,T05,"b1(u1(x), x)","u1=half, b1=mul",4
+B1_028,1,V1_026,(1/2),x=0,,,2,T05,"b1(u1(x), x)","u1=half, b1=div",3
+B1_029,1,V1_027,(3/4)*x,none (total),,,2,T05,"b1(u1(x), x)","u1=half, b1=avg",2
+B1_030,1,V1_028,-2*x,none (total),,,2,T05,"b1(u1(x), x)","u1=minus, b1=sub",2
+B1_031,1,V1_029,-x^2,none (total),,,2,T05,"b1(u1(x), x)","u1=minus, b1=mul",4
+B1_032,1,V1_030,-1,x=0,,,2,T05,"b1(u1(x), x)","u1=minus, b1=div",3
+B1_033,1,V1_031,-x^2 + x,none (total),,,2,T07,"b1(x, b2(x, x))","b1=sub, b2=mul",2
+B1_034,1,V1_032,x - 1,x=0,,,2,T07,"b1(x, b2(x, x))","b1=sub, b2=div",1
+B1_035,1,V1_033,REFUSED (all inputs),ALL,,,2,T07,"b1(x, b2(x, x))","b1=div, b2=sub",2
+B1_036,1,V1_034,(x^2 - 1)/x,x=0,,,2,T08,"b1(x, u1(x))","u1=inv, b1=sub",1
+B1_037,1,V1_003,x^2,x=0,,sqr,2,T08,"b1(x, u1(x))","u1=inv, b1=div",1
+B1_038,1,V1_035,(1/2)/x,x=0,,,2,T09,"u1(b1(x, x))","u1=inv, b1=add",2
+B1_039,1,V1_036,4*x^2,none (total),,,2,T09,"u1(b1(x, x))","u1=sqr, b1=add",1
+B1_040,1,V1_037,x^4,none (total),,,2,T09,"u1(b1(x, x))","u1=sqr, b1=mul",3
+B1_041,1,V1_038,(1/4)*x,none (total),,,2,T10,u1(u1(x)),u1=half,2
+B1_042,1,V1_039,2/x,x=0,,,2,T11,u1(u2(x)),"u1=inv, u2=half",1
+B1_043,1,V1_040,(-1)/x,x=0,,,2,T11,u1(u2(x)),"u1=inv, u2=minus",2
+B1_044,1,V1_041,(1/4)*x^2,none (total),,,2,T11,u1(u2(x)),"u1=sqr, u2=half",1
+B2_001,2,V2_042,x + y,none (total),add,add,1,T12,"b1(x, y)",b1=add,8
+B2_002,2,V2_043,x - y,none (total),sub,sub,1,T12,"b1(x, y)",b1=sub,6
+B2_003,2,V2_044,x*y,none (total),mul,mul,1,T12,"b1(x, y)",b1=mul,6
+B2_004,2,V2_045,x/y,y=0,div,div,1,T12,"b1(x, y)",b1=div,5
+B2_005,2,V2_046,(1/2)*x + (1/2)*y,none (total),avg,avg,1,T12,"b1(x, y)",b1=avg,12
+B2_006,2,V2_047,-x + y,none (total),,,1,T13,"b1(y, x)",b1=sub,6
+B2_007,2,V2_048,y/x,x=0,,,1,T13,"b1(y, x)",b1=div,5
+B2_008,2,V2_049,2*x + y,none (total),,,2,T14,"b1(b1(x, x), y)",b1=add,12
+B2_009,2,V2_050,-y,none (total),,,2,T14,"b1(b1(x, x), y)",b1=sub,6
+B2_010,2,V2_051,x^2*y,none (total),,,2,T14,"b1(b1(x, x), y)",b1=mul,14
+B2_011,2,V2_052,1/y,"x=0, y=0",,,2,T14,"b1(b1(x, x), y)",b1=div,6
+B2_012,2,V2_053,(3/4)*x + (1/4)*y,none (total),,,2,T15,"b1(b1(x, y), x)",b1=avg,8
+B2_013,2,V2_054,x + 2*y,none (total),,,2,T16,"b1(b1(x, y), y)",b1=add,12
+B2_014,2,V2_055,x - 2*y,none (total),,,2,T16,"b1(b1(x, y), y)",b1=sub,3
+B2_015,2,V2_056,x*y^2,none (total),,,2,T16,"b1(b1(x, y), y)",b1=mul,14
+B2_016,2,V2_057,x/(y^2),y=0,,,2,T16,"b1(b1(x, y), y)",b1=div,4
+B2_017,2,V2_058,(1/4)*x + (3/4)*y,none (total),,,2,T16,"b1(b1(x, y), y)",b1=avg,8
+B2_018,2,V2_059,-2*x + y,none (total),,,2,T17,"b1(b1(y, x), x)",b1=sub,3
+B2_019,2,V2_060,y/(x^2),x=0,,,2,T17,"b1(b1(y, x), x)",b1=div,4
+B2_020,2,V2_061,-x,none (total),,,2,T18,"b1(b1(y, x), y)",b1=sub,6
+B2_021,2,V2_062,1/x,"x=0, y=0",,,2,T18,"b1(b1(y, x), y)",b1=div,6
+B2_022,2,V2_063,y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=add, b2=sub",10
+B2_023,2,V2_064,x^2 + y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=add, b2=mul",4
+B2_024,2,V2_065,y + 1,x=0,,,2,T20,"b1(b2(x, x), y)","b1=add, b2=div",2
+B2_025,2,V2_066,2*x - y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=sub, b2=add",5
+B2_026,2,V2_067,x^2 - y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=sub, b2=mul",2
+B2_027,2,V2_068,-y + 1,x=0,,,2,T20,"b1(b2(x, x), y)","b1=sub, b2=div",1
+B2_028,2,V2_069,2*x*y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=mul, b2=add",4
+B2_029,2,V2_070,0,none (total),,,2,T20,"b1(b2(x, x), y)","b1=mul, b2=sub",4
+B2_030,2,V2_063,y,x=0,,,2,T20,"b1(b2(x, x), y)","b1=mul, b2=div",8
+B2_031,2,V2_071,2*x/y,y=0,,,2,T20,"b1(b2(x, x), y)","b1=div, b2=add",2
+B2_032,2,V2_070,0,y=0,,,2,T20,"b1(b2(x, x), y)","b1=div, b2=sub",1
+B2_033,2,V2_072,x^2/y,y=0,,,2,T20,"b1(b2(x, x), y)","b1=div, b2=mul",4
+B2_034,2,V2_073,x + (1/2)*y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=avg, b2=add",8
+B2_035,2,V2_074,(1/2)*y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=avg, b2=sub",4
+B2_036,2,V2_075,(1/2)*x^2 + (1/2)*y,none (total),,,2,T20,"b1(b2(x, x), y)","b1=avg, b2=mul",4
+B2_037,2,V2_076,(1/2)*y + (1/2),x=0,,,2,T20,"b1(b2(x, x), y)","b1=avg, b2=div",2
+B2_038,2,V2_077,x*y + x,none (total),,,2,T21,"b1(b2(x, y), x)","b1=add, b2=mul",4
+B2_039,2,V2_078,(x*y + x)/y,y=0,,,2,T21,"b1(b2(x, y), x)","b1=add, b2=div",2
+B2_040,2,V2_079,(3/2)*x + (1/2)*y,none (total),,,2,T21,"b1(b2(x, y), x)","b1=add, b2=avg",4
+B2_041,2,V2_080,x*y - x,none (total),,,2,T21,"b1(b2(x, y), x)","b1=sub, b2=mul",2
+B2_042,2,V2_081,(-x*y + x)/y,y=0,,,2,T21,"b1(b2(x, y), x)","b1=sub, b2=div",1
+B2_043,2,V2_082,-(1/2)*x + (1/2)*y,none (total),,,2,T21,"b1(b2(x, y), x)","b1=sub, b2=avg",7
+B2_044,2,V2_083,x^2 + x*y,none (total),,,2,T21,"b1(b2(x, y), x)","b1=mul, b2=add",4
+B2_045,2,V2_084,x^2 - x*y,none (total),,,2,T21,"b1(b2(x, y), x)","b1=mul, b2=sub",2
+B2_046,2,V2_085,(1/2)*x^2 + (1/2)*x*y,none (total),,,2,T21,"b1(b2(x, y), x)","b1=mul, b2=avg",4
+B2_047,2,V2_086,(x + y)/x,x=0,,,2,T21,"b1(b2(x, y), x)","b1=div, b2=add",2
+B2_048,2,V2_087,(x - y)/x,x=0,,,2,T21,"b1(b2(x, y), x)","b1=div, b2=sub",1
+B2_049,2,V2_088,((1/2)*x + (1/2)*y)/x,x=0,,,2,T21,"b1(b2(x, y), x)","b1=div, b2=avg",2
+B2_050,2,V2_089,x - (1/2)*y,none (total),,,2,T21,"b1(b2(x, y), x)","b1=avg, b2=sub",3
+B2_051,2,V2_090,(1/2)*x*y + (1/2)*x,none (total),,,2,T21,"b1(b2(x, y), x)","b1=avg, b2=mul",4
+B2_052,2,V2_091,((1/2)*x*y + (1/2)*x)/y,y=0,,,2,T21,"b1(b2(x, y), x)","b1=avg, b2=div",2
+B2_053,2,V2_092,x,none (total),,,2,T22,"b1(b2(x, y), y)","b1=add, b2=sub",10
+B2_054,2,V2_093,x*y + y,none (total),,,2,T22,"b1(b2(x, y), y)","b1=add, b2=mul",4
+B2_055,2,V2_094,(y^2 + x)/y,y=0,,,2,T22,"b1(b2(x, y), y)","b1=add, b2=div",2
+B2_056,2,V2_095,(1/2)*x + (3/2)*y,none (total),,,2,T22,"b1(b2(x, y), y)","b1=add, b2=avg",4
+B2_057,2,V2_096,x*y - y,none (total),,,2,T22,"b1(b2(x, y), y)","b1=sub, b2=mul",2
+B2_058,2,V2_097,(-y^2 + x)/y,y=0,,,2,T22,"b1(b2(x, y), y)","b1=sub, b2=div",1
+B2_059,2,V2_098,(1/2)*x - (1/2)*y,none (total),,,2,T22,"b1(b2(x, y), y)","b1=sub, b2=avg",7
+B2_060,2,V2_099,x*y + y^2,none (total),,,2,T22,"b1(b2(x, y), y)","b1=mul, b2=add",4
+B2_061,2,V2_100,x*y - y^2,none (total),,,2,T22,"b1(b2(x, y), y)","b1=mul, b2=sub",2
+B2_062,2,V2_092,x,y=0,,,2,T22,"b1(b2(x, y), y)","b1=mul, b2=div",8
+B2_063,2,V2_101,(1/2)*x*y + (1/2)*y^2,none (total),,,2,T22,"b1(b2(x, y), y)","b1=mul, b2=avg",4
+B2_064,2,V2_102,(x + y)/y,y=0,,,2,T22,"b1(b2(x, y), y)","b1=div, b2=add",2
+B2_065,2,V2_103,(x - y)/y,y=0,,,2,T22,"b1(b2(x, y), y)","b1=div, b2=sub",1
+B2_066,2,V2_104,((1/2)*x + (1/2)*y)/y,y=0,,,2,T22,"b1(b2(x, y), y)","b1=div, b2=avg",2
+B2_067,2,V2_105,(1/2)*x + y,none (total),,,2,T22,"b1(b2(x, y), y)","b1=avg, b2=add",8
+B2_068,2,V2_106,(1/2)*x,none (total),,,2,T22,"b1(b2(x, y), y)","b1=avg, b2=sub",4
+B2_069,2,V2_107,(1/2)*x*y + (1/2)*y,none (total),,,2,T22,"b1(b2(x, y), y)","b1=avg, b2=mul",4
+B2_070,2,V2_108,((1/2)*y^2 + (1/2)*x)/y,y=0,,,2,T22,"b1(b2(x, y), y)","b1=avg, b2=div",2
+B2_071,2,V2_109,(x^2 + y)/x,x=0,,,2,T23,"b1(b2(y, x), x)","b1=add, b2=div",2
+B2_072,2,V2_110,(-x^2 + y)/x,x=0,,,2,T23,"b1(b2(y, x), x)","b1=sub, b2=div",1
+B2_073,2,V2_111,-x^2 + x*y,none (total),,,2,T23,"b1(b2(y, x), x)","b1=mul, b2=sub",2
+B2_074,2,V2_112,(-x + y)/x,x=0,,,2,T23,"b1(b2(y, x), x)","b1=div, b2=sub",1
+B2_075,2,V2_113,((1/2)*x^2 + (1/2)*y)/x,x=0,,,2,T23,"b1(b2(y, x), x)","b1=avg, b2=div",2
+B2_076,2,V2_114,-x + 2*y,none (total),,,2,T24,"b1(b2(y, x), y)","b1=add, b2=sub",5
+B2_077,2,V2_115,(x*y + y)/x,x=0,,,2,T24,"b1(b2(y, x), y)","b1=add, b2=div",2
+B2_078,2,V2_116,(-x*y + y)/x,x=0,,,2,T24,"b1(b2(y, x), y)","b1=sub, b2=div",1
+B2_079,2,V2_117,-x*y + y^2,none (total),,,2,T24,"b1(b2(y, x), y)","b1=mul, b2=sub",2
+B2_080,2,V2_118,y^2/x,x=0,,,2,T24,"b1(b2(y, x), y)","b1=mul, b2=div",4
+B2_081,2,V2_119,(-x + y)/y,y=0,,,2,T24,"b1(b2(y, x), y)","b1=div, b2=sub",1
+B2_082,2,V2_120,-(1/2)*x + y,none (total),,,2,T24,"b1(b2(y, x), y)","b1=avg, b2=sub",3
+B2_083,2,V2_121,((1/2)*x*y + (1/2)*y)/x,x=0,,,2,T24,"b1(b2(y, x), y)","b1=avg, b2=div",2
+B2_084,2,V2_122,y^2 + x,none (total),,,2,T25,"b1(b2(y, y), x)","b1=add, b2=mul",4
+B2_085,2,V2_123,x + 1,y=0,,,2,T25,"b1(b2(y, y), x)","b1=add, b2=div",2
+B2_086,2,V2_124,y^2 - x,none (total),,,2,T25,"b1(b2(y, y), x)","b1=sub, b2=mul",2
+B2_087,2,V2_125,-x + 1,y=0,,,2,T25,"b1(b2(y, y), x)","b1=sub, b2=div",1
+B2_088,2,V2_126,2*y/x,x=0,,,2,T25,"b1(b2(y, y), x)","b1=div, b2=add",2
+B2_089,2,V2_070,0,x=0,,,2,T25,"b1(b2(y, y), x)","b1=div, b2=sub",1
+B2_090,2,V2_127,(1/2)*y^2 + (1/2)*x,none (total),,,2,T25,"b1(b2(y, y), x)","b1=avg, b2=mul",4
+B2_091,2,V2_128,(1/2)*x + (1/2),y=0,,,2,T25,"b1(b2(y, y), x)","b1=avg, b2=div",2
+B2_092,2,V2_129,(x*y + 1)/x,x=0,,,2,T26,"b1(u1(x), y)","u1=inv, b1=add",2
+B2_093,2,V2_130,(-x*y + 1)/x,x=0,,,2,T26,"b1(u1(x), y)","u1=inv, b1=sub",1
+B2_094,2,V2_131,1/(x*y),"x=0, y=0",,,2,T26,"b1(u1(x), y)","u1=inv, b1=div",4
+B2_095,2,V2_132,((1/2)*x*y + (1/2))/x,x=0,,,2,T26,"b1(u1(x), y)","u1=inv, b1=avg",2
+B2_096,2,V2_133,(1/2)*x - y,none (total),,,2,T26,"b1(u1(x), y)","u1=half, b1=sub",1
+B2_097,2,V2_134,(1/2)*x*y,none (total),,,2,T26,"b1(u1(x), y)","u1=half, b1=mul",6
+B2_098,2,V2_135,(1/2)*x/y,y=0,,,2,T26,"b1(u1(x), y)","u1=half, b1=div",3
+B2_099,2,V2_136,(1/4)*x + (1/2)*y,none (total),,,2,T26,"b1(u1(x), y)","u1=half, b1=avg",2
+B2_100,2,V2_137,-x - y,none (total),,,2,T26,"b1(u1(x), y)","u1=minus, b1=sub",4
+B2_101,2,V2_138,-x*y,none (total),,,2,T26,"b1(u1(x), y)","u1=minus, b1=mul",6
+B2_102,2,V2_139,(-x)/y,y=0,,,2,T26,"b1(u1(x), y)","u1=minus, b1=div",3
+B2_103,2,V2_140,(x*y + 1)/y,y=0,,,2,T27,"b1(u1(y), x)","u1=inv, b1=add",2
+B2_104,2,V2_141,(-x*y + 1)/y,y=0,,,2,T27,"b1(u1(y), x)","u1=inv, b1=sub",1
+B2_105,2,V2_142,((1/2)*x*y + (1/2))/y,y=0,,,2,T27,"b1(u1(y), x)","u1=inv, b1=avg",2
+B2_106,2,V2_143,-x + (1/2)*y,none (total),,,2,T27,"b1(u1(y), x)","u1=half, b1=sub",1
+B2_107,2,V2_144,(1/2)*y/x,x=0,,,2,T27,"b1(u1(y), x)","u1=half, b1=div",3
+B2_108,2,V2_145,(1/2)*x + (1/4)*y,none (total),,,2,T27,"b1(u1(y), x)","u1=half, b1=avg",2
+B2_109,2,V2_146,(-y)/x,x=0,,,2,T27,"b1(u1(y), x)","u1=minus, b1=div",3
+B2_110,2,V2_063,y,"x=0, y=0",,,2,T28,"b1(x, b1(x, y))",b1=div,2
+B2_111,2,V2_072,x^2/y,"x=0, y=0",,,2,T29,"b1(x, b1(y, x))",b1=div,2
+B2_112,2,V2_147,-x*y + x,none (total),,,2,T31,"b1(x, b2(x, y))","b1=sub, b2=mul",2
+B2_113,2,V2_148,(x*y - x)/y,y=0,,,2,T31,"b1(x, b2(x, y))","b1=sub, b2=div",1
+B2_114,2,V2_149,x/(x + y),x+y=0,,,2,T31,"b1(x, b2(x, y))","b1=div, b2=add",2
+B2_115,2,V2_150,x/(x - y),x-y=0,,,2,T31,"b1(x, b2(x, y))","b1=div, b2=sub",1
+B2_116,2,V2_151,2*x/(x + y),x+y=0,,,2,T31,"b1(x, b2(x, y))","b1=div, b2=avg",2
+B2_117,2,V2_152,(x^2 - y)/x,x=0,,,2,T32,"b1(x, b2(y, x))","b1=sub, b2=div",1
+B2_118,2,V2_153,(-x)/(x - y),x-y=0,,,2,T32,"b1(x, b2(y, x))","b1=div, b2=sub",1
+B2_119,2,V2_154,-y^2 + x,none (total),,,2,T33,"b1(x, b2(y, y))","b1=sub, b2=mul",2
+B2_120,2,V2_155,x - 1,y=0,,,2,T33,"b1(x, b2(y, y))","b1=sub, b2=div",1
+B2_121,2,V2_156,REFUSED (all inputs),ALL,,,2,T33,"b1(x, b2(y, y))","b1=div, b2=sub",2
+B2_122,2,V2_157,(x*y - 1)/y,y=0,,,2,T34,"b1(x, u1(y))","u1=inv, b1=sub",1
+B2_123,2,V2_044,x*y,y=0,,mul,2,T34,"b1(x, u1(y))","u1=inv, b1=div",1
+B2_124,2,V2_118,y^2/x,"x=0, y=0",,,2,T36,"b1(y, b1(x, y))",b1=div,2
+B2_125,2,V2_092,x,"x=0, y=0",,,2,T37,"b1(y, b1(y, x))",b1=div,2
+B2_126,2,V2_158,-x^2 + y,none (total),,,2,T38,"b1(y, b2(x, x))","b1=sub, b2=mul",2
+B2_127,2,V2_159,y - 1,x=0,,,2,T38,"b1(y, b2(x, x))","b1=sub, b2=div",1
+B2_128,2,V2_160,-x*y + y,none (total),,,2,T39,"b1(y, b2(x, y))","b1=sub, b2=mul",2
+B2_129,2,V2_161,(y^2 - x)/y,y=0,,,2,T39,"b1(y, b2(x, y))","b1=sub, b2=div",1
+B2_130,2,V2_162,y/(x + y),x+y=0,,,2,T39,"b1(y, b2(x, y))","b1=div, b2=add",2
+B2_131,2,V2_163,y/(x - y),x-y=0,,,2,T39,"b1(y, b2(x, y))","b1=div, b2=sub",1
+B2_132,2,V2_164,2*y/(x + y),x+y=0,,,2,T39,"b1(y, b2(x, y))","b1=div, b2=avg",2
+B2_133,2,V2_165,(x*y - y)/x,x=0,,,2,T40,"b1(y, b2(y, x))","b1=sub, b2=div",1
+B2_134,2,V2_166,(-y)/(x - y),x-y=0,,,2,T40,"b1(y, b2(y, x))","b1=div, b2=sub",1
+B2_135,2,V2_167,(x*y - 1)/x,x=0,,,2,T41,"b1(y, u1(x))","u1=inv, b1=sub",1
+B2_136,2,V2_044,x*y,x=0,,mul,2,T41,"b1(y, u1(x))","u1=inv, b1=div",1
+B2_137,2,V2_168,1/(x + y),x+y=0,,,2,T42,"u1(b1(x, y))","u1=inv, b1=add",2
+B2_138,2,V2_169,1/(x - y),x-y=0,,,2,T42,"u1(b1(x, y))","u1=inv, b1=sub",1
+B2_139,2,V2_048,y/x,"x=0, y=0",,,2,T42,"u1(b1(x, y))","u1=inv, b1=div",1
+B2_140,2,V2_170,2/(x + y),x+y=0,,,2,T42,"u1(b1(x, y))","u1=inv, b1=avg",2
+B2_141,2,V2_171,(1/4)*x + (1/4)*y,none (total),,,2,T42,"u1(b1(x, y))","u1=half, b1=avg",2
+B2_142,2,V2_172,-(1/2)*x - (1/2)*y,none (total),,,2,T42,"u1(b1(x, y))","u1=minus, b1=avg",2
+B2_143,2,V2_173,x^2 + 2*x*y + y^2,none (total),,,2,T42,"u1(b1(x, y))","u1=sqr, b1=add",2
+B2_144,2,V2_174,x^2 - 2*x*y + y^2,none (total),,,2,T42,"u1(b1(x, y))","u1=sqr, b1=sub",2
+B2_145,2,V2_175,x^2*y^2,none (total),,,2,T42,"u1(b1(x, y))","u1=sqr, b1=mul",2
+B2_146,2,V2_176,x^2/(y^2),y=0,,,2,T42,"u1(b1(x, y))","u1=sqr, b1=div",1
+B2_147,2,V2_177,(1/4)*x^2 + (1/2)*x*y + (1/4)*y^2,none (total),,,2,T42,"u1(b1(x, y))","u1=sqr, b1=avg",2
+B2_148,2,V2_178,(-1)/(x - y),x-y=0,,,2,T43,"u1(b1(y, x))","u1=inv, b1=sub",1
+B2_149,2,V2_045,x/y,"x=0, y=0",,div,2,T43,"u1(b1(y, x))","u1=inv, b1=div",1
+B2_150,2,V2_179,y^2/(x^2),x=0,,,2,T43,"u1(b1(y, x))","u1=sqr, b1=div",1

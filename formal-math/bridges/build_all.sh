@@ -313,9 +313,73 @@ out("Counting: one check per target, case or assertion that a script compares ag
 out("expected result. Exploratory runs and deliberate counterexamples are not counted.")
 out("Units differ between scripts (shadows_check counts aggregate assertions).")
 out()
+# ---- operator-map subdirectory Lean build & axiom audit
+OPMAP_DIR = os.path.join(D, "operator-map")
+OPMAP_MODS = ["OperatorMap", "OperatorMapStage2", "HigherOperators", "WiringDiscoveries", "OperatorMapAll"]
+op_res = {}
+op_axioms = {}
+op_nconst = {}
+op_src = {}
+if os.path.isdir(OPMAP_DIR):
+    olean_op = os.path.join(work, "oleans_opmap")
+    os.mkdir(olean_op)
+    env_op = dict(os.environ, LEAN_PATH=":".join([olean_op] + base))
+    for m in OPMAP_MODS:
+        p = os.path.join(OPMAP_DIR, m + ".lean")
+        if not os.path.isfile(p):
+            fail("missing operator-map/%s.lean" % m)
+            continue
+        op_src[m] = strip(open(p).read())
+        t0 = time.time()
+        rr = subprocess.run([LEAN, "-R", OPMAP_DIR, "-o", os.path.join(olean_op, m + ".olean"), p],
+                            cwd=G, env=env_op, capture_output=True, text=True)
+        op_res[m] = (rr.returncode, rr.stdout + rr.stderr, time.time() - t0)
+        print("compiled operator-map/%-18s exit %d (%.0fs)" % (m, rr.returncode, op_res[m][2]), flush=True)
+    if all(op_res.get(m, (1,))[0] == 0 for m in OPMAP_MODS):
+        op_audit = os.path.join(work, "OpMapAxiomAudit.lean")
+        op_names = ", ".join('"%s".toName' % m for m in OPMAP_MODS)
+        open(op_audit, "w").write("""import Lean
+import OperatorMapAll
+open Lean Elab Command
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let mods : List Name := [%s]
+  for m in mods do
+    let some idx := env.getModuleIdx? m | throwError "module {m} not loaded"
+    let data := env.header.moduleData[idx.toNat]!
+    let mut acc : NameSet := {}
+    for c in data.constNames do
+      for a in (← collectAxioms c) do
+        acc := acc.insert a
+    let axs := " ".intercalate (acc.toList.map toString)
+    IO.println s!"AUDIT {m} {data.constNames.size} [{axs}]"
+""" % op_names)
+        rr = subprocess.run([LEAN, "-R", work, op_audit], cwd=G, env=env_op, capture_output=True, text=True)
+        for m, k, a in re.findall(r"^AUDIT (\S+) (\d+) \[(.*)\]$", rr.stdout, re.M):
+            op_axioms[m] = set(a.split()); op_nconst[m] = int(k)
+        if rr.returncode or len(op_axioms) != len(OPMAP_MODS):
+            fail("operator-map axiom audit failed:\n" + (rr.stdout + rr.stderr)[-2000:])
+    out()
+    out("Operator-map Lean files (operator-map/)")
+    out("%-27s %8s %5s  %-36s" % ("file", "theorems", "sorry", "axioms"))
+    for m in OPMAP_MODS:
+        if m not in op_src: continue
+        th = len(THM.findall(op_src[m])); so = len(SORRY.findall(op_src[m]))
+        T += th; S += so
+        ax = op_axioms.get(m); U |= ax or set()
+        axs = ",".join(sorted(ax)) if ax else ("none" if ax is not None else "unknown")
+        out("%-27s %8d %5d  %-36s" % (m + ".lean", th, so, axs))
+        if op_res[m][0]: fail("operator-map/%s.lean did not compile:\n%s" % (m, op_res[m][1][-3000:]))
+        if so: fail("operator-map/%s.lean contains sorry" % m)
+        if ax and ax - ALLOWED: fail("operator-map/%s.lean uses disallowed axioms: %s" % (m, " ".join(sorted(ax - ALLOWED))))
+    out("OperatorMapAll.lean: " + ("compiled; all 4 operator-map modules load together without clashes" if op_res.get("OperatorMapAll", (1,))[0] == 0 else "FAILED"))
+    out("Operator-map axiom audit covers every constant declared (%d constants)." % sum(op_nconst.values()))
+    out()
+
 out("Totals")
 nu = sum(1 for m in bridges if m in UMBRELLAS)
-out("  Lean files:   %d (%d bridges + %d umbrella modules + All.lean)" % (len(order), len(bridges) - nu, nu))
+out("  Lean files:   %d (%d bridges + %d umbrella modules + All.lean + %d operator-map files)" % (len(order) + len(op_src), len(bridges) - nu, nu, len(op_src)))
 out("  theorems:     %d" % T)
 out("  sorry:        %d" % S)
 out("  axioms:       %s" % (", ".join(sorted(U)) or "none"))

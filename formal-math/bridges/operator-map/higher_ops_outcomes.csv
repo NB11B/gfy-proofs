@@ -1,0 +1,324 @@
+level,origin,form,target,status,domain,result,rediscovery,notes
+L2,supplied,Diag,add,OK,all Q,2*x,none (new rational unary),Diag(mul)=sqr; Diag(avg)=id; Diag(add)=double; Diag(div)=1 on x!=0
+L2,supplied,Diag,sub,OK,all Q,0,const_0 (derived),Diag(mul)=sqr; Diag(avg)=id; Diag(add)=double; Diag(div)=1 on x!=0
+L2,supplied,Diag,mul,OK,all Q,x^2,sqr,Diag(mul)=sqr; Diag(avg)=id; Diag(add)=double; Diag(div)=1 on x!=0
+L2,supplied,Diag,div,OK,x != 0,1 [guarded: x!=0],none (new rational unary),Diag(mul)=sqr; Diag(avg)=id; Diag(add)=double; Diag(div)=1 on x!=0
+L2,supplied,Diag,avg,OK,all Q,x,id (port x),Diag(mul)=sqr; Diag(avg)=id; Diag(add)=double; Diag(div)=1 on x!=0
+L2,supplied,Swap,add,OK,all Q^2,"add(y, x) = add(x, y)",add,fixed point of Swap iff commutative
+L2,supplied,Swap,sub,OK,all Q^2,"sub(y, x) != sub(x, y)",none (flipped order),fixed point of Swap iff commutative
+L2,supplied,Swap,mul,OK,all Q^2,"mul(y, x) = mul(x, y)",mul,fixed point of Swap iff commutative
+L2,supplied,Swap,div,OK,x != 0,"div(y, x) != div(x, y)",none (flipped order),fixed point of Swap iff commutative
+L2,supplied,Swap,avg,OK,all Q^2,"avg(y, x) = avg(x, y)",avg,fixed point of Swap iff commutative
+L2,supplied,PartL,"(add, -1)",OK,all Q,x - 1,none,
+L2,supplied,PartR,"(add, -1)",OK,all Q,x - 1,none,
+L2,supplied,PartL,"(add, 0)",OK,all Q,x,id (port x),
+L2,supplied,PartR,"(add, 0)",OK,all Q,x,id (port x),
+L2,supplied,PartL,"(add, 1)",OK,all Q,x + 1,none,
+L2,supplied,PartR,"(add, 1)",OK,all Q,x + 1,none,
+L2,supplied,PartL,"(add, 2)",OK,all Q,x + 2,none,
+L2,supplied,PartR,"(add, 2)",OK,all Q,x + 2,none,
+L2,supplied,PartL,"(sub, -1)",OK,all Q,-x - 1,none,
+L2,supplied,PartR,"(sub, -1)",OK,all Q,x + 1,none,
+L2,supplied,PartL,"(sub, 0)",OK,all Q,-x,minus,
+L2,supplied,PartR,"(sub, 0)",OK,all Q,x,id (port x),
+L2,supplied,PartL,"(sub, 1)",OK,all Q,-x + 1,none,
+L2,supplied,PartR,"(sub, 1)",OK,all Q,x - 1,none,
+L2,supplied,PartL,"(sub, 2)",OK,all Q,-x + 2,none,
+L2,supplied,PartR,"(sub, 2)",OK,all Q,x - 2,none,
+L2,supplied,PartL,"(mul, -1)",OK,all Q,-x,minus,
+L2,supplied,PartR,"(mul, -1)",OK,all Q,-x,minus,
+L2,supplied,PartL,"(mul, 0)",OK,all Q,0,const_0 (derived),
+L2,supplied,PartR,"(mul, 0)",OK,all Q,0,const_0 (derived),
+L2,supplied,PartL,"(mul, 1)",OK,all Q,x,id (port x),
+L2,supplied,PartR,"(mul, 1)",OK,all Q,x,id (port x),
+L2,supplied,PartL,"(mul, 2)",OK,all Q,2*x,none,
+L2,supplied,PartR,"(mul, 2)",OK,all Q,2*x,none,
+L2,supplied,PartL,"(div, -1)",OK,x != 0,(-1)/x,none,
+L2,supplied,PartR,"(div, -1)",OK,all Q,-x,minus,
+L2,supplied,PartL,"(div, 0)",OK,all Q,0,const_0 (derived),
+L2,supplied,PartR,"(div, 0)",REFUSED,empty (universally refused: division by 0),REFUSED,none,division by 0
+L2,supplied,PartL,"(div, 1)",OK,x != 0,1/x,inv,
+L2,supplied,PartR,"(div, 1)",OK,all Q,x,id (port x),
+L2,supplied,PartL,"(div, 2)",OK,x != 0,2/x,none,
+L2,supplied,PartR,"(div, 2)",OK,all Q,(1/2)*x,half,
+L2,supplied,PartL,"(avg, -1)",OK,all Q,(1/2)*x - (1/2),none,
+L2,supplied,PartR,"(avg, -1)",OK,all Q,(1/2)*x - (1/2),none,
+L2,supplied,PartL,"(avg, 0)",OK,all Q,(1/2)*x,half,
+L2,supplied,PartR,"(avg, 0)",OK,all Q,(1/2)*x,half,
+L2,supplied,PartL,"(avg, 1)",OK,all Q,(1/2)*x + (1/2),none,
+L2,supplied,PartR,"(avg, 1)",OK,all Q,(1/2)*x + (1/2),none,
+L2,supplied,PartL,"(avg, 2)",OK,all Q,(1/2)*x + 1,none,
+L2,supplied,PartR,"(avg, 2)",OK,all Q,(1/2)*x + 1,none,
+L2,supplied,Iter,inv,OK,x != 0,"preperiod 1, period 2",none,"aliases=inv,PartL(div,1)"
+L2,supplied,Iter,half,OK,all Q,"non-periodic up to n=6: f^2=(1/4)*x, f^3=(1/8)*x",none,"aliases=half,PartR(div,2),PartL(avg,0),PartR(avg,0)"
+L2,supplied,Iter,minus,OK,all Q,involution (period 2: f^2 = id),self/id,"aliases=minus,PartL(sub,0),PartL(mul,-1),PartR(mul,-1)"
+L2,supplied,Iter,sqr,OK,all Q,"non-periodic up to n=6: f^2=x^4, f^3=x^8",none,"aliases=sqr,Diag(mul)"
+L2,supplied,Iter,Diag(add),OK,all Q,"non-periodic up to n=6: f^2=4*x, f^3=8*x",none,"aliases=Diag(add),PartL(mul,2),PartR(mul,2)"
+L2,supplied,Iter,Diag(sub),OK,all Q,eventually constant/idempotent at n=1 (f^1 = 0),none,"aliases=Diag(sub),PartL(mul,0),PartR(mul,0),PartL(div,0)"
+L2,supplied,Iter,Diag(div),OK,x != 0,eventually constant/idempotent at n=1 (f^1 = 1 [guarded: x!=0]),none,aliases=Diag(div)
+L2,supplied,Iter,Diag(avg),OK,all Q,identity (period 1: f^n = id),id,"aliases=Diag(avg),PartL(add,0),PartR(add,0),PartR(sub,0)"
+L2,supplied,Iter,"PartL(add,-1)",OK,all Q,"non-periodic up to n=6: f^2=x - 2, f^3=x - 3",none,"aliases=PartL(add,-1),PartR(add,-1),PartR(sub,1)"
+L2,supplied,Iter,"PartL(add,1)",OK,all Q,"non-periodic up to n=6: f^2=x + 2, f^3=x + 3",none,"aliases=PartL(add,1),PartR(add,1),PartR(sub,-1)"
+L2,supplied,Iter,"PartL(add,2)",OK,all Q,"non-periodic up to n=6: f^2=x + 4, f^3=x + 6",none,"aliases=PartL(add,2),PartR(add,2)"
+L2,supplied,Iter,"PartL(sub,-1)",OK,all Q,involution (period 2: f^2 = id),self/id,"aliases=PartL(sub,-1)"
+L2,supplied,Iter,"PartL(sub,1)",OK,all Q,involution (period 2: f^2 = id),self/id,"aliases=PartL(sub,1)"
+L2,supplied,Iter,"PartL(sub,2)",OK,all Q,involution (period 2: f^2 = id),self/id,"aliases=PartL(sub,2)"
+L2,supplied,Iter,"PartR(sub,2)",OK,all Q,"non-periodic up to n=6: f^2=x - 4, f^3=x - 6",none,"aliases=PartR(sub,2)"
+L2,supplied,Iter,"PartL(div,-1)",OK,x != 0,"preperiod 1, period 2",none,"aliases=PartL(div,-1)"
+L2,supplied,Iter,"PartR(div,0)",REFUSED,empty (universally refused: division by 0),REFUSED,none,base operator refused
+L2,supplied,Iter,"PartL(div,2)",OK,x != 0,"preperiod 1, period 2",none,"aliases=PartL(div,2)"
+L2,supplied,Iter,"PartL(avg,-1)",OK,all Q,"non-periodic up to n=6: f^2=(1/4)*x - (3/4), f^3=(1/8)*x - (7/8)",none,"aliases=PartL(avg,-1),PartR(avg,-1)"
+L2,supplied,Iter,"PartL(avg,1)",OK,all Q,"non-periodic up to n=6: f^2=(1/4)*x + (3/4), f^3=(1/8)*x + (7/8)",none,"aliases=PartL(avg,1),PartR(avg,1)"
+L2,supplied,Iter,"PartL(avg,2)",OK,all Q,"non-periodic up to n=6: f^2=(1/4)*x + (3/2), f^3=(1/8)*x + (7/4)",none,"aliases=PartL(avg,2),PartR(avg,2)"
+L2,supplied,Inv,inv,INVERTIBLE_Q,x != 0,1/x,"self (inv, involution)",Möbius bijection (det=-1)
+L2,supplied,Inv,half,INVERTIBLE_Q,all Q,2*x,none (new rational unary),Möbius bijection (det=1/2)
+L2,supplied,Inv,minus,INVERTIBLE_Q,all Q,-x,"self (minus, involution)",Möbius bijection (det=-1)
+L2,supplied,Inv,sqr,REFUSED_NON_INJECTIVE,all Q,REFUSED,none,degree 2 > 1: not globally injective on Q (requires branch cut)
+L2,supplied,Inv,Diag(add),INVERTIBLE_Q,all Q,(1/2)*x,half,Möbius bijection (det=2)
+L2,supplied,Inv,Diag(sub),REFUSED,all Q,REFUSED,none,constant function is not injective
+L2,supplied,Inv,Diag(div),REFUSED,x != 0,REFUSED,none,constant function is not injective
+L2,supplied,Inv,Diag(avg),INVERTIBLE_Q,all Q,x,"self (Diag(avg), involution)",Möbius bijection (det=1)
+L2,supplied,Inv,"PartL(add,-1)",INVERTIBLE_Q,all Q,x + 1,none (new rational unary),Möbius bijection (det=1)
+L2,supplied,Inv,"PartL(add,1)",INVERTIBLE_Q,all Q,x - 1,none (new rational unary),Möbius bijection (det=1)
+L2,supplied,Inv,"PartL(add,2)",INVERTIBLE_Q,all Q,x - 2,none (new rational unary),Möbius bijection (det=1)
+L2,supplied,Inv,"PartL(sub,-1)",INVERTIBLE_Q,all Q,-x - 1,"self (PartL(sub,-1), involution)",Möbius bijection (det=-1)
+L2,supplied,Inv,"PartL(sub,1)",INVERTIBLE_Q,all Q,-x + 1,"self (PartL(sub,1), involution)",Möbius bijection (det=-1)
+L2,supplied,Inv,"PartL(sub,2)",INVERTIBLE_Q,all Q,-x + 2,"self (PartL(sub,2), involution)",Möbius bijection (det=-1)
+L2,supplied,Inv,"PartR(sub,2)",INVERTIBLE_Q,all Q,x + 2,none (new rational unary),Möbius bijection (det=1)
+L2,supplied,Inv,"PartL(div,-1)",INVERTIBLE_Q,x != 0,(-1)/x,"self (PartL(div,-1), involution)",Möbius bijection (det=1)
+L2,supplied,Inv,"PartR(div,0)",REFUSED,empty (universally refused: division by 0),REFUSED,none,function is universally refused
+L2,supplied,Inv,"PartL(div,2)",INVERTIBLE_Q,x != 0,2/x,"self (PartL(div,2), involution)",Möbius bijection (det=-2)
+L2,supplied,Inv,"PartL(avg,-1)",INVERTIBLE_Q,all Q,2*x + 1,none (new rational unary),Möbius bijection (det=1/2)
+L2,supplied,Inv,"PartL(avg,1)",INVERTIBLE_Q,all Q,2*x - 1,none (new rational unary),Möbius bijection (det=1/2)
+L2,supplied,Inv,"PartL(avg,2)",INVERTIBLE_Q,all Q,2*x - 2,none (new rational unary),Möbius bijection (det=1/2)
+L2,supplied,Diff,inv,OK,"x != 0, x^2 != 0",(-1)/(x^2),none (rational composition),d/dx(1/x)
+L2,supplied,Diff,half,OK,all Q,(1/2),none (rational composition),d/dx((1/2)*x)
+L2,supplied,Diff,minus,OK,all Q,-1,const_-1,d/dx(-x)
+L2,supplied,Diff,sqr,OK,all Q,2*x,none (rational composition),d/dx(x^2)
+L2,supplied,Diff,Diag(add),OK,all Q,2,const_2,d/dx(2*x)
+L2,supplied,Diff,Diag(sub),OK,all Q,0,const_0 (derived),d/dx(0)
+L2,supplied,Diff,Diag(div),OK,x != 0,0 [guarded: x!=0],none (rational composition),d/dx(1 [guarded: x!=0])
+L2,supplied,Diff,Diag(avg),OK,all Q,1,const_1,d/dx(x)
+L2,supplied,Diff,"PartL(add,-1)",OK,all Q,1,const_1,d/dx(x - 1)
+L2,supplied,Diff,"PartL(add,1)",OK,all Q,1,const_1,d/dx(x + 1)
+L2,supplied,Diff,"PartL(add,2)",OK,all Q,1,const_1,d/dx(x + 2)
+L2,supplied,Diff,"PartL(sub,-1)",OK,all Q,-1,const_-1,d/dx(-x - 1)
+L2,supplied,Diff,"PartL(sub,1)",OK,all Q,-1,const_-1,d/dx(-x + 1)
+L2,supplied,Diff,"PartL(sub,2)",OK,all Q,-1,const_-1,d/dx(-x + 2)
+L2,supplied,Diff,"PartR(sub,2)",OK,all Q,1,const_1,d/dx(x - 2)
+L2,supplied,Diff,"PartL(div,-1)",OK,"x != 0, x^2 != 0",1/(x^2),none (rational composition),d/dx((-1)/x)
+L2,supplied,Diff,"PartR(div,0)",REFUSED,empty (universally refused: division by 0),REFUSED,none,base operator refused
+L2,supplied,Diff,"PartL(div,2)",OK,"x != 0, x^2 != 0",(-2)/(x^2),none (rational composition),d/dx(2/x)
+L2,supplied,Diff,"PartL(avg,-1)",OK,all Q,(1/2),none (rational composition),d/dx((1/2)*x - (1/2))
+L2,supplied,Diff,"PartL(avg,1)",OK,all Q,(1/2),none (rational composition),d/dx((1/2)*x + (1/2))
+L2,supplied,Diff,"PartL(avg,2)",OK,all Q,(1/2),none (rational composition),d/dx((1/2)*x + 1)
+L1->L0,supplied,Fix,inv,FINITE_RATIONAL,x != 0,"['-1', '1']",n/a,"exact fixed points ['-1', '1']"
+L1->L0,supplied,Fix,half,FINITE_RATIONAL,all Q,['0'],n/a,exact fixed points ['0']
+L1->L0,supplied,Fix,minus,FINITE_RATIONAL,all Q,['0'],n/a,exact fixed points ['0']
+L1->L0,supplied,Fix,sqr,FINITE_RATIONAL,all Q,"['0', '1']",n/a,"exact fixed points ['0', '1']"
+L1->L0,supplied,Fix,Diag(add),FINITE_RATIONAL,all Q,['0'],n/a,exact fixed points ['0']
+L1->L0,supplied,Fix,Diag(sub),FINITE_RATIONAL,all Q,['0'],n/a,exact fixed points ['0']
+L1->L0,supplied,Fix,Diag(div),FINITE_RATIONAL,x != 0,['1'],n/a,exact fixed points ['1']
+L1->L0,supplied,Fix,Diag(avg),ALL_DOMAIN,all Q,ALL_DOMAIN,n/a,identity on all Q
+L1->L0,supplied,Fix,"PartL(add,-1)",NONE,all Q,NONE,n/a,no solutions (contradictory equation)
+L1->L0,supplied,Fix,"PartL(add,1)",NONE,all Q,NONE,n/a,no solutions (contradictory equation)
+L1->L0,supplied,Fix,"PartL(add,2)",NONE,all Q,NONE,n/a,no solutions (contradictory equation)
+L1->L0,supplied,Fix,"PartL(sub,-1)",FINITE_RATIONAL,all Q,['-1/2'],n/a,exact fixed points ['-1/2']
+L1->L0,supplied,Fix,"PartL(sub,1)",FINITE_RATIONAL,all Q,['1/2'],n/a,exact fixed points ['1/2']
+L1->L0,supplied,Fix,"PartL(sub,2)",FINITE_RATIONAL,all Q,['1'],n/a,exact fixed points ['1']
+L1->L0,supplied,Fix,"PartR(sub,2)",NONE,all Q,NONE,n/a,no solutions (contradictory equation)
+L1->L0,supplied,Fix,"PartL(div,-1)",NO_RATIONAL_FIXED_POINTS,x != 0,NO_RATIONAL_FIXED_POINTS,n/a,equation -x^2 - 1 = 0 has no roots in Q (deg 2)
+L1->L0,supplied,Fix,"PartR(div,0)",REFUSED,empty (universally refused: division by 0),REFUSED,n/a,universally refused
+L1->L0,supplied,Fix,"PartL(div,2)",NO_RATIONAL_FIXED_POINTS,x != 0,NO_RATIONAL_FIXED_POINTS,n/a,equation -x^2 + 2 = 0 has no roots in Q (deg 2)
+L1->L0,supplied,Fix,"PartL(avg,-1)",FINITE_RATIONAL,all Q,['-1'],n/a,exact fixed points ['-1']
+L1->L0,supplied,Fix,"PartL(avg,1)",FINITE_RATIONAL,all Q,['1'],n/a,exact fixed points ['1']
+L1->L0,supplied,Fix,"PartL(avg,2)",FINITE_RATIONAL,all Q,['2'],n/a,exact fixed points ['2']
+L2,supplied,Comp,"(inv, inv)",OK,x != 0,x [guarded: x!=0],none,
+L2,supplied,Comp,"(inv, half)",OK,x != 0,2/x,none,
+L2,supplied,Comp,"(inv, minus)",OK,x != 0,(-1)/x,none,
+L2,supplied,Comp,"(inv, sqr)",OK,"x != 0, x^2 != 0",1/(x^2),none,
+L2,supplied,Comp,"(inv, Diag(add))",OK,x != 0,(1/2)/x,none,
+L2,supplied,Comp,"(inv, PartL(add,1))",OK,x != -1,1/(x + 1),none,
+L2,supplied,Comp,"(inv, PartR(sub,1))",OK,x != 1,1/(x - 1),none,
+L2,supplied,Comp,"(inv, PartL(avg,1))",OK,x != -1,2/(x + 1),none,
+L2,supplied,Comp,"(half, inv)",OK,x != 0,(1/2)/x,none,
+L2,supplied,Comp,"(half, half)",OK,all Q,(1/4)*x,none,
+L2,supplied,Comp,"(half, minus)",OK,all Q,-(1/2)*x,none,
+L2,supplied,Comp,"(half, sqr)",OK,all Q,(1/2)*x^2,none,
+L2,supplied,Comp,"(half, Diag(add))",OK,all Q,x,id (port x),
+L2,supplied,Comp,"(half, PartL(add,1))",OK,all Q,(1/2)*x + (1/2),none,
+L2,supplied,Comp,"(half, PartR(sub,1))",OK,all Q,(1/2)*x - (1/2),none,
+L2,supplied,Comp,"(half, PartL(avg,1))",OK,all Q,(1/4)*x + (1/4),none,
+L2,supplied,Comp,"(minus, inv)",OK,x != 0,(-1)/x,none,
+L2,supplied,Comp,"(minus, half)",OK,all Q,-(1/2)*x,none,
+L2,supplied,Comp,"(minus, minus)",OK,all Q,x,id (port x),
+L2,supplied,Comp,"(minus, sqr)",OK,all Q,-x^2,none,
+L2,supplied,Comp,"(minus, Diag(add))",OK,all Q,-2*x,none,
+L2,supplied,Comp,"(minus, PartL(add,1))",OK,all Q,-x - 1,none,
+L2,supplied,Comp,"(minus, PartR(sub,1))",OK,all Q,-x + 1,none,
+L2,supplied,Comp,"(minus, PartL(avg,1))",OK,all Q,-(1/2)*x - (1/2),none,
+L2,supplied,Comp,"(sqr, inv)",OK,"x != 0, x^2 != 0",1/(x^2),none,
+L2,supplied,Comp,"(sqr, half)",OK,all Q,(1/4)*x^2,none,
+L2,supplied,Comp,"(sqr, minus)",OK,all Q,x^2,sqr,
+L2,supplied,Comp,"(sqr, sqr)",OK,all Q,x^4,none,
+L2,supplied,Comp,"(sqr, Diag(add))",OK,all Q,4*x^2,none,
+L2,supplied,Comp,"(sqr, PartL(add,1))",OK,all Q,x^2 + 2*x + 1,none,
+L2,supplied,Comp,"(sqr, PartR(sub,1))",OK,all Q,x^2 - 2*x + 1,none,
+L2,supplied,Comp,"(sqr, PartL(avg,1))",OK,all Q,(1/4)*x^2 + (1/2)*x + (1/4),none,
+L2,supplied,Comp,"(Diag(add), inv)",OK,x != 0,2/x,none,
+L2,supplied,Comp,"(Diag(add), half)",OK,all Q,x,id (port x),
+L2,supplied,Comp,"(Diag(add), minus)",OK,all Q,-2*x,none,
+L2,supplied,Comp,"(Diag(add), sqr)",OK,all Q,2*x^2,none,
+L2,supplied,Comp,"(Diag(add), Diag(add))",OK,all Q,4*x,none,
+L2,supplied,Comp,"(Diag(add), PartL(add,1))",OK,all Q,2*x + 2,none,
+L2,supplied,Comp,"(Diag(add), PartR(sub,1))",OK,all Q,2*x - 2,none,
+L2,supplied,Comp,"(Diag(add), PartL(avg,1))",OK,all Q,x + 1,none,
+L2,supplied,Comp,"(PartL(add,1), inv)",OK,x != 0,(x + 1)/x,none,
+L2,supplied,Comp,"(PartL(add,1), half)",OK,all Q,(1/2)*x + 1,none,
+L2,supplied,Comp,"(PartL(add,1), minus)",OK,all Q,-x + 1,none,
+L2,supplied,Comp,"(PartL(add,1), sqr)",OK,all Q,x^2 + 1,none,
+L2,supplied,Comp,"(PartL(add,1), Diag(add))",OK,all Q,2*x + 1,none,
+L2,supplied,Comp,"(PartL(add,1), PartL(add,1))",OK,all Q,x + 2,none,
+L2,supplied,Comp,"(PartL(add,1), PartR(sub,1))",OK,all Q,x,id (port x),
+L2,supplied,Comp,"(PartL(add,1), PartL(avg,1))",OK,all Q,(1/2)*x + (3/2),none,
+L2,supplied,Comp,"(PartR(sub,1), inv)",OK,x != 0,(-x + 1)/x,none,
+L2,supplied,Comp,"(PartR(sub,1), half)",OK,all Q,(1/2)*x - 1,none,
+L2,supplied,Comp,"(PartR(sub,1), minus)",OK,all Q,-x - 1,none,
+L2,supplied,Comp,"(PartR(sub,1), sqr)",OK,all Q,x^2 - 1,none,
+L2,supplied,Comp,"(PartR(sub,1), Diag(add))",OK,all Q,2*x - 1,none,
+L2,supplied,Comp,"(PartR(sub,1), PartL(add,1))",OK,all Q,x,id (port x),
+L2,supplied,Comp,"(PartR(sub,1), PartR(sub,1))",OK,all Q,x - 2,none,
+L2,supplied,Comp,"(PartR(sub,1), PartL(avg,1))",OK,all Q,(1/2)*x - (1/2),none,
+L2,supplied,Comp,"(PartL(avg,1), inv)",OK,x != 0,((1/2)*x + (1/2))/x,none,
+L2,supplied,Comp,"(PartL(avg,1), half)",OK,all Q,(1/4)*x + (1/2),none,
+L2,supplied,Comp,"(PartL(avg,1), minus)",OK,all Q,-(1/2)*x + (1/2),none,
+L2,supplied,Comp,"(PartL(avg,1), sqr)",OK,all Q,(1/2)*x^2 + (1/2),none,
+L2,supplied,Comp,"(PartL(avg,1), Diag(add))",OK,all Q,x + (1/2),none,
+L2,supplied,Comp,"(PartL(avg,1), PartL(add,1))",OK,all Q,(1/2)*x + 1,none,
+L2,supplied,Comp,"(PartL(avg,1), PartR(sub,1))",OK,all Q,(1/2)*x,half,
+L2,supplied,Comp,"(PartL(avg,1), PartL(avg,1))",OK,all Q,(1/4)*x + (3/4),none,
+L2,supplied,Conj,"(inv, inv)",OK,x != 0,1/x,inv,g o f o g^-1
+L2,supplied,Conj,"(inv, half)",OK,x != 0,2*x [guarded: x!=0],Diag(add),g o f o g^-1
+L2,supplied,Conj,"(inv, minus)",OK,x != 0,-x [guarded: x!=0],minus,g o f o g^-1
+L2,supplied,Conj,"(inv, sqr)",OK,x != 0,x^2 [guarded: x!=0],sqr,g o f o g^-1
+L2,supplied,Conj,"(inv, Diag(add))",OK,x != 0,(1/2)*x [guarded: x!=0],half,g o f o g^-1
+L2,supplied,Conj,"(inv, PartL(add,1))",OK,"x != -1, x != 0",x/(x + 1) [guarded: x!=0],none,g o f o g^-1
+L2,supplied,Conj,"(inv, PartR(sub,1))",OK,"x != 0, x != 1",(-x)/(x - 1) [guarded: x!=0],none,g o f o g^-1
+L2,supplied,Conj,"(inv, PartL(avg,1))",OK,"x != -1, x != 0",2*x/(x + 1) [guarded: x!=0],none,g o f o g^-1
+L2,supplied,Conj,"(half, inv)",OK,x != 0,(1/4)/x,none,g o f o g^-1
+L2,supplied,Conj,"(half, half)",OK,all Q,(1/2)*x,half,g o f o g^-1
+L2,supplied,Conj,"(half, minus)",OK,all Q,-x,minus,g o f o g^-1
+L2,supplied,Conj,"(half, sqr)",OK,all Q,2*x^2,none,g o f o g^-1
+L2,supplied,Conj,"(half, Diag(add))",OK,all Q,2*x,Diag(add),g o f o g^-1
+L2,supplied,Conj,"(half, PartL(add,1))",OK,all Q,x + (1/2),none,g o f o g^-1
+L2,supplied,Conj,"(half, PartR(sub,1))",OK,all Q,x - (1/2),none,g o f o g^-1
+L2,supplied,Conj,"(half, PartL(avg,1))",OK,all Q,(1/2)*x + (1/4),none,g o f o g^-1
+L2,supplied,Conj,"(minus, inv)",OK,x != 0,1/x,inv,g o f o g^-1
+L2,supplied,Conj,"(minus, half)",OK,all Q,(1/2)*x,half,g o f o g^-1
+L2,supplied,Conj,"(minus, minus)",OK,all Q,-x,minus,g o f o g^-1
+L2,supplied,Conj,"(minus, sqr)",OK,all Q,-x^2,none,g o f o g^-1
+L2,supplied,Conj,"(minus, Diag(add))",OK,all Q,2*x,Diag(add),g o f o g^-1
+L2,supplied,Conj,"(minus, PartL(add,1))",OK,all Q,x - 1,"PartR(sub,1)",g o f o g^-1
+L2,supplied,Conj,"(minus, PartR(sub,1))",OK,all Q,x + 1,"PartL(add,1)",g o f o g^-1
+L2,supplied,Conj,"(minus, PartL(avg,1))",OK,all Q,(1/2)*x - (1/2),none,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), inv)",OK,x != 0,4/x,none,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), half)",OK,all Q,(1/2)*x,half,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), minus)",OK,all Q,-x,minus,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), sqr)",OK,all Q,(1/2)*x^2,none,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), Diag(add))",OK,all Q,2*x,Diag(add),g o f o g^-1
+L2,supplied,Conj,"(Diag(add), PartL(add,1))",OK,all Q,x + 2,none,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), PartR(sub,1))",OK,all Q,x - 2,none,g o f o g^-1
+L2,supplied,Conj,"(Diag(add), PartL(avg,1))",OK,all Q,(1/2)*x + 1,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), inv)",OK,x != 1,x/(x - 1),none,g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), half)",OK,all Q,(1/2)*x + (1/2),"PartL(avg,1)",g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), minus)",OK,all Q,-x + 2,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), sqr)",OK,all Q,x^2 - 2*x + 2,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), Diag(add))",OK,all Q,2*x - 1,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), PartL(add,1))",OK,all Q,x + 1,"PartL(add,1)",g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), PartR(sub,1))",OK,all Q,x - 1,"PartR(sub,1)",g o f o g^-1
+L2,supplied,Conj,"(PartL(add,1), PartL(avg,1))",OK,all Q,(1/2)*x + 1,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), inv)",OK,x != 1/2,(1/2)*x/(x - (1/2)),none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), half)",OK,all Q,(1/2)*x + (1/4),none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), minus)",OK,all Q,-x + 1,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), sqr)",OK,all Q,2*x^2 - 2*x + 1,none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), Diag(add))",OK,all Q,2*x - (1/2),none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), PartL(add,1))",OK,all Q,x + (1/2),none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), PartR(sub,1))",OK,all Q,x - (1/2),none,g o f o g^-1
+L2,supplied,Conj,"(PartL(avg,1), PartL(avg,1))",OK,all Q,(1/2)*x + (1/2),"PartL(avg,1)",g o f o g^-1
+L2,supplied,Map,inv,PARTIAL,lists with all entries != 0,"empty:[]; pos:[1,1/2,1/3]; with_zero:REFUSED; fracs:[2,-2/3,3/4]",none (variadic list op: beyond fixed-arity 32-tag catalog),lifts unary recipe across arbitrary-length socket collections
+L2,supplied,Map,half,TOTAL,all lists over Q,"empty:[]; pos:[1/2,1,3/2]; with_zero:[-1/2,0,1]; fracs:[1/4,-3/4,2/3]",none (variadic list op: beyond fixed-arity 32-tag catalog),lifts unary recipe across arbitrary-length socket collections
+L2,supplied,Map,minus,TOTAL,all lists over Q,"empty:[]; pos:[-1,-2,-3]; with_zero:[1,0,-2]; fracs:[-1/2,3/2,-4/3]",none (variadic list op: beyond fixed-arity 32-tag catalog),lifts unary recipe across arbitrary-length socket collections
+L2,supplied,Map,sqr,TOTAL,all lists over Q,"empty:[]; pos:[1,4,9]; with_zero:[1,0,4]; fracs:[1/4,9/4,16/9]",none (variadic list op: beyond fixed-arity 32-tag catalog),lifts unary recipe across arbitrary-length socket collections
+L2,supplied,Fold,"(add, -1)",TOTAL,all lists over Q,empty:-1; pos:5; with_zero:0; fracs:-2/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(add, 0)",TOTAL,all lists over Q,empty:0; pos:6; with_zero:1; fracs:1/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(add, 1)",TOTAL,all lists over Q,empty:1; pos:7; with_zero:2; fracs:4/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(add, 2)",TOTAL,all lists over Q,empty:2; pos:8; with_zero:3; fracs:7/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(sub, -1)",TOTAL,all lists over Q,empty:-1; pos:-7; with_zero:-2; fracs:-4/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(sub, 0)",TOTAL,all lists over Q,empty:0; pos:-6; with_zero:-1; fracs:-1/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(sub, 1)",TOTAL,all lists over Q,empty:1; pos:-5; with_zero:0; fracs:2/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(sub, 2)",TOTAL,all lists over Q,empty:2; pos:-4; with_zero:1; fracs:5/3,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(mul, -1)",TOTAL,all lists over Q,empty:-1; pos:-6; with_zero:0; fracs:1,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(mul, 0)",TOTAL,all lists over Q,empty:0; pos:0; with_zero:0; fracs:0,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(mul, 1)",TOTAL,all lists over Q,empty:1; pos:6; with_zero:0; fracs:-1,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(mul, 2)",TOTAL,all lists over Q,empty:2; pos:12; with_zero:0; fracs:-2,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(div, -1)",PARTIAL,lists with all entries != 0,empty:-1; pos:-1/6; with_zero:REFUSED; fracs:1,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(div, 0)",PARTIAL,lists with all entries != 0,empty:0; pos:0; with_zero:REFUSED; fracs:0,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(div, 1)",PARTIAL,lists with all entries != 0,empty:1; pos:1/6; with_zero:REFUSED; fracs:-1,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(div, 2)",PARTIAL,lists with all entries != 0,empty:2; pos:1/3; with_zero:REFUSED; fracs:-2,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(avg, -1)",TOTAL,all lists over Q,empty:-1; pos:2; with_zero:3/4; fracs:11/48,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(avg, 0)",TOTAL,all lists over Q,empty:0; pos:17/8; with_zero:7/8; fracs:17/48,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(avg, 1)",TOTAL,all lists over Q,empty:1; pos:9/4; with_zero:1; fracs:23/48,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied,Fold,"(avg, 2)",TOTAL,all lists over Q,empty:2; pos:19/8; with_zero:9/8; fracs:29/48,none (variadic accumulator: sum/prod/EMA beyond fixed-arity catalog),
+L2,supplied_template,RightTwist,"(add, minus)",OK,Q x dom(g),"(x,y) -> add(x, minus(y)) = sub(x,y)",sub,"emergent pattern: sub=RightTwist(add,minus), div=RightTwist(mul,inv)"
+L2,supplied_template,RightTwist,"(sub, minus)",OK,Q x dom(g),"(x,y) -> sub(x, minus(y)) = add(x,y)",add,"emergent pattern: sub=RightTwist(add,minus), div=RightTwist(mul,inv)"
+L2,supplied_template,RightTwist,"(mul, inv)",OK,Q x dom(g),"(x,y) -> mul(x, inv(y)) = div(x,y)",div,"emergent pattern: sub=RightTwist(add,minus), div=RightTwist(mul,inv)"
+L2,supplied_template,RightTwist,"(div, inv)",OK,Q x dom(g),"(x,y) -> div(x, inv(y)) = mul(x,y)",mul,"emergent pattern: sub=RightTwist(add,minus), div=RightTwist(mul,inv)"
+L2,supplied_template,BinTransport,"(inv, add)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","parallel sum xy/(x+y); at (1,2)=2/3, (2,3)=6/5",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(inv, sub)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=2, (2,3)=6",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(inv, mul)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= mul(x,y)",mul,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(inv, div)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= div(x,y)",div,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(inv, avg)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","harmonic mean 2xy/(x+y); at (1,2)=4/3, (2,3)=12/5",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(minus, add)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= add(x,y)",add,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(minus, sub)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= sub(x,y)",sub,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(minus, mul)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=-2, (2,3)=-6",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(minus, div)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=-1/2, (2,3)=-2/3",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(minus, avg)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= avg(x,y)",avg,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(half, add)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= add(x,y)",add,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(half, sub)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= sub(x,y)",sub,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(half, mul)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=1, (2,3)=3",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(half, div)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=1, (2,3)=4/3",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(half, avg)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= avg(x,y)",avg,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(PartL(add,1), add)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=4, (2,3)=6",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(PartL(add,1), sub)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=-2, (2,3)=-2",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(PartL(add,1), mul)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=5, (2,3)=11",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(PartL(add,1), div)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","at (1,2)=-1/3, (2,3)=-1/4",none (new binary op),"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,BinTransport,"(PartL(add,1), avg)",OK,"x,y in dom(g), B(g(x),g(y)) in dom(g^-1)","= avg(x,y)",avg,"emergent binary conjugation: unifies harmonic mean, parallel sum, and exp/ln transport"
+L2,supplied_template,CommResidual,"(inv, half)",NONZERO,intersection of domains,(2/x) - ((1/2)/x) = (3/2)/x,none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(inv, Diag(add))",NONZERO,intersection of domains,((1/2)/x) - (2/x) = (-(3/2))/x,none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(inv, PartL(add,1))",NONZERO,intersection of domains,(1/(x + 1)) - ((x + 1)/x) = (-x^2 - x - 1)/(x^2 + x),none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(inv, PartR(sub,1))",NONZERO,intersection of domains,(1/(x - 1)) - ((-x + 1)/x) = (x^2 - x + 1)/(x^2 - x),none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(inv, PartL(avg,1))",NONZERO,intersection of domains,(2/(x + 1)) - (((1/2)*x + (1/2))/x) = (-(1/2)*x^2 + x - (1/2))/(x^2 + x),none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(half, sqr)",NONZERO,intersection of domains,((1/2)*x^2) - ((1/4)*x^2) = (1/4)*x^2,none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(half, PartL(add,1))",NONZERO,intersection of domains,((1/2)*x + (1/2)) - ((1/2)*x + 1) = -(1/2),none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(half, PartR(sub,1))",NONZERO,intersection of domains,((1/2)*x - (1/2)) - ((1/2)*x - 1) = (1/2),none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(half, PartL(avg,1))",NONZERO,intersection of domains,((1/4)*x + (1/4)) - ((1/4)*x + (1/2)) = -(1/4),none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(minus, sqr)",NONZERO,intersection of domains,(-x^2) - (x^2) = -2*x^2,none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(minus, PartL(add,1))",NONZERO,intersection of domains,(-x - 1) - (-x + 1) = -2,none,emergent from Comp non-commutativity table
+L2,supplied_template,CommResidual,"(minus, PartR(sub,1))",NONZERO,intersection of domains,(-x + 1) - (-x - 1) = 2,none,emergent from Comp non-commutativity table
+L3,supplied,L3_CommCheck,"(Iter_n, Conj_g)",HOLDS,"invertible g, any f, n in N",Iter_n(Conj_g(f)) = Conj_g(Iter_n(f)),n/a,"verified across all core invertible g, core f, n=0..3"
+L3,supplied,L3_CommCheck,"(Inv, Iter_n)",HOLDS,"bijective f, n in N",Inv(Iter_n(f)) = Iter_n(Inv(f)),n/a,"verified across all core bijections, n=0..3"
+L3,supplied,L3_CommCheck,"(Inv, Conj_g)",HOLDS,"bijective g, f",Inv(Conj_g(f)) = Conj_g(Inv(f)),n/a,verified across all core bijections
+L3,supplied,L3_AntiHom,"(Inv, Comp)",HOLDS,"bijective f, g",Inv(f o g) = Inv(g) o Inv(f),n/a,contravariant interaction; Inv does not commute with Comp
+L3,supplied,L3_Iter,"(Inv, 2)",HOLDS,bijective f,Inv(Inv(f)) = f,Id_L2,Inv is an involution at Level 2
+L3,supplied,L3_Iter,"(Swap, 2)",HOLDS,all binary ops B,Swap(Swap(B)) = B,Id_L2,Swap is an involution at Level 2
+L3,supplied,L3_Comp,"(Diag, Swap)",HOLDS,all binary ops B,Diag(Swap(B)) = Diag(B),Diag,Diag absorbs Swap
+L3,supplied,L3_Comp,"(PartL, Swap)",HOLDS,"all binary ops B, c in Q","PartL(Swap(B), c) = PartR(B, c)",PartR,Swap conjugates PartL into PartR
+L3,supplied_template,"L3_Iter(Diff, k)",inv,OK,x != 0,k=0..4: 1/x -> (-1)/(x^2) -> 2/(x^3) -> (-6)/(x^4) -> 24/(x^5),none (generates D^k family: e.g. D^k(1/x) = (-1)^k k! / x^(k+1)),emergent Level-3 application: iterating Level-2 Diff yields arbitrary-order derivatives
+L3,supplied_template,"L3_Iter(Diff, k)",half,OK,all Q,k=0..4: (1/2)*x -> (1/2) -> 0 -> 0 -> 0,none (generates D^k family: e.g. D^k(1/x) = (-1)^k k! / x^(k+1)),emergent Level-3 application: iterating Level-2 Diff yields arbitrary-order derivatives
+L3,supplied_template,"L3_Iter(Diff, k)",minus,OK,all Q,k=0..4: -x -> -1 -> 0 -> 0 -> 0,none (generates D^k family: e.g. D^k(1/x) = (-1)^k k! / x^(k+1)),emergent Level-3 application: iterating Level-2 Diff yields arbitrary-order derivatives
+L3,supplied_template,"L3_Iter(Diff, k)",sqr,OK,all Q,k=0..4: x^2 -> 2*x -> 2 -> 0 -> 0,none (generates D^k family: e.g. D^k(1/x) = (-1)^k k! / x^(k+1)),emergent Level-3 application: iterating Level-2 Diff yields arbitrary-order derivatives
+L3,supplied,L3_CommCheck,"(Diff, Comp)",FAILS_COMM_OBEYS_CHAIN_RULE,rational functions,Diff(f o g) = (Diff(f) o g) * Diff(g) != Diff(f) o Diff(g),n/a,chain_rule_verified=True
+L3,supplied,L3_Functor,"(Map, Comp)",HOLDS,composable unary ops on valid lists,Map(f o g) = Map(f) o Map(g),n/a,Map is a covariant functor from Level-1 unary ops to list ops
+L3,supplied,L3_CommCheck,"(Map, Iter_n)",HOLDS,"unary f on valid lists, n in N",Map(Iter_n(f)) = Iter_n(Map(f)),n/a,direct consequence of Map functoriality
+L3,supplied_template,L3_Bridge,"(Fold, Iter, PartR)",HOLDS,"all binary B, valid c, n in N","Fold(B, a0, replicate n c) = Iter_n(PartR(B, c))(a0)",n/a,"emergent Level-3 bridge unifying Fold, Iter, and PartR"
+L3,supplied_template,L3_Iter,"(Iter_m, k)",HOLDS,"all unary f, m, k in N","L3_Iter(Iter_m, k)(f) = Iter_{m^k}(f)",n/a,iterating iteration produces exponential iteration count m^k (hyperoperation jump)
