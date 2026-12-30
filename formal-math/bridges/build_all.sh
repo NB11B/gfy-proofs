@@ -50,6 +50,8 @@ CHECKS = {
     "AssumedLadder": "assumed_check.py",
     "AssumedCircuit": "assumed_check.py",
     "AssumedLinks": "assumed_check.py",
+    "Prereg001Graph": None,
+    "Prereg001Other": None,
 }
 # Umbrella modules that only import other bridges.
 UMBRELLAS = {"FrontierB", "AssumedLinks"}

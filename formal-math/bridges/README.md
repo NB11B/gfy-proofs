@@ -39,7 +39,7 @@ BUILD_GLN_DEPS=1 ./build_all.sh
 
 To compile a single bridge, run its wrapper, for example `./compile_comparator.sh`, or `./compile_one.sh ComparatorModel`.
 
-Recorded result (`results/build_all.out`): 28 Lean files (25 bridges, 2 umbrella modules and `All.lean`), 1,081 theorems, 0 `sorry`, only the three standard axioms across 4,670 audited constants, 10 Python scripts, 1,017,691 checks, 0 mismatches. The check total mixes units: routing scripts count targets, and `shadows_check.py` counts 31 aggregate assertions.
+Recorded result (`results/build_all.out`): 30 Lean files (27 bridges, 2 umbrella modules and `All.lean`), 1,157 theorems, 0 `sorry`, only the three standard axioms across 5,076 audited constants, 10 Python scripts, 1,017,691 checks, 0 mismatches. The check total mixes units: routing scripts count targets, and `shadows_check.py` counts 31 aggregate assertions.
 
 ## Status of each bridge
 
@@ -74,6 +74,8 @@ Recorded result (`results/build_all.out`): 28 Lean files (25 bridges, 2 umbrella
 | `PredictedBridges.lean` | Predictions P1, P2, P4 of the model of mathematics | Created bridges (P1, P2 weak); analogy (P4) | 12 | See `model-of-math/predictions.md`. |
 | `PredictedUntested.lean` | Predictions P3 and P5 | Created bridge (P3, weak); analogy (P5) | 6 | See `model-of-math/predictions.md`. |
 | `CostModelSeparation.lean` | Schönhage SMMs and multitape Turing machines, integer multiplication | Analogy with proved separating fact | 10 | Toy cost models only. Does not formalize SMMs, Turing machines or the cited bounds. See `notes/cost-model-separation.md`. |
+| `Prereg001Graph.lean` | Preregistration 001: N01, N02, N03, N05, N10 | Test results | 45 | See `model-of-math/preregistration-001-results.md`. |
+| `Prereg001Other.lean` | Preregistration 001: N04, N06, N07, N08, N09 | Test results | 31 | See `model-of-math/preregistration-001-results.md`. |
 
 `FrontierB.lean` and `AssumedLinks.lean` are umbrella modules with no theorems. `frontier2_check.py` covers the three `FrontierB*` files and `assumed_check.py` the seven `Assumed*` files. `All.lean` imports every module. No names clashed and nothing was renamed.
 
@@ -97,6 +99,8 @@ Recorded result (`results/build_all.out`): 28 Lean files (25 bridges, 2 umbrella
 ## Model of mathematics
 
 `model-of-math/` holds a graph of the labeled links (`graph.json`), the hand-coded features, and `fit_model.py`, which scores the candidate law "a connection exists where a shared factor-through structure exists" and a refined law, with leave-one-out checks. With 21 edges the proposed law scores 12/21 and the refined law 20/21; the refined law partly restates how the analogy label was defined. `book-summary.md` is Grok Bot's short summary of the inference chapters of Gershenfeld's *The Nature of Mathematical Modeling*; the book itself is not included.
+
+`model-of-math/law-L2.md` defines a revised law L2, `blind-coding/` and `oos/` hold the blind-coding and out-of-sample checks of L1, and `preregistration-001-results.md` reports the preregistered batch.
 
 ## Why gln is documented and not vendored
 
