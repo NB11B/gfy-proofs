@@ -56,6 +56,7 @@ CHECKS = {
     "DetMapGeneral": None,
     "DetMapConnect": None,
     "DetMapCoupling": None,
+    "DetMapProbe": None,
 }
 # Umbrella modules that only import other bridges.
 UMBRELLAS = {"FrontierB", "AssumedLinks"}
