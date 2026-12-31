@@ -1,0 +1,2 @@
+16 2 euler h 1/2 bit_cap steps 6 bits 317038 maxa 2.81 max|s| 0.818 wall 47.7
+16 2 euler h 1 bit_cap steps 6 bits 309294 maxa 4.3 max|s| 0.927 wall 51.9

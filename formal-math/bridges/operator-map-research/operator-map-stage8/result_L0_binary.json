@@ -1,0 +1,47 @@
+{
+ "level": 0,
+ "arity": "binary",
+ "max_size": 17,
+ "log": [
+  "size 2: new classes 0, total 3, found 0, t=0s",
+  "size 3: new classes 14, total 17, found 3, t=0s",
+  "size 4: new classes 0, total 17, found 3, t=0s",
+  "size 5: new classes 100, total 117, found 3, t=0s",
+  "size 6: new classes 0, total 117, found 3, t=0s",
+  "size 7: new classes 760, total 877, found 4, t=0s",
+  "size 8: new classes 0, total 877, found 4, t=0s",
+  "size 9: new classes 6088, total 6965, found 4, t=7s",
+  "size 10: new classes 0, total 6965, found 4, t=7s",
+  "size 11: new classes 49391, total 56356, found 4, t=98s",
+  "size 12: new classes 0, total 56356, found 4, t=98s",
+  "size 13: new classes 415867, total 472223, found 5, t=1218s",
+  "time budget reached before size 14"
+ ],
+ "found": {
+  "div": {
+   "size": 3,
+   "expr": "(x/y)"
+  },
+  "mul": {
+   "size": 3,
+   "expr": "(x·y)"
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)"
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))"
+  },
+  "avg": {
+   "size": 13,
+   "expr": "(x−((x−y)/(1−((1−1)−1))))"
+  }
+ },
+ "missing": [
+  "hypot",
+  "logx",
+  "pow"
+ ]
+}

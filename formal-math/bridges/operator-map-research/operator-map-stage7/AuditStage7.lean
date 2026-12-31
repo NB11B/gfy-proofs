@@ -1,0 +1,20 @@
+import OperatorMapStage7
+
+#print axioms OperatorMapStage7.volterra_iterate_bound_local
+#print axioms OperatorMapStage7.volterra_exp_scaled_fixed
+#print axioms OperatorMapStage7.volterra_cosh_fixed
+#print axioms OperatorMapStage7.volterra_sinh_fixed
+#print axioms OperatorMapStage7.volterra_cos_fixed
+#print axioms OperatorMapStage7.volterra_sin_fixed
+#print axioms OperatorMapStage7.volterra_k_fixed_point_unique
+#print axioms OperatorMapStage7.neumann_resolvent_identity
+#print axioms OperatorMapStage7.volterra_semigroup_nat
+#print axioms OperatorMapStage7.volterra_pow_rule_nat
+#print axioms OperatorMapStage7.volterra_one_eq_gamma
+#print axioms OperatorMapStage7.neumann_applied_one_eq_exp_partial
+#print axioms OperatorMapStage7.neumann_applied_one_tendsto_exp
+#print axioms OperatorMapStage7.neumann_resolvent_residual_tendsto_zero
+#print axioms OperatorMapStage7.ln_as_integral_operator
+#print axioms OperatorMapStage7.ln_one_add_as_volterra
+#print axioms OperatorMapStage7.exp_inv_ln_integral
+#print axioms OperatorMapStage7.arctan_as_volterra

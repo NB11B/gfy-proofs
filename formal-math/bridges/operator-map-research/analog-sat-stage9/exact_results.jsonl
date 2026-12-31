@@ -1,0 +1,60 @@
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 320, 1807, 10199, 57589], "maxbits": 57589, "max_a_bits": 2, "wall": 0.6739373207092285, "n": 6, "seed": 6001, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 5, "t": "5", "trace": [10, 55, 305, 1615, 8937, 50387], "maxbits": 50387, "max_a_bits": 2, "wall": 0.5272095203399658, "n": 6, "seed": 6001, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 306, 8972, 285428], "maxbits": 285428, "max_a_bits": 2, "wall": 13.939664125442505, "n": 6, "seed": 6001, "method": "heun", "h": "1"}
+{"status": "solved", "steps": 4, "t": "2", "trace": [10, 55, 311, 1751, 9893], "maxbits": 9893, "max_a_bits": 2, "wall": 0.03870892524719238, "n": 6, "seed": 6002, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 2, "t": "2", "trace": [10, 54, 304], "maxbits": 304, "max_a_bits": 2, "wall": 0.0017881393432617188, "n": 6, "seed": 6002, "method": "euler", "h": "1"}
+{"status": "solved", "steps": 2, "t": "2", "trace": [10, 305, 9695], "maxbits": 9695, "max_a_bits": 2, "wall": 0.03880500793457031, "n": 6, "seed": 6002, "method": "heun", "h": "1"}
+{"status": "solved", "steps": 3, "t": "3/2", "trace": [10, 56, 320, 1807], "maxbits": 1807, "max_a_bits": 2, "wall": 0.0057599544525146484, "n": 6, "seed": 6004, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 2, "t": "2", "trace": [10, 55, 313], "maxbits": 313, "max_a_bits": 2, "wall": 0.0018610954284667969, "n": 6, "seed": 6004, "method": "euler", "h": "1"}
+{"status": "solved", "steps": 2, "t": "2", "trace": [10, 314, 10008], "maxbits": 10008, "max_a_bits": 1, "wall": 0.03972172737121582, "n": 6, "seed": 6004, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 320, 1807, 10206, 57624], "maxbits": 57624, "max_a_bits": 2, "wall": 0.6889505386352539, "n": 6, "seed": 6006, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 313, 1766, 9973, 56307], "maxbits": 56307, "max_a_bits": 3, "wall": 0.6619832515716553, "n": 6, "seed": 6006, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 314, 10008, 319018], "maxbits": 319018, "max_a_bits": 2, "wall": 17.256590604782104, "n": 6, "seed": 6006, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 320, 1807, 10206, 57624], "maxbits": 57624, "max_a_bits": 2, "wall": 0.6917293071746826, "n": 6, "seed": 6007, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 313, 1766, 9973, 56307], "maxbits": 56307, "max_a_bits": 2, "wall": 0.6610047817230225, "n": 6, "seed": 6007, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 314, 10008, 319018], "maxbits": 319018, "max_a_bits": 2, "wall": 17.44357466697693, "n": 6, "seed": 6007, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 315, 1777, 10032, 56638], "maxbits": 56638, "max_a_bits": 2, "wall": 0.8595049381256104, "n": 8, "seed": 8000, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 308, 1736, 9799, 55321], "maxbits": 55321, "max_a_bits": 2, "wall": 0.8251724243164062, "n": 8, "seed": 8000, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 309, 9834, 313442], "maxbits": 313442, "max_a_bits": 2, "wall": 21.75810718536377, "n": 8, "seed": 8000, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 55, 314, 1769, 9998, 56443], "maxbits": 56443, "max_a_bits": 2, "wall": 0.8512759208679199, "n": 8, "seed": 8001, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 54, 307, 1728, 9765, 55126], "maxbits": 55126, "max_a_bits": 3, "wall": 0.8149688243865967, "n": 8, "seed": 8001, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 308, 9800, 312358], "maxbits": 312358, "max_a_bits": 2, "wall": 21.66027808189392, "n": 8, "seed": 8001, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 55, 315, 1777, 10022, 56601], "maxbits": 56601, "max_a_bits": 2, "wall": 0.8558425903320312, "n": 8, "seed": 8002, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 54, 308, 1736, 9789, 55284], "maxbits": 55284, "max_a_bits": 3, "wall": 0.8216066360473633, "n": 8, "seed": 8002, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 309, 9824, 313228], "maxbits": 313228, "max_a_bits": 2, "wall": 21.817718505859375, "n": 8, "seed": 8002, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 55, 313, 1764, 9962, 56243], "maxbits": 56243, "max_a_bits": 2, "wall": 0.8487584590911865, "n": 8, "seed": 8003, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 5, "t": "5", "trace": [10, 54, 306, 1723, 9729, 54926], "maxbits": 54926, "max_a_bits": 3, "wall": 0.8150577545166016, "n": 8, "seed": 8003, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 307, 9764, 311220], "maxbits": 311220, "max_a_bits": 2, "wall": 21.51369595527649, "n": 8, "seed": 8003, "method": "heun", "h": "1"}
+{"status": "solved", "steps": 5, "t": "5/2", "trace": [10, 56, 318, 1789, 10102, 57024], "maxbits": 57024, "max_a_bits": 2, "wall": 0.8699026107788086, "n": 8, "seed": 8004, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 3, "t": "3", "trace": [10, 55, 311, 1748], "maxbits": 1748, "max_a_bits": 2, "wall": 0.0073435306549072266, "n": 8, "seed": 8004, "method": "euler", "h": "1"}
+{"status": "solved", "steps": 2, "t": "2", "trace": [10, 312, 9904], "maxbits": 9904, "max_a_bits": 2, "wall": 0.05125617980957031, "n": 8, "seed": 8004, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 317, 1794, 10129, 57191], "maxbits": 57191, "max_a_bits": 2, "wall": 1.0959813594818115, "n": 10, "seed": 10000, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 310, 1753, 9896, 55874], "maxbits": 55874, "max_a_bits": 3, "wall": 1.0381207466125488, "n": 10, "seed": 10000, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 311, 9931, 316571], "maxbits": 316571, "max_a_bits": 3, "wall": 27.469143390655518, "n": 10, "seed": 10000, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 55, 309, 1747, 9870, 55746], "maxbits": 55746, "max_a_bits": 2, "wall": 1.0299243927001953, "n": 10, "seed": 10001, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 54, 301, 1706, 9637, 54429], "maxbits": 54429, "max_a_bits": 3, "wall": 0.9927291870117188, "n": 10, "seed": 10001, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 302, 9672, 308440], "maxbits": 308440, "max_a_bits": 2, "wall": 26.15146541595459, "n": 10, "seed": 10001, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 315, 1774, 10015, 56541], "maxbits": 56541, "max_a_bits": 2, "wall": 1.0611498355865479, "n": 10, "seed": 10002, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 308, 1733, 9782, 55224], "maxbits": 55224, "max_a_bits": 3, "wall": 1.024735689163208, "n": 10, "seed": 10002, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 309, 9817, 312897], "maxbits": 312897, "max_a_bits": 2, "wall": 26.996872901916504, "n": 10, "seed": 10002, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 320, 1804, 10188, 57519], "maxbits": 57519, "max_a_bits": 2, "wall": 1.0876495838165283, "n": 10, "seed": 10004, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 313, 1763, 9955, 56202], "maxbits": 56202, "max_a_bits": 2, "wall": 1.0509588718414307, "n": 10, "seed": 10004, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 314, 9990, 318424], "maxbits": 318424, "max_a_bits": 2, "wall": 27.848114013671875, "n": 10, "seed": 10004, "method": "heun", "h": "1"}
+{"status": "solved", "steps": 2, "t": "1", "trace": [10, 56, 316], "maxbits": 316, "max_a_bits": 1, "wall": 0.0030565261840820312, "n": 10, "seed": 10006, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 1, "t": "1", "trace": [10, 55], "maxbits": 55, "max_a_bits": 2, "wall": 0.0011639595031738281, "n": 10, "seed": 10006, "method": "euler", "h": "1"}
+{"status": "solved", "steps": 1, "t": "1", "trace": [10, 310], "maxbits": 310, "max_a_bits": 1, "wall": 0.002843141555786133, "n": 10, "seed": 10006, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 319, 1803, 10200, 57600], "maxbits": 57600, "max_a_bits": 2, "wall": 1.3235783576965332, "n": 12, "seed": 12000, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 312, 1762, 9967, 56283], "maxbits": 56283, "max_a_bits": 3, "wall": 1.2712774276733398, "n": 12, "seed": 12000, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 313, 10002, 318967], "maxbits": 318967, "max_a_bits": 2, "wall": 34.04380655288696, "n": 12, "seed": 12000, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 55, 312, 1758, 9926, 56030], "maxbits": 56030, "max_a_bits": 2, "wall": 1.269439697265625, "n": 12, "seed": 12001, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 54, 305, 1717, 9695, 54734], "maxbits": 54734, "max_a_bits": 3, "wall": 1.2207188606262207, "n": 12, "seed": 12001, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 306, 9730, 310136], "maxbits": 310136, "max_a_bits": 2, "wall": 32.22254037857056, "n": 12, "seed": 12001, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 320, 1807, 10201, 57603], "maxbits": 57603, "max_a_bits": 2, "wall": 1.3221712112426758, "n": 12, "seed": 12002, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 313, 1766, 9968, 56286], "maxbits": 56286, "max_a_bits": 3, "wall": 1.2677667140960693, "n": 12, "seed": 12002, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 314, 10003, 318895], "maxbits": 318895, "max_a_bits": 2, "wall": 33.779035568237305, "n": 12, "seed": 12002, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 319, 1798, 10151, 57308], "maxbits": 57308, "max_a_bits": 2, "wall": 1.3161182403564453, "n": 12, "seed": 12003, "method": "euler", "h": "1/2"}
+{"status": "solved", "steps": 4, "t": "4", "trace": [10, 55, 312, 1757, 9918], "maxbits": 9918, "max_a_bits": 2, "wall": 0.07559490203857422, "n": 12, "seed": 12003, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 313, 9953, 317225], "maxbits": 317225, "max_a_bits": 2, "wall": 33.457661628723145, "n": 12, "seed": 12003, "method": "heun", "h": "1"}
+{"status": "bit_cap", "steps": 5, "t": "5/2", "trace": [10, 56, 319, 1797, 10154, 57326], "maxbits": 57326, "max_a_bits": 2, "wall": 1.319852352142334, "n": 12, "seed": 12004, "method": "euler", "h": "1/2"}
+{"status": "bit_cap", "steps": 5, "t": "5", "trace": [10, 55, 312, 1756, 9921, 56009], "maxbits": 56009, "max_a_bits": 3, "wall": 1.2784266471862793, "n": 12, "seed": 12004, "method": "euler", "h": "1"}
+{"status": "bit_cap", "steps": 3, "t": "3", "trace": [10, 313, 9956, 317340], "maxbits": 317340, "max_a_bits": 2, "wall": 33.61302947998047, "n": 12, "seed": 12004, "method": "heun", "h": "1"}

@@ -1,0 +1,52 @@
+{
+ "level": 1,
+ "arity": "binary",
+ "reached_size": 10,
+ "log": [
+  "size 2: new classes 2, total 5, found 1, timeouts 0, t=0s",
+  "size 3: new classes 15, total 20, found 3, timeouts 0, t=0s",
+  "size 4: new classes 28, total 48, found 3, timeouts 0, t=0s",
+  "size 5: new classes 139, total 187, found 3, timeouts 0, t=0s",
+  "size 6: new classes 383, total 570, found 3, timeouts 0, t=1s",
+  "size 7: new classes 1539, total 2109, found 4, timeouts 0, t=9s",
+  "size 8: new classes 5220, total 7329, found 4, timeouts 0, t=45s",
+  "size 9: new classes 20017, total 27346, found 4, timeouts 29, t=303s",
+  "size 10: new classes 74147, total 101493, found 5, timeouts 220, t=1739s",
+  "time budget reached before size 11"
+ ],
+ "found": {
+  "mul": {
+   "size": 2,
+   "expr": "J(y)",
+   "tree": "('J', ('y',))"
+  },
+  "div": {
+   "size": 3,
+   "expr": "(x/y)",
+   "tree": "('div', ('x',), ('y',))"
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)",
+   "tree": "('sub', ('x',), ('y',))"
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))",
+   "tree": "('sub', ('1',), ('sub', ('sub', ('1',), ('x',)), ('y',)))"
+  },
+  "avg": {
+   "size": 10,
+   "expr": "(x−((J(x)∘1)·(x−y)))",
+   "tree": "('sub', ('x',), ('mul', ('comp', ('J', ('x',)), ('1',)), ('sub', ('x',), ('y',))))"
+  }
+ },
+ "missing": [
+  "hypot",
+  "logx",
+  "pow"
+ ],
+ "timeouts": 220,
+ "calls": 298676,
+ "per_call_limit_s": 2.0
+}

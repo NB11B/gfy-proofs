@@ -1,0 +1,57 @@
+{
+ "level": 0,
+ "arity": "unary",
+ "max_size": 15,
+ "log": [
+  "size 2: new classes 0, total 2, found 0, t=0s",
+  "size 3: new classes 5, total 7, found 2, t=0s",
+  "size 4: new classes 0, total 7, found 2, t=0s",
+  "size 5: new classes 20, total 27, found 3, t=0s",
+  "size 6: new classes 0, total 27, found 3, t=0s",
+  "size 7: new classes 84, total 111, found 3, t=0s",
+  "size 8: new classes 0, total 111, found 3, t=0s",
+  "size 9: new classes 365, total 476, found 4, t=0s",
+  "size 10: new classes 0, total 476, found 4, t=0s",
+  "size 11: new classes 1592, total 2068, found 4, t=3s",
+  "size 12: new classes 0, total 2068, found 4, t=3s",
+  "size 13: new classes 7128, total 9196, found 4, t=25s",
+  "size 14: new classes 0, total 9196, found 4, t=25s",
+  "size 15: new classes 32992, total 42188, found 4, t=173s"
+ ],
+ "found": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)"
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)"
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)"
+  },
+  "half": {
+   "size": 9,
+   "expr": "(x/(1−((1−1)−1)))"
+  }
+ },
+ "missing": [
+  "arccos",
+  "arcosh",
+  "arcsin",
+  "arctan",
+  "arsinh",
+  "artanh",
+  "cos",
+  "cosh",
+  "exp",
+  "ln",
+  "sigma",
+  "sin",
+  "sinh",
+  "sqrt",
+  "tan",
+  "tanh"
+ ]
+}

@@ -1,0 +1,658 @@
+{
+ "0": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)",
+   "tree": "('div', ('1',), ('x',))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)",
+   "tree": "('mul', ('x',), ('x',))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)",
+   "tree": "('sub', ('sub', ('1',), ('1',)), ('x',))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "half": {
+   "size": 9,
+   "expr": "(x/(1−((1−1)−1)))",
+   "tree": "('div', ('x',), ('sub', ('1',), ('sub', ('sub', ('1',), ('1',)), ('1',))))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "div": {
+   "size": 3,
+   "expr": "(x/y)",
+   "tree": "('div', ('x',), ('y',))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "mul": {
+   "size": 3,
+   "expr": "(x·y)",
+   "tree": "('mul', ('x',), ('y',))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)",
+   "tree": "('sub', ('x',), ('y',))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))",
+   "tree": "('sub', ('1',), ('sub', ('sub', ('1',), ('x',)), ('y',)))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "avg": {
+   "size": 13,
+   "expr": "(x−((x−y)/(1−((1−1)−1))))",
+   "tree": "('sub', ('x',), ('div', ('sub', ('x',), ('y',)), ('sub', ('1',), ('sub', ('sub', ('1',), ('1',)), ('1',)))))",
+   "source": "L0 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  }
+ },
+ "1": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)",
+   "tree": "('div', ('1',), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)",
+   "tree": "('mul', ('x',), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "half": {
+   "size": 4,
+   "expr": "(J(x)/x)",
+   "tree": "('div', ('J', ('x',)), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)",
+   "tree": "('sub', ('sub', ('1',), ('1',)), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "artanh": {
+   "size": 8,
+   "expr": "J((1/(1−(x·x))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('1',), ('mul', ('x',), ('x',)))))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 3
+  },
+  "ln": {
+   "size": 10,
+   "expr": "(J((1/(x−1)))∘(1−x))",
+   "tree": "('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',)))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "mul": {
+   "size": 2,
+   "expr": "J(y)",
+   "tree": "('J', ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "div": {
+   "size": 3,
+   "expr": "(x/y)",
+   "tree": "('div', ('x',), ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)",
+   "tree": "('sub', ('x',), ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))",
+   "tree": "('sub', ('1',), ('sub', ('sub', ('1',), ('x',)), ('y',)))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "avg": {
+   "size": 10,
+   "expr": "(x−((J(x)∘1)·(x−y)))",
+   "tree": "('sub', ('x',), ('mul', ('comp', ('J', ('x',)), ('1',)), ('sub', ('x',), ('y',))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "arctan": {
+   "size": 12,
+   "expr": "J((1/((x·x)−((1−1)−1))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('mul', ('x',), ('x',)), ('sub', ('sub', ('1',), ('1',)), ('1',)))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "logx": {
+   "size": 23,
+   "expr": "(((J((1/(x−1)))∘(1−x))∘y)/(J((1/(x−1)))∘(1−x)))",
+   "tree": "('div', ('comp', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)), ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  }
+ },
+ "2": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)",
+   "tree": "('div', ('1',), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)",
+   "tree": "('mul', ('x',), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "half": {
+   "size": 4,
+   "expr": "(J(x)/x)",
+   "tree": "('div', ('J', ('x',)), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)",
+   "tree": "('sub', ('sub', ('1',), ('1',)), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "artanh": {
+   "size": 8,
+   "expr": "J((1/(1−(x·x))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('1',), ('mul', ('x',), ('x',)))))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 3
+  },
+  "ln": {
+   "size": 10,
+   "expr": "(J((1/(x−1)))∘(1−x))",
+   "tree": "('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',)))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "mul": {
+   "size": 2,
+   "expr": "J(y)",
+   "tree": "('J', ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "div": {
+   "size": 3,
+   "expr": "(x/y)",
+   "tree": "('div', ('x',), ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)",
+   "tree": "('sub', ('x',), ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))",
+   "tree": "('sub', ('1',), ('sub', ('sub', ('1',), ('x',)), ('y',)))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "avg": {
+   "size": 10,
+   "expr": "(x−((J(x)∘1)·(x−y)))",
+   "tree": "('sub', ('x',), ('mul', ('comp', ('J', ('x',)), ('1',)), ('sub', ('x',), ('y',))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "arctan": {
+   "size": 12,
+   "expr": "J((1/((x·x)−((1−1)−1))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('mul', ('x',), ('x',)), ('sub', ('sub', ('1',), ('1',)), ('1',)))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "logx": {
+   "size": 23,
+   "expr": "(((J((1/(x−1)))∘(1−x))∘y)/(J((1/(x−1)))∘(1−x)))",
+   "tree": "('div', ('comp', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)), ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "exp": {
+   "size": 3,
+   "expr": "Fix(1; J)",
+   "tree": "('Fix', ('1',), ('Jp', 1))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "cosh": {
+   "size": 5,
+   "expr": "Fix(1; J^2)",
+   "tree": "('Fix', ('1',), ('Jp', 2))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sinh": {
+   "size": 5,
+   "expr": "Fix(x; J^2)",
+   "tree": "('Fix', ('x',), ('Jp', 2))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "cos": {
+   "size": 11,
+   "expr": "Fix(1; (((1−1)−1)·J^2))",
+   "tree": "('Fix', ('1',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sin": {
+   "size": 11,
+   "expr": "Fix(x; (((1−1)−1)·J^2))",
+   "tree": "('Fix', ('x',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "tanh": {
+   "size": 11,
+   "expr": "(Fix(x; J^2)/Fix(1; J^2))",
+   "tree": "('div', ('Fix', ('x',), ('Jp', 2)), ('Fix', ('1',), ('Jp', 2)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "tan": {
+   "size": 23,
+   "expr": "(Fix(x; (((1−1)−1)·J^2))/Fix(1; (((1−1)−1)·J^2)))",
+   "tree": "('div', ('Fix', ('x',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2))), ('Fix', ('1',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2))))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "pow": {
+   "size": 16,
+   "expr": "(Fix(1; J)∘((J((1/(x−1)))∘(1−x))·y))",
+   "tree": "('comp', ('Fix', ('1',), ('Jp', 1)), ('mul', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sigma": {
+   "size": 13,
+   "expr": "(1/((1/Fix(1; J))−((1−1)−1)))",
+   "tree": "('div', ('1',), ('sub', ('div', ('1',), ('Fix', ('1',), ('Jp', 1))), ('sub', ('sub', ('1',), ('1',)), ('1',))))",
+   "source": "supplementary construction (L2)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  }
+ },
+ "3": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)",
+   "tree": "('div', ('1',), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)",
+   "tree": "('mul', ('x',), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "half": {
+   "size": 4,
+   "expr": "(J(x)/x)",
+   "tree": "('div', ('J', ('x',)), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)",
+   "tree": "('sub', ('sub', ('1',), ('1',)), ('x',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "artanh": {
+   "size": 8,
+   "expr": "J((1/(1−(x·x))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('1',), ('mul', ('x',), ('x',)))))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 3
+  },
+  "ln": {
+   "size": 10,
+   "expr": "(J((1/(x−1)))∘(1−x))",
+   "tree": "('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',)))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "mul": {
+   "size": 2,
+   "expr": "J(y)",
+   "tree": "('J', ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "div": {
+   "size": 3,
+   "expr": "(x/y)",
+   "tree": "('div', ('x',), ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)",
+   "tree": "('sub', ('x',), ('y',))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))",
+   "tree": "('sub', ('1',), ('sub', ('sub', ('1',), ('x',)), ('y',)))",
+   "source": "L1 enumeration",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "avg": {
+   "size": 10,
+   "expr": "(x−((J(x)∘1)·(x−y)))",
+   "tree": "('sub', ('x',), ('mul', ('comp', ('J', ('x',)), ('1',)), ('sub', ('x',), ('y',))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "arctan": {
+   "size": 12,
+   "expr": "J((1/((x·x)−((1−1)−1))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('mul', ('x',), ('x',)), ('sub', ('sub', ('1',), ('1',)), ('1',)))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "logx": {
+   "size": 23,
+   "expr": "(((J((1/(x−1)))∘(1−x))∘y)/(J((1/(x−1)))∘(1−x)))",
+   "tree": "('div', ('comp', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)), ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))))",
+   "source": "supplementary construction (L1)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "exp": {
+   "size": 3,
+   "expr": "Fix(1; J)",
+   "tree": "('Fix', ('1',), ('Jp', 1))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "cosh": {
+   "size": 5,
+   "expr": "Fix(1; J^2)",
+   "tree": "('Fix', ('1',), ('Jp', 2))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sinh": {
+   "size": 5,
+   "expr": "Fix(x; J^2)",
+   "tree": "('Fix', ('x',), ('Jp', 2))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "cos": {
+   "size": 11,
+   "expr": "Fix(1; (((1−1)−1)·J^2))",
+   "tree": "('Fix', ('1',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sin": {
+   "size": 11,
+   "expr": "Fix(x; (((1−1)−1)·J^2))",
+   "tree": "('Fix', ('x',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "tanh": {
+   "size": 11,
+   "expr": "(Fix(x; J^2)/Fix(1; J^2))",
+   "tree": "('div', ('Fix', ('x',), ('Jp', 2)), ('Fix', ('1',), ('Jp', 2)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "tan": {
+   "size": 23,
+   "expr": "(Fix(x; (((1−1)−1)·J^2))/Fix(1; (((1−1)−1)·J^2)))",
+   "tree": "('div', ('Fix', ('x',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2))), ('Fix', ('1',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2))))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "pow": {
+   "size": 16,
+   "expr": "(Fix(1; J)∘((J((1/(x−1)))∘(1−x))·y))",
+   "tree": "('comp', ('Fix', ('1',), ('Jp', 1)), ('mul', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)))",
+   "source": "structured L2",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sigma": {
+   "size": 13,
+   "expr": "(1/((1/Fix(1; J))−((1−1)−1)))",
+   "tree": "('div', ('1',), ('sub', ('div', ('1',), ('Fix', ('1',), ('Jp', 1))), ('sub', ('sub', ('1',), ('1',)), ('1',))))",
+   "source": "supplementary construction (L2)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "sqrt": {
+   "size": 15,
+   "expr": "(J^(1/2)[1]/(J^(1/2)[1]∘1))",
+   "tree": "('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',)))",
+   "source": "supplementary construction (L3)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "hypot": {
+   "size": 27,
+   "expr": "((J^(1/2)[1]/(J^(1/2)[1]∘1))∘((x·x)−((1−1)−(y·y))))",
+   "tree": "('comp', ('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',))), ('sub', ('mul', ('x',), ('x',)), ('sub', ('sub', ('1',), ('1',)), ('mul', ('y',), ('y',)))))",
+   "source": "supplementary construction (L3)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "arcsin": {
+   "size": 24,
+   "expr": "J((1/((J^(1/2)[1]/(J^(1/2)[1]∘1))∘(1−(x·x)))))",
+   "tree": "('J', ('div', ('1',), ('comp', ('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',))), ('sub', ('1',), ('mul', ('x',), ('x',))))))",
+   "source": "supplementary construction (L3)",
+   "ok": true,
+   "symbolic": true,
+   "points": 3
+  },
+  "arsinh": {
+   "size": 28,
+   "expr": "J((1/((J^(1/2)[1]/(J^(1/2)[1]∘1))∘((x·x)−((1−1)−1)))))",
+   "tree": "('J', ('div', ('1',), ('comp', ('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',))), ('sub', ('mul', ('x',), ('x',)), ('sub', ('sub', ('1',), ('1',)), ('1',))))))",
+   "source": "supplementary construction (L3)",
+   "ok": true,
+   "symbolic": true,
+   "points": 6
+  },
+  "arcosh": {
+   "size": 38,
+   "expr": "((J((1/(x−1)))∘(1−x))∘(((J^(1/2)[1]/(J^(1/2)[1]∘1))∘((x·x)−1))−((1−1)−x)))",
+   "tree": "('comp', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('sub', ('comp', ('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',))), ('sub', ('mul', ('x',), ('x',)), ('1',))), ('sub', ('sub', ('1',), ('1',)), ('x',))))",
+   "source": "supplementary construction (L3)",
+   "ok": true,
+   "symbolic": true,
+   "points": 3
+  },
+  "arccos": {
+   "size": 51,
+   "expr": "((J((1/((J^(1/2)[1]/(J^(1/2)[1]∘1))∘(1−(x·x)))))∘1)−J((1/((J^(1/2)[1]/(J^(1/2)[1]∘1))∘(1−(x·x))))))",
+   "tree": "('sub', ('comp', ('J', ('div', ('1',), ('comp', ('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',))), ('sub', ('1',), ('mul', ('x',), ('x',)))))), ('1',)), ('J', ('div', ('1',), ('comp', ('div', ('app', ('Ja', 1, 2), ('1',)), ('comp', ('app', ('Ja', 1, 2), ('1',)), ('1',))), ('sub', ('1',), ('mul', ('x',), ('x',)))))))",
+   "source": "supplementary construction (L3)",
+   "ok": true,
+   "symbolic": true,
+   "points": 3
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "level": 2,
+ "found": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)",
+   "tree": "('div', ('1',), ('x',))",
+   "source": "inherited from L0"
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)",
+   "tree": "('mul', ('x',), ('x',))",
+   "source": "inherited from L0"
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)",
+   "tree": "('sub', ('sub', ('1',), ('1',)), ('x',))",
+   "source": "inherited from L0"
+  },
+  "half": {
+   "size": 4,
+   "expr": "(J(x)/x)",
+   "tree": "('div', ('J', ('x',)), ('x',))",
+   "source": "inherited from L1"
+  },
+  "artanh": {
+   "size": 8,
+   "expr": "J((1/(1−(x·x))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('1',), ('mul', ('x',), ('x',)))))",
+   "source": "inherited from L1"
+  },
+  "ln": {
+   "size": 10,
+   "expr": "(J((1/(x−1)))∘(1−x))",
+   "tree": "('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',)))",
+   "source": "inherited from L1"
+  },
+  "div": {
+   "size": 3,
+   "expr": "(x/y)",
+   "tree": "('div', ('x',), ('y',))",
+   "source": "inherited from L0"
+  },
+  "mul": {
+   "size": 2,
+   "expr": "J(y)",
+   "tree": "('J', ('y',))",
+   "source": "inherited from L1"
+  },
+  "sub": {
+   "size": 3,
+   "expr": "(x−y)",
+   "tree": "('sub', ('x',), ('y',))",
+   "source": "inherited from L0"
+  },
+  "add": {
+   "size": 7,
+   "expr": "(1−((1−x)−y))",
+   "tree": "('sub', ('1',), ('sub', ('sub', ('1',), ('x',)), ('y',)))",
+   "source": "inherited from L0"
+  },
+  "avg": {
+   "size": 13,
+   "expr": "(x−((x−y)/(1−((1−1)−1))))",
+   "tree": "('sub', ('x',), ('div', ('sub', ('x',), ('y',)), ('sub', ('1',), ('sub', ('sub', ('1',), ('1',)), ('1',)))))",
+   "source": "inherited from L0"
+  },
+  "exp": {
+   "size": 3,
+   "expr": "Fix(1; J)",
+   "tree": "('Fix', ('1',), ('Jp', 1))",
+   "source": "structured L2"
+  },
+  "cosh": {
+   "size": 5,
+   "expr": "Fix(1; J^2)",
+   "tree": "('Fix', ('1',), ('Jp', 2))",
+   "source": "structured L2"
+  },
+  "sinh": {
+   "size": 5,
+   "expr": "Fix(x; J^2)",
+   "tree": "('Fix', ('x',), ('Jp', 2))",
+   "source": "structured L2"
+  },
+  "cos": {
+   "size": 11,
+   "expr": "Fix(1; (((1−1)−1)·J^2))",
+   "tree": "('Fix', ('1',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2)))",
+   "source": "structured L2"
+  },
+  "sin": {
+   "size": 11,
+   "expr": "Fix(x; (((1−1)−1)·J^2))",
+   "tree": "('Fix', ('x',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2)))",
+   "source": "structured L2"
+  },
+  "tanh": {
+   "size": 11,
+   "expr": "(Fix(x; J^2)/Fix(1; J^2))",
+   "tree": "('div', ('Fix', ('x',), ('Jp', 2)), ('Fix', ('1',), ('Jp', 2)))",
+   "source": "structured L2"
+  },
+  "tan": {
+   "size": 23,
+   "expr": "(Fix(x; (((1−1)−1)·J^2))/Fix(1; (((1−1)−1)·J^2)))",
+   "tree": "('div', ('Fix', ('x',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2))), ('Fix', ('1',), ('scale', ('sub', ('sub', ('1',), ('1',)), ('1',)), ('Jp', 2))))",
+   "source": "structured L2"
+  },
+  "logx": {
+   "size": 23,
+   "expr": "(((J((1/(x−1)))∘(1−x))∘y)/(J((1/(x−1)))∘(1−x)))",
+   "tree": "('div', ('comp', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)), ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))))",
+   "source": "derived combination L2"
+  },
+  "pow": {
+   "size": 16,
+   "expr": "(Fix(1; J)∘((J((1/(x−1)))∘(1−x))·y))",
+   "tree": "('comp', ('Fix', ('1',), ('Jp', 1)), ('mul', ('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',))), ('y',)))",
+   "source": "derived combination L2"
+  }
+ },
+ "missing": [
+  "arccos",
+  "arcosh",
+  "arcsin",
+  "arctan",
+  "arsinh",
+  "hypot",
+  "sigma",
+  "sqrt"
+ ],
+ "core_candidates": 294,
+ "pool": 2762
+}

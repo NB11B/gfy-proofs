@@ -1,0 +1,602 @@
+[
+ {
+  "n": 6,
+  "seed": 6001,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 160,
+  "states": 5
+ },
+ {
+  "n": 6,
+  "seed": 6001,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 5,
+  "bound_checks": 192,
+  "states": 6
+ },
+ {
+  "n": 6,
+  "seed": 6001,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 6,
+  "seed": 6002,
+  "method": "euler",
+  "h": "1/2",
+  "status": "solved",
+  "steps": 4,
+  "bound_checks": 160,
+  "states": 5
+ },
+ {
+  "n": 6,
+  "seed": 6002,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 6,
+  "seed": 6002,
+  "method": "heun",
+  "h": "1",
+  "status": "solved",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 6,
+  "seed": 6004,
+  "method": "euler",
+  "h": "1/2",
+  "status": "solved",
+  "steps": 3,
+  "bound_checks": 128,
+  "states": 4
+ },
+ {
+  "n": 6,
+  "seed": 6004,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 6,
+  "seed": 6004,
+  "method": "heun",
+  "h": "1",
+  "status": "solved",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 6,
+  "seed": 6006,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 160,
+  "states": 5
+ },
+ {
+  "n": 6,
+  "seed": 6006,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 160,
+  "states": 5
+ },
+ {
+  "n": 6,
+  "seed": 6006,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 6,
+  "seed": 6007,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 160,
+  "states": 5
+ },
+ {
+  "n": 6,
+  "seed": 6007,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 160,
+  "states": 5
+ },
+ {
+  "n": 6,
+  "seed": 6007,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 96,
+  "states": 3
+ },
+ {
+  "n": 8,
+  "seed": 8000,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8000,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8000,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 126,
+  "states": 3
+ },
+ {
+  "n": 8,
+  "seed": 8001,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8001,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8001,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 126,
+  "states": 3
+ },
+ {
+  "n": 8,
+  "seed": 8002,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8002,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8002,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 126,
+  "states": 3
+ },
+ {
+  "n": 8,
+  "seed": 8003,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 210,
+  "states": 5
+ },
+ {
+  "n": 8,
+  "seed": 8003,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 5,
+  "bound_checks": 252,
+  "states": 6
+ },
+ {
+  "n": 8,
+  "seed": 8003,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 126,
+  "states": 3
+ },
+ {
+  "n": 8,
+  "seed": 8004,
+  "method": "euler",
+  "h": "1/2",
+  "status": "solved",
+  "steps": 5,
+  "bound_checks": 252,
+  "states": 6
+ },
+ {
+  "n": 8,
+  "seed": 8004,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 3,
+  "bound_checks": 168,
+  "states": 4
+ },
+ {
+  "n": 8,
+  "seed": 8004,
+  "method": "heun",
+  "h": "1",
+  "status": "solved",
+  "steps": 2,
+  "bound_checks": 126,
+  "states": 3
+ },
+ {
+  "n": 10,
+  "seed": 10000,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10000,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10000,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 156,
+  "states": 3
+ },
+ {
+  "n": 10,
+  "seed": 10001,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10001,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10001,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 156,
+  "states": 3
+ },
+ {
+  "n": 10,
+  "seed": 10002,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10002,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10002,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 156,
+  "states": 3
+ },
+ {
+  "n": 10,
+  "seed": 10004,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10004,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 260,
+  "states": 5
+ },
+ {
+  "n": 10,
+  "seed": 10004,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 156,
+  "states": 3
+ },
+ {
+  "n": 10,
+  "seed": 10006,
+  "method": "euler",
+  "h": "1/2",
+  "status": "solved",
+  "steps": 2,
+  "bound_checks": 156,
+  "states": 3
+ },
+ {
+  "n": 10,
+  "seed": 10006,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 1,
+  "bound_checks": 104,
+  "states": 2
+ },
+ {
+  "n": 10,
+  "seed": 10006,
+  "method": "heun",
+  "h": "1",
+  "status": "solved",
+  "steps": 1,
+  "bound_checks": 104,
+  "states": 2
+ },
+ {
+  "n": 12,
+  "seed": 12000,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12000,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12000,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 189,
+  "states": 3
+ },
+ {
+  "n": 12,
+  "seed": 12001,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12001,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12001,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 189,
+  "states": 3
+ },
+ {
+  "n": 12,
+  "seed": 12002,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12002,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12002,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 189,
+  "states": 3
+ },
+ {
+  "n": 12,
+  "seed": 12003,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12003,
+  "method": "euler",
+  "h": "1",
+  "status": "solved",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12003,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 189,
+  "states": 3
+ },
+ {
+  "n": 12,
+  "seed": 12004,
+  "method": "euler",
+  "h": "1/2",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12004,
+  "method": "euler",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 4,
+  "bound_checks": 315,
+  "states": 5
+ },
+ {
+  "n": 12,
+  "seed": 12004,
+  "method": "heun",
+  "h": "1",
+  "status": "max_steps",
+  "steps": 2,
+  "bound_checks": 189,
+  "states": 3
+ }
+]

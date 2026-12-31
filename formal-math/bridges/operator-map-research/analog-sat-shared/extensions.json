@@ -1,0 +1,324 @@
+{
+ "larger": [
+  {
+   "n": 20,
+   "seed": 20000,
+   "status": "max_steps",
+   "steps": 60,
+   "precision": 32,
+   "live_nodes": 112474
+  },
+  {
+   "n": 20,
+   "seed": 20002,
+   "status": "max_steps",
+   "steps": 60,
+   "precision": 64,
+   "live_nodes": 113014
+  },
+  {
+   "n": 20,
+   "seed": 20004,
+   "status": "solved",
+   "steps": 4,
+   "precision": 32,
+   "live_nodes": 7402
+  },
+  {
+   "n": 20,
+   "seed": 20006,
+   "status": "solved",
+   "steps": 7,
+   "precision": 32,
+   "live_nodes": 13105
+  },
+  {
+   "n": 20,
+   "seed": 20007,
+   "status": "solved",
+   "steps": 3,
+   "precision": 32,
+   "live_nodes": 5494
+  },
+  {
+   "n": 40,
+   "seed": 40000,
+   "status": "time_cap",
+   "steps": 56,
+   "precision": 64,
+   "live_nodes": 212224
+  },
+  {
+   "n": 40,
+   "seed": 40002,
+   "status": "solved",
+   "steps": 9,
+   "precision": 32,
+   "live_nodes": 34025
+  },
+  {
+   "n": 40,
+   "seed": 40004,
+   "status": "time_cap",
+   "steps": 55,
+   "precision": 64,
+   "live_nodes": 208918
+  },
+  {
+   "n": 40,
+   "seed": 40005,
+   "status": "time_cap",
+   "steps": 56,
+   "precision": 64,
+   "live_nodes": 210712
+  },
+  {
+   "n": 40,
+   "seed": 40006,
+   "status": "time_cap",
+   "steps": 56,
+   "precision": 64,
+   "live_nodes": 211832
+  },
+  {
+   "n": 60,
+   "seed": 60000,
+   "status": "solved",
+   "steps": 10,
+   "precision": 32,
+   "live_nodes": 56500
+  },
+  {
+   "n": 60,
+   "seed": 60001,
+   "status": "time_cap",
+   "steps": 44,
+   "precision": 64,
+   "live_nodes": 250332
+  },
+  {
+   "n": 60,
+   "seed": 60002,
+   "status": "time_cap",
+   "steps": 44,
+   "precision": 64,
+   "live_nodes": 248634
+  },
+  {
+   "n": 60,
+   "seed": 60003,
+   "status": "time_cap",
+   "steps": 45,
+   "precision": 64,
+   "live_nodes": 256042
+  },
+  {
+   "n": 60,
+   "seed": 60004,
+   "status": "time_cap",
+   "steps": 45,
+   "precision": 64,
+   "live_nodes": 256410
+  }
+ ],
+ "smaller": [
+  {
+   "n": 6,
+   "seed": 6007,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 22,
+   "precision": 32,
+   "live_nodes": 13181
+  },
+  {
+   "n": 6,
+   "seed": 6007,
+   "h": "1/8",
+   "status": "solved",
+   "steps": 42,
+   "precision": 32,
+   "live_nodes": 25200
+  },
+  {
+   "n": 8,
+   "seed": 8000,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 46,
+   "precision": 64,
+   "live_nodes": 36377
+  },
+  {
+   "n": 8,
+   "seed": 8000,
+   "h": "1/8",
+   "status": "solved",
+   "steps": 89,
+   "precision": 128,
+   "live_nodes": 70432
+  },
+  {
+   "n": 8,
+   "seed": 8001,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 24,
+   "precision": 32,
+   "live_nodes": 18713
+  },
+  {
+   "n": 8,
+   "seed": 8001,
+   "h": "1/8",
+   "status": "solved",
+   "steps": 47,
+   "precision": 32,
+   "live_nodes": 36698
+  },
+  {
+   "n": 8,
+   "seed": 8001,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 24,
+   "precision": 32,
+   "live_nodes": 18713
+  },
+  {
+   "n": 8,
+   "seed": 8001,
+   "h": "1/8",
+   "status": "solved",
+   "steps": 47,
+   "precision": 32,
+   "live_nodes": 36698
+  },
+  {
+   "n": 8,
+   "seed": 8003,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 91,
+   "precision": 256,
+   "live_nodes": 71744
+  },
+  {
+   "n": 8,
+   "seed": 8003,
+   "h": "1/8",
+   "status": "time_cap",
+   "steps": 107,
+   "precision": 128,
+   "live_nodes": 84367
+  },
+  {
+   "n": 8,
+   "seed": 8003,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 91,
+   "precision": 256,
+   "live_nodes": 71744
+  },
+  {
+   "n": 8,
+   "seed": 8003,
+   "h": "1/8",
+   "status": "time_cap",
+   "steps": 107,
+   "precision": 128,
+   "live_nodes": 84367
+  },
+  {
+   "n": 10,
+   "seed": 10004,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 30,
+   "precision": 64,
+   "live_nodes": 29211
+  },
+  {
+   "n": 10,
+   "seed": 10004,
+   "h": "1/8",
+   "status": "solved",
+   "steps": 59,
+   "precision": 64,
+   "live_nodes": 57514
+  },
+  {
+   "n": 12,
+   "seed": 12002,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 38,
+   "precision": 64,
+   "live_nodes": 45097
+  },
+  {
+   "n": 12,
+   "seed": 12002,
+   "h": "1/8",
+   "status": "solved",
+   "steps": 76,
+   "precision": 64,
+   "live_nodes": 90278
+  },
+  {
+   "n": 12,
+   "seed": 12004,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 76,
+   "precision": 128,
+   "live_nodes": 90735
+  },
+  {
+   "n": 12,
+   "seed": 12004,
+   "h": "1/8",
+   "status": "time_cap",
+   "steps": 87,
+   "precision": 128,
+   "live_nodes": 103879
+  },
+  {
+   "n": 12,
+   "seed": 12004,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 76,
+   "precision": 128,
+   "live_nodes": 90735
+  },
+  {
+   "n": 12,
+   "seed": 12004,
+   "h": "1/8",
+   "status": "time_cap",
+   "steps": 87,
+   "precision": 128,
+   "live_nodes": 103879
+  },
+  {
+   "n": 12,
+   "seed": 12004,
+   "h": "1/4",
+   "status": "solved",
+   "steps": 76,
+   "precision": 128,
+   "live_nodes": 90735
+  },
+  {
+   "n": 12,
+   "seed": 12004,
+   "h": "1/8",
+   "status": "time_cap",
+   "steps": 88,
+   "precision": 128,
+   "live_nodes": 105074
+  }
+ ]
+}

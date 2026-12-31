@@ -1,0 +1,67 @@
+{
+ "level": 1,
+ "arity": "unary",
+ "reached_size": 10,
+ "log": [
+  "size 2: new classes 1, total 3, found 0, timeouts 0, t=0s",
+  "size 3: new classes 6, total 9, found 2, timeouts 0, t=0s",
+  "size 4: new classes 11, total 20, found 3, timeouts 0, t=0s",
+  "size 5: new classes 36, total 56, found 4, timeouts 0, t=0s",
+  "size 6: new classes 97, total 153, found 4, timeouts 0, t=0s",
+  "size 7: new classes 278, total 431, found 4, timeouts 0, t=1s",
+  "size 8: new classes 868, total 1299, found 5, timeouts 0, t=7s",
+  "size 9: new classes 2626, total 3925, found 5, timeouts 8, t=51s",
+  "size 10: new classes 8428, total 12353, found 6, timeouts 62, t=277s"
+ ],
+ "found": {
+  "inv": {
+   "size": 3,
+   "expr": "(1/x)",
+   "tree": "('div', ('1',), ('x',))"
+  },
+  "sqr": {
+   "size": 3,
+   "expr": "(x·x)",
+   "tree": "('mul', ('x',), ('x',))"
+  },
+  "half": {
+   "size": 4,
+   "expr": "(J(x)/x)",
+   "tree": "('div', ('J', ('x',)), ('x',))"
+  },
+  "minus": {
+   "size": 5,
+   "expr": "((1−1)−x)",
+   "tree": "('sub', ('sub', ('1',), ('1',)), ('x',))"
+  },
+  "artanh": {
+   "size": 8,
+   "expr": "J((1/(1−(x·x))))",
+   "tree": "('J', ('div', ('1',), ('sub', ('1',), ('mul', ('x',), ('x',)))))"
+  },
+  "ln": {
+   "size": 10,
+   "expr": "(J((1/(x−1)))∘(1−x))",
+   "tree": "('comp', ('J', ('div', ('1',), ('sub', ('x',), ('1',)))), ('sub', ('1',), ('x',)))"
+  }
+ },
+ "missing": [
+  "arccos",
+  "arcosh",
+  "arcsin",
+  "arctan",
+  "arsinh",
+  "cos",
+  "cosh",
+  "exp",
+  "sigma",
+  "sin",
+  "sinh",
+  "sqrt",
+  "tan",
+  "tanh"
+ ],
+ "timeouts": 62,
+ "calls": 34325,
+ "per_call_limit_s": 2.0
+}
