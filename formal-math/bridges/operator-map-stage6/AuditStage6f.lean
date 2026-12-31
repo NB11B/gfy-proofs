@@ -1,0 +1,8 @@
+import OperatorMapStage6f
+
+#print axioms OperatorMapStage6f.tendsto_harmonic_block_nat
+#print axioms OperatorMapStage6f.tendsto_prod_block_nat
+#print axioms OperatorMapStage6f.gauss_orbit_eq
+#print axioms OperatorMapStage6f.coupled2_mult_reaches_rpow_nat
+#print axioms OperatorMapStage6f.coupled2_mult_reaches_rpow_pos_rat
+#print axioms OperatorMapStage6f.halving_mult_cannot_reach_exp

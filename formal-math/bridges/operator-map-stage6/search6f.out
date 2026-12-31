@@ -1,0 +1,13 @@
+=== FAMILY 1: Multiplicative a' = a * P(x,b)/Q(x,b), b' = b + 1 ===
+  [MULT HIT] P=(0+1b+1x)(-1+2b+2x) / Q=(0+1b+2x)(-1+2b+0x) -> rate=1.3862943587 (B=3.9999999904)
+  [MULT HIT] P=(0+1b+2x)(-1+2b+0x) / Q=(0+1b+1x)(-1+2b+2x) -> rate=-1.3862943605 (B=0.2500000001)
+  [MULT HIT] P=(-1+2b+0x)(0+2b+2x) / Q=(-1+2b+1x)(0+2b+1x) -> rate=-0.6931471804 (B=0.5000000001)
+  [MULT HIT] P=(-1+2b+1x)(0+2b+1x) / Q=(-1+2b+0x)(0+2b+2x) -> rate=0.6931471802 (B=1.9999999992)
+Family 1 summary: tested=21956 valid degree-matched pairs, total_hits=10, distinct_rates=4
+
+=== FAMILY 2: Affine a' = alpha(x,b)*a + beta(x,b), b' = b + 1 ===
+Family 2 summary: tested=22680, total_hits=0, distinct_rates=0
+
+=== FAMILY 3: Forward Mobius a' = (A a + B)/(C a + D), b' = b + 1 ===
+Family 3 summary: tested=11556, total_hits=0, distinct_rates=0
+

@@ -1,0 +1,6 @@
+'OperatorMapStage6e.abs_log_one_add_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6e.tendsto_harmonic_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6e.tendsto_prod_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6e.legendre_orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6e.coupled2_mult_reaches_rpow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6e.coupled2_mult_reaches_exp_over_R' depends on axioms: [propext, Classical.choice, Quot.sound]

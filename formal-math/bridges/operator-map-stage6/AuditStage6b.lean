@@ -1,0 +1,15 @@
+import OperatorMapStage6b
+
+#print axioms OperatorMapStage6b.coupled2_additive_xfree_den_is_poly
+#print axioms OperatorMapStage6b.coupled2_additive_xfree_den_algebraic
+#print axioms OperatorMapStage6b.coupled2_additive_poly_denom_cannot_reach_exp
+#print axioms OperatorMapStage6b.coupled2_mult_odd_deg_cannot_reach_exp
+#print axioms OperatorMapStage6b.coupled2_mult_unif_bound_cannot_reach_exp
+#print axioms OperatorMapStage6b.coupled2_halving_leading_obstruction
+#print axioms OperatorMapStage6b.coupled3_artanh_strict
+#print axioms OperatorMapStage6b.coupled3_artanh_tendsto
+#print axioms OperatorMapStage6b.coupled3_sinh_strict
+#print axioms OperatorMapStage6b.coupled3_cosh_strict
+#print axioms OperatorMapStage6b.familyA_ratStart_cannot_reach_arctan
+#print axioms OperatorMapStage6b.familyA_ratStart_cannot_reach_arcsin
+#print axioms OperatorMapStage6b.familyA_ratStart_cannot_reach_arccos

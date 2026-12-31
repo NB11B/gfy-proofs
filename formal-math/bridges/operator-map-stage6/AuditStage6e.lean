@@ -1,0 +1,8 @@
+import OperatorMapStage6e
+
+#print axioms OperatorMapStage6e.abs_log_one_add_sub_le
+#print axioms OperatorMapStage6e.tendsto_harmonic_block
+#print axioms OperatorMapStage6e.tendsto_prod_block
+#print axioms OperatorMapStage6e.legendre_orbit_eq
+#print axioms OperatorMapStage6e.coupled2_mult_reaches_rpow_two
+#print axioms OperatorMapStage6e.coupled2_mult_reaches_exp_over_R

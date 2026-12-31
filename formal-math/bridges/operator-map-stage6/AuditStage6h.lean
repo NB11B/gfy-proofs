@@ -1,0 +1,18 @@
+import OperatorMapStage6h
+
+#print axioms OperatorMapStage6h.one_var_iterate_eq_pow_mul
+#print axioms OperatorMapStage6h.euler_fixed_step_orbit
+#print axioms OperatorMapStage6h.trapezoid_fixed_step_orbit
+#print axioms OperatorMapStage6h.one_var_fixed_step_limit_ne_exp
+#print axioms OperatorMapStage6h.one_var_rational_convergent_limit_fixed
+#print axioms OperatorMapStage6h.one_var_rational_convergent_cannot_reach_exp
+#print axioms OperatorMapStage6h.jointly_convergent_coupled_limit_fixed_point
+#print axioms OperatorMapStage6h.euler_step_xn_tendsto_exp
+#print axioms OperatorMapStage6h.harmonic_clock_orbit
+#print axioms OperatorMapStage6h.picard_exp_fixed_point
+#print axioms OperatorMapStage6h.picardIter_eq_taylorPartial
+#print axioms OperatorMapStage6h.picardIter_tendsto_exp
+#print axioms OperatorMapStage6h.picard_fixed_point_unique
+#print axioms OperatorMapStage6h.volterra_iterate_bound
+#print axioms OperatorMapStage6h.picardIter_diff_bound
+#print axioms OperatorMapStage6h.picardIter_error_bound

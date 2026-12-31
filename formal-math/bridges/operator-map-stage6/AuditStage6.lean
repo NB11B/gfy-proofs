@@ -1,0 +1,18 @@
+import OperatorMapStage6
+
+#print axioms OperatorMapStage6.coupled3_arctan_strict
+#print axioms OperatorMapStage6.arctanCoupled3_denoms_pos
+#print axioms OperatorMapStage6.arcsin_domain_iff
+#print axioms OperatorMapStage6.arcsin_comp_denom_pos
+#print axioms OperatorMapStage6.arcsin_via_arctan_sqrt_strict
+#print axioms OperatorMapStage6.arccos_via_arcsin_strict
+#print axioms OperatorMapStage6.arccos_via_arctan_arcsin_strict
+#print axioms OperatorMapStage6.hypot_m1_strict
+#print axioms OperatorMapStage6.familyA_cannot_reach_arctan
+#print axioms OperatorMapStage6.familyA_cannot_reach_arcsin
+#print axioms OperatorMapStage6.familyA_cannot_reach_arccos
+#print axioms OperatorMapStage6.coupled2_convergent_fixed_point
+#print axioms OperatorMapStage6.coupled2_counter_leading_obstruction
+#print axioms OperatorMapStage6.coupled2_eulerProd_tendsto
+#print axioms OperatorMapStage6.coupled2_eulerProd_not_algebraic
+#print axioms OperatorMapStage6.coupled3_arctan_no_zero_strict

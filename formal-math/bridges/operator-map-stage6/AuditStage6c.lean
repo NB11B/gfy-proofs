@@ -1,0 +1,9 @@
+import OperatorMapStage6c
+
+#print axioms OperatorMapStage6c.coupled2_divergent_leading_obstruction
+#print axioms OperatorMapStage6c.coupled2_divergent_cannot_reach_exp
+#print axioms OperatorMapStage6c.coprime_fractionRing_elim
+#print axioms OperatorMapStage6c.coupled2_convergent_coprime_algebraic
+#print axioms OperatorMapStage6c.coupled2_convergent_coprime_cannot_reach_exp
+#print axioms OperatorMapStage6c.coupled2_many_accum_algebraic
+#print axioms OperatorMapStage6c.coupled2_many_accum_cannot_reach_exp

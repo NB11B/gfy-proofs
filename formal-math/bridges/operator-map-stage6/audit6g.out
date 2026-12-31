@@ -1,0 +1,7 @@
+'OperatorMapStage6g.tendsto_prod_one_add_mul_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6g.fractional_growth_compound_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6g.fractional_growth_block_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6g.ln2Step_orbit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6g.ln2_two_var_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6g.chained_exp_all_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6g.coupled2_mult_reaches_DT_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

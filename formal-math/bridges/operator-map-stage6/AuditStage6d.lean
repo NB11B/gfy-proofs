@@ -1,0 +1,7 @@
+import OperatorMapStage6d
+
+#print axioms OperatorMapStage6d.isPreconnected_compl_countable
+#print axioms OperatorMapStage6d.exists_avoiding_roots_on_unit_interval
+#print axioms OperatorMapStage6d.deg_k_gap_of_additive_conv
+#print axioms OperatorMapStage6d.coupled2_additive_arbitrary_rat_cannot_reach_exp
+#print axioms OperatorMapStage6d.skew_indep_attracting_const

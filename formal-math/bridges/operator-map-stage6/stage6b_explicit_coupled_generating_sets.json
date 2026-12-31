@@ -1,0 +1,442 @@
+{
+  "proved_strict": {
+    "min_size": 3,
+    "zero_in_degree_in_regime": [],
+    "sample_sets": [
+      [
+        "div",
+        "mul",
+        "sub"
+      ],
+      [
+        "inv",
+        "mul",
+        "sub"
+      ],
+      [
+        "exp",
+        "logx",
+        "mul"
+      ],
+      [
+        "exp",
+        "logx",
+        "pow"
+      ]
+    ]
+  },
+  "proved_all_equiv": {
+    "min_size": 2,
+    "zero_in_degree_in_regime": [],
+    "sample_sets": [
+      [
+        "div",
+        "sub"
+      ],
+      [
+        "mul",
+        "sub"
+      ],
+      [
+        "exp",
+        "logx"
+      ]
+    ]
+  },
+  "rational_seeds": {
+    "div;mul;sub": {
+      "proved_strict_count": 28,
+      "proved_strict_missing": [],
+      "proved_all_equiv_count": 28,
+      "proved_all_equiv_missing": [],
+      "strict_steps": [
+        {
+          "step": 1,
+          "target": "minus",
+          "deps": [
+            "div",
+            "sub"
+          ],
+          "source": "stage4_explicit_A_1var",
+          "lean_theorem": "OperatorMapStage4.fixed_point_minus_strict"
+        },
+        {
+          "step": 2,
+          "target": "sqr",
+          "deps": [
+            "mul"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMap.strict_basis_sqr"
+        },
+        {
+          "step": 3,
+          "target": "inv",
+          "deps": [
+            "div"
+          ],
+          "source": "stage3",
+          "lean_theorem": "OperatorMapStage3.inv_via_div_one"
+        },
+        {
+          "step": 4,
+          "target": "half",
+          "deps": [
+            "div"
+          ],
+          "source": "stage3",
+          "lean_theorem": "OperatorMapStage3.half_via_div_two"
+        },
+        {
+          "step": 5,
+          "target": "add",
+          "deps": [
+            "minus",
+            "sub"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMap.strict_basis_add"
+        },
+        {
+          "step": 6,
+          "target": "avg",
+          "deps": [
+            "half",
+            "sub"
+          ],
+          "source": "stage3",
+          "lean_theorem": "OperatorMapStage3.avg_via_sub_half_sub"
+        },
+        {
+          "step": 7,
+          "target": "arctan",
+          "deps": [
+            "add",
+            "div",
+            "mul"
+          ],
+          "source": "stage6_explicit_m3",
+          "lean_theorem": "OperatorMapStage6.coupled3_arctan_no_zero_strict;OperatorMapStage6.arctanCoupled3_denoms_pos"
+        },
+        {
+          "step": 8,
+          "target": "exp",
+          "deps": [
+            "add",
+            "div",
+            "mul",
+            "sub"
+          ],
+          "source": "recheck5_explicit_m3",
+          "lean_theorem": "RecheckStage5.coupled3_exp_strict"
+        },
+        {
+          "step": 9,
+          "target": "cos",
+          "deps": [
+            "add",
+            "div",
+            "mul",
+            "sub"
+          ],
+          "source": "recheck5_explicit_m3",
+          "lean_theorem": "RecheckStage5.coupled3_cos_strict"
+        },
+        {
+          "step": 10,
+          "target": "sin",
+          "deps": [
+            "add",
+            "div",
+            "minus",
+            "mul",
+            "sub"
+          ],
+          "source": "recheck5_explicit_m3",
+          "lean_theorem": "RecheckStage5.coupled3_sin_strict"
+        },
+        {
+          "step": 11,
+          "target": "sinh",
+          "deps": [
+            "add",
+            "div",
+            "mul",
+            "sub"
+          ],
+          "source": "stage6b_explicit_m3",
+          "lean_theorem": "OperatorMapStage6b.coupled3_sinh_strict"
+        },
+        {
+          "step": 12,
+          "target": "cosh",
+          "deps": [
+            "add",
+            "div",
+            "mul",
+            "sub"
+          ],
+          "source": "stage6b_explicit_m3",
+          "lean_theorem": "OperatorMapStage6b.coupled3_cosh_strict"
+        },
+        {
+          "step": 13,
+          "target": "artanh",
+          "deps": [
+            "add",
+            "half",
+            "inv",
+            "mul",
+            "sub"
+          ],
+          "source": "stage6b_explicit_m3",
+          "lean_theorem": "OperatorMapStage6b.coupled3_artanh_strict;OperatorMapStage6b.coupled3_artanh_tendsto"
+        },
+        {
+          "step": 14,
+          "target": "hypot",
+          "deps": [
+            "add",
+            "avg",
+            "div",
+            "mul"
+          ],
+          "source": "stage6_explicit_m1",
+          "lean_theorem": "OperatorMapStage6.hypot_m1_strict"
+        },
+        {
+          "step": 15,
+          "target": "sqrt",
+          "deps": [
+            "avg",
+            "div"
+          ],
+          "source": "stage4_explicit_A_1var",
+          "lean_theorem": "OperatorMapStage4.heron_sqrt_strict;OperatorMapStage4.heron_no_limit_neg;OperatorMapStage4.heron_sqrt_converges_iff"
+        },
+        {
+          "step": 16,
+          "target": "tan",
+          "deps": [
+            "cos",
+            "div",
+            "sin"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMapStage2.tan_via_div_sin_cos"
+        },
+        {
+          "step": 17,
+          "target": "tanh",
+          "deps": [
+            "cosh",
+            "div",
+            "sinh"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMapStage2.tanh_via_div_sinh_cosh"
+        },
+        {
+          "step": 18,
+          "target": "sigma",
+          "deps": [
+            "avg",
+            "half",
+            "tanh"
+          ],
+          "source": "stage3",
+          "lean_theorem": "OperatorMapStage3.sigma_via_avg_tanh_half"
+        },
+        {
+          "step": 19,
+          "target": "arsinh",
+          "deps": [
+            "arctan",
+            "artanh",
+            "sin"
+          ],
+          "source": "stage3",
+          "lean_theorem": "OperatorMapStage3.arsinh_via_artanh_sin_arctan"
+        },
+        {
+          "step": 20,
+          "target": "ln",
+          "deps": [
+            "artanh",
+            "avg",
+            "inv",
+            "mul",
+            "sub"
+          ],
+          "source": "stage5_composition",
+          "lean_theorem": "OperatorMapStage5.composition_ln_strict"
+        },
+        {
+          "step": 21,
+          "target": "arcsin",
+          "deps": [
+            "add",
+            "arctan",
+            "div",
+            "mul",
+            "sqrt",
+            "sub"
+          ],
+          "source": "stage6_composition",
+          "lean_theorem": "OperatorMapStage6.arcsin_partial_route_exact"
+        },
+        {
+          "step": 22,
+          "target": "logx",
+          "deps": [
+            "div",
+            "ln"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMapStage2.logx_via_div_ln"
+        },
+        {
+          "step": 23,
+          "target": "pow",
+          "deps": [
+            "exp",
+            "ln",
+            "mul"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMapStage2.pow_via_exp_mul_ln"
+        },
+        {
+          "step": 24,
+          "target": "arcosh",
+          "deps": [
+            "add",
+            "ln",
+            "mul",
+            "sqrt",
+            "sub"
+          ],
+          "source": "stage2",
+          "lean_theorem": "OperatorMapStage2.arcosh_via_ln_sqrt"
+        },
+        {
+          "step": 25,
+          "target": "arccos",
+          "deps": [
+            "arcsin",
+            "sub"
+          ],
+          "source": "stage6_supplied",
+          "lean_theorem": "OperatorMapStage6.arccos_partial_route_exact"
+        }
+      ]
+    },
+    "inv;mul;sub": {
+      "proved_strict_count": 28,
+      "proved_strict_missing": [],
+      "proved_all_equiv_count": 28,
+      "proved_all_equiv_missing": [],
+      "strict_steps": []
+    },
+    "avg;div;mul;sub": {
+      "proved_strict_count": 28,
+      "proved_strict_missing": [],
+      "proved_all_equiv_count": 28,
+      "proved_all_equiv_missing": [],
+      "strict_steps": []
+    },
+    "add;div;mul": {
+      "proved_strict_count": 10,
+      "proved_strict_missing": [
+        "arccos",
+        "arcosh",
+        "arcsin",
+        "arsinh",
+        "artanh",
+        "cos",
+        "cosh",
+        "exp",
+        "ln",
+        "logx",
+        "minus",
+        "pow",
+        "sigma",
+        "sin",
+        "sinh",
+        "sub",
+        "tan",
+        "tanh"
+      ],
+      "proved_all_equiv_count": 10,
+      "proved_all_equiv_missing": [
+        "arccos",
+        "arcosh",
+        "arcsin",
+        "arsinh",
+        "artanh",
+        "cos",
+        "cosh",
+        "exp",
+        "ln",
+        "logx",
+        "minus",
+        "pow",
+        "sigma",
+        "sin",
+        "sinh",
+        "sub",
+        "tan",
+        "tanh"
+      ],
+      "strict_steps": []
+    },
+    "div;sub": {
+      "proved_strict_count": 8,
+      "proved_strict_missing": [
+        "arccos",
+        "arcosh",
+        "arcsin",
+        "arctan",
+        "arsinh",
+        "artanh",
+        "cos",
+        "cosh",
+        "exp",
+        "hypot",
+        "ln",
+        "logx",
+        "mul",
+        "pow",
+        "sigma",
+        "sin",
+        "sinh",
+        "sqr",
+        "tan",
+        "tanh"
+      ],
+      "proved_all_equiv_count": 28,
+      "proved_all_equiv_missing": [],
+      "strict_steps": []
+    },
+    "exp;logx": {
+      "proved_strict_count": 16,
+      "proved_strict_missing": [
+        "arccos",
+        "arcosh",
+        "arcsin",
+        "arctan",
+        "arsinh",
+        "cos",
+        "hypot",
+        "mul",
+        "pow",
+        "sin",
+        "sqr",
+        "tan"
+      ],
+      "proved_all_equiv_count": 28,
+      "proved_all_equiv_missing": [],
+      "strict_steps": []
+    }
+  }
+}

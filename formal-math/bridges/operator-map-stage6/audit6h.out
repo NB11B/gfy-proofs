@@ -1,0 +1,20 @@
+'OperatorMapStage6h.one_var_iterate_eq_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.euler_fixed_step_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.trapezoid_fixed_step_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.one_var_fixed_step_limit_ne_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.one_var_rational_convergent_limit_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.one_var_rational_convergent_cannot_reach_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperatorMapStage6h.jointly_convergent_coupled_limit_fixed_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperatorMapStage6h.euler_step_xn_tendsto_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.harmonic_clock_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.picard_exp_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.picardIter_eq_taylorPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.picardIter_tendsto_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.picard_fixed_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.volterra_iterate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.picardIter_diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6h.picardIter_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

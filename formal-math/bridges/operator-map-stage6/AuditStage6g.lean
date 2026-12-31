@@ -1,0 +1,9 @@
+import OperatorMapStage6g
+
+#print axioms OperatorMapStage6g.tendsto_prod_one_add_mul_of_weights
+#print axioms OperatorMapStage6g.fractional_growth_compound_exp
+#print axioms OperatorMapStage6g.fractional_growth_block_rpow
+#print axioms OperatorMapStage6g.ln2Step_orbit_eq
+#print axioms OperatorMapStage6g.ln2_two_var_sum
+#print axioms OperatorMapStage6g.chained_exp_all_real
+#print axioms OperatorMapStage6g.coupled2_mult_reaches_DT_ratio

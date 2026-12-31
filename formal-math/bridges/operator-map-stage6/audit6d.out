@@ -1,0 +1,7 @@
+'OperatorMapStage6d.isPreconnected_compl_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6d.exists_avoiding_roots_on_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6d.deg_k_gap_of_additive_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperatorMapStage6d.coupled2_additive_arbitrary_rat_cannot_reach_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OperatorMapStage6d.skew_indep_attracting_const' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+=== FAMILY 1B: Unfactored Degree-2 Multiplicative (includes irreducible quadratics) ===
+  [MULT-1B HIT] Q=4b^2+(-2+4x)b+(0+-2x+0x^2), P-Q=0+1x+1x^2 -> rate=0.6931471802 (B=1.9999999992)
+  [MULT-1B HIT] Q=4b^2+(-2+4x)b+(0+-1x+1x^2), P-Q=0+-1x+-1x^2 -> rate=-0.6931471804 (B=0.5000000001)
+Family 1B summary: tested=58440, total_hits=2, distinct_rates=2
+
+=== FAMILY 1C: Degree-3 Gauss-Multiplication Check (r = 3, 4, 5) ===
+  r=2: ok=1, rate=0.6931471794 (ln 2 = 0.6931471806), B=1.9999999978
+  r=3: ok=1, rate=1.0986122872 (ln 3 = 1.0986122887), B=2.9999999956
+  r=4: ok=1, rate=1.3862943595 (ln 4 = 1.3862943611), B=3.9999999933
+  r=5: ok=1, rate=1.6094379107 (ln 5 = 1.6094379124), B=4.9999999911
+
+=== FAMILY 3B: Wider Forward Mobius (O(1/b) + O(1/b^2) matrix perturbations) ===
+Family 3B summary: tested=17496, total_hits=0
+
+=== FAMILY 4: Nonlinear in a (b'=b+1) & Non-counter b' (b'=b/2, 2b, b+a) ===
+Family 4 summary: tested=2472, total_hits=0
+

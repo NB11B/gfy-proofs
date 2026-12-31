@@ -390,6 +390,8 @@ def compile_extra(label, root, mods, umbrella):
     extra_e = []
     if label == "operator-map-stage5-recheck":
         extra_e = [os.path.join(work, "oleans_operator-map-stage5"), os.path.join(work, "oleans_operator-map-stage4")]
+    if label == "operator-map-stage6":
+        extra_e = [os.path.join(work, "oleans_operator-map-stage5"), os.path.join(work, "oleans_operator-map-stage4")]
     env_e = dict(os.environ, LEAN_PATH=":".join([olean_e] + extra_e + base))
     for m in mods:
         rel = m.replace(".", "/") + ".lean"
@@ -468,6 +470,16 @@ if os.path.isdir(S5_DIR):
 RC_DIR = os.path.join(S5_DIR, "recheck")
 if os.path.isdir(RC_DIR):
     extra_files += compile_extra("operator-map-stage5-recheck", RC_DIR, ["RecheckStage5"], "RecheckStage5")
+S6_DIR = os.path.join(D, "operator-map-stage6")
+if os.path.isdir(S6_DIR):
+    extra_files += compile_extra(
+        "operator-map-stage6", S6_DIR,
+        ["OperatorMapStage6", "OperatorMapStage6b", "OperatorMapStage6c", "OperatorMapStage6d",
+         "OperatorMapStage6e", "OperatorMapStage6f", "OperatorMapStage6g", "OperatorMapStage6h",
+         "AuditStage6", "AuditStage6b", "AuditStage6c", "AuditStage6d",
+         "AuditStage6e", "AuditStage6f", "AuditStage6g", "AuditStage6h", "OperatorMapStage6All"],
+        "OperatorMapStage6All",
+    )
 if os.path.isdir(SUB2_DIR):
     extra_files += compile_extra(
         "subspace-bridge-2", SUB2_DIR,

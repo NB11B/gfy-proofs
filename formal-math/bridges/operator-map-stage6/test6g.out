@@ -1,0 +1,52 @@
+=== 1A. Continued-fraction convergents of e (rational bases p/q near e) ===
+  p/q = 2/1  (a_n=2),  |p/q - e| < 1/1,  b-degree = 3
+  p/q = 3/1  (a_n=1),  |p/q - e| < 1/3,  b-degree = 4
+  p/q = 8/3  (a_n=2),  |p/q - e| < 1/19,  b-degree = 11
+  p/q = 11/4  (a_n=1),  |p/q - e| < 1/31,  b-degree = 15
+  p/q = 19/7  (a_n=1),  |p/q - e| < 1/250,  b-degree = 26
+  p/q = 87/32  (a_n=4),  |p/q - e| < 1/2135,  b-degree = 119
+  p/q = 106/39  (a_n=1),  |p/q - e| < 1/3002,  b-degree = 145
+  p/q = 193/71  (a_n=1),  |p/q - e| < 1/35675,  b-degree = 264
+  p/q = 1264/465  (a_n=6),  |p/q - e| < 1/442758,  b-degree = 1729
+  p/q = 1457/536  (a_n=1),  |p/q - e| < 1/570245,  b-degree = 1993
+
+=== 1B. Continued-fraction convergents of 1/ln(2) (exponents p/q so 2^(p/q * x) approx e^x) ===
+  p/q = 1/1  (a_n=1),  |(p/q)ln2 - 1| < 1/3,  |2^(p/q) - e| < 1/1,  b-degree = 2 (via x -> (1/1)x)
+  p/q = 3/2  (a_n=2),  |(p/q)ln2 - 1| < 1/25,  |2^(p/q) - e| < 1/9,  b-degree = 2 (via x -> (3/2)x)
+  p/q = 10/7  (a_n=3),  |(p/q)ln2 - 1| < 1/102,  |2^(p/q) - e| < 1/37,  b-degree = 2 (via x -> (10/7)x)
+  p/q = 13/9  (a_n=1),  |(p/q)ln2 - 1| < 1/824,  |2^(p/q) - e| < 1/303,  b-degree = 2 (via x -> (13/9)x)
+  p/q = 88/61  (a_n=6),  |(p/q)ln2 - 1| < 1/20012,  |2^(p/q) - e| < 1/7362,  b-degree = 2 (via x -> (88/61)x)
+  p/q = 277/192  (a_n=3),  |(p/q)ln2 - 1| < 1/108534,  |2^(p/q) - e| < 1/39927,  b-degree = 2 (via x -> (277/192)x)
+  p/q = 365/253  (a_n=1),  |(p/q)ln2 - 1| < 1/197796,  |2^(p/q) - e| < 1/72765,  b-degree = 2 (via x -> (365/253)x)
+  p/q = 642/445  (a_n=1),  |(p/q)ln2 - 1| < 1/908312,  |2^(p/q) - e| < 1/334149,  b-degree = 2 (via x -> (642/445)x)
+  p/q = 1649/1143  (a_n=2),  |(p/q)ln2 - 1| < 1/3819463,  |2^(p/q) - e| < 1/1405102,  b-degree = 2 (via x -> (1649/1143)x)
+
+=== 1C. Continued-fraction convergents of 1/ln(3) (exponents p/q so 3^(p/q * x) approx e^x) ===
+  p/q = 0/1  (a_n=0),  |(p/q)ln3 - 1| < 1/1,  |3^(p/q) - e| < 1/0,  b-degree = 3 (via x -> (0/1)x)
+  p/q = 1/1  (a_n=1),  |(p/q)ln3 - 1| < 1/10,  |3^(p/q) - e| < 1/3,  b-degree = 3 (via x -> (1/1)x)
+  p/q = 10/11  (a_n=10),  |(p/q)ln3 - 1| < 1/792,  |3^(p/q) - e| < 1/291,  b-degree = 3 (via x -> (10/11)x)
+  p/q = 71/78  (a_n=7),  |(p/q)ln3 - 1| < 1/52971,  |3^(p/q) - e| < 1/19486,  b-degree = 3 (via x -> (71/78)x)
+  p/q = 649/713  (a_n=9),  |(p/q)ln3 - 1| < 1/1141431,  |3^(p/q) - e| < 1/419909,  b-degree = 3 (via x -> (649/713)x)
+  p/q = 1369/1504  (a_n=2),  |(p/q)ln3 - 1| < 1/6738754,  |3^(p/q) - e| < 1/2479049,  b-degree = 3 (via x -> (1369/1504)x)
+  p/q = 3387/3721  (a_n=2),  |(p/q)ln3 - 1| < 1/20871532,  |3^(p/q) - e| < 1/7678207,  b-degree = 3 (via x -> (3387/3721)x)
+  p/q = 4756/5225  (a_n=1),  |(p/q)ln3 - 1| < 1/116355380,  |3^(p/q) - e| < 1/42804752,  b-degree = 3 (via x -> (4756/5225)x)
+  p/q = 17655/19396  (a_n=3),  |(p/q)ln3 - 1| < 1/445224657,  |3^(p/q) - e| < 1/163788998,  b-degree = 3 (via x -> (17655/19396)x)
+
+=== 1D. Best D/T smooth ratios 2^d * 3^t near e (for |d|+|t| <= 80) ===
+  2^(0) * 3^(1) = 3/1,  |B - e| < 1/3,  |ln B - 1| < 1/10,  b-degree = 3
+  2^(3) * 3^(-1) = 8/3,  |B - e| < 1/19,  |ln B - 1| < 1/52,  b-degree = 9
+  2^(-16) * 3^(11) = 177147/65536,  |B - e| < 1/65,  |ln B - 1| < 1/177,  b-degree = 65
+
+=== 2A. Non-counter b' = 2b: exact rational Taylor series of prod_{k>=1} (1 + x/2^k) ===
+  prod_{k>=1} (1 + x/2^k) = 1 + (1)*x + (1/3)*x^2 + ...  vs  e^x = 1 + 1*x + (1/2)*x^2 + ...
+  Discrepancy at x^2: 1/3 != 1/2 (difference = 1/6)
+
+=== 2B. Counter sum-1 weights w_k = 1/(k(k+1)) without max w_k -> 0 ===
+  prod_{k>=1} (1 + x/(k(k+1))): sum w_k = 1, sum w_k^2 = pi^2/3 - 3, c2 = 2 - pi^2/6 != 1/2
+  Exact lower bound on x^2 discrepancy: |c2 - 1/2| > 1/7
+
+=== 2C. Superlinear branch gap verification: P(z,k) = (k+z^2)^2 + z^3, Q(z,k) = (k+z^2)^2 ===
+  z = 10:  |log(G(z))/z - 1| < 1/48  (matches Stirling z - 1/(2z) + O(1/z^2), growth rate c = 1 with ZERO logs!)
+  z = 20:  |log(G(z))/z - 1| < 1/106  (matches Stirling z - 1/(2z) + O(1/z^2), growth rate c = 1 with ZERO logs!)
+  z = 40:  |log(G(z))/z - 1| < 1/225  (matches Stirling z - 1/(2z) + O(1/z^2), growth rate c = 1 with ZERO logs!)
+  At z = 1: exact G(1) = sinh(pi)/(2*pi) != e  (|G(1) - e| > 1/2)
