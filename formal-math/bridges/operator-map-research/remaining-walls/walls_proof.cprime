@@ -231,3 +231,15 @@ print(p2);
 print(p3);
 print(p4);
 print(t1);
+
+// Exit status: 0 only if P1-P4 returned 1 and the tamper control t1 returned 0; otherwise exit 1.
+ratio failures = 0;
+if (p1 != 1) { failures = failures + 1; }
+if (p2 != 1) { failures = failures + 1; }
+if (p3 != 1) { failures = failures + 1; }
+if (p4 != 1) { failures = failures + 1; }
+if (t1 != 0) { failures = failures + 1; }
+if (failures != 0) {
+    ratio hz = halt(1);
+}
+ratio hz0 = halt(0);

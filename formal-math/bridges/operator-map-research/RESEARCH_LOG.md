@@ -162,3 +162,32 @@ Rows below through DD closure are in that commit; DD extension and stage 10 are 
 - #print axioms: Q's field instance uses only [propext, Quot.sound]. The other 18 declarations also use Classical.choice, which comes from `by_cases` in SkewPoly.lean. These are Lean's three standard axioms, so the result is not axiom-free the way formal-completion was, and Classical.choice could be removed by using decidable `if`.
 - Non-triviality: the _hom theorems conclude that some nonzero Lₙ annihilates fₙ, which is a real claim on FPS (not every series is D-finite). Takagi uses the tracked (Lₙfₙ = Qₙ(R₀)) version.
 - Still [paper]: multi-generator K⟨D, S₁..S_k⟩ (exists only in Mathlib), and actions on Q((x))/analytic spaces (the current actions are on Q(x) and on FPS).
+
+## 2027-01-01 3:40 PM ET: Review of OpenAI five-paper N-body family (/workspace/research/nbody-review/REVIEW.md)
+- Sources saved to refs-public/openai-nbody/ (openai/math commit a2bbc6f): Papers I–V, 894 pages, plus Lean scope note and comparator files; Lean sources sparse-cloned to nbody-review/oai-lean-src (1,428 files, 784,296 lines, Lean v4.34.1, Mathlib d13f23b7).
+- Key statements: I Thm 1.1 (a.e. complete for N ≤ 5; positive-volume finite-time escape to infinity for N ≥ 6; a.e. asymptotic velocities for N ≤ 4; positive-volume superhyperbolic escape for N ≥ 5); IV Thm 1.1/Cor 1.2 (decoded one-coordinate law = universal prefix-machine output law, survival = Ω, for N ≥ 6); IV Thm 1.3 (hierarchy ladder); V Thm 1.34 (entanglement entropy diverges as h → 0), V Thm 1.36 (detector size modulus = halting problem).
+- Lean: six comparator challenges; source scan finds 0 sorry, 0 axiom declarations, 0 native_decide. Comparator statement files typecheck against cached Mathlib at the same commit; statements textually match the solution modules. Proofs themselves NOT compiled or kernel-checked. Lean halting theorem is narrower (equal masses 1/n, Gaussian) than Paper IV.
+- Computer-assisted: four checks in Paper II (mass_coverage.cpp, V.cpp, fold/main.cpp, ufold.py); Lean appears to replace them with kernel-evaluated certificates (not compiled).
+- My exact checks (nbody-review/checks.py): decoder table of IV Fig. 1 reproduced; band shares 2^(−(n+1)); flux-table exponents reproduced; six-body 3D power 4 and five-body 3D power 9/8 reproduced; geometric remaining-time sum finite (limit 2 for ratio 1/2).
+- Hype: "prints the exact output distribution" and "blows up quantum entanglement" are overstatements; distributional and semiclassical-limit statements only.
+- Bridges proposed (interpretation only): 5→6 computability threshold as a wall; scattering flux maps as transfer operators (M10); jump ladder as meta-operators; Ω randomness vs D-finite boundary kept distinct. Three follow-up experiments proposed, not run.
+- Not committed or pushed.
+
+## 2027-01-01 3:49 PM ET: Six-body bridge experiments (/workspace/research/nbody-experiments/EXPERIMENTS.md)
+- Preregistration PREDICTIONS.md locked at 3:44:45 PM ET, SHA-256 22a12d8984b59af51236d162f75e0f6cacbf1a00a35e7b3e99fe92aa54f4cbfa (still OK after the runs). Experiment 3 was sharpened before locking to a checkable criterion.
+- Exp 1 decoder-band occupancy: HIT. Geometric placement a=1/2 gives word masses 5/6, 2/15, 8/255, 128/65535; toy stage placement reproduces machine output weights. Consistency check only.
+- Exp 2 flux scaling: MISS as locked. P2a, P2b, P2d HIT; P2c failed on 10 rows (N=7 plane, N=8..12 both dimensions) because the preregistration omitted the paper's hypothesis p > 2. Post-hoc (unscored) with p > max(2, p_*) all rows match Table 1.
+- Exp 3 jump ladder: MISS for the claim that each rung is one fixed meta-operator. Jump level rises by 1 each step, but the complement flag flips at steps 2 and 4 only, and no catalog operator M1–M10 acts on oracles.
+- C′ certificates C1–C7 all pass (clean rebuild); 7/7 tamper controls rejected. No Lean added.
+- Not committed or pushed.
+
+## 2027-01-01 3:52 PM ET: Review of the six-body experiments (Grok Bot)
+- The preregistration hash still verifies (22a12d89…, locked 3:44:45 PM). The score stands: Exp 1 HIT, Exp 2 MISS as locked (the prereg left out the paper's p > 2 condition; the post-hoc check with it matches but is unscored), Exp 3 MISS.
+- Rebuilt nbody_checks.cprime with the C′ compiler: 7/7 print 1. Each of the 7 tampered copies prints 0 at exactly its tampered check. Caveat: these programs always exit with status 0, so rejection shows up in what they print, not in the exit status.
+
+## 2027-01-01 4:25 PM ET: Six-body results mapped into the operator map (/workspace/research/nbody-experiments/MAP_INTEGRATION.md)
+- Exit status fixed with `halt`: `nbody_checks.cprime` and its 7 tampered copies, `transfer-layer/transfer_proofs.cprime`, `remaining-walls/walls_proof.cprime`, and `/workspace/cprime-compiler/hypergeom_proofs.cprime` with `hypergeom_tampered.cprime`. Clean runs exit 0; every tamper or forced failure exits 1. The hypergeometric pair needs the default compiler profile, not `--legacy-reduced`. Originals are in `nbody-experiments/exit-fix/originals/`.
+- Flux relation recorded as a mapped fact. Closed forms: $p_* = (N-2)/(N-4)$ for $d=2$ and $p_* = (3N-7)/(3N-14)$ for $d=3$. Explosive window $\max(2,p_*) < p < 3$ when $k_d > 0$; superhyperbolic window $p > \max(3, p_*)$. The explosive window opens at $N=6$ in both dimensions, matching the interiors of Paper I, Table 1:table. C′ `map/proofs/flux_regions.cprime`: F1–F8 pass, exit 0; six tampers exit 1.
+- Jump ladder: $J(h,c)=(h+1,c)$ and $C(h,c)=(h,1-c)$, with $C^2=\mathrm{id}$ and $JC=CJ$. The monoid is $\mathbb{N} \times \mathbb{Z}/2\mathbb{Z}$. Steps $J, CJ, J, CJ$; rungs $J^0, J, CJ^2, CJ^3, J^4$. $C$ is applied when the next probability changes side between a universal halting probability and its reflection. C′ `map/proofs/ladder_JC.cprime`: L1–L6 pass, exit 0; five tampers exit 1.
+- M11 added to `meta-operators/CATALOG.md` §8, linked from `transfer-layer/TRANSFER.md` §8, and Wall 3 (computable versus random) added to `remaining-walls/WALLS.md`. `/workspace/research/map/` is only a module listing and was not changed.
+- Preregistration hash still OK. Not committed or pushed.

@@ -1,0 +1,28 @@
+Relations on states (h, c), checked on h = 0..20, c = 0,1:
+  C^2 = id: True
+  JC = CJ: True
+  J fixes c, raises h by 1: True
+
+Ladder and the step operators:
+  (i) T>1 -> (ii) F: J applied to (0, 0) gives (1, 0), target (1, 0), OK
+  (ii) F -> (iii) F, 0<u=v<inf: CJ applied to (1, 0) gives (2, 1), target (2, 1), OK
+  (iii) F, 0<u=v<inf -> (iv) F, u=4, v=inf: J applied to (2, 1) gives (3, 1), target (3, 1), OK
+  (iv) F, u=4, v=inf -> (v) F, 4<u<5, u rational, v=inf: CJ applied to (3, 1) gives (4, 0), target (4, 0), OK
+  step word: J , CJ , J , CJ
+
+Cumulative words from rung (i):
+  rung (i) T>1: word id ; normal form J^0 ; state (0, 0) ; encoded (0, 0) ; OK
+  rung (ii) F: word J ; normal form J^1 ; state (1, 0) ; encoded (1, 0) ; OK
+  rung (iii) F, 0<u=v<inf: word CJ J ; normal form CJ^2 ; state (2, 1) ; encoded (2, 1) ; OK
+  rung (iv) F, u=4, v=inf: word J CJ J ; normal form CJ^3 ; state (3, 1) ; encoded (3, 1) ; OK
+  rung (v) F, 4<u<5, u rational, v=inf: word CJ J CJ J ; normal form J^4 ; state (4, 0) ; encoded (4, 0) ; OK
+
+Monoid <J, C>: normal forms C^e J^k, e in {0,1}, k >= 0 (isomorphic to N x Z/2)
+  distinct elements from words of length <= 8: 17
+  expected (k <= 8, e in {0,1}) with constraints:  17
+  classes sample: {(0, 0): ['id', 'CC', 'CCCC', 'CCCCCC'], (0, 1): ['J', 'JCC', 'CJC', 'CCJ'], (1, 0): ['C', 'CCC', 'CCCCC', 'CCCCCCC'], (0, 2): ['JJ', 'JJCC', 'JCJC', 'JCCJ'], (1, 1): ['JC', 'CJ', 'JCCC', 'CJCC'], (0, 3): ['JJJ', 'JJJCC', 'JJCJC', 'JJCCJ']}
+  commutative: JC = CJ as above; J and C generate a commutative monoid.
+
+Polarity rule candidates from Paper IV:
+  polarity sequence c_k: [0, 0, 1, 1, 0]
+  C applied at steps: [2, 4]

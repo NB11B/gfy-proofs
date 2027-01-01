@@ -197,3 +197,25 @@ Every bridge found in our research so far is explicitly realized by a word in th
 3. **Dirichlet Series $\zeta(s)\zeta(s-1)$ (and $\zeta(s)\zeta(s-k)$):** Because M1 and M2 do not commute, bridging the Lambert series $\Sigma_1(t), \Sigma_3(t)$ does not produce a finite Mellin pole comb for the Dirichlet series.
 4. **MacMahon's Plane Partition Function $M(q) = \prod_{n \ge 1} (1-q^n)^{-n}$:** Its logarithmic derivative is $\theta_q \log M = \Sigma_2(q) = \sum \sigma_2(n) q^n$. Because the index $2$ is even, $\Sigma_2$ is neither modular nor quasimodular for $SL_2(\mathbb{Z})$ `[literature]`, so M1 + M9 does **not** bridge $M(q)$ (a sharp falsifiable boundary of our catalog).
 5. **Analytic Classical Identities:** The identities $\theta_3^2 = {}_2F_1(\tfrac{1}{2}, \tfrac{1}{2}; 1; \lambda)$ and $E_4 = {}_2F_1(\tfrac{1}{12}, \tfrac{5}{12}; 1; t)^4$ enter M1 as `[literature; verified on N=65..211]` inputs rather than purely algebraic consequences of M1–M9.
+
+---
+
+## 8. M11 — Oracle Jump Layer, and the Flux Relation (NEW)
+
+**Added:** 2027-01-01 4:25 PM ET. Full derivation: [`../nbody-experiments/MAP_INTEGRATION.md`](../nbody-experiments/MAP_INTEGRATION.md).
+
+### M11 — Oracle Jump Layer (jump $J$ and reflection $C$)
+- **Definition:** A state is a pair $(h, c)$: $h \ge 0$ is a jump level, and $c \in \{0, 1\}$ records whether the probability is a universal halting probability relative to $R^{(h)}$ ($c = 0$, value $\Omega^{R^{(h)}}$) or its reflection ($c = 1$, value $1 - \Omega^{R^{(h)}}$). The generators are
+  $$J(h, c) = (h+1,\, c), \qquad C(h, c) = (h,\, 1-c).$$
+- **Relations:** $C^2 = \mathrm{id}$, $JC = CJ$, and $JC(h, c) = (h+1,\, 1-c)$. The monoid $\langle J, C \rangle$ is commutative, with unique normal form $C^{\varepsilon} J^{k}$, $\varepsilon \in \{0,1\}$, $k \ge 0$, hence isomorphic to $\mathbb{N} \times \mathbb{Z}/2\mathbb{Z}$ `[proved from the definitions; computed-exact in C′: ../nbody-experiments/map/proofs/ladder_JC.cprime, L1, L2, L6]`.
+- **Where it acts:** Paper IV, Theorem `1:prob`, the ladder $\Omega^R$, $\Omega^{R'}$, $1-\Omega^{R''}$, $1-\Omega^{R^{(3)}}$, $\Omega^{R^{(4)}}$. From $(0,0)$ the rungs are $J^0$, $J$, $C J^2$, $C J^3$, $J^4$, and the steps are $J,\, CJ,\, J,\, CJ$ `[paper for the ladder; computed-exact for the words]`.
+- **Step rule:** apply $J$, and apply $C$ as well exactly when the next event's probability lies on the opposite side of the reflection. The reflected side is the side on which the complement of the event is enumerated: the limiting-power event $0 < u = v < \infty$ (Paper IV §10) and the atoms (Theorem `11:fourth`). The direct side is the side enumerated from below: strict cuts, and $\Sigma^0_n$ targets including the rationals (Theorem `12:higher`). Corollary `12:finite` states the choice as a universal halting probability or its reflection at each jump `[paper; interpretation for the rule as an operator statement]`.
+- **Preserves:** the jump level increases by exactly $1$ at every step. **Changes:** the reflection bit, exactly when the side changes. No single fixed element of the monoid gives all four steps.
+- **Relation to M10:** both layers act on measures. M10 sums branches and is adjoint to Koopman pullback; M11 changes the oracle level and, through $C$, the side of the probability. See [`../transfer-layer/TRANSFER.md`](../transfer-layer/TRANSFER.md) §8 `[interpretation]`.
+- **Wall:** M11 sits on the wall between computable reals and Martin-Löf random reals, which is separate from the D-finite wall addressed by M1–M10. See [`../remaining-walls/WALLS.md`](../remaining-walls/WALLS.md), Wall 3 `[interpretation]`.
+
+### Flux relation (mapped relation, Paper I)
+- **Relation:** sectional flux $V^{-f} L^{k_d}$ with $q = d(d-1)/2$, $f = d(N-1)-1-q$, $k_d = d(N-4)-q+1$; schedules $L = V^p$, $p > 2$; $\gamma = (p-2)/|p-3|$; threshold $p_* = f/k_d$ compared with $3$ `[paper: Paper I, eq. (3:capacity)]`.
+- **Closed forms:** $d = 2$: $p_* = (N-2)/(N-4)$; $d = 3$: $p_* = (3N-7)/(3N-14)$ `[computed-exact]`.
+- **Regions, $k_d > 0$ (that is, $N \ge 5$):** explosive, summable flight times, when $\max(2, p_*) < p < 3$, nonempty exactly when $p_* < 3$; superhyperbolic when $p > \max(3, p_*)$. For $N \le 4$, $k_d \le 0$ and neither window exists `[computed-exact; C′ ../nbody-experiments/map/proofs/flux_regions.cprime]`.
+- **Boundary:** $p_* = 3$ at $(5,2)$ and $p_* = 8$ at $(5,3)$; $p_* = 2$ at $(6,2)$ and $p_* = 11/4$ at $(6,3)$. The explosive window opens at $N = 6$ in both dimensions. The open windows are the interiors of Paper I, Table `1:table` `[paper + computed-exact]`.

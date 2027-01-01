@@ -1,0 +1,72 @@
+P1d: decoder depends only on band index; check on sample readings
+  z=0 band=0 nu2=0 word=''
+  z=3 band=0 nu2=0 word=''
+  z=4 band=1 nu2=0 word=''
+  z=15 band=1 nu2=0 word=''
+  z=16 band=2 nu2=1 word='0'
+  z=255 band=2 nu2=1 word='0'
+  z=256 band=3 nu2=0 word=''
+  z=65535 band=3 nu2=0 word=''
+  z=65536 band=4 nu2=2 word='1'
+  z=4294967296 band=5 nu2=0 word=''
+  z=-16 band=2 nu2=1 word='0'
+  z=-17/2 band=1 nu2=0 word=''
+
+P1a: geometric placements G_a, band mass (1-a) a^j
+ a = 1/2  total band mass (60 bands) = 1152921504606846975/1152921504606846976  tail = 1/1152921504606846976
+   n=0 word='' closed form=5/6 predicted=5/6 OK
+   n=1 word='0' closed form=2/15 predicted=2/15 OK
+   n=2 word='1' closed form=8/255 predicted=8/255 OK
+   n=3 word='00' closed form=128/65535 predicted=128/65535 OK
+   n=4 word='01' closed form=32768/4294967295 predicted=32768/4294967295 OK
+   sum of word masses = 1152921504606846975/1152921504606846976  placed = 1152921504606846975/1152921504606846976
+ a = 1/3  total band mass (60 bands) = 42391158275216203514294433200/42391158275216203514294433201  tail = 1/42391158275216203514294433201
+   n=0 word='' closed form=11/12 predicted=11/12 OK
+   n=1 word='0' closed form=3/40 predicted=3/40 OK
+   n=2 word='1' closed form=27/3280 predicted=27/3280 OK
+   n=3 word='00' closed form=2187/21523360 predicted=2187/21523360 OK
+   n=4 word='01' closed form=14348907/926510094425920 predicted=14348907/926510094425920 OK
+   sum of word masses = 42391158275216203514294433200/42391158275216203514294433201  placed = 42391158275216203514294433200/42391158275216203514294433201
+ a = 2/3  total band mass (60 bands) = 42391158274063282009687586225/42391158275216203514294433201  tail = 1152921504606846976/42391158275216203514294433201
+   n=0 word='' closed form=11/15 predicted=11/15 OK
+   n=1 word='0' closed form=12/65 predicted=12/65 OK
+   n=2 word='1' closed form=432/6305 predicted=432/6305 OK
+   n=3 word='00' closed form=559872/42981185 predicted=559872/42981185 OK
+   n=4 word='01' closed form=940369969152/1853015893884545 predicted=940369969152/1853015893884545 OK
+   sum of word masses = 42391158274063282009687586225/42391158275216203514294433201  placed = 42391158274063282009687586225/42391158275216203514294433201
+P1a closed forms hold: True
+
+P1b: uniform placements U_M
+ M=8 {'': Fraction(5, 8), '0': Fraction(1, 4), '1': Fraction(1, 8)} sum = 1
+ M=64 {'': Fraction(33, 64), '0': Fraction(1, 4), '1': Fraction(1, 8), '00': Fraction(1, 16), '01': Fraction(1, 32), '10': Fraction(1, 64)} sum = 1
+ M=1024 {'': Fraction(513, 1024), '0': Fraction(1, 4), '1': Fraction(1, 8), '00': Fraction(1, 16), '01': Fraction(1, 32), '10': Fraction(1, 64), '11': Fraction(1, 128), '000': Fraction(1, 256), '001': Fraction(1, 512), '010': Fraction(1, 1024)} sum = 1
+
+P1b: zeta-type placements Z_s, band mass (j+1)^-s / zeta(s); exact closed forms where they exist
+ s=2: normalizer zeta(2) = pi**2/6
+   n=0 word='' exact mass = (1 + 2^-2 zeta(2))/zeta(2) = 6*(pi**2/24 + 1)/pi**2 = 
+   n=1 word='0' exact mass = (2*2)^-2 zeta(2, 3/4)/zeta(2) ; partial(3000 terms) consistent: True
+   n=2 word='1' exact mass = (2*4)^-2 zeta(2, 5/8)/zeta(2) ; partial(3000 terms) consistent: True
+   n=3 word='00' exact mass = (2*8)^-2 zeta(2, 9/16)/zeta(2) ; partial(3000 terms) consistent: True
+   partial sum of word masses over j<4096 equals partial placed mass: True
+ s=4: normalizer zeta(4) = pi**4/90
+   n=0 word='' exact mass = (1 + 2^-4 zeta(4))/zeta(4) = 90*(pi**4/1440 + 1)/pi**4 = 
+   n=1 word='0' exact mass = (2*2)^-4 zeta(4, 3/4)/zeta(4) ; partial(3000 terms) consistent: True
+   n=2 word='1' exact mass = (2*4)^-4 zeta(4, 5/8)/zeta(4) ; partial(3000 terms) consistent: True
+   n=3 word='00' exact mass = (2*8)^-4 zeta(4, 9/16)/zeta(4) ; partial(3000 terms) consistent: True
+   partial sum of word masses over j<4096 equals partial placed mass: True
+
+P1c: stage placement H with decidable toy prefix machine
+ toy halting programs prefix-free: True ['0', '10', '110', '1110', '11110', '111110']
+  program 0 output word '' discovered at stage 1 -> band 1 (lower edge 2^2)
+  program 10 output word '0' discovered at stage 2 -> band 2 (lower edge 2^4)
+  program 110 output word '1' discovered at stage 3 -> band 4 (lower edge 2^16)
+  program 1110 output word '00' discovered at stage 4 -> band 8 (lower edge 2^256)
+  program 11110 output word '01' discovered at stage 5 -> band 16 (lower edge 2^65536)
+  program 111110 output word '10' discovered at stage 6 -> band 32 (lower edge 2^4294967296)
+  word '': placed mass 1/2, machine output weight 1/2, OK
+  word '0': placed mass 1/4, machine output weight 1/4, OK
+  word '1': placed mass 1/8, machine output weight 1/8, OK
+  word '00': placed mass 1/16, machine output weight 1/16, OK
+  word '01': placed mass 1/32, machine output weight 1/32, OK
+  word '10': placed mass 1/64, machine output weight 1/64, OK
+  placed mass = 63/64  toy halting probability = 63/64 OK

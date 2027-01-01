@@ -148,3 +148,16 @@ eq 0$).
 3. `p3 = 1`: Wall 1 Alkauskas reciprocity polynomial identities for $mathscr{B}_2, mathscr{B}_3, mathscr{B}_4$ settled for all $z$.
 4. `p4 = 1`: Wall 2 nontrivial mixed dilation–Mahler seed ($F_1 = rac{1}{2}, F_2 = rac{1}{10}, F_3 = rac{39}{110}$) and Left Ore derivative pushforward $V_D(F') = 0$ on $N = 60$ exact rational terms.
 5. `t1 = 0`: Tamper test (perturbing $3 g'(x)$ by $+rac{1}{1000}$) **rejected**.
+
+---
+
+## WALL 3 — Computable Reals versus Martin-Löf Random Reals (added 2027-01-01 4:25 PM ET)
+
+### Verdict: **JUMP-LAYERED (M11)**
+
+This wall is separate from the D-finite wall of Walls 1 and 2. Walls 1 and 2 ask whether an object enters a D-finite or Ore structure. Wall 3 asks which oracle computes a probability, and whether that probability is a universal halting probability or its reflection.
+
+- The layer that crosses it is M11: jump $J(h,c) = (h+1, c)$ and reflection $C(h,c) = (h, 1-c)$, with $C^2 = \mathrm{id}$ and $JC = CJ$ `[proved from the definitions]`.
+- Paper IV, Theorem `1:prob`, places the six-body probabilities $\Omega^R$, $\Omega^{R'}$, $1-\Omega^{R''}$, $1-\Omega^{R^{(3)}}$, $\Omega^{R^{(4)}}$ at successive jumps. In normal form these are $J^0$, $J$, $CJ^2$, $CJ^3$, $J^4$ applied to $(0,0)$ `[paper; computed-exact]`.
+- Adjoining one such probability raises the Turing degree by one jump, and the reflection $1-p$ is available at the same level (Paper IV, Corollary `12:finite`) `[paper]`.
+- Details and C′ certificates: [`../nbody-experiments/MAP_INTEGRATION.md`](../nbody-experiments/MAP_INTEGRATION.md), [`../meta-operators/CATALOG.md`](../meta-operators/CATALOG.md) §8.

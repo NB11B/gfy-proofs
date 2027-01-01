@@ -1,0 +1,183 @@
+// ============================================================================
+// Six-body bridge experiments: exact-rational certificates in C'
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced nbody_checks.cprime
+// No Mathlib. Exact rationals only.
+// ============================================================================
+
+// integer helpers
+ratio ipow(ratio b, ratio e) {
+    ratio r = 1;
+    ratio i = 0;
+    while (i < e) { r = r * b; i = i + 1; }
+    return r;
+}
+
+// nu2(j): number of factors of 2 in j (j >= 1); nu2(0) = 0 by decoder convention (band 0)
+ratio is_even(ratio j) {
+    ratio h = j / 2;
+    ratio fl = (h - 1) / 2 * 0 + h;
+    // j even iff j/2 is an integer, i.e. floor(j/2) == j/2
+    if (floor(h) == h) { return 1; }
+    return 0;
+}
+ratio nu2(ratio j) {
+    if (j == 0) { return 0; }
+    ratio v = 0;
+    while (is_even(j) == 1) { v = v + 1; j = j / 2; }
+    return v;
+}
+
+// C1: decoder table, Paper IV Fig. 1: j = 1..8 -> nu2 = 0,1,0,2,0,1,0,3
+ratio c1_decoder_table() {
+    if (nu2(1) != 0) { return 0; }
+    if (nu2(2) != 1) { return 0; }
+    if (nu2(3) != 0) { return 0; }
+    if (nu2(4) != 2) { return 0; }
+    if (nu2(5) != 0) { return 0; }
+    if (nu2(6) != 1) { return 0; }
+    if (nu2(7) != 0) { return 0; }
+    if (nu2(8) != 3) { return 0; }
+    return 1;
+}
+
+// C2: band lower edges 2^(2^j) are integers; band j for j=1..5 starts at 4, 16, 256, 65536, 4294967296
+ratio c2_band_edges() {
+    if (ipow(2, ipow(2, 1)) != 4) { return 0; }
+    if (ipow(2, ipow(2, 2)) != 16) { return 0; }
+    if (ipow(2, ipow(2, 3)) != 256) { return 0; }
+    if (ipow(2, ipow(2, 4)) != 65536) { return 0; }
+    if (ipow(2, ipow(2, 5)) != 4294967296) { return 0; }
+    return 1;
+}
+
+// C3: geometric placement a = 1/2: word masses w_0 = 5/6, w_1 = 2/15, w_2 = 8/255, w_3 = 128/65535
+// checked by summing the bands of each word up to j < 64 and comparing with the closed form
+// up to the exact tail bound (each omitted band has mass <= 2^-64).
+ratio c3_geometric_words() {
+    ratio a = 1 / 2;
+    ratio w0 = 0; ratio w1 = 0; ratio w2 = 0; ratio w3 = 0;
+    ratio j = 0;
+    while (j < 64) {
+        ratio m = (1 - a) * ipow(a, j);
+        ratio v = nu2(j);
+        if (v == 0) { w0 = w0 + m; }
+        if (v == 1) { w1 = w1 + m; }
+        if (v == 2) { w2 = w2 + m; }
+        if (v == 3) { w3 = w3 + m; }
+        j = j + 1;
+    }
+    ratio t0 = 5 / 6; ratio t1 = 2 / 15; ratio t2 = 8 / 255; ratio t3 = 128 / 65535;
+    // tail of each word is nonnegative and at most the total tail 2^-64
+    ratio tail = ipow(a, 64);
+    if (t0 - w0 < 0) { return 0; }
+    if (t0 - w0 > tail) { return 0; }
+    if (t1 - w1 < 0) { return 0; }
+    if (t1 - w1 > tail) { return 0; }
+    if (t2 - w2 < 0) { return 0; }
+    if (t2 - w2 > tail) { return 0; }
+    if (t3 - w3 < 0) { return 0; }
+    if (t3 - w3 > tail) { return 0; }
+    // closed forms: w_n = (1-a) a^(2^n) / (1 - a^(2^(n+1))) for n >= 1; w_0 = (1-a)(1 + a/(1-a^2))
+    if ((1 - a) * (1 + a / (1 - a * a)) != t0) { return 0; }
+    if ((1 - a) * ipow(a, 2) / (1 - ipow(a, 4)) != t1) { return 0; }
+    if ((1 - a) * ipow(a, 4) / (1 - ipow(a, 8)) != t2) { return 0; }
+    if ((1 - a) * ipow(a, 8) / (1 - ipow(a, 16)) != t3) { return 0; }
+    return 1;
+}
+
+// flux exponents: q = d(d-1)/2, f = d(N-1) - 1 - q, k = d(N-4) - q + 1
+ratio qq(ratio d) { return d * (d - 1) / 2; }
+ratio ff(ratio N, ratio d) { return d * (N - 1) - 1 - qq(d); }
+ratio kk(ratio N, ratio d) { return d * (N - 4) - qq(d) + 1; }
+
+// C4: introduction flux table of Paper I: (5,2) r^2/V^2, (5,3) r/V^6, (6,3) r^4/V^3
+// with L = r V^2: r-exponent = k, V-exponent = 2k - f
+ratio c4_flux_table() {
+    if (kk(5, 2) != 2) { return 0; }
+    if (2 * kk(5, 2) - ff(5, 2) != -2) { return 0; }
+    if (kk(5, 3) != 1) { return 0; }
+    if (2 * kk(5, 3) - ff(5, 3) != -6) { return 0; }
+    if (kk(6, 3) != 4) { return 0; }
+    if (2 * kk(6, 3) - ff(6, 3) != -3) { return 0; }
+    return 1;
+}
+
+// C5: thresholds p_* = f/k: (5,2) = 3, (5,3) = 8 > 3, (6,2) = 2 < 3, (6,3) = 11/4 < 3,
+// and k <= 0 for N <= 4.
+ratio c5_thresholds() {
+    if (ff(5, 2) / kk(5, 2) != 3) { return 0; }
+    if (ff(5, 3) / kk(5, 3) != 8) { return 0; }
+    if (ff(5, 3) / kk(5, 3) <= 3) { return 0; }
+    if (ff(6, 2) / kk(6, 2) != 2) { return 0; }
+    if (ff(6, 3) / kk(6, 3) != 11 / 4) { return 0; }
+    if (ff(6, 3) / kk(6, 3) >= 3) { return 0; }
+    ratio N = 2;
+    while (N <= 4) {
+        if (kk(N, 2) > 0) { return 0; }
+        if (kk(N, 3) > 0) { return 0; }
+        N = N + 1;
+    }
+    return 1;
+}
+
+// C6: growth power gamma = (p-2)/|p-3|: six spatial p = 14/5 gives 4; five spatial p = 11 gives 9/8;
+// limiting explosive power for six spatial bodies as p -> 11/4 is 3.
+ratio c6_powers() {
+    ratio p1 = 14 / 5;
+    if ((p1 - 2) / (3 - p1) != 4) { return 0; }
+    ratio p2 = 11;
+    if ((p2 - 2) / (p2 - 3) != 9 / 8) { return 0; }
+    ratio ps = 11 / 4;
+    if ((ps - 2) / (3 - ps) != 3) { return 0; }
+    ratio ps5 = 8;
+    if ((ps5 - 2) / (ps5 - 3) != 6 / 5) { return 0; }
+    return 1;
+}
+
+// C7: ladder encoding of Paper IV Thm 1.3: (h,c) = (0,0),(1,0),(2,1),(3,1),(4,0).
+// h increases by 1 each step; the complement flag c changes at steps 2 and 4 (1-indexed), not at 1 and 3.
+ratio c7_ladder() {
+    ratio h1 = 0; ratio c1 = 0;
+    ratio h2 = 1; ratio c2 = 0;
+    ratio h3 = 2; ratio c3 = 1;
+    ratio h4 = 3; ratio c4 = 1;
+    ratio h5 = 4; ratio c5 = 0;
+    if (h2 - h1 != 1) { return 0; }
+    if (h3 - h2 != 1) { return 0; }
+    if (h4 - h3 != 1) { return 0; }
+    if (h5 - h4 != 1) { return 0; }
+    if (c2 != c1) { return 0; }
+    if (c3 == c2) { return 0; }
+    if (c4 != c3) { return 0; }
+    if (c5 == c4) { return 0; }
+    return 1;
+}
+
+ratio r1 = c1_decoder_table();
+ratio r2 = c2_band_edges();
+ratio r3 = c3_geometric_words();
+ratio r4 = c4_flux_table();
+ratio r5 = c5_thresholds();
+ratio r6 = c6_powers();
+ratio r7 = c7_ladder();
+print(r1);
+print(r2);
+print(r3);
+print(r4);
+print(r5);
+print(r6);
+print(r7);
+
+// Exit status: 0 only if every check C1-C7 returned 1; otherwise exit 1.
+ratio failures = 0;
+if (r1 != 1) { failures = failures + 1; }
+if (r2 != 1) { failures = failures + 1; }
+if (r3 != 1) { failures = failures + 1; }
+if (r4 != 1) { failures = failures + 1; }
+if (r5 != 1) { failures = failures + 1; }
+if (r6 != 1) { failures = failures + 1; }
+if (r7 != 1) { failures = failures + 1; }
+if (failures != 0) {
+    ratio hz = halt(1);
+}
+ratio hz0 = halt(0);

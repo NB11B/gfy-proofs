@@ -1,0 +1,42 @@
+q = d*(d - 1)/2
+f = -(-2*N*d + d**2 + d + 2)/2    k_d = -(-2*N*d + d**2 + 7*d - 2)/2
+flux in (r, V): r^(k_d) V^(2 k_d - f) = r^(-(-2*N*d + d**2 + 7*d - 2)/2) V^(-(-2*N*d + d**2 + 13*d - 6)/2)
+p_* = f/k_d = (-2*N*d + d**2 + d + 2)/(-2*N*d + d**2 + 7*d - 2)
+  d=2: k_d = 2*(N - 4) ; p_* = (N - 2)/(N - 4)
+  d=3: k_d = 3*N - 14 ; p_* = (3*N - 7)/(3*N - 14)
+  d=2: k_d > 0 for N > 4 (k_d at N=4,5: 0 2 )
+  d=3: k_d > 0 for N > 14/3 (k_d at N=4,5: -2 1 )
+  d=2: p_* - 3 = -2*(N - 5)/(N - 4) ; p_* < 3 for N > [5]
+  d=3: p_* - 3 = -(6*N - 35)/(3*N - 14) ; p_* < 3 for N > [35/6]
+  d=2: p_* < 2 for N > [6]
+  d=3: p_* < 2 for N > [7]
+
+gamma ranges (open), lower admissible p = max(2, p_*) for explosive, max(3, p_*) for superhyperbolic
+  N= 2 d=2: k_d = -4 <= 0: no growing-flux schedule
+  N= 2 d=3: k_d = -8 <= 0: no growing-flux schedule
+  N= 3 d=2: k_d = -2 <= 0: no growing-flux schedule
+  N= 3 d=3: k_d = -5 <= 0: no growing-flux schedule
+  N= 4 d=2: k_d = 0 <= 0: no growing-flux schedule
+  N= 4 d=3: k_d = -2 <= 0: no growing-flux schedule
+  N= 5 d=2: k_d=2 p_*=3 superhyp gamma in (1, oo) ; explosive gamma in empty
+  N= 5 d=3: k_d=1 p_*=8 superhyp gamma in (1, 6/5) ; explosive gamma in empty
+  N= 6 d=2: k_d=4 p_*=2 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N= 6 d=3: k_d=4 p_*=11/4 superhyp gamma in (1, oo) ; explosive gamma in (3, oo)
+  N= 7 d=2: k_d=6 p_*=5/3 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N= 7 d=3: k_d=7 p_*=2 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N= 8 d=2: k_d=8 p_*=3/2 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N= 8 d=3: k_d=10 p_*=17/10 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N= 9 d=2: k_d=10 p_*=7/5 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N= 9 d=3: k_d=13 p_*=20/13 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N=10 d=2: k_d=12 p_*=4/3 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N=10 d=3: k_d=16 p_*=23/16 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N=11 d=2: k_d=14 p_*=9/7 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N=11 d=3: k_d=19 p_*=26/19 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N=12 d=2: k_d=16 p_*=5/4 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+  N=12 d=3: k_d=22 p_*=29/22 superhyp gamma in (1, oo) ; explosive gamma in (0, oo)
+
+closed forms of endpoint powers:
+  d=2: (p_*-2)/(3-p_*) = -(N - 6)/(2*(N - 5))
+  d=3: (p_*-2)/(3-p_*) = -3*(N - 7)/(6*N - 35)
+  d=2: (p_*-2)/(p_*-3) = (N - 6)/(2*(N - 5))
+  d=3: (p_*-2)/(p_*-3) = 3*(N - 7)/(6*N - 35)

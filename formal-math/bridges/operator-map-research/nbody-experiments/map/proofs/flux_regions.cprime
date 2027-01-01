@@ -1,0 +1,327 @@
+// ============================================================================
+// Flux relation as a mapped fact: exact finite-rational certificates in C'.
+// Paper I (Sharp phase-volume thresholds), eq. (3:capacity), Table 1:table,
+// introduction flux table, Fig. 3:fig.
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced flux_regions.cprime
+// Exit 0 only if F1-F8 all return 1. Exact rationals only.
+// ============================================================================
+
+ratio qq(ratio d) { return d * (d - 1) / 2; }
+ratio ff(ratio N, ratio d) { return d * (N - 1) - 1 - qq(d); }
+ratio kk(ratio N, ratio d) { return d * (N - 4) - qq(d) + 1; }
+ratio pstar(ratio N, ratio d) { return ff(N, d) / kk(N, d); }
+
+// Explosive schedule predicate, including the hypothesis p > 2:
+// k_d > 0, p > 2, p > p*, p < 3.
+ratio explosive_ok(ratio p, ratio N, ratio d) {
+    if (kk(N, d) <= 0) { return 0; }
+    if (p <= 2) { return 0; }
+    if (p <= pstar(N, d)) { return 0; }
+    if (p >= 3) { return 0; }
+    return 1;
+}
+// Superhyperbolic schedule predicate: k_d > 0, p > 3, p > p*.
+ratio superhyp_ok(ratio p, ratio N, ratio d) {
+    if (kk(N, d) <= 0) { return 0; }
+    if (p <= 3) { return 0; }
+    if (p <= pstar(N, d)) { return 0; }
+    return 1;
+}
+
+// F1: closed forms. d = 2: f = 2(N-2), k = 2(N-4). d = 3: f = 3N-7, k = 3N-14.
+// Checked for every integer N = 2..40.
+ratio f1_closed_forms() {
+    ratio N = 2;
+    while (N <= 40) {
+        if (ff(N, 2) != 2 * (N - 2)) { return 0; }
+        if (kk(N, 2) != 2 * (N - 4)) { return 0; }
+        if (ff(N, 3) != 3 * N - 7) { return 0; }
+        if (kk(N, 3) != 3 * N - 14) { return 0; }
+        N = N + 1;
+    }
+    return 1;
+}
+
+// F2: thresholds. d = 2: p* = (N-2)/(N-4); d = 3: p* = (3N-7)/(3N-14), N = 5..40.
+// Values: (5,2) 3, (5,3) 8, (6,2) 2, (6,3) 11/4, (7,2) 5/3, (7,3) 2.
+ratio f2_thresholds() {
+    ratio N = 5;
+    while (N <= 40) {
+        if (pstar(N, 2) != (N - 2) / (N - 4)) { return 0; }
+        if (pstar(N, 3) != (3 * N - 7) / (3 * N - 14)) { return 0; }
+        N = N + 1;
+    }
+    if (pstar(5, 2) != 3) { return 0; }
+    if (pstar(5, 3) != 8) { return 0; }
+    if (pstar(6, 2) != 2) { return 0; }
+    if (pstar(6, 3) != 11 / 4) { return 0; }
+    if (pstar(7, 2) != 5 / 3) { return 0; }
+    if (pstar(7, 3) != 2) { return 0; }
+    return 1;
+}
+
+// F3: capacity sign. k_d <= 0 for N = 2,3,4 in both dimensions; k_d > 0 for N = 5..40.
+ratio f3_capacity_sign() {
+    ratio N = 2;
+    while (N <= 4) {
+        if (kk(N, 2) > 0) { return 0; }
+        if (kk(N, 3) > 0) { return 0; }
+        N = N + 1;
+    }
+    N = 5;
+    while (N <= 40) {
+        if (kk(N, 2) <= 0) { return 0; }
+        if (kk(N, 3) <= 0) { return 0; }
+        N = N + 1;
+    }
+    if (kk(4, 2) != 0) { return 0; }
+    if (kk(4, 3) != -2) { return 0; }
+    if (kk(5, 2) != 2) { return 0; }
+    if (kk(5, 3) != 1) { return 0; }
+    return 1;
+}
+
+// F4: position of p* relative to 3 and to 2.
+// d = 2: p* - 3 = -2(N-5)/(N-4): = 0 at N = 5, < 0 for N >= 6.
+// d = 3: p* - 3 = -(6N-35)/(3N-14): > 0 at N = 5, < 0 for N >= 6.
+// d = 2: p* <= 2 iff N >= 6 (p* = 2 at N = 6). d = 3: p* <= 2 iff N >= 7 (p* = 2 at N = 7).
+ratio f4_threshold_vs_3_and_2() {
+    ratio N = 5;
+    while (N <= 40) {
+        if (pstar(N, 2) - 3 != -2 * (N - 5) / (N - 4)) { return 0; }
+        if (pstar(N, 3) - 3 != -(6 * N - 35) / (3 * N - 14)) { return 0; }
+        N = N + 1;
+    }
+    if (pstar(5, 2) != 3) { return 0; }
+    if (pstar(5, 3) <= 3) { return 0; }
+    N = 6;
+    while (N <= 40) {
+        if (pstar(N, 2) >= 3) { return 0; }
+        if (pstar(N, 3) >= 3) { return 0; }
+        N = N + 1;
+    }
+    if (pstar(6, 2) != 2) { return 0; }
+    if (pstar(6, 3) <= 2) { return 0; }
+    N = 7;
+    while (N <= 40) {
+        if (pstar(N, 2) >= 2) { return 0; }
+        if (pstar(N, 3) > 2) { return 0; }
+        N = N + 1;
+    }
+    if (pstar(7, 3) != 2) { return 0; }
+    return 1;
+}
+
+// F5: endpoint powers.
+// explosive lower endpoint, 2 <= p* < 3: gamma = (p*-2)/(3-p*).
+//   d = 2: -(N-6)/(2(N-5)); d = 3: -3(N-7)/(6N-35). Value at (6,3) is 3.
+// superhyperbolic upper endpoint, p* > 3: gamma = (p*-2)/(p*-3).
+//   d = 2: (N-6)/(2(N-5)); d = 3: 3(N-7)/(6N-35). Value at (5,3) is 6/5.
+ratio f5_endpoint_powers() {
+    ratio ps = 0;
+    ratio N = 6;
+    while (N <= 40) {
+        ratio ps = pstar(N, 2);
+        if ((ps - 2) / (3 - ps) != -(N - 6) / (2 * (N - 5))) { return 0; }
+        ps = pstar(N, 3);
+        if (N >= 7) {
+            if ((ps - 2) / (3 - ps) != -3 * (N - 7) / (6 * N - 35)) { return 0; }
+        }
+        N = N + 1;
+    }
+    ratio ps6 = pstar(6, 3);
+    if ((ps6 - 2) / (3 - ps6) != -3 * (6 - 7) / (6 * 6 - 35)) { return 0; }
+    if ((ps6 - 2) / (3 - ps6) != 3) { return 0; }
+    // d = 2, N = 5: p* = 3, so the superhyperbolic endpoint power is unbounded (no finite value).
+    if (pstar(5, 2) != 3) { return 0; }
+    N = 6;
+    while (N <= 40) {
+        ps = pstar(N, 2);
+        if ((ps - 2) / (ps - 3) != (N - 6) / (2 * (N - 5))) { return 0; }
+        ps = pstar(N, 3);
+        if ((ps - 2) / (ps - 3) != 3 * (N - 7) / (6 * N - 35)) { return 0; }
+        N = N + 1;
+    }
+    ratio ps5 = pstar(5, 3);
+    if ((ps5 - 2) / (ps5 - 3) != 6 / 5) { return 0; }
+    return 1;
+}
+
+// F6: introduction flux table, L = r V^2: flux r^(k) V^(2k - f).
+// five plane r^2/V^2, five space r/V^6, six space r^4/V^3; also six plane r^4 V^0 (computed from the same formula; not in the introduction table).
+ratio f6_flux_table() {
+    if (kk(5, 2) != 2) { return 0; }
+    if (2 * kk(5, 2) - ff(5, 2) != -2) { return 0; }
+    if (kk(5, 3) != 1) { return 0; }
+    if (2 * kk(5, 3) - ff(5, 3) != -6) { return 0; }
+    if (kk(6, 3) != 4) { return 0; }
+    if (2 * kk(6, 3) - ff(6, 3) != -3) { return 0; }
+    if (kk(6, 2) != 4) { return 0; }
+    if (2 * kk(6, 2) - ff(6, 2) != 0) { return 0; }
+    return 1;
+}
+
+// F7: worked examples. Six spatial p = 14/5: flux exponent p k - f = 1/5 in V,
+// i.e. L^(1/14) since (p k - f)/p = 1/14; gamma = 4.
+// Five spatial p = 11: flux exponent 3; gamma = 9/8.
+ratio f7_worked_examples() {
+    ratio p = 14 / 5;
+    if (p * kk(6, 3) - ff(6, 3) != 1 / 5) { return 0; }
+    if ((p * kk(6, 3) - ff(6, 3)) / p != 1 / 14) { return 0; }
+    if ((p - 2) / (3 - p) != 4) { return 0; }
+    p = 11;
+    if (p * kk(5, 3) - ff(5, 3) != 3) { return 0; }
+    if ((p - 2) / (p - 3) != 9 / 8) { return 0; }
+    return 1;
+}
+
+// F8: admissible schedule windows, sampled on a rational grid p = 2 + j/12, j = 1..240.
+// Explosive window: max(2, p*) < p < 3. Superhyperbolic window: p > max(3, p*).
+// Flux grows iff p k - f > 0 (k > 0).
+// Check: for N = 5..12 and d = 2,3, on the grid, p is in the explosive window
+// exactly when 2 < p < 3 and flux grows; in the superhyperbolic window exactly
+// when p > 3 and flux grows. Also the explosive window is nonempty on the grid
+// exactly for N >= 6, and for N <= 4 no grid point has growing flux.
+ratio f8_windows() {
+    ratio N = 2;
+    while (N <= 12) {
+        ratio d = 2;
+        while (d <= 3) {
+            ratio j = 1;
+            while (j <= 240) {
+                ratio p = 2 + j / 12;
+                ratio grows = 0;
+                if (kk(N, d) > 0) {
+                    if (p * kk(N, d) - ff(N, d) > 0) { grows = 1; }
+                }
+                ratio expl = 0;
+                ratio suph = 0;
+                if (p < 3) { if (grows == 1) { expl = 1; } }
+                if (p > 3) { if (grows == 1) { suph = 1; } }
+                if (N <= 4) { if (grows == 1) { return 0; } }
+                // window description via p*
+                if (kk(N, d) > 0) {
+                    ratio ps = pstar(N, d);
+                    ratio lo = 2;
+                    if (ps > 2) { lo = ps; }
+                    ratio in_e = 0;
+                    if (p > lo) { if (p < 3) { in_e = 1; } }
+                    if (in_e != expl) { return 0; }
+                    ratio los = 3;
+                    if (ps > 3) { los = ps; }
+                    ratio in_s = 0;
+                    if (p > los) { in_s = 1; }
+                    if (in_s != suph) { return 0; }
+                }
+                j = j + 1;
+            }
+            d = d + 1;
+        }
+        N = N + 1;
+    }
+    // Schedules below the hypothesis p > 2: where p* < 2 the flux still grows for p* < p <= 2,
+    // but those schedules are outside L = V^p, p > 2. Grid p = 2 - j/12, j = 1..11.
+    // (7,2): p* = 5/3; (8,3): p* = 17/10; (7,3): p* = 2.
+    ratio N2 = 7;
+    ratio d2 = 2;
+    ratio j2 = 1;
+    ratio p2 = 0;
+    ratio ps2 = 0;
+    ratio grows2 = 0;
+    ratio lo2 = 2;
+        while (N2 <= 12) {
+        d2 = 2;
+        while (d2 <= 3) {
+            j2 = 1;
+            while (j2 <= 11) {
+                p2 = 2 - j2 / 12;
+                ps2 = pstar(N2, d2);
+                grows2 = 0;
+                if (p2 > ps2) { grows2 = 1; }
+                if (p2 * kk(N2, d2) - ff(N2, d2) > 0) { if (grows2 != 1) { return 0; } }
+                if (p2 * kk(N2, d2) - ff(N2, d2) <= 0) { if (grows2 != 0) { return 0; } }
+                // excluded by p > 2, so not in the explosive window
+                if (p2 <= 2) {
+                    lo2 = 2;
+                    if (ps2 > 2) { lo2 = ps2; }
+                    if (p2 > lo2) { return 0; }
+                }
+                j2 = j2 + 1;
+            }
+            d2 = d2 + 1;
+        }
+        N2 = N2 + 1;
+    }
+    // witness: p2 = 11/6 lies in (5/3, 2), flux grows for (7,2), yet p2 <= 2
+    p2 = 11 / 6;
+    if (p2 <= pstar(7, 2)) { return 0; }
+    if (p2 * kk(7, 2) - ff(7, 2) <= 0) { return 0; }
+    if (p2 > 2) { return 0; }
+    // the predicate itself must reject the witness and accept an interior schedule
+    if (explosive_ok(11 / 6, 7, 2) != 0) { return 0; }
+    if (explosive_ok(5 / 2, 7, 2) != 1) { return 0; }
+    if (explosive_ok(14 / 5, 6, 3) != 1) { return 0; }
+    if (explosive_ok(5 / 2, 6, 3) != 0) { return 0; }
+    if (explosive_ok(5 / 2, 5, 2) != 0) { return 0; }
+    if (explosive_ok(5 / 2, 5, 3) != 0) { return 0; }
+    if (superhyp_ok(11, 5, 3) != 1) { return 0; }
+    if (superhyp_ok(7, 5, 3) != 0) { return 0; }
+    if (superhyp_ok(4, 5, 2) != 1) { return 0; }
+    // grid agreement of the predicates with flux growth, p = 2 + j/12 and p = 2 - j/12
+    N2 = 2;
+    while (N2 <= 12) {
+        d2 = 2;
+        while (d2 <= 3) {
+            j2 = 1;
+            while (j2 <= 240) {
+                p2 = 2 + j2 / 12;
+                grows2 = 0;
+                if (kk(N2, d2) > 0) { if (p2 * kk(N2, d2) - ff(N2, d2) > 0) { grows2 = 1; } }
+                if (p2 < 3) { if (explosive_ok(p2, N2, d2) != grows2) { return 0; } }
+                if (p2 > 3) { if (superhyp_ok(p2, N2, d2) != grows2) { return 0; } }
+                j2 = j2 + 1;
+            }
+            j2 = 1;
+            while (j2 <= 11) {
+                p2 = 2 - j2 / 12;
+                if (explosive_ok(p2, N2, d2) != 0) { return 0; }
+                j2 = j2 + 1;
+            }
+            d2 = d2 + 1;
+        }
+        N2 = N2 + 1;
+    }
+    return 1;
+}
+
+ratio r1 = f1_closed_forms();
+ratio r2 = f2_thresholds();
+ratio r3 = f3_capacity_sign();
+ratio r4 = f4_threshold_vs_3_and_2();
+ratio r5 = f5_endpoint_powers();
+ratio r6 = f6_flux_table();
+ratio r7 = f7_worked_examples();
+ratio r8 = f8_windows();
+print(r1);
+print(r2);
+print(r3);
+print(r4);
+print(r5);
+print(r6);
+print(r7);
+print(r8);
+
+// Exit status: 0 only if F1-F8 all returned 1; otherwise exit 1.
+ratio failures = 0;
+if (r1 != 1) { failures = failures + 1; }
+if (r2 != 1) { failures = failures + 1; }
+if (r3 != 1) { failures = failures + 1; }
+if (r4 != 1) { failures = failures + 1; }
+if (r5 != 1) { failures = failures + 1; }
+if (r6 != 1) { failures = failures + 1; }
+if (r7 != 1) { failures = failures + 1; }
+if (r8 != 1) { failures = failures + 1; }
+if (failures != 0) {
+    ratio hz = halt(1);
+}
+ratio hz0 = halt(0);

@@ -1,0 +1,213 @@
+// ============================================================================
+// Jump/complement layer M11: exact certificates for the Paper IV ladder.
+// States are pairs (h, c): h = jump level, c = 0 for Omega, c = 1 for 1 - Omega.
+// J(h, c) = (h+1, c),  C(h, c) = (h, 1-c).
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced ladder_JC.cprime
+// Exit 0 only if L1-L6 all return 1.
+// ============================================================================
+
+ratio Jh(ratio h, ratio c) { return h + 1; }
+ratio Jc(ratio h, ratio c) { return c; }
+ratio Ch(ratio h, ratio c) { return h; }
+ratio Cc(ratio h, ratio c) { return c; }
+
+// L1: C^2 = id, and C is not the identity, on h = 0..20, c = 0,1.
+ratio l1_complement_involution() {
+    ratio h = 0;
+    while (h <= 20) {
+        ratio c = 0;
+        while (c <= 1) {
+            ratio h1 = Ch(h, c);
+            ratio c1 = Cc(h, c);
+            if (Ch(h1, c1) != h) { return 0; }
+            if (Cc(h1, c1) != c) { return 0; }
+            c = c + 1;
+        }
+        h = h + 1;
+    }
+    if (Cc(0, 0) == 0) { return 0; }
+    return 1;
+}
+
+// L2: JC = CJ = (h+1, 1-c), and J commutes with C.
+ratio l2_commute() {
+    ratio h = 0;
+    while (h <= 20) {
+        ratio c = 0;
+        while (c <= 1) {
+            // JC: C then J
+            ratio a_h = Jh(Ch(h, c), Cc(h, c));
+            ratio a_c = Jc(Ch(h, c), Cc(h, c));
+            // CJ: J then C
+            ratio b_h = Ch(Jh(h, c), Jc(h, c));
+            ratio b_c = Cc(Jh(h, c), Jc(h, c));
+            if (a_h != b_h) { return 0; }
+            if (a_c != b_c) { return 0; }
+            if (a_h != h + 1) { return 0; }
+            if (a_c != 1 - c) { return 0; }
+            c = c + 1;
+        }
+        h = h + 1;
+    }
+    return 1;
+}
+
+// Ladder encoding of Paper IV Thm 1.3 (label 1:prob), N >= 6:
+// (i) (0,0) (ii) (1,0) (iii) (2,1) (iv) (3,1) (v) (4,0).
+// L3: each step is J when the polarity is unchanged and CJ when it changes.
+ratio step_h(ratio h, ratio c, ratio flip) {
+    if (flip == 1) { return h + 1; }
+    return h + 1;
+}
+ratio step_c(ratio h, ratio c, ratio flip) {
+    if (flip == 1) { return 1 - c; }
+    return c;
+}
+ratio l3_steps() {
+    // stored rungs
+    ratio h = 0; ratio c = 0;
+    // targets
+    // step 1: (0,0) -> (1,0), flip 0
+    if (step_h(h, c, 0) != 1) { return 0; }
+    if (step_c(h, c, 0) != 0) { return 0; }
+    h = 1; c = 0;
+    // step 2: (1,0) -> (2,1), flip 1
+    if (step_h(h, c, 1) != 2) { return 0; }
+    if (step_c(h, c, 1) != 1) { return 0; }
+    h = 2; c = 1;
+    // step 3: (2,1) -> (3,1), flip 0
+    if (step_h(h, c, 0) != 3) { return 0; }
+    if (step_c(h, c, 0) != 1) { return 0; }
+    h = 3; c = 1;
+    // step 4: (3,1) -> (4,0), flip 1
+    if (step_h(h, c, 1) != 4) { return 0; }
+    if (step_c(h, c, 1) != 0) { return 0; }
+    // a single fixed step cannot do both: J keeps c, CJ flips c
+    if (Jc(0, 0) != 0) { return 0; }
+    if (Cc(Jh(1, 0), Jc(1, 0)) == 0) { return 0; }
+    return 1;
+}
+
+// L4: cumulative normal form from rung (i): rung k (k = 0..4) is C^(c_k) J^k.
+// c = 0,0,1,1,0 so normal forms J^0, J^1, C J^2, C J^3, J^4.
+ratio l4_normal_forms() {
+    ratio k = 0;
+    while (k <= 4) {
+        ratio c = 0;
+        if (k == 2) { c = 1; }
+        if (k == 3) { c = 1; }
+        // apply J^k then C^c to (0,0)
+        ratio h = 0;
+        ratio cc = 0;
+        ratio i = 0;
+        while (i < k) { h = Jh(h, cc); cc = Jc(h - 1, cc); i = i + 1; }
+        if (c == 1) { cc = Cc(h, cc); }
+        if (h != k) { return 0; }
+        if (cc != c) { return 0; }
+        k = k + 1;
+    }
+    return 1;
+}
+
+// L5: polarity rule. c_k = 1 exactly when the rung's probability is the reflection
+// of a universal halting probability: rows (iii) and (iv).
+// Step flip_k = c_k XOR c_(k+1): flips at steps 2 and 4.
+ratio l5_polarity() {
+    ratio c0 = 0; ratio c1 = 0; ratio c2 = 1; ratio c3 = 1; ratio c4 = 0;
+    if (c0 != 0) { return 0; }
+    if (c1 != 0) { return 0; }
+    if (c2 != 1) { return 0; }
+    if (c3 != 1) { return 0; }
+    if (c4 != 0) { return 0; }
+    ratio f1 = 0; if (c0 != c1) { f1 = 1; }
+    ratio f2 = 0; if (c1 != c2) { f2 = 1; }
+    ratio f3 = 0; if (c2 != c3) { f3 = 1; }
+    ratio f4 = 0; if (c3 != c4) { f4 = 1; }
+    if (f1 != 0) { return 0; }
+    if (f2 != 1) { return 0; }
+    if (f3 != 0) { return 0; }
+    if (f4 != 1) { return 0; }
+    // N = 5 (Thm 1:prob): mu(C) = 1 - Omega^(R''), polarity 1 at jump 2;
+    // rational superhyperbolic power: Omega^(R^(3)), polarity 0 at jump 3.
+    ratio n5_c_at_2 = 1;
+    ratio n5_q_at_3 = 0;
+    if (n5_c_at_2 != c2) { return 0; }
+    if (n5_q_at_3 == 1) { return 0; }
+    return 1;
+}
+
+// L6: normal form. Every word of length L <= 8 in the letters J and C, applied to (0,0),
+// lands on (k, e) where k = number of J and e = number of C mod 2. Hence the monoid is
+// {C^e J^k} and, since each (e,k) with k <= 8 occurs, it has 2 * 9 = 18 elements of J-degree <= 8.
+ratio l6_normal_form() {
+    ratio L = 0;
+    ratio found = 0;
+    // seen flags for e*9+k, 18 slots, stored as bits of one integer: slot s contributes 2^s
+    ratio seen = 0;
+    while (L <= 8) {
+        ratio total = 1;
+        ratio t = 0;
+        while (t < L) { total = total * 2; t = t + 1; }
+        ratio code = 0;
+        while (code < total) {
+            ratio x = code;
+            ratio h = 0;
+            ratio c = 0;
+            ratio nJ = 0;
+            ratio nC = 0;
+            ratio pos = 0;
+            while (pos < L) {
+                ratio bit = x - 2 * floor(x / 2);
+                if (bit == 0) {
+                    c = Jc(h, c);
+                    h = Jh(h, c);
+                    nJ = nJ + 1;
+                }
+                if (bit == 1) {
+                    c = Cc(h, c);
+                    nC = nC + 1;
+                }
+                x = floor(x / 2);
+                pos = pos + 1;
+            }
+            if (h != nJ) { return 0; }
+            ratio e = nC - 2 * floor(nC / 2);
+            if (c != e) { return 0; }
+            ratio slot = e * 9 + nJ;
+            ratio bitval = 1;
+            t = 0;
+            while (t < slot) { bitval = bitval * 2; t = t + 1; }
+            ratio has = floor(seen / bitval) - 2 * floor(floor(seen / bitval) / 2);
+            if (has == 0) { seen = seen + bitval; found = found + 1; }
+            code = code + 1;
+        }
+        L = L + 1;
+    }
+    if (found != 17) { return 0; }
+    return 1;
+}
+
+ratio r1 = l1_complement_involution();
+ratio r2 = l2_commute();
+ratio r3 = l3_steps();
+ratio r4 = l4_normal_forms();
+ratio r5 = l5_polarity();
+ratio r6 = l6_normal_form();
+print(r1);
+print(r2);
+print(r3);
+print(r4);
+print(r5);
+print(r6);
+
+ratio failures = 0;
+if (r1 != 1) { failures = failures + 1; }
+if (r2 != 1) { failures = failures + 1; }
+if (r3 != 1) { failures = failures + 1; }
+if (r4 != 1) { failures = failures + 1; }
+if (r5 != 1) { failures = failures + 1; }
+if (r6 != 1) { failures = failures + 1; }
+if (failures != 0) {
+    ratio hz = halt(1);
+}
+ratio hz0 = halt(0);

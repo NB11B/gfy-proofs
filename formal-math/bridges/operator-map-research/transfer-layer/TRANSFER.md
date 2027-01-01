@@ -178,3 +178,16 @@ Compiled with `/workspace/cprime-compiler/bin/cprime --legacy-reduced` (exact ar
 - I rebuilt and reran transfer_proofs.cprime: P1–P5 pass and both tamper controls are rejected. I recomputed the Cantor moments (1, 1/2, 3/8, 5/16, 87/320) and the Salem a=1/3 moments (1, 2/3, 14/27, 82/189, 3218/8505) independently with separate code.
 - Label correction: "M10 is an independent generator" is not proved by P1/P3/P5. Those prove specific non-commutation facts, showing Minkowski lies outside the Ore layer. Independence from every composition of M1–M9 is [paper]/[conjecture].
 - The Adler Lemma 12(i) witness on P¹(F_p) is automatic, because A and B are invertible, so BA = B(AB)B⁻¹ is conjugate to AB. Matching loop lengths there carries no information beyond that.
+
+---
+
+## 8. M11 next to M10 (added 2027-01-01 4:25 PM ET)
+
+M11, the oracle jump layer, is defined in [`../meta-operators/CATALOG.md`](../meta-operators/CATALOG.md) §8 and derived in [`../nbody-experiments/MAP_INTEGRATION.md`](../nbody-experiments/MAP_INTEGRATION.md) §3–§4.
+
+| Pair | Relation | Exact structural mechanism | Status |
+|---|---|---|---|
+| **M11 $\leftrightarrow$ M10** | **shared object, different action** | Both act on measures. M10 is the weighted branch sum $\mathcal{L}$, adjoint to Koopman pullback. M11 acts on a measure's value through the oracle level: $J(h,c) = (h+1, c)$ raises the jump, and $C(h,c) = (h, 1-c)$ reflects the probability. M10 does not change the oracle; M11 does not change the branch system. | `[interpretation]` |
+| **M11 internal** | **COMP** | $C^2 = \mathrm{id}$, $JC = CJ$; normal form $C^{\varepsilon} J^{k}$, monoid $\mathbb{N} \times \mathbb{Z}/2\mathbb{Z}$. | `[proved; computed-exact in C′]` |
+
+The flux relation of Paper I is recorded beside M11 in the catalog. It maps $(d, N)$ to power ranges through $p_* = f/k_d$, and it is not an operator on oracles.

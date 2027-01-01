@@ -1,0 +1,51 @@
+== decoder table, Figure 1 of Paper IV: j -> nu2(j) -> word
+1 (0, '') figure: (0, '') OK
+2 (1, '0') figure: (1, '0') OK
+3 (0, '') figure: (0, '') OK
+4 (2, '1') figure: (2, '1') OK
+5 (0, '') figure: (0, '') OK
+6 (1, '0') figure: (1, '0') OK
+7 (0, '') figure: (0, '') OK
+8 (3, '00') figure: (3, '00') OK
+figure table matches: True
+decode(-16) = '0'   band j = 2
+decode(3) = ''   band j = -
+decode(7/2) = ''   band j = -
+decode(4) = ''   band j = 1
+decode(15) = ''   band j = 1
+decode(16) = '0'   band j = 2
+decode(255) = '0'   band j = 2
+decode(256) = ''   band j = 3
+decode(65536) = '1'   band j = 4
+decode(-196609/3) = '1'   band j = 4
+band lower edges 2^(2^j), j=1..6: [4, 16, 256, 65536, 4294967296, 18446744073709551616] (all integers, so floor|z| fixes the band)
+== every word recurs: bands with nu2(j) = n are j = 2^n (2k+1)
+0 '' [1, 3, 5, 7, 9, 11]
+1 '0' [2, 6, 10, 14, 18, 22]
+2 '1' [4, 12, 20, 28, 36, 44]
+3 '00' [8, 24, 40, 56, 72, 88]
+4 '01' [16, 48, 80, 112, 144, 176]
+5 '10' [32, 96, 160, 224, 288, 352]
+== share of bands carrying word index n, among all bands j >= 1 (exact)
+0 '' 1/2
+1 '0' 1/4
+2 '1' 1/8
+3 '00' 1/16
+4 '01' 1/32
+sum over n of band shares = 1606938044258990275541962092341162602522202993782792835301375/1606938044258990275541962092341162602522202993782792835301376 + tail 1/1606938044258990275541962092341162602522202993782792835301376
+
+== flux table (Paper I, introduction), exact exponents
+Five, plane  flux ~ r^2/V^2 ; speed at constant flux V ~ r^(1)
+Five, space  flux ~ r^1/V^6 ; speed at constant flux V ~ r^(1/6)
+Six, space   flux ~ r^4/V^3 ; speed at constant flux V ~ r^(4/3)
+== six spatial bodies: r = V^(4/5)
+time per flight ~ V^(-1/5)  [paper: V^(-1/5)]
+flux ~ V^(1/5)           [paper: grows as V^(1/5)]
+remaining time / current flight, partial sum of 60 terms, ratio 1/2: 1152921504606846975/576460752303423488
+limit of geometric sum 1/(1-1/2) = 2  (finite total time: explosion)
+D ~ r = V^(4/5), remaining time ~ V^(-1/5): D ~ (T-t)^(-4), power 4 [table: explosive powers >= 3 in 3D, 6 bodies]
+== five spatial bodies: r = V^9
+time per flight ~ V^(8) [paper: V^8]; flux ~ V^(3) [paper: V^3]
+D ~ r = V^9, t ~ V^8: D ~ t^(9/8) [paper: 9/8]
+backward partial sum of flight times (ratio 1/2): 1152921504606846975/576460752303423488 -> accumulated time ~ latest flight (factor 2 )
+== six planar bodies / seven bodies: not recomputed; table ranges recorded in review
