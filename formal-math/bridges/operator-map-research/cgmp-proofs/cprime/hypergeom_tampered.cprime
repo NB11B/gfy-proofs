@@ -1,0 +1,54 @@
+// Checks that the hypergeometric series defined by
+// a_0 = 1, (gamma+n)(n+1) a_{n+1} = (alpha+n)(beta+n) a_n
+// satisfies c2(t) y'' + c1(t) y' + c0 y = 0 for every coefficient.
+// Returns 1 only if boundary and all five residual polynomial coefficients vanish.
+ratio check_hypergeom(ratio alpha, ratio beta, ratio gamma,
+                      ratio c00, ratio c10, ratio c11,
+                      ratio c20, ratio c21, ratio c22) {
+ if (c20 == 0) {} else { return 0; }
+ if (c21 == 0) { if (c22 == 0) { return 0; } }
+ if (denominator(gamma) == 1) { if (gamma < 1) { if (floor(gamma) == gamma) { return 0; } } }
+ if (gamma == 0) { return 0; }
+
+ ratio u0 = c10;
+ ratio u1 = c21 + c10;
+ ratio u2 = c21;
+ ratio v0 = c00;
+ ratio v1 = c11 - c22;
+ ratio v2 = c22;
+
+ ratio boundary = u0 * (alpha * beta / gamma) + v0;
+ ratio n0 = alpha * beta;
+ ratio n1 = alpha + beta;
+ ratio n2 = 1;
+ ratio d0 = gamma;
+ ratio d1 = gamma + 1;
+ ratio d2 = 1;
+
+ ratio w0 = u0*n0 + v0*d0;
+ ratio w1 = u0*n1 + u1*n0 + v0*d1 + v1*d0;
+ ratio w2 = u0*n2 + u1*n1 + u2*n0 + v0*d2 + v1*d1 + v2*d0;
+ ratio w3 = u1*n2 + u2*n1 + v1*d2 + v2*d1;
+ ratio w4 = u2*n2 + v2*d2;
+
+ print(boundary); print(w0); print(w1); print(w2); print(w3); print(w4);
+ if (boundary == 0) {
+  if (w0 == 0) { if (w1 == 0) { if (w2 == 0) { if (w3 == 0) { if (w4 == 0) {
+   return 1;
+  } } } } }
+ }
+ return 0;
+}
+
+// y_E4_quarter
+ratio r0 = check_hypergeom((1/12), (5/12), (1/1), (6/1), (0 - (144/1)), (216/1), (0/1), (0 - (144/1)), (144/1));
+print(r0);
+
+// theta3_sq
+ratio r1 = check_hypergeom((1/2), (1/2), (1/1), (2/1), (0 - (4/1)), (8/1), (0/1), (0 - (4/1)), (4/1));
+print(r1);
+
+// Exit status: 0 only if both checks returned 1; otherwise exit 1.
+if (r0 != 1) { ratio hz = halt(1); }
+if (r1 != 1) { ratio hz2 = halt(1); }
+ratio hz0 = halt(0);

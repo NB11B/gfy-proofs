@@ -10,7 +10,12 @@ echo "=== 2. Existing compiler sample regressions + DTBR undo + big-rational reg
 ./bin/cprime smoke.cprime -o /tmp/cpr_smoke && /tmp/cpr_smoke
 ./bin/cprime hypergeom_proofs.cprime -o /tmp/cpr_hg && /tmp/cpr_hg > /tmp/cpr_hg.out
 diff -u hypergeom_proofs.out /tmp/cpr_hg.out && echo "hypergeom_proofs: IDENTICAL"
-./bin/cprime hypergeom_tampered.cprime -o /tmp/cpr_hgt && /tmp/cpr_hgt > /tmp/cpr_hgt.out
+./bin/cprime hypergeom_tampered.cprime -o /tmp/cpr_hgt
+set +e
+/tmp/cpr_hgt > /tmp/cpr_hgt.out
+hgt_rc=$?
+set -e
+test "$hgt_rc" -eq 1 && echo "hypergeom_tampered: rejected (rc=1)"
 diff -u hypergeom_tampered.out /tmp/cpr_hgt.out && echo "hypergeom_tampered: IDENTICAL"
 ./bin/cprime analytic_core.cprime -o /tmp/cpr_ana && /tmp/cpr_ana && echo "analytic_core: OK"
 ./bin/cprime --atomic-dtbr proofs/test_dtbr_undo.cprime -o /tmp/cpr_undo
