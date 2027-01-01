@@ -1,0 +1,868 @@
+{
+  "T1_G02_F2": {
+    "order": 3,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 177,
+    "unknowns": 17,
+    "poly_degrees": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "coeffs": [
+      "1536*t - 24",
+      "262144*t**3 + 9216*t**2 + 144*t + 1",
+      "786432*t**4 + 36864*t**3 + 576*t**2 + 3*t",
+      "262144*t**5 + 12288*t**4 + 192*t**3 + t**2"
+    ],
+    "leading_factored": "t**2*(64*t + 1)**3",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/64",
+        "fuchsian": true,
+        "exponents": [
+          "1/2",
+          "1",
+          "3/2"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T2_G02_F2sq": {
+    "order": 5,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 175,
+    "unknowns": 44,
+    "poly_degrees": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "coeffs": [
+      "12582912*t**3 - 2752512*t**2 + 43008*t - 48",
+      "1073741824*t**5 + 58720256*t**4 + 4390912*t**3 + 22528*t**2 - 496*t + 1",
+      "16106127360*t**6 + 1163919360*t**5 + 31948800*t**4 + 453120*t**3 + 3720*t**2 + 15*t",
+      "26843545600*t**7 + 2034237440*t**6 + 62586880*t**5 + 977920*t**4 + 7760*t**3 + 25*t**2",
+      "10737418240*t**8 + 838860800*t**7 + 26214400*t**6 + 409600*t**5 + 3200*t**4 + 10*t**3",
+      "1073741824*t**9 + 83886080*t**8 + 2621440*t**7 + 40960*t**6 + 320*t**5 + t**4"
+    ],
+    "leading_factored": "t**4*(64*t + 1)**5",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/64",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "3/2",
+          "2",
+          "5/2",
+          "3"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T3_G02_E4": {
+    "order": 5,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 175,
+    "unknowns": 55,
+    "poly_degrees": [
+      4,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "coeffs": [
+      "2061584302080*t**4 + 20132659200*t**3 - 707788800*t**2 + 1413120*t - 240",
+      "4503599627370496*t**7 + 123145302310912*t**6 - 618475290624*t**5 - 18790481920*t**4 + 665845760*t**3 + 1437696*t**2 - 5168*t + 1",
+      "67553994410557440*t**8 + 2243003720663040*t**7 + 32469952757760*t**6 + 261724569600*t**5 + 880803840*t**4 + 1382400*t**3 + 5640*t**2 + 15*t",
+      "112589990684262400*t**9 + 4398046511104000*t**8 + 71124658421760*t**7 + 633507676160*t**6 + 3559915520*t**5 + 12902400*t**4 + 27280*t**3 + 25*t**2",
+      "45035996273704960*t**10 + 2023101395107840*t**9 + 37108517437440*t**8 + 367756574720*t**7 + 2128609280*t**6 + 7188480*t**5 + 13120*t**4 + 10*t**3",
+      "4503599627370496*t**11 + 228698418577408*t**10 + 4535485464576*t**9 + 45634027520*t**8 + 256901120*t**7 + 823296*t**6 + 1408*t**5 + t**4"
+    ],
+    "leading_factored": "t**4*(64*t + 1)**2*(256*t + 1)**5",
+    "singularities": [
+      {
+        "point": "-1/64",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ]
+      },
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/256",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T4_G02_Delta2": {
+    "order": 9,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 171,
+    "unknowns": 95,
+    "poly_degrees": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "coeffs": [
+      "16777216*t**4 + 131072*t**3 - 32*t - 1",
+      "8573157376*t**5 + 117243904*t**4 + 278016*t**3 + 64*t**2 + t",
+      "156531425280*t**6 + 3065610240*t**5 + 15013440*t**4 + 14280*t**3",
+      "572186951680*t**7 + 14627307520*t**6 + 110481600*t**5 + 244720*t**4 + 85*t**3",
+      "713451110400*t**8 + 22549954560*t**7 + 230791680*t**6 + 831600*t**5 + 735*t**4",
+      "382973509632*t**9 + 14439677952*t**8 + 186423552*t**7 + 934752*t**6 + 1407*t**5",
+      "98650030080*t**10 + 4325572608*t**9 + 67350528*t**8 + 431760*t**7 + 924*t**6",
+      "12582912000*t**11 + 629538816*t**10 + 11464704*t**9 + 89184*t**8 + 246*t**7",
+      "754974720*t**12 + 42467328*t**11 + 884736*t**10 + 8064*t**9 + 27*t**8",
+      "16777216*t**13 + 1048576*t**12 + 24576*t**11 + 256*t**10 + t**9"
+    ],
+    "leading_factored": "t**9*(64*t + 1)**4",
+    "singularities": [
+      {
+        "point": "-1/64",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2",
+          "5/2",
+          "3",
+          "7/2",
+          "4"
+        ]
+      },
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    ]
+  },
+  "T5_G02_E2": {
+    "order": 3,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 177,
+    "unknowns": 16,
+    "poly_degrees": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "coeffs": [
+      "-24",
+      "2097152*t**3 + 36864*t**2 - 144*t - 1",
+      "6291456*t**4 + 147456*t**3 + 576*t**2 - 3*t",
+      "2097152*t**5 + 61440*t**4 + 384*t**3 - t**2"
+    ],
+    "leading_factored": "t**2*(64*t + 1)**2*(512*t - 1)",
+    "singularities": [
+      {
+        "point": "1/512",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/64",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "3/2"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T6_G04_th3_4": {
+    "order": 3,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 177,
+    "unknowns": 17,
+    "poly_degrees": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "coeffs": [
+      "128*t - 8",
+      "4096*t**3 + 512*t**2 + 32*t + 1",
+      "12288*t**4 + 2304*t**3 + 144*t**2 + 3*t",
+      "4096*t**5 + 768*t**4 + 48*t**3 + t**2"
+    ],
+    "leading_factored": "t**2*(16*t + 1)**3",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/16",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T7_G03_a": {
+    "order": 2,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 178,
+    "unknowns": 8,
+    "poly_degrees": [
+      0,
+      2,
+      3
+    ],
+    "coeffs": [
+      "-6",
+      "729*t**2 + 54*t + 1",
+      "729*t**3 + 54*t**2 + t"
+    ],
+    "leading_factored": "t*(27*t + 1)**2",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/27",
+        "fuchsian": true,
+        "exponents": [
+          "1/3",
+          "2/3"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T8_G03_a2": {
+    "order": 3,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 177,
+    "unknowns": 17,
+    "poly_degrees": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "coeffs": [
+      "324*t - 12",
+      "19683*t**3 + 1539*t**2 + 57*t + 1",
+      "59049*t**4 + 6561*t**3 + 243*t**2 + 3*t",
+      "19683*t**5 + 2187*t**4 + 81*t**3 + t**2"
+    ],
+    "leading_factored": "t**2*(27*t + 1)**3",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/27",
+        "fuchsian": true,
+        "exponents": [
+          "2/3",
+          "1",
+          "4/3"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T9_G03_b3": {
+    "order": 4,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 176,
+    "unknowns": 20,
+    "poly_degrees": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "coeffs": [
+      "729*t + 9",
+      "10935*t**2 + 312*t + 1",
+      "18225*t**3 + 804*t**2 + 7*t",
+      "7290*t**4 + 432*t**3 + 6*t**2",
+      "729*t**5 + 54*t**4 + t**3"
+    ],
+    "leading_factored": "t**3*(27*t + 1)**2",
+    "singularities": [
+      {
+        "point": "-1/27",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/3",
+          "2/3",
+          "1"
+        ]
+      },
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    ]
+  },
+  "T10_G03_c3t": {
+    "order": 4,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 176,
+    "unknowns": 24,
+    "poly_degrees": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "coeffs": [
+      "9*t + 1",
+      "729*t**3 - t",
+      "5103*t**4 + 156*t**3 + t**2",
+      "4374*t**5 + 216*t**4 + 2*t**3",
+      "729*t**6 + 54*t**5 + t**4"
+    ],
+    "leading_factored": "t**4*(27*t + 1)**2",
+    "singularities": [
+      {
+        "point": "-1/27",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/3",
+          "2/3",
+          "1"
+        ]
+      },
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T11_G03_E2": {
+    "order": 3,
+    "method": "symbolic_hypergeometric_Sym_k",
+    "verified_terms": 177,
+    "unknowns": 19,
+    "poly_degrees": [
+      0,
+      4,
+      5,
+      6
+    ],
+    "coeffs": [
+      "-24",
+      "14348907*t**4 + 944784*t**3 + 16038*t**2 - 48*t - 1",
+      "43046721*t**5 + 3542940*t**4 + 94770*t**3 + 756*t**2 - 3*t",
+      "14348907*t**6 + 1417176*t**5 + 45198*t**4 + 432*t**3 - t**2"
+    ],
+    "leading_factored": "t**2*(27*t + 1)**2*(19683*t**2 + 486*t - 1)",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-1/27",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/3",
+          "2/3"
+        ]
+      },
+      {
+        "point": "-2*sqrt(3)/243 - 1/81",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "point": "-1/81 + 2*sqrt(3)/243",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T12_G05_F5": {
+    "order": 3,
+    "method": "symbolic_Heun_Sym_2",
+    "verified_terms": 177,
+    "unknowns": 29,
+    "poly_degrees": [
+      4,
+      6,
+      7,
+      8
+    ],
+    "coeffs": [
+      "93750*t**4 + 18000*t**3 - 144*t - 6",
+      "1953125*t**6 + 843750*t**5 + 160875*t**4 + 18076*t**3 + 1287*t**2 + 54*t + 1",
+      "5859375*t**7 + 3093750*t**6 + 685125*t**5 + 81444*t**4 + 5481*t**3 + 198*t**2 + 3*t",
+      "1953125*t**8 + 1031250*t**7 + 228375*t**6 + 27148*t**5 + 1827*t**4 + 66*t**3 + t**2"
+    ],
+    "leading_factored": "t**2*(125*t**2 + 22*t + 1)**3",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-11/125 - 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "1/2",
+          "1",
+          "3/2"
+        ]
+      },
+      {
+        "point": "-11/125 + 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "1/2",
+          "1",
+          "3/2"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "T13_G05_Delta5": {
+    "order": 5,
+    "method": "symbolic_Heun_Sym_4",
+    "verified_terms": 175,
+    "unknowns": 45,
+    "poly_degrees": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "coeffs": [
+      "15625*t**4 + 1250*t**3 - 10*t - 1",
+      "484375*t**5 + 62500*t**4 + 2060*t**3 + 20*t**2 + t",
+      "1406250*t**6 + 255000*t**5 + 14370*t**4 + 240*t**3",
+      "1015625*t**7 + 240000*t**6 + 19470*t**5 + 600*t**4 + 5*t**3",
+      "234375*t**8 + 68750*t**7 + 7340*t**6 + 330*t**5 + 5*t**4",
+      "15625*t**9 + 5500*t**8 + 734*t**7 + 44*t**6 + t**5"
+    ],
+    "leading_factored": "t**5*(125*t**2 + 22*t + 1)**2",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "point": "-11/125 - 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ]
+      },
+      {
+        "point": "-11/125 + 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "1",
+          "3/2",
+          "2"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    ]
+  },
+  "T14_G05_E2": {
+    "order": 3,
+    "method": "symbolic_Heun_Sym_2_E2",
+    "verified_terms": 177,
+    "unknowns": 25,
+    "poly_degrees": [
+      0,
+      6,
+      7,
+      8
+    ],
+    "coeffs": [
+      "-24",
+      "244140625*t**6 + 70312500*t**5 + 7453125*t**4 + 333500*t**3 + 5355*t**2 - 1",
+      "732421875*t**7 + 246093750*t**6 + 32484375*t**5 + 2107500*t**4 + 67689*t**3 + 846*t**2 - 3*t",
+      "244140625*t**8 + 93750000*t**7 + 14203125*t**6 + 1049000*t**5 + 36891*t**4 + 456*t**3 - t**2"
+    ],
+    "leading_factored": "t**2*(125*t**2 + 22*t + 1)**2*(15625*t**2 + 500*t - 1)",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-sqrt(5)/125 - 2/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "point": "-2/125 + sqrt(5)/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      {
+        "point": "-11/125 - 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "3/2"
+        ]
+      },
+      {
+        "point": "-11/125 + 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2",
+          "3/2"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "u5_Heun_seed": {
+    "order": 2,
+    "verified_terms": 178,
+    "coeffs": [
+      "125*t + 10",
+      "1000*t**2 + 132*t + 4",
+      "500*t**3 + 88*t**2 + 4*t"
+    ],
+    "leading_factored": "4*t*(125*t**2 + 22*t + 1)",
+    "singularities": [
+      {
+        "point": "0",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "point": "-11/125 - 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2"
+        ]
+      },
+      {
+        "point": "-11/125 + 2*I/125",
+        "fuchsian": true,
+        "exponents": [
+          "0",
+          "1/2"
+        ]
+      },
+      {
+        "point": "oo",
+        "fuchsian": true,
+        "exponents": [
+          "1/2",
+          "1/2"
+        ]
+      }
+    ]
+  }
+}

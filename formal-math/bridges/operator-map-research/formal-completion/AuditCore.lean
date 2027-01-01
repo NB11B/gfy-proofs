@@ -1,0 +1,13 @@
+import CorePushforward
+import SeriesUniqueness
+
+#print axioms CorePushforward.WordRel.append
+#print axioms CorePushforward.left_ore_right_ne_zero
+#print axioms CorePushforward.pushforward_step_witness
+#print axioms CorePushforward.pushforward_step
+#print axioms CorePushforward.pushforward_word
+#print axioms CorePushforward.pushforward_word_hom
+#print axioms SeriesUniqueness.first_order_recurrence_unique
+#print axioms SeriesUniqueness.strong_recurrence_unique
+#print axioms CorePushforward.pushforward_word_tracked
+#print axioms CorePushforward.pushforward_word_seed

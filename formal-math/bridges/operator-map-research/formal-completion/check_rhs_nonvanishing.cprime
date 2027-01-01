@@ -1,0 +1,282 @@
+// Exact RHS Nonvanishing Checker in C' (Target 3)
+// Scans all 1,415 certificates (both DILATION and MAHLER algebras), verifying
+// in exact rational arithmetic (no sampling, no floating point):
+//   1) Every homogeneous seed (SEED_R == 0) remains R_NEXT == 0 and FINAL_R == 0.
+//   2) Every inhomogeneous seed (SEED_R != 0) is checked at every step R_NEXT
+//      and at FINAL_R for exact symbolic nonvanishing in Q(x)[e^{rx}] (or Q(x)).
+//   3) Reports exact counts of homogeneous, inhomogeneous-nonvanishing, and
+//      inhomogeneous-vanished certificates (printing IDs of any that vanish).
+
+// cell(0, 0) = heap_top (starts at 1 so 0 is null)
+ratio halloc(ratio n) {
+    ratio p = cell(0, 0);
+    ratio z = writecell(0, 0, p + n);
+    return p;
+}
+
+ratio is_space(ratio c) {
+    if (c == 32 || c == 9 || c == 10 || c == 13) { return 1; }
+    return 0;
+}
+
+ratio print_str(ratio s) {
+    ratio len = rget(s);
+    ratio i = 0;
+    ratio z = 0;
+    while (i < len) {
+        z = put_byte(rget(s + 1 + i));
+        i = i + 1;
+    }
+    return 0;
+}
+
+ratio str_from_arg(ratio ai) {
+    ratio len = 0;
+    ratio b = arg_byte(ai, 0);
+    while (b > 0) { len = len + 1; b = arg_byte(ai, len); }
+    ratio out = halloc(len + 1);
+    ratio z = rset(out, len);
+    ratio i = 0;
+    while (i < len) { z = rset(out + 1 + i, arg_byte(ai, i)); i = i + 1; }
+    return out;
+}
+
+ratio str_eq_c(ratio s, ratio len_t, ratio c0, ratio c1, ratio c2, ratio c3, ratio c4, ratio c5) {
+    if (rget(s) != len_t) { return 0; }
+    if (len_t >= 1 && rget(s + 1) != c0) { return 0; }
+    if (len_t >= 2 && rget(s + 2) != c1) { return 0; }
+    if (len_t >= 3 && rget(s + 3) != c2) { return 0; }
+    if (len_t >= 4 && rget(s + 4) != c3) { return 0; }
+    if (len_t >= 5 && rget(s + 5) != c4) { return 0; }
+    if (len_t >= 6 && rget(s + 6) != c5) { return 0; }
+    return 1;
+}
+
+ratio next_tok(ratio fd) {
+    ratio ch = read_byte(fd);
+    ratio skipping = 1;
+    while (skipping == 1) {
+        if (ch < 0) { return 0; }
+        if (ch == 35) {
+            while (ch >= 0 && ch != 10) { ch = read_byte(fd); }
+            if (ch >= 0) { ch = read_byte(fd); }
+        } else if (is_space(ch) == 1) {
+            ch = read_byte(fd);
+        } else {
+            skipping = 0;
+        }
+    }
+    ratio start = halloc(1);
+    ratio len = 0;
+    ratio reading = 1;
+    while (reading == 1) {
+        if (ch < 0 || is_space(ch) == 1) {
+            reading = 0;
+        } else if (ch == 35) {
+            ratio z = unread_byte(fd, ch);
+            reading = 0;
+        } else {
+            ratio slot = halloc(1);
+            ratio z = rset(slot, ch);
+            len = len + 1;
+            ch = read_byte(fd);
+        }
+    }
+    ratio z = rset(start, len);
+    return start;
+}
+
+// Parse a Poly: deg c_0 c_1 ... c_deg (deg = -1 means zero polynomial).
+// Returns 1 if nonzero polynomial (at least one nonzero rational coeff), 0 if zero.
+ratio read_poly_nonzero(ratio fd) {
+    ratio deg = read_ratio(fd);
+    if (deg < 0) { return 0; }
+    ratio nz = 0;
+    ratio i = 0;
+    while (i <= deg) {
+        ratio c = read_ratio(fd);
+        if (c != 0) { nz = 1; }
+        i = i + 1;
+    }
+    return nz;
+}
+
+// Parse a Rat: N <poly> D <poly>.
+// Returns 1 if numerator is nonzero (fails closed if denominator is zero).
+ratio read_rat_nonzero(ratio fd) {
+    ratio tkN = next_tok(fd);
+    if (tkN == 0 || rget(tkN) != 1 || rget(tkN + 1) != 78) { ratio h = halt(2); }
+    ratio num_nz = read_poly_nonzero(fd);
+    ratio tkD = next_tok(fd);
+    if (tkD == 0 || rget(tkD) != 1 || rget(tkD + 1) != 68) { ratio h = halt(2); }
+    ratio den_nz = read_poly_nonzero(fd);
+    if (den_nz == 0) { ratio h = halt(3); }
+    return num_nz;
+}
+
+// Parse an ExpRat: n_terms (rate Rat)*.
+// Checks strictly increasing rates (no duplicate-rate cancellation) and at least one nonzero Rat.
+ratio read_er_nonzero(ratio fd) {
+    ratio n = read_ratio(fd);
+    ratio nz = 0;
+    ratio i = 0;
+    ratio prev_r = 0;
+    ratio has_prev = 0;
+    while (i < n) {
+        ratio r = read_ratio(fd);
+        if (has_prev == 1 && r <= prev_r) {
+            ratio h = halt(4);
+        }
+        prev_r = r;
+        has_prev = 1;
+        ratio c_nz = read_rat_nonzero(fd);
+        if (c_nz == 1) { nz = 1; }
+        i = i + 1;
+    }
+    return nz;
+}
+
+ratio skip_line(ratio fd) {
+    ratio ch = read_byte(fd);
+    while (ch >= 0 && ch != 10) {
+        ch = read_byte(fd);
+    }
+    return 0;
+}
+
+// Check if string s starts with "takagi" (116 97 107 97 103 105)
+ratio is_takagi_seed(ratio s) {
+    if (rget(s) < 6) { return 0; }
+    if (rget(s + 1) == 116 && rget(s + 2) == 97 && rget(s + 3) == 107 &&
+        rget(s + 4) == 97 && rget(s + 5) == 103 && rget(s + 6) == 105) {
+        return 1;
+    }
+    return 0;
+}
+
+ratio put_nl() { ratio z = put_byte(10); return 0; }
+ratio put_sp() { ratio z = put_byte(32); return 0; }
+
+ratio check_file(ratio arg_idx) {
+    ratio z0 = writecell(0, 0, 1);
+    z0 = rclear(1);
+    ratio path_str = str_from_arg(arg_idx);
+    ratio fd = open_file(arg_idx);
+    if (fd < 0) { ratio h = halt(1); }
+
+    ratio total = 0;
+    ratio hom_ok = 0;
+    ratio hom_bad = 0;
+    ratio inhom_all_nz = 0;
+    ratio inhom_vanished = 0;
+    ratio takagi_total = 0;
+    ratio takagi_all_nz = 0;
+    ratio takagi_vanished = 0;
+
+    ratio base_heap = cell(0, 0);
+    ratio done = 0;
+    while (done == 0) {
+        z0 = rclear(base_heap);
+        z0 = writecell(0, 0, base_heap);
+        ratio tok = next_tok(fd);
+        if (tok == 0) {
+            done = 1;
+        } else if (str_eq_c(tok, 4, 67, 69, 82, 84, 0, 0) == 1) {
+            ratio cid = next_tok(fd);
+            ratio alg = next_tok(fd);
+            ratio is_mah = 0;
+            if (rget(alg) >= 1 && rget(alg + 1) == 77) {
+                is_mah = 1;
+                ratio k_val = read_ratio(fd);
+            }
+            ratio seed = next_tok(fd);
+            ratio nsteps = read_ratio(fd);
+            ratio is_tak = is_takagi_seed(seed);
+
+            ratio seed_r_nz = -1;
+            ratio any_step_zero = 0;
+            ratio any_step_nz = 0;
+            ratio final_r_nz = -1;
+            ratio in_cert = 1;
+            while (in_cert == 1) {
+                ratio kw = next_tok(fd);
+                if (kw == 0) { ratio h = halt(5); }
+                if (rget(kw) == 8 && rget(kw + 1) == 69 && rget(kw + 5) == 67) {
+                    in_cert = 0;
+                } else if (str_eq_c(kw, 6, 83, 69, 69, 68, 95, 82) == 1) {
+                    if (is_mah == 0) { seed_r_nz = read_er_nonzero(fd); }
+                    else { seed_r_nz = read_rat_nonzero(fd); }
+                } else if (str_eq_c(kw, 6, 82, 95, 78, 69, 88, 84) == 1) {
+                    ratio rnz = 0;
+                    if (is_mah == 0) { rnz = read_er_nonzero(fd); }
+                    else { rnz = read_rat_nonzero(fd); }
+                    if (rnz == 0) { any_step_zero = 1; } else { any_step_nz = 1; }
+                } else if (rget(kw) == 7 && rget(kw + 1) == 70 && rget(kw + 7) == 82) {
+                    if (is_mah == 0) { final_r_nz = read_er_nonzero(fd); }
+                    else { final_r_nz = read_rat_nonzero(fd); }
+                } else {
+                    ratio zsk = skip_line(fd);
+                }
+            }
+
+            if (seed_r_nz < 0 || final_r_nz < 0) { ratio h = halt(6); }
+            total = total + 1;
+            if (seed_r_nz == 0) {
+                if (any_step_nz == 0 && final_r_nz == 0) { hom_ok = hom_ok + 1; }
+                else { hom_bad = hom_bad + 1; }
+            } else {
+                if (is_tak == 1) { takagi_total = takagi_total + 1; }
+                if (any_step_zero == 0 && final_r_nz == 1) {
+                    inhom_all_nz = inhom_all_nz + 1;
+                    if (is_tak == 1) { takagi_all_nz = takagi_all_nz + 1; }
+                } else {
+                    inhom_vanished = inhom_vanished + 1;
+                    if (is_tak == 1) { takagi_vanished = takagi_vanished + 1; }
+                    ratio zv = put_byte(86); zv = put_byte(65); zv = put_byte(78); zv = put_byte(32);
+                    zv = print_str(cid); zv = put_nl();
+                }
+            }
+        }
+    }
+
+    ratio zc = close_file(fd);
+
+    ratio z = writecell(1, 0, cell(1, 0) + total);
+    z = writecell(1, 1, cell(1, 1) + hom_ok);
+    z = writecell(1, 2, cell(1, 2) + hom_bad);
+    z = writecell(1, 3, cell(1, 3) + inhom_all_nz);
+    z = writecell(1, 4, cell(1, 4) + inhom_vanished);
+    z = writecell(1, 5, cell(1, 5) + takagi_total);
+    z = writecell(1, 6, cell(1, 6) + takagi_all_nz);
+    z = writecell(1, 7, cell(1, 7) + takagi_vanished);
+
+    z = put_byte(70); z = put_sp();
+    z = print_str(path_str); z = put_sp();
+    z = print_raw(total); z = put_sp();
+    z = print_raw(hom_ok); z = put_sp();
+    z = print_raw(hom_bad); z = put_sp();
+    z = print_raw(inhom_all_nz); z = put_sp();
+    z = print_raw(inhom_vanished); z = put_sp();
+    z = print_raw(takagi_total); z = put_sp();
+    z = print_raw(takagi_all_nz); z = put_sp();
+    z = print_raw(takagi_vanished); z = put_nl();
+    return 0;
+}
+
+// Top-level entry point
+ratio n_args = argc();
+ratio arg_i = 1;
+while (arg_i < n_args) {
+    ratio zr = check_file(arg_i);
+    arg_i = arg_i + 1;
+}
+ratio z = put_byte(84); z = put_byte(79); z = put_byte(84); z = put_byte(65); z = put_byte(76); z = put_sp();
+z = print_raw(cell(1, 0)); z = put_sp();
+z = print_raw(cell(1, 1)); z = put_sp();
+z = print_raw(cell(1, 2)); z = put_sp();
+z = print_raw(cell(1, 3)); z = put_sp();
+z = print_raw(cell(1, 4)); z = put_sp();
+z = print_raw(cell(1, 5)); z = put_sp();
+z = print_raw(cell(1, 6)); z = put_sp();
+z = print_raw(cell(1, 7)); z = put_nl();
+if (cell(1, 2) != 0) { ratio h = halt(9); }

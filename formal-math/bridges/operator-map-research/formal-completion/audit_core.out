@@ -1,0 +1,10 @@
+'CorePushforward.WordRel.append' does not depend on any axioms
+'CorePushforward.left_ore_right_ne_zero' does not depend on any axioms
+'CorePushforward.pushforward_step_witness' does not depend on any axioms
+'CorePushforward.pushforward_step' does not depend on any axioms
+'CorePushforward.pushforward_word' does not depend on any axioms
+'CorePushforward.pushforward_word_hom' does not depend on any axioms
+'SeriesUniqueness.first_order_recurrence_unique' does not depend on any axioms
+'SeriesUniqueness.strong_recurrence_unique' does not depend on any axioms
+'CorePushforward.pushforward_word_tracked' does not depend on any axioms
+'CorePushforward.pushforward_word_seed' does not depend on any axioms

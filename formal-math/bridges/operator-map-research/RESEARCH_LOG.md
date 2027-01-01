@@ -80,7 +80,35 @@ Rows below through DD closure are in that commit; DD extension and stage 10 are 
 - proofs/check_modular.cprime: 9/9 PROVED, byte-identical to C11+GMP. proofs/check_certs.cprime (~4,081 lines C′): 1,415/1,415 (189 MATCH, 18 DIFF, 1,208 WORD_ONLY), byte-identical. 17/17 tamper rejected.
 - Grok Bot reran run_all_cprime.sh from a clean compiler build: rc 0, all identical. Proofs compile under --legacy-reduced (reduced-fraction profile).
 
-## 2027-01-01 — Scope of the afternoon proofs
-- The identities between q-expansions and hypergeometric forms remain [literature].
-- The induction showing that every possible operator word has a pushforward equation is a paper argument.
-- Ore existence (the left Ore property) is proved in Lean.
+## 2027-01-01 — Preregistered Hauptmodul predictions (/workspace/research/preregistered/PREDICTIONS.md)
+- Preregistered predictions SHA-256 `427a53de436c335227c018027c8e20c5003e31191107dae1398d72d9fbba60b9`, timestamp 2027-01-01 14:12:53 EST (14 targets across $\Gamma_0(2), \Gamma_0(4), \Gamma_0(3), \Gamma_0(5)$, locked prior to any verification code).
+
+## 2027-01-01 2:25 PM ET: Formal completion without Mathlib (/workspace/research/formal-completion/COMPLETION.md)
+- The 18 DIFF equations are proved via derived certificates in C′, so corpus_78 is now 78/78 MATCH against the original claims file. The 1,415-word suite is 207 MATCH, 0 DIFF, 1,208 WORD_ONLY, 0 FAILED, and the tamper test is rejected.
+- The all-words pushforward is proved in core Lean 4.34.1 with no Mathlib and no axioms. I found the original headline theorem logically weak (its RHS existential is trivial) and added `pushforward_word_tracked`/`_seed` (Lₙ fₙ = Qₙ(R₀), both nonzero). These are axiom-free and recompiled by me.
+- Takagi RHS: nonvanishing is not needed for validity. An exact C′ audit shows 504/504 Takagi certificates stay nonvanishing, and 14 non-Takagi certificates validly become homogeneous.
+- The modular identities reduce, by exact C′ polynomial identities (6/6 plus 2 tamper tests), to the Ramanujan and Jacobi–Halphen systems [literature], plus power-series chain rule and inversion [paper].
+- Still [paper]: the formal link from the abstract Ore structure to the concrete algebras.
+- Preregistered check completed (`/workspace/research/preregistered/RESULTS.md`): **14/14 HIT** (0 misses), 210/210 pushforward words verified on $N=155$ exact terms, 11/11 hypergeometric targets + 3 bases PROVED by unmodified C11+GMP `check_modular` (14/14 PROVED), and $\Gamma_0(5)$ Heun seed $4t(125t^2+22t+1)u_5'' + (1000t^2+132t+4)u_5' + (125t+10)u_5 = 0$ (accessory parameter $5/2 \in \mathbb{Q}$) verified on $N=178$ terms.
+
+## 2027-01-01 2:30 PM ET: Preregistered Hauptmodul test scored (/workspace/research/preregistered/RESULTS.md)
+- PREDICTIONS.md (SHA-256 427a53de…60b9, written 14:12:53) still verifies, and every check script postdates it.
+- Score: 14/14 HIT on order, singular points and exponents. 210/210 pushforward words; T1–T11 proved in C11+GMP, conditional on the classical hypergeometric q-identities [literature]; T12–T14 (Γ₀(5), Heun) verified on N≈175 terms only.
+- Scope changed from the plan: levels 2, 4, 3 and 5 were tested, and level 7 was not.
+- Independent check by Grok Bot: T7 and T12 ODEs verified exactly in the q-domain on 32 terms with separate code; tampered coefficients fail.
+- Caveat: most predictions (order k+1 for weight k, the singular points) follow from classical theory, so this confirms the bridge rather than testing it riskily. Γ₀(5) Heun is the least trivial part.
+- New: E₂ in t_N has apparent singularities exactly at the non-elliptic zeros of E₆, exponents {0,1,3}, with D⁰ coefficient −24 at all three levels.
+
+## 2027-01-01 2:35 PM ET: Remaining walls (/workspace/research/remaining-walls/WALLS.md)
+- Minkowski ?(x): TRANSFER-BRIDGED, meaning still outside the Q(z)-Ore frame. d? is an exact fixed point of one linear transfer operator T = 2τ₁ + σ_inv, whose Stieltjes transform satisfies Alkauskas's equation (1−T)G = 1/z [literature]. The even central moments solve an exact rational eigenproblem Mc = c. T satisfies no Ore commutation T z = a(z)T + b(z) over Q(z), because z+1 ≠ 1/z. The moments are not P-recursive [literature].
+- Dilation plus Mahler (BS(1,k)): FITS-WITH-GROWTH. Left Ore fails over a non-k-divisible dilation group [proved]. Over the k-divisible group b^{Z[1/k]} it is a left Ore domain (skew polynomial ring with an injective endomorphism, left Euclidean) [proved, literature]. Multipliers grow exponentially in σ_k-degree: x-degree 2^{d+1}−1, denominators k^d.
+- 14/14 mixed dilation+Mahler pushforward words pass. The C′ walls proof was rebuilt and rerun by me: 4/4 pass, and the tamper test is rejected.
+- Independent check by Grok Bot: the mixed seed 3F − (1+2x)F(x²) − (2−x)F(x/2) = 0 and its derivative pushforward for g = F′ hold exactly (80 and 30 terms, separate code).
+
+## 2027-01-01 2:35 PM ET: Meta-operator catalog and P(q) (/workspace/research/meta-operators/CATALOG.md, PQ_TEST.md)
+- The catalog has M1–M9, a 9×9 composition table, and minimal generators {M1,M2,M3,M4,M5,M6,M7,M9} (7 if Borel is folded into Laplace). M8 (Fix) is internal, not a generator.
+- Composition: M4 and M5 commute; M5 and M6 intertwine; M1 and M2 do NOT commute, which explains why Σ₁(t) is bridged but ζ(s)ζ(s−1) is not. M9 absorbs M5.
+- P(q): BRIDGED via M9, meaning it is first order over an enlarged differential field: (θ_q + (E₂−1)/24)P = 0 over Q(q,E₂,E₄,E₆), and also over the Hauptmodul field. This holds because P is hyperexponential over a D-finite field; it is still NOT D-finite over Q(t). 15/15 words in each field; η, P₂ and P₂₄ also pass.
+- Predictions confirmed: M₃(q)=∏(1−q^n)^{−n²} (θ log M₃ = (E₄−1)/240); overpartitions = 1/θ₄; Weierstrass ℘. Negative prediction: MacMahon ∏(1−q^n)^{−n} stays blocked (Σσ₂ is not quasimodular).
+- 70/70 records. The C′ meta identities were rebuilt and rerun by me: 6/6. I independently checked the P and M₃ seeds exactly on 60 terms.
+- Still open: Minkowski (transfer-bridged only), BS(1,k) (with growth), ζ(s)ζ(s−k), MacMahon.

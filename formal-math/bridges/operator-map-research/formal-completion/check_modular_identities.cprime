@@ -1,0 +1,371 @@
+// Exact Classical Modular Identities Algebraic Reduction Checker in C' (Target 4)
+// Verifies ALL finite multivariate polynomial identities in Q[X, Y, Z] (exact GMP rationals,
+// zero floating point, zero sampling) that reduce:
+//   Part 4A (Level 1, SL2(Z)):
+//     From Ramanujan's differential system [literature] for (A=E2, B=E4, C=E6):
+//       theta(A) = (A^2 - B)/12,  theta(B) = (A*B - C)/3,  theta(C) = (A*C - B^2)/2
+//     with t = (B^3 - C^2)/B^3 and y = B^{1/4}:
+//       [ID 1] theta(t) = (C/B) * t
+//       [ID 2] E2 = (C/B) * (1 + 12*t*(y'/y))  (equiv. E2 = (1-t)^{1/2}*(y^2 + 12*t*y*y'))
+//       [ID 3] t*(1-t)*(y''/y) + (1 - 3/2*t)*(y'/y) - 5/144 = 0  (Picard-Fuchs 2F1(1/12,5/12;1;t))
+//   Part 4B (Level 4, Gamma(2)):
+//     From Jacobi-Halphen's differential system [literature] for (e=E2, u=th3^4, v=th4^4):
+//       theta_h(e) = (e^2 - (u^2 - u*v + v^2))/6,
+//       theta_h(u) = (e + u - 2*v)*u/3,  theta_h(v) = (e - 2*u + v)*v/3
+//     with lam = (u - v)/u and y_lam = u^{1/2} = th3^2:
+//       [ID 4] theta_h(lam) = v * lam
+//       [ID 5] lam*(1-lam)*(y_lam''/y_lam) + (1 - 2*lam)*(y_lam'/y_lam) - 1/4 = 0  (2F1(1/2,1/2;1;lam))
+//       [ID 6] E4 = u^2 - u*v + v^2, E6 = (u+v)*(2*u-v)*(2*v-u)/2 satisfy:
+//              Delta = (E4^3 - E6^2)/1728 == u^2*v^2*(u-v)^2/256
+//              AND theta_h(E4) == 2*(e*E4 - E6)/3, theta_h(E6) == e*E6 - E4^2
+//              (showing Jacobi-Halphen algebraically implies Ramanujan!)
+//   Part 4C (Tamper controls):
+//     Verifies that perturbing -5/144 -> -6/144 or -1/4 -> -1/3 produces a nonzero residual.
+//
+// Combined with check_modular.cprime (all-n recurrence) and SeriesUniqueness.lean
+// (zero-axiom core Lean 4), this proves E4, E6, Delta, E2, theta3^2, eta^2 for ALL coefficients
+// modulo only the 3-equation Ramanujan / Jacobi-Halphen differential system [literature].
+
+// 3-variable dense polynomial layout in rbuf:
+// Degrees: 0 <= i < 8 (X), 0 <= j < 20 (Y), 0 <= k < 12 (Z) => SIZE = 1920 slots.
+// cell(0, 0) = heap_top
+
+ratio halloc(ratio n) {
+    ratio p = cell(0, 0);
+    ratio z = writecell(0, 0, p + n);
+    return p;
+}
+
+ratio idx3(ratio i, ratio j, ratio k) {
+    return (i * 20 + j) * 12 + k;
+}
+
+ratio p3_zero() {
+    ratio p = halloc(1920);
+    ratio t = 0;
+    ratio z = 0;
+    while (t < 1920) {
+        z = rset(p + t, 0);
+        t = t + 1;
+    }
+    return p;
+}
+
+ratio p3_monom(ratio c, ratio i, ratio j, ratio k) {
+    ratio p = p3_zero();
+    ratio z = rset(p + idx3(i, j, k), c);
+    return p;
+}
+
+ratio p3_add(ratio a, ratio b) {
+    ratio r = halloc(1920);
+    ratio t = 0;
+    ratio z = 0;
+    while (t < 1920) {
+        z = rset(r + t, rget(a + t) + rget(b + t));
+        t = t + 1;
+    }
+    return r;
+}
+
+ratio p3_sub(ratio a, ratio b) {
+    ratio r = halloc(1920);
+    ratio t = 0;
+    ratio z = 0;
+    while (t < 1920) {
+        z = rset(r + t, rget(a + t) - rget(b + t));
+        t = t + 1;
+    }
+    return r;
+}
+
+ratio p3_scale(ratio a, ratio s) {
+    ratio r = halloc(1920);
+    ratio t = 0;
+    ratio z = 0;
+    while (t < 1920) {
+        z = rset(r + t, rget(a + t) * s);
+        t = t + 1;
+    }
+    return r;
+}
+
+ratio p3_mul(ratio a, ratio b) {
+    ratio r = p3_zero();
+    ratio z = 0;
+    ratio i1 = 0;
+    while (i1 < 8) {
+        ratio j1 = 0;
+        while (j1 < 20) {
+            ratio k1 = 0;
+            while (k1 < 12) {
+                ratio va = rget(a + idx3(i1, j1, k1));
+                if (va != 0) {
+                    ratio i2 = 0;
+                    while (i2 < 8) {
+                        ratio j2 = 0;
+                        while (j2 < 20) {
+                            ratio k2 = 0;
+                            while (k2 < 12) {
+                                ratio vb = rget(b + idx3(i2, j2, k2));
+                                if (vb != 0) {
+                                    if (i1 + i2 >= 8 || j1 + j2 >= 20 || k1 + k2 >= 12) {
+                                        ratio h = halt(11);
+                                    }
+                                    ratio id = idx3(i1 + i2, j1 + j2, k1 + k2);
+                                    z = rset(r + id, rget(r + id) + va * vb);
+                                }
+                                k2 = k2 + 1;
+                            }
+                            j2 = j2 + 1;
+                        }
+                        i2 = i2 + 1;
+                    }
+                }
+                k1 = k1 + 1;
+            }
+            j1 = j1 + 1;
+        }
+        i1 = i1 + 1;
+    }
+    return r;
+}
+
+ratio p3_diff_x(ratio a) {
+    ratio r = p3_zero();
+    ratio z = 0;
+    ratio i = 1;
+    while (i < 8) {
+        ratio j = 0;
+        while (j < 20) {
+            ratio k = 0;
+            while (k < 12) {
+                ratio v = rget(a + idx3(i, j, k));
+                if (v != 0) { z = rset(r + idx3(i - 1, j, k), v * i); }
+                k = k + 1;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return r;
+}
+
+ratio p3_diff_y(ratio a) {
+    ratio r = p3_zero();
+    ratio z = 0;
+    ratio i = 0;
+    while (i < 8) {
+        ratio j = 1;
+        while (j < 20) {
+            ratio k = 0;
+            while (k < 12) {
+                ratio v = rget(a + idx3(i, j, k));
+                if (v != 0) { z = rset(r + idx3(i, j - 1, k), v * j); }
+                k = k + 1;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return r;
+}
+
+ratio p3_diff_z(ratio a) {
+    ratio r = p3_zero();
+    ratio z = 0;
+    ratio i = 0;
+    while (i < 8) {
+        ratio j = 0;
+        while (j < 20) {
+            ratio k = 1;
+            while (k < 12) {
+                ratio v = rget(a + idx3(i, j, k));
+                if (v != 0) { z = rset(r + idx3(i, j, k - 1), v * k); }
+                k = k + 1;
+            }
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return r;
+}
+
+ratio p3_deriv(ratio a, ratio dX, ratio dY, ratio dZ) {
+    ratio t1 = p3_mul(p3_diff_x(a), dX);
+    ratio t2 = p3_mul(p3_diff_y(a), dY);
+    ratio t3 = p3_mul(p3_diff_z(a), dZ);
+    return p3_add(p3_add(t1, t2), t3);
+}
+
+ratio p3_is_zero(ratio a) {
+    ratio t = 0;
+    while (t < 1920) {
+        if (rget(a + t) != 0) { return 0; }
+        t = t + 1;
+    }
+    return 1;
+}
+
+ratio print_status(ratio id_num, ratio ok) {
+    ratio z = put_byte(73); z = put_byte(68); z = put_byte(32);
+    z = print_raw(id_num); z = put_byte(32);
+    if (ok == 1) {
+        z = put_byte(80); z = put_byte(65); z = put_byte(83); z = put_byte(83);
+    } else {
+        z = put_byte(70); z = put_byte(65); z = put_byte(73); z = put_byte(76);
+    }
+    z = put_byte(10);
+    return 0;
+}
+
+// ==================== Main Verification ====================
+ratio z0 = writecell(0, 0, 1);
+z0 = rclear(1);
+
+// ---- PART 4A: Level-1 Ramanujan System (X=A=E2, Y=B=E4, Z=C=E6) ----
+ratio A  = p3_monom(1, 1, 0, 0);
+ratio B  = p3_monom(1, 0, 1, 0);
+ratio C  = p3_monom(1, 0, 0, 1);
+ratio B2 = p3_mul(B, B);
+ratio B3 = p3_mul(B2, B);
+ratio B4 = p3_mul(B3, B);
+ratio C2 = p3_mul(C, C);
+ratio P  = p3_sub(B3, C2); // P = B^3 - C^2, t = P / B^3
+
+// Ramanujan derivations:
+// dA = (A^2 - B)/12, dB = (A*B - C)/3, dC = (A*C - B^2)/2
+ratio dA = p3_scale(p3_sub(p3_mul(A, A), B), 1/12);
+ratio dB = p3_scale(p3_sub(p3_mul(A, B), C), 1/3);
+ratio dC = p3_scale(p3_sub(p3_mul(A, C), B2), 1/2);
+
+// [ID 1] theta(t) == (C/B) * t  <=>  B^3 * theta(P) - P * theta(B^3) == B^2 * C * P
+ratio dP  = p3_deriv(P, dA, dB, dC);
+ratio dB3 = p3_deriv(B3, dA, dB, dC);
+ratio id1_lhs = p3_sub(p3_mul(B3, dP), p3_mul(P, dB3));
+ratio id1_rhs = p3_mul(p3_mul(B2, C), P);
+ratio ok1 = p3_is_zero(p3_sub(id1_lhs, id1_rhs));
+z0 = print_status(1, ok1);
+if (ok1 != 1) { ratio h = halt(1); }
+
+// [ID 2] E2 == (C/B)*(1 + 12*t*(y'/y)) where y'/y = B^3*(A*B - C)/(12*C*P)
+// Cleared by B*C*P: B*C*P*A == C^2*P + C*P*B^3*(A*B-C)/(B*C*P)... simpler:
+// 1 + 12*t*(y'/y) = 1 + 12*(P/B^3)*(B^3*(A*B-C)/(12*C*P)) = 1 + (A*B - C)/C = A*B/C
+// Check: C * (C + (A*B - C)) == A*B*C  (and B * (y'/y) * 12*C*t == B*(A*B - C))
+ratio N1 = p3_mul(B3, p3_sub(p3_mul(A, B), C)); // y'/y = N1 / D1
+ratio D1 = p3_scale(p3_mul(C, P), 12);          // D1 = 12 * C * P
+// Verify 12 * C * P * (y'/y) == B^3 * (A*B - C) and (C/B)*(B^3*C + P*12*N1/D1*B^3...)
+// Direct cleared check of (C/B)*(1 + 12*(P/B^3)*(N1/D1)) - A == 0, cleared by B^4 * D1:
+// C * (B^3 * D1 + 12 * P * N1) - A * B^4 * D1 == 0
+ratio id2_lhs = p3_mul(C, p3_add(p3_mul(B3, D1), p3_scale(p3_mul(P, N1), 12)));
+ratio id2_rhs = p3_mul(p3_mul(A, B4), D1);
+ratio ok2 = p3_is_zero(p3_sub(id2_lhs, id2_rhs));
+z0 = print_status(2, ok2);
+if (ok2 != 1) { ratio h = halt(2); }
+
+// [ID 3] Picard-Fuchs ODE for y = E4^{1/4}:
+// t*(1-t)*(y''/y) + (1 - 3/2*t)*(y'/y) - 5/144 == 0
+// Let u1 = N1_red / D1_red where N1_red = B^3*(A*B - C), D1 = 12*C*P.
+// Note t*(1-t) = P*C^2 / B^6, and 1/theta(t) = B^4 / (C*P).
+// Multiply entire ODE by B^6 * D1^2:
+//   Term 1a: P*C^2 * (B^4 / (C*P)) * (D1*dN1 - N1*dD1) = B^4 * C * (D1*dN1 - N1*dD1)
+//   Term 1b: P*C^2 * N1^2
+//   Term 2:  B^3 * (B^3 - 3/2*P) * N1 * D1
+//   Term 3:  (-5/144) * B^6 * D1^2
+// Check degree in B: N1 has deg 4 in B, D1 has deg 3 in B.
+// Wait: B^6 * D1^2 has deg 6 + 6 = 12 in B! B^4 * C * D1 * dN1 has deg 4 + 3 + 4 = 11 in B!
+// Max deg in B is 12 < 20, in C is 6 < 12, in A is 2 < 8!
+ratio dN1 = p3_deriv(N1, dA, dB, dC);
+ratio dD1 = p3_deriv(D1, dA, dB, dC);
+ratio term1a = p3_mul(p3_mul(B4, C), p3_sub(p3_mul(D1, dN1), p3_mul(N1, dD1)));
+ratio term1b = p3_mul(p3_mul(P, C2), p3_mul(N1, N1));
+ratio term2  = p3_mul(p3_mul(B3, p3_sub(B3, p3_scale(P, 3/2))), p3_mul(N1, D1));
+ratio B6D1sq = p3_mul(p3_mul(B3, B3), p3_mul(D1, D1));
+ratio term3  = p3_scale(B6D1sq, -5/144);
+ratio pf_4a  = p3_add(p3_add(term1a, term1b), p3_add(term2, term3));
+ratio ok3 = p3_is_zero(pf_4a);
+z0 = print_status(3, ok3);
+if (ok3 != 1) { ratio h = halt(3); }
+
+// Tamper control for 4A: replace -5/144 by -6/144 -> MUST be nonzero
+ratio pf_4a_tamper = p3_add(p3_add(term1a, term1b), p3_add(term2, p3_scale(B6D1sq, -6/144)));
+ratio ok_t1 = 1 - p3_is_zero(pf_4a_tamper);
+z0 = print_status(101, ok_t1);
+if (ok_t1 != 1) { ratio h = halt(101); }
+
+// Reset heap before Part 4B
+z0 = writecell(0, 0, 1);
+z0 = rclear(1);
+
+// ---- PART 4B: Level-4 Jacobi-Halphen System (X=e=E2, Y=u=th3^4, Z=v=th4^4) ----
+ratio E  = p3_monom(1, 1, 0, 0);
+ratio U  = p3_monom(1, 0, 1, 0);
+ratio V  = p3_monom(1, 0, 0, 1);
+ratio U2 = p3_mul(U, U);
+ratio UV = p3_mul(U, V);
+ratio V2 = p3_mul(V, V);
+ratio UmV = p3_sub(U, V); // u - v, lam = (u - v)/u
+
+// E4_uv = u^2 - u*v + v^2
+ratio E4_uv = p3_add(p3_sub(U2, UV), V2);
+// E6_uv = (1/2) * (u + v) * (2*u - v) * (2*v - u)
+ratio E6_uv = p3_scale(
+    p3_mul(p3_mul(p3_add(U, V), p3_sub(p3_scale(U, 2), V)), p3_sub(p3_scale(V, 2), U)),
+    1/2
+);
+
+// Jacobi-Halphen derivations (theta_h = h d/dh = 2 q d/dq):
+ratio dE = p3_scale(p3_sub(p3_mul(E, E), E4_uv), 1/6);
+ratio dU = p3_scale(p3_mul(p3_sub(p3_add(E, U), p3_scale(V, 2)), U), 1/3);
+ratio dV = p3_scale(p3_mul(p3_add(p3_sub(E, p3_scale(U, 2)), V), V), 1/3);
+
+// [ID 4] theta_h(lam) == v * lam  <=>  U * theta_h(U - V) - (U - V) * theta_h(U) == U * V * (U - V)
+ratio dUmV = p3_deriv(UmV, dE, dU, dV);
+ratio id4_lhs = p3_sub(p3_mul(U, dUmV), p3_mul(UmV, dU));
+ratio id4_rhs = p3_mul(UV, UmV);
+ratio ok4 = p3_is_zero(p3_sub(id4_lhs, id4_rhs));
+z0 = print_status(4, ok4);
+if (ok4 != 1) { ratio h = halt(4); }
+
+// [ID 5] Picard-Fuchs ODE for y_lam = u^{1/2} = theta3^2:
+// lam*(1-lam)*(y''/y) + (1 - 2*lam)*(y'/y) - 1/4 == 0
+// y'/y = N2 / D2 where N2 = U*(E + U - 2*V), D2 = 6*V*(U - V).
+// lam*(1-lam) = (U - V)*V / U^2,  1 - 2*lam = (2*V - U) / U,  1/theta_h(lam) = U / (V*(U - V)).
+// Multiply entire ODE by U^2 * D2^2:
+//   Term 1a: (U - V)*V * (U / (V*(U - V))) * (D2*dN2 - N2*dD2) = U * (D2*dN2 - N2*dD2)
+//   Term 1b: (U - V)*V * N2^2
+//   Term 2:  U * (2*V - U) * N2 * D2
+//   Term 3:  (-1/4) * U^2 * D2^2
+ratio N2  = p3_mul(U, p3_sub(p3_add(E, U), p3_scale(V, 2)));
+ratio D2  = p3_scale(p3_mul(V, UmV), 6);
+ratio dN2 = p3_deriv(N2, dE, dU, dV);
+ratio dD2 = p3_deriv(D2, dE, dU, dV);
+ratio b_t1a = p3_mul(U, p3_sub(p3_mul(D2, dN2), p3_mul(N2, dD2)));
+ratio b_t1b = p3_mul(p3_mul(UmV, V), p3_mul(N2, N2));
+ratio b_t2  = p3_mul(p3_mul(U, p3_sub(p3_scale(V, 2), U)), p3_mul(N2, D2));
+ratio U2D2sq = p3_mul(U2, p3_mul(D2, D2));
+ratio b_t3  = p3_scale(U2D2sq, -1/4);
+ratio pf_4b = p3_add(p3_add(b_t1a, b_t1b), p3_add(b_t2, b_t3));
+ratio ok5 = p3_is_zero(pf_4b);
+z0 = print_status(5, ok5);
+if (ok5 != 1) { ratio h = halt(5); }
+
+// Tamper control for 4B: replace -1/4 by -1/3 -> MUST be nonzero
+ratio pf_4b_tamper = p3_add(p3_add(b_t1a, b_t1b), p3_add(b_t2, p3_scale(U2D2sq, -1/3)));
+ratio ok_t2 = 1 - p3_is_zero(pf_4b_tamper);
+z0 = print_status(102, ok_t2);
+if (ok_t2 != 1) { ratio h = halt(102); }
+
+// [ID 6] Delta identity and Ramanujan implication from Jacobi-Halphen:
+//   (6a) (E4_uv^3 - E6_uv^2)/1728 == U^2 * V^2 * (U - V)^2 / 256
+//   (6b) theta_h(E4_uv) == 2*(E*E4_uv - E6_uv)/3
+//   (6c) theta_h(E6_uv) == E*E6_uv - E4_uv^2
+ratio Delta_lhs = p3_scale(p3_sub(p3_mul(p3_mul(E4_uv, E4_uv), E4_uv), p3_mul(E6_uv, E6_uv)), 1/1728);
+ratio Delta_rhs = p3_scale(p3_mul(p3_mul(U2, V2), p3_mul(UmV, UmV)), 1/256);
+ratio ok6a = p3_is_zero(p3_sub(Delta_lhs, Delta_rhs));
+ratio ok6b = p3_is_zero(p3_sub(p3_deriv(E4_uv, dE, dU, dV), p3_scale(p3_sub(p3_mul(E, E4_uv), E6_uv), 2/3)));
+ratio ok6c = p3_is_zero(p3_sub(p3_deriv(E6_uv, dE, dU, dV), p3_sub(p3_mul(E, E6_uv), p3_mul(E4_uv, E4_uv))));
+ratio ok6 = 0;
+if (ok6a == 1 && ok6b == 1 && ok6c == 1) { ok6 = 1; }
+z0 = print_status(6, ok6);
+if (ok6 != 1) { ratio h = halt(6); }
