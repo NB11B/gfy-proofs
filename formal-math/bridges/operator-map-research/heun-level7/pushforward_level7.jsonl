@@ -1,0 +1,74 @@
+{"target": "L7_T1_F7", "word": ["D"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.251}
+{"target": "L7_T1_F7", "word": ["J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.013}
+{"target": "L7_T1_F7", "word": ["J2"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.011}
+{"target": "L7_T1_F7", "word": ["Mx"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.087}
+{"target": "L7_T1_F7", "word": ["Mx", "H"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.093}
+{"target": "L7_T1_F7", "word": ["Fix:Mx"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.091}
+{"target": "L7_T1_F7", "word": ["Fix:J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.27}
+{"target": "L7_T1_F7", "word": ["Fix:J2"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.726}
+{"target": "L7_T1_F7", "word": ["D", "Fix:J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.573}
+{"target": "L7_T1_F7", "word": ["J", "Fix:Mx"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.107}
+{"target": "L7_T1_F7", "word": ["Mx", "Fix:J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.455}
+{"target": "L7_T1_F7", "word": ["D", "D"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.376}
+{"target": "L7_T1_F7", "word": ["S_1/2"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.06}
+{"target": "L7_T1_F7", "word": ["Jq_1/2"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.232}
+{"target": "L7_T1_F7", "word": ["Fix:Jq_1/2"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 5.722}
+{"target": "L7_T2_Delta7", "word": ["D"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.199}
+{"target": "L7_T2_Delta7", "word": ["J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.015}
+{"target": "L7_T2_Delta7", "word": ["J2"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.019}
+{"target": "L7_T2_Delta7", "word": ["Mx"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.135}
+{"target": "L7_T2_Delta7", "word": ["Mx", "H"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.135}
+{"target": "L7_T2_Delta7", "word": ["Fix:Mx"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.105}
+{"target": "L7_T2_Delta7", "word": ["Fix:J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.296}
+{"target": "L7_T2_Delta7", "word": ["Fix:J2"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.779}
+{"target": "L7_T2_Delta7", "word": ["D", "Fix:J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.646}
+{"target": "L7_T2_Delta7", "word": ["J", "Fix:Mx"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.116}
+{"target": "L7_T2_Delta7", "word": ["Mx", "Fix:J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.423}
+{"target": "L7_T2_Delta7", "word": ["D", "D"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.391}
+{"target": "L7_T2_Delta7", "word": ["S_1/2"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.063}
+{"target": "L7_T2_Delta7", "word": ["Jq_1/2"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.34}
+{"target": "L7_T2_Delta7", "word": ["Fix:Jq_1/2"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 16.812}
+{"target": "L7_T3_b7", "word": ["D"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.189}
+{"target": "L7_T3_b7", "word": ["J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.014}
+{"target": "L7_T3_b7", "word": ["J2"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.013}
+{"target": "L7_T3_b7", "word": ["Mx"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.142}
+{"target": "L7_T3_b7", "word": ["Mx", "H"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.151}
+{"target": "L7_T3_b7", "word": ["Fix:Mx"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.106}
+{"target": "L7_T3_b7", "word": ["Fix:J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.27}
+{"target": "L7_T3_b7", "word": ["Fix:J2"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.731}
+{"target": "L7_T3_b7", "word": ["D", "Fix:J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.532}
+{"target": "L7_T3_b7", "word": ["J", "Fix:Mx"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.112}
+{"target": "L7_T3_b7", "word": ["Mx", "Fix:J"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.456}
+{"target": "L7_T3_b7", "word": ["D", "D"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.322}
+{"target": "L7_T3_b7", "word": ["S_1/2"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.064}
+{"target": "L7_T3_b7", "word": ["Jq_1/2"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.337}
+{"target": "L7_T3_b7", "word": ["Fix:Jq_1/2"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 14.874}
+{"target": "L7_T4_E4", "word": ["D"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 1.04}
+{"target": "L7_T4_E4", "word": ["J"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.059}
+{"target": "L7_T4_E4", "word": ["J2"], "ok": true, "n_check": 155, "max_order": 7, "elapsed_s": 0.04}
+{"target": "L7_T4_E4", "word": ["Mx"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.626}
+{"target": "L7_T4_E4", "word": ["Mx", "H"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.758}
+{"target": "L7_T4_E4", "word": ["Fix:Mx"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.454}
+{"target": "L7_T4_E4", "word": ["Fix:J"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 1.29}
+{"target": "L7_T4_E4", "word": ["Fix:J2"], "ok": true, "n_check": 155, "max_order": 7, "elapsed_s": 4.233}
+{"target": "L7_T4_E4", "word": ["D", "Fix:J"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 2.995}
+{"target": "L7_T4_E4", "word": ["J", "Fix:Mx"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 0.461}
+{"target": "L7_T4_E4", "word": ["Mx", "Fix:J"], "ok": true, "n_check": 155, "max_order": 6, "elapsed_s": 2.914}
+{"target": "L7_T4_E4", "word": ["D", "D"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 1.748}
+{"target": "L7_T4_E4", "word": ["S_1/2"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.272}
+{"target": "L7_T4_E4", "word": ["Jq_1/2"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 1.714}
+{"target": "L7_T5_E2", "word": ["D"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.091}
+{"target": "L7_T5_E2", "word": ["J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.012}
+{"target": "L7_T5_E2", "word": ["J2"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.012}
+{"target": "L7_T5_E2", "word": ["Mx"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.123}
+{"target": "L7_T5_E2", "word": ["Mx", "H"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.126}
+{"target": "L7_T5_E2", "word": ["Fix:Mx"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.105}
+{"target": "L7_T5_E2", "word": ["Fix:J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.165}
+{"target": "L7_T5_E2", "word": ["Fix:J2"], "ok": true, "n_check": 155, "max_order": 5, "elapsed_s": 0.572}
+{"target": "L7_T5_E2", "word": ["D", "Fix:J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.42}
+{"target": "L7_T5_E2", "word": ["J", "Fix:Mx"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.106}
+{"target": "L7_T5_E2", "word": ["Mx", "Fix:J"], "ok": true, "n_check": 155, "max_order": 4, "elapsed_s": 0.573}
+{"target": "L7_T5_E2", "word": ["D", "D"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.253}
+{"target": "L7_T5_E2", "word": ["S_1/2"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.067}
+{"target": "L7_T5_E2", "word": ["Jq_1/2"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 0.334}
+{"target": "L7_T5_E2", "word": ["Fix:Jq_1/2"], "ok": true, "n_check": 155, "max_order": 3, "elapsed_s": 11.548}

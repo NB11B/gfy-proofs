@@ -248,6 +248,129 @@ static int check_hypergeom(HypergeomBase *b) {
 }
 
 /* Part 1(b): Prove L(f) == 0 in Q(t)-module spanned by g(t)*y^{k-m}*(y')^m */
+
+/* --------------------------------------------------------------------------
+ * Part 1(a2): Verify a 4-singular-point Heun base ODE c2*u'' + c1*u' + c0*u = 0
+ * against its claimed 3-term recurrence R_+(n)a_{n+1} + R_0(n)a_n + R_-(n)a_{n-1} = 0
+ * for ALL n >= 0 (exact polynomial proportionality in Q[n] + n=0 boundary + non-vanishing).
+ * -------------------------------------------------------------------------- */
+static int check_heun(HypergeomBase *b, const mpq_t a1, const Poly *rec_p, const Poly *rec_0, const Poly *rec_m) {
+    if (poly_is_zero(&b->c[2]) || poly_deg(&b->c[2]) != 3 || poly_deg(&b->c[1]) > 2 || poly_deg(&b->c[0]) > 1) {
+        fprintf(stderr, "FAIL [%s]: invalid Heun ODE degrees\n", b->name);
+        return 0;
+    }
+    if (b->c[2].len > 0 && mpq_sgn(b->c[2].c[0]) != 0) {
+        fprintf(stderr, "FAIL [%s]: c[2](0) != 0\n", b->name);
+        return 0;
+    }
+
+    mpq_t p21, p22, p23, p10, p11, p12, p00, p01, disc, tmp, gamma;
+    mpq_init(p21); mpq_init(p22); mpq_init(p23);
+    mpq_init(p10); mpq_init(p11); mpq_init(p12);
+    mpq_init(p00); mpq_init(p01); mpq_init(disc); mpq_init(tmp); mpq_init(gamma);
+
+    if (b->c[2].len > 1) mpq_set(p21, b->c[2].c[1]);
+    if (b->c[2].len > 2) mpq_set(p22, b->c[2].c[2]);
+    if (b->c[2].len > 3) mpq_set(p23, b->c[2].c[3]);
+    if (b->c[1].len > 0) mpq_set(p10, b->c[1].c[0]);
+    if (b->c[1].len > 1) mpq_set(p11, b->c[1].c[1]);
+    if (b->c[1].len > 2) mpq_set(p12, b->c[1].c[2]);
+    if (b->c[0].len > 0) mpq_set(p00, b->c[0].c[0]);
+    if (b->c[0].len > 1) mpq_set(p01, b->c[0].c[1]);
+
+    int ok = 1;
+    if (mpq_sgn(p21) == 0 || mpq_sgn(p23) == 0) {
+        fprintf(stderr, "FAIL [%s]: degenerate Heun (p21==0 or p23==0)\n", b->name);
+        ok = 0;
+    }
+    if (ok) {
+        mpq_mul(disc, p22, p22);
+        mpq_mul(tmp, p21, p23);
+        mpq_mul_2exp(tmp, tmp, 2);
+        mpq_sub(disc, disc, tmp);
+        if (mpq_sgn(disc) == 0) {
+            fprintf(stderr, "FAIL [%s]: non-distinct finite singular points\n", b->name);
+            ok = 0;
+        }
+    }
+    if (ok) {
+        mpq_div(gamma, p10, p21);
+        if (mpz_cmp_ui(mpq_denref(gamma), 1) == 0 && mpz_sgn(mpq_numref(gamma)) <= 0) {
+            fprintf(stderr, "FAIL [%s]: gamma = p10/p21 is non-positive integer\n", b->name);
+            ok = 0;
+        }
+    }
+
+    Poly Pp, P0, Pm, t1, t2, W1, W2, W3;
+    poly_init(&Pp); poly_init(&P0); poly_init(&Pm);
+    poly_init(&t1); poly_init(&t2);
+    poly_init(&W1); poly_init(&W2); poly_init(&W3);
+
+    int n0_ok = 0, all_n_ok = 0;
+    if (ok) {
+        /* P_+(n) = p10 + (p21 + p10)*n + p21*n^2 */
+        poly_set_coeff_q(&Pp, 0, p10);
+        mpq_add(tmp, p21, p10); poly_set_coeff_q(&Pp, 1, tmp);
+        poly_set_coeff_q(&Pp, 2, p21);
+
+        /* P_0(n) = p00 + (p11 - p22)*n + p22*n^2 */
+        poly_set_coeff_q(&P0, 0, p00);
+        mpq_sub(tmp, p11, p22); poly_set_coeff_q(&P0, 1, tmp);
+        poly_set_coeff_q(&P0, 2, p22);
+
+        /* P_-(n) = (2*p23 - p12 + p01) + (p12 - 3*p23)*n + p23*n^2 */
+        mpq_t two, three, c0m, c1m;
+        mpq_init(two); mpq_init(three); mpq_init(c0m); mpq_init(c1m);
+        mpq_set_ui(two, 2, 1); mpq_set_ui(three, 3, 1);
+        mpq_mul(c0m, two, p23); mpq_sub(c0m, c0m, p12); mpq_add(c0m, c0m, p01);
+        mpq_mul(c1m, three, p23); mpq_sub(c1m, p12, c1m);
+        poly_set_coeff_q(&Pm, 0, c0m);
+        poly_set_coeff_q(&Pm, 1, c1m);
+        poly_set_coeff_q(&Pm, 2, p23);
+        mpq_clear(two); mpq_clear(three); mpq_clear(c0m); mpq_clear(c1m);
+
+        /* n=0 boundary check */
+        mpq_t lhs_ode, lhs_rec, rp0, r00;
+        mpq_init(lhs_ode); mpq_init(lhs_rec); mpq_init(rp0); mpq_init(r00);
+        mpq_mul(lhs_ode, p10, a1); mpq_add(lhs_ode, lhs_ode, p00);
+        if (rec_p->len > 0) mpq_set(rp0, rec_p->c[0]);
+        if (rec_0->len > 0) mpq_set(r00, rec_0->c[0]);
+        mpq_mul(lhs_rec, rp0, a1); mpq_add(lhs_rec, lhs_rec, r00);
+        if (mpq_sgn(lhs_ode) == 0 && mpq_sgn(lhs_rec) == 0) n0_ok = 1;
+        mpq_clear(lhs_ode); mpq_clear(lhs_rec); mpq_clear(rp0); mpq_clear(r00);
+
+        /* Proportionality in Q[n] */
+        if (!poly_is_zero(&Pp) && !poly_is_zero(rec_p)) {
+            poly_mul(&t1, &Pp, rec_0); poly_mul(&t2, &P0, rec_p); poly_sub(&W1, &t1, &t2);
+            poly_mul(&t1, &Pp, rec_m); poly_mul(&t2, &Pm, rec_p); poly_sub(&W2, &t1, &t2);
+            poly_mul(&t1, &P0, rec_m); poly_mul(&t2, &Pm, rec_0); poly_sub(&W3, &t1, &t2);
+            if (poly_is_zero(&W1) && poly_is_zero(&W2) && poly_is_zero(&W3)) all_n_ok = 1;
+        }
+    }
+
+    Poly neg_c1, neg_c0;
+    poly_init(&neg_c1); poly_init(&neg_c0);
+    poly_neg(&neg_c1, &b->c[1]);
+    poly_neg(&neg_c0, &b->c[0]);
+    rat_set_frac(&b->A, &neg_c1, &b->c[2]);
+    rat_set_frac(&b->B, &neg_c0, &b->c[2]);
+    poly_clear(&neg_c1); poly_clear(&neg_c0);
+
+    mpq_clear(p21); mpq_clear(p22); mpq_clear(p23);
+    mpq_clear(p10); mpq_clear(p11); mpq_clear(p12);
+    mpq_clear(p00); mpq_clear(p01); mpq_clear(disc); mpq_clear(tmp); mpq_clear(gamma);
+    poly_clear(&Pp); poly_clear(&P0); poly_clear(&Pm);
+    poly_clear(&t1); poly_clear(&t2);
+    poly_clear(&W1); poly_clear(&W2); poly_clear(&W3);
+
+    if (!ok || !n0_ok || !all_n_ok) {
+        fprintf(stderr, "FAIL [%s]: n0_ok=%d all_n_poly_zero=%d\n", b->name, n0_ok, all_n_ok);
+        return 0;
+    }
+    b->proved = 1;
+    return 1;
+}
+
 static int check_module_ode(
     const char *name,
     const HypergeomBase *base,
@@ -448,6 +571,70 @@ int main(int argc, char **argv) {
                 failed++;
                 printf("FAILED  HYPERGEOM  %-18s order=2\n", b->name);
             }
+        } else if (strcmp(tok, "HEUN") == 0) {
+            if (g_nbases >= MAX_BASES) { fprintf(stderr, "Too many bases\n"); fclose(fp); return 2; }
+            HypergeomBase *b = &g_bases[g_nbases++];
+            memset(b, 0, sizeof(*b));
+            mpq_init(b->alpha); mpq_init(b->beta); mpq_init(b->gamma);
+            for (int j = 0; j < 3; j++) poly_init(&b->c[j]);
+            rat_init(&b->A); rat_init(&b->B);
+
+            mpq_t a1; mpq_init(a1);
+            Poly rec_p, rec_0, rec_m;
+            poly_init(&rec_p); poly_init(&rec_0); poly_init(&rec_m);
+            char s_a1[256], s_ord[64];
+            long ord = -1;
+            if (!expect_tok(fp, b->name, sizeof(b->name)) ||
+                !expect_tok(fp, s_a1, sizeof(s_a1)) ||
+                !expect_tok(fp, s_ord, sizeof(s_ord)) ||
+                !mpq_parse_exact(a1, s_a1) ||
+                !parse_int(s_ord, &ord) || ord != 2) {
+                fprintf(stderr, "PARSE ERROR in HEUN header\n");
+                fclose(fp); return 2;
+            }
+            int seen[3] = {0, 0, 0};
+            int seen_rp = 0, seen_r0 = 0, seen_rm = 0;
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "REC_P") == 0) {
+                    if (!read_poly(fp, &rec_p)) { fclose(fp); return 2; }
+                    seen_rp = 1;
+                } else if (strcmp(tok, "REC_0") == 0) {
+                    if (!read_poly(fp, &rec_0)) { fclose(fp); return 2; }
+                    seen_r0 = 1;
+                } else if (strcmp(tok, "REC_M") == 0) {
+                    if (!read_poly(fp, &rec_m)) { fclose(fp); return 2; }
+                    seen_rm = 1;
+                } else if (strcmp(tok, "COEFF") == 0) {
+                    char sj[64];
+                    long j = -1;
+                    if (!expect_tok(fp, sj, sizeof(sj)) || !parse_int(sj, &j) || j < 0 || j > 2) {
+                        fprintf(stderr, "PARSE ERROR: bad COEFF index in HEUN\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_poly(fp, &b->c[j])) { fclose(fp); return 2; }
+                    seen[j] = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in HEUN\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            if (!seen[0] || !seen[1] || !seen[2] || !seen_rp || !seen_r0 || !seen_rm) {
+                fprintf(stderr, "PARSE ERROR: missing fields in HEUN %s\n", b->name);
+                fclose(fp); return 2;
+            }
+            total++;
+            if (check_heun(b, a1, &rec_p, &rec_0, &rec_m)) {
+                passed++;
+                record_ode(b->name, 2, b->c);
+                printf("PROVED  HEUN       %-18s order=2  (all n >= 0 3-term recurrence + n=0 boundary)\n", b->name);
+            } else {
+                failed++;
+                printf("FAILED  HEUN       %-18s order=2\n", b->name);
+            }
+            mpq_clear(a1);
+            poly_clear(&rec_p); poly_clear(&rec_0); poly_clear(&rec_m);
         } else if (strcmp(tok, "MODULE_ODE") == 0) {
             char name[64], base_name[64], sk[64], sord[64];
             long k = -1, ord = -1;
