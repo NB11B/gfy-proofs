@@ -1,0 +1,665 @@
+#include "poly.h"
+#include <ctype.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_BASES 16
+#define MAX_ODES  32
+#define MAX_ORDER 32
+#define MAX_K     32
+#define TOK_BUF   65536
+
+typedef struct {
+    char name[64];
+    mpq_t alpha, beta, gamma;
+    Poly c[3]; /* c[0] + c[1]*D + c[2]*D^2 */
+    Rat A, B;  /* y'' = A*y' + B*y */
+    int proved;
+} HypergeomBase;
+
+typedef struct {
+    char name[64];
+    int order;
+    Poly c[MAX_ORDER + 1];
+    int proved;
+} ProvedODE;
+
+static HypergeomBase g_bases[MAX_BASES];
+static int g_nbases = 0;
+
+static ProvedODE g_odes[MAX_ODES];
+static int g_nodes = 0;
+
+static int next_tok(FILE *fp, char *buf, size_t bufsz) {
+    int ch;
+    for (;;) {
+        ch = fgetc(fp);
+        if (ch == EOF) return 0;
+        if (ch == '#') {
+            while ((ch = fgetc(fp)) != EOF && ch != '\n') {}
+            continue;
+        }
+        if (!isspace(ch)) break;
+    }
+    size_t i = 0;
+    while (ch != EOF && !isspace(ch)) {
+        if (ch == '#') {
+            ungetc(ch, fp);
+            break;
+        }
+        if (i + 1 >= bufsz) {
+            fprintf(stderr, "PARSE ERROR: token too long\n");
+            return -1;
+        }
+        buf[i++] = (char)ch;
+        ch = fgetc(fp);
+    }
+    buf[i] = '\0';
+    return 1;
+}
+
+static int expect_tok(FILE *fp, char *buf, size_t bufsz) {
+    int r = next_tok(fp, buf, bufsz);
+    if (r <= 0) {
+        fprintf(stderr, "PARSE ERROR: unexpected EOF\n");
+        return 0;
+    }
+    return 1;
+}
+
+static int parse_int(const char *s, long *out) {
+    if (!s || !*s) return 0;
+    char *end = NULL;
+    long v = strtol(s, &end, 10);
+    if (*end != '\0') return 0;
+    *out = v;
+    return 1;
+}
+
+static int read_poly(FILE *fp, Poly *p) {
+    char tok[TOK_BUF];
+    if (!expect_tok(fp, tok, sizeof(tok))) return 0;
+    long deg = -2;
+    if (!parse_int(tok, &deg) || deg < -1 || deg > 1000) {
+        fprintf(stderr, "PARSE ERROR: invalid polynomial degree '%s'\n", tok);
+        return 0;
+    }
+    poly_zero(p);
+    if (deg == -1) return 1;
+    mpq_t q;
+    mpq_init(q);
+    for (long i = 0; i <= deg; i++) {
+        if (!expect_tok(fp, tok, sizeof(tok))) {
+            mpq_clear(q);
+            return 0;
+        }
+        if (!mpq_parse_exact(q, tok)) {
+            fprintf(stderr, "PARSE ERROR: invalid rational '%s'\n", tok);
+            mpq_clear(q);
+            return 0;
+        }
+        poly_set_coeff_q(p, (size_t)i, q);
+    }
+    mpq_clear(q);
+    poly_trim(p);
+    return 1;
+}
+
+static int read_rat(FILE *fp, Rat *r) {
+    char tok[TOK_BUF];
+    Poly num, den;
+    poly_init(&num);
+    poly_init(&den);
+    if (!expect_tok(fp, tok, sizeof(tok)) || strcmp(tok, "NUM") != 0) {
+        fprintf(stderr, "PARSE ERROR: expected NUM, got '%s'\n", tok);
+        goto fail;
+    }
+    if (!read_poly(fp, &num)) goto fail;
+    if (!expect_tok(fp, tok, sizeof(tok)) || strcmp(tok, "DEN") != 0) {
+        fprintf(stderr, "PARSE ERROR: expected DEN, got '%s'\n", tok);
+        goto fail;
+    }
+    if (!read_poly(fp, &den)) goto fail;
+    if (poly_is_zero(&den)) {
+        fprintf(stderr, "PARSE ERROR: zero denominator in RAT\n");
+        goto fail;
+    }
+    rat_set_frac(r, &num, &den);
+    poly_clear(&num);
+    poly_clear(&den);
+    return 1;
+fail:
+    poly_clear(&num);
+    poly_clear(&den);
+    return 0;
+}
+
+/* Part 1(a): Prove that y(t) = sum_{n>=0} a_n t^n with a_0 = 1 and
+ * (gamma + n)(n + 1) a_{n+1} = (alpha + n)(beta + n) a_n
+ * satisfies c[2](t) y'' + c[1](t) y' + c[0](t) y = 0 for ALL n >= 0. */
+static int check_hypergeom(HypergeomBase *b) {
+    /* Structural requirements: deg c[2] <= 2, c[2](0) == 0, deg c[1] <= 1, deg c[0] <= 0, c[2] != 0 */
+    if (poly_is_zero(&b->c[2])) {
+        fprintf(stderr, "FAIL [%s]: leading coeff c[2] is 0\n", b->name);
+        return 0;
+    }
+    if (poly_deg(&b->c[2]) > 2 || poly_deg(&b->c[1]) > 1 || poly_deg(&b->c[0]) > 0) {
+        fprintf(stderr, "FAIL [%s]: unexpected coefficient degrees\n", b->name);
+        return 0;
+    }
+    if (b->c[2].len > 0 && mpq_sgn(b->c[2].c[0]) != 0) {
+        fprintf(stderr, "FAIL [%s]: c[2](0) != 0 (introduces a_{n+2} term)\n", b->name);
+        return 0;
+    }
+    /* Check gamma is not a non-positive integer (denominator (gamma+n)(n+1) != 0 for all n >= 0) */
+    if (mpz_cmp_ui(mpq_denref(b->gamma), 1) == 0 && mpz_sgn(mpq_numref(b->gamma)) <= 0) {
+        fprintf(stderr, "FAIL [%s]: gamma is non-positive integer\n", b->name);
+        return 0;
+    }
+
+    mpq_t p21, p22, p10, p11, p00;
+    mpq_init(p21); mpq_init(p22); mpq_init(p10); mpq_init(p11); mpq_init(p00);
+    if (b->c[2].len > 1) mpq_set(p21, b->c[2].c[1]);
+    if (b->c[2].len > 2) mpq_set(p22, b->c[2].c[2]);
+    if (b->c[1].len > 0) mpq_set(p10, b->c[1].c[0]);
+    if (b->c[1].len > 1) mpq_set(p11, b->c[1].c[1]);
+    if (b->c[0].len > 0) mpq_set(p00, b->c[0].c[0]);
+
+    /* U(n) = p21 * n*(n+1) + p10 * (n+1) = p10 + (p21 + p10)*n + p21*n^2 */
+    Poly U, V;
+    poly_init(&U);
+    poly_init(&V);
+    mpq_t tmp;
+    mpq_init(tmp);
+
+    poly_set_coeff_q(&U, 0, p10);
+    mpq_add(tmp, p21, p10);
+    poly_set_coeff_q(&U, 1, tmp);
+    poly_set_coeff_q(&U, 2, p21);
+
+    /* V(n) = p22 * n*(n-1) + p11 * n + p00 = p00 + (p11 - p22)*n + p22*n^2 */
+    poly_set_coeff_q(&V, 0, p00);
+    mpq_sub(tmp, p11, p22);
+    poly_set_coeff_q(&V, 1, tmp);
+    poly_set_coeff_q(&V, 2, p22);
+
+    /* Explicit n = 0 boundary check: a_0 = 1, a_1 = alpha*beta/gamma, check U(0)*a_1 + V(0)*a_0 == 0 */
+    mpq_t a0, a1, n0, u0, v0, lhs0;
+    mpq_init(a0); mpq_init(a1); mpq_init(n0); mpq_init(u0); mpq_init(v0); mpq_init(lhs0);
+    mpq_set_ui(a0, 1, 1);
+    mpq_mul(a1, b->alpha, b->beta);
+    mpq_div(a1, a1, b->gamma);
+    mpq_set_ui(n0, 0, 1);
+    poly_eval_q(u0, &U, n0);
+    poly_eval_q(v0, &V, n0);
+    mpq_mul(lhs0, u0, a1);
+    mpq_mul(tmp, v0, a0);
+    mpq_add(lhs0, lhs0, tmp);
+    int n0_ok = (mpq_sgn(lhs0) == 0);
+
+    /* Build (alpha + n)*(beta + n) and (gamma + n)*(n + 1) in Q[n] */
+    Poly pa, pb, pg, pn1, num_rec, den_rec, term1, term2, W;
+    poly_init(&pa); poly_init(&pb); poly_init(&pg); poly_init(&pn1);
+    poly_init(&num_rec); poly_init(&den_rec);
+    poly_init(&term1); poly_init(&term2); poly_init(&W);
+
+    mpq_t one;
+    mpq_init(one);
+    mpq_set_ui(one, 1, 1);
+
+    poly_set_coeff_q(&pa, 0, b->alpha); poly_set_coeff_q(&pa, 1, one);
+    poly_set_coeff_q(&pb, 0, b->beta);  poly_set_coeff_q(&pb, 1, one);
+    poly_set_coeff_q(&pg, 0, b->gamma); poly_set_coeff_q(&pg, 1, one);
+    poly_set_coeff_q(&pn1, 0, one);     poly_set_coeff_q(&pn1, 1, one);
+
+    poly_mul(&num_rec, &pa, &pb);
+    poly_mul(&den_rec, &pg, &pn1);
+
+    poly_mul(&term1, &U, &num_rec);
+    poly_mul(&term2, &V, &den_rec);
+    poly_add(&W, &term1, &term2);
+
+    int all_n_ok = poly_is_zero(&W);
+
+    /* Compute A = -c[1]/c[2], B = -c[0]/c[2] */
+    Poly neg_c1, neg_c0;
+    poly_init(&neg_c1); poly_init(&neg_c0);
+    poly_neg(&neg_c1, &b->c[1]);
+    poly_neg(&neg_c0, &b->c[0]);
+    rat_set_frac(&b->A, &neg_c1, &b->c[2]);
+    rat_set_frac(&b->B, &neg_c0, &b->c[2]);
+    poly_clear(&neg_c1); poly_clear(&neg_c0);
+
+    mpq_clear(p21); mpq_clear(p22); mpq_clear(p10); mpq_clear(p11); mpq_clear(p00);
+    mpq_clear(tmp); mpq_clear(a0); mpq_clear(a1); mpq_clear(n0);
+    mpq_clear(u0); mpq_clear(v0); mpq_clear(lhs0); mpq_clear(one);
+    poly_clear(&U); poly_clear(&V);
+    poly_clear(&pa); poly_clear(&pb); poly_clear(&pg); poly_clear(&pn1);
+    poly_clear(&num_rec); poly_clear(&den_rec);
+    poly_clear(&term1); poly_clear(&term2); poly_clear(&W);
+
+    if (!n0_ok || !all_n_ok) {
+        fprintf(stderr, "FAIL [%s]: n0_ok=%d all_n_poly_zero=%d\n", b->name, n0_ok, all_n_ok);
+        return 0;
+    }
+    b->proved = 1;
+    return 1;
+}
+
+/* Part 1(b): Prove L(f) == 0 in Q(t)-module spanned by g(t)*y^{k-m}*(y')^m */
+static int check_module_ode(
+    const char *name,
+    const HypergeomBase *base,
+    int k,
+    int order,
+    const Rat *gauge,
+    const Rat init_vec[MAX_K + 1],
+    const Poly coeffs[MAX_ORDER + 1]
+) {
+    if (!base->proved) {
+        fprintf(stderr, "FAIL [%s]: base %s not proved\n", name, base->name);
+        return 0;
+    }
+    if (poly_is_zero(&coeffs[order])) {
+        fprintf(stderr, "FAIL [%s]: leading coefficient of order %d is zero\n", name, order);
+        return 0;
+    }
+
+    int dim = k + 1;
+    Rat cur[MAX_K + 1], nxt[MAX_K + 1], acc[MAX_K + 1];
+    for (int m = 0; m < dim; m++) {
+        rat_init(&cur[m]);
+        rat_init(&nxt[m]);
+        rat_init(&acc[m]);
+        rat_set(&cur[m], &init_vec[m]);
+        rat_zero(&acc[m]);
+    }
+
+    Rat tmp, tmp2, c_rat;
+    rat_init(&tmp); rat_init(&tmp2); rat_init(&c_rat);
+    mpq_t mq;
+    mpq_init(mq);
+
+    for (int j = 0; j <= order; j++) {
+        /* acc += coeffs[j] * cur */
+        if (!poly_is_zero(&coeffs[j])) {
+            rat_set_poly(&c_rat, &coeffs[j]);
+            for (int m = 0; m < dim; m++) {
+                if (!rat_is_zero(&cur[m])) {
+                    rat_mul(&tmp, &c_rat, &cur[m]);
+                    rat_add(&acc[m], &acc[m], &tmp);
+                }
+            }
+        }
+        if (j == order) break;
+
+        /* Differentiate cur -> nxt:
+         * nxt[m] = cur[m]' + (gauge + m*A)*cur[m] + (k - m + 1)*cur[m-1] + (m + 1)*B*cur[m+1] */
+        for (int m = 0; m < dim; m++) {
+            rat_zero(&nxt[m]);
+            /* cur[m]' */
+            if (!rat_is_zero(&cur[m])) {
+                rat_deriv(&tmp, &cur[m]);
+                rat_add(&nxt[m], &nxt[m], &tmp);
+
+                /* (gauge + m*A)*cur[m] */
+                mpq_set_si(mq, m, 1);
+                rat_scale_q(&tmp, &base->A, mq);
+                rat_add(&tmp, &tmp, gauge);
+                rat_mul(&tmp2, &tmp, &cur[m]);
+                rat_add(&nxt[m], &nxt[m], &tmp2);
+            }
+            /* (k - (m - 1)) * cur[m - 1] */
+            if (m > 0 && !rat_is_zero(&cur[m - 1])) {
+                mpq_set_si(mq, k - (m - 1), 1);
+                rat_scale_q(&tmp, &cur[m - 1], mq);
+                rat_add(&nxt[m], &nxt[m], &tmp);
+            }
+            /* (m + 1) * B * cur[m + 1] */
+            if (m + 1 < dim && !rat_is_zero(&cur[m + 1])) {
+                mpq_set_si(mq, m + 1, 1);
+                rat_scale_q(&tmp, &base->B, mq);
+                rat_mul(&tmp2, &tmp, &cur[m + 1]);
+                rat_add(&nxt[m], &nxt[m], &tmp2);
+            }
+        }
+        for (int m = 0; m < dim; m++) {
+            rat_set(&cur[m], &nxt[m]);
+        }
+    }
+
+    int ok = 1;
+    for (int m = 0; m < dim; m++) {
+        if (!rat_is_zero(&acc[m])) {
+            fprintf(stderr, "FAIL [%s]: non-zero residual at basis m=%d: ", name, m);
+            rat_fprint(stderr, &acc[m], "t");
+            fputc('\n', stderr);
+            ok = 0;
+        }
+    }
+
+    mpq_clear(mq);
+    rat_clear(&tmp); rat_clear(&tmp2); rat_clear(&c_rat);
+    for (int m = 0; m < dim; m++) {
+        rat_clear(&cur[m]);
+        rat_clear(&nxt[m]);
+        rat_clear(&acc[m]);
+    }
+    return ok;
+}
+
+static const HypergeomBase *find_base(const char *name) {
+    for (int i = 0; i < g_nbases; i++) {
+        if (strcmp(g_bases[i].name, name) == 0) return &g_bases[i];
+    }
+    return NULL;
+}
+
+static const ProvedODE *find_ode(const char *name) {
+    for (int i = 0; i < g_nodes; i++) {
+        if (strcmp(g_odes[i].name, name) == 0) return &g_odes[i];
+    }
+    return NULL;
+}
+
+static void record_ode(const char *name, int order, const Poly *coeffs) {
+    if (g_nodes >= MAX_ODES) return;
+    ProvedODE *o = &g_odes[g_nodes++];
+    strncpy(o->name, name, sizeof(o->name) - 1);
+    o->name[sizeof(o->name) - 1] = '\0';
+    o->order = order;
+    for (int j = 0; j <= order; j++) {
+        poly_init(&o->c[j]);
+        poly_set(&o->c[j], &coeffs[j]);
+    }
+    o->proved = 1;
+}
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s <modular_odes.txt>\n", argv[0]);
+        return 2;
+    }
+    FILE *fp = fopen(argv[1], "r");
+    if (!fp) {
+        fprintf(stderr, "ERROR: cannot open '%s'\n", argv[1]);
+        return 2;
+    }
+
+    char tok[TOK_BUF];
+    int total = 0, passed = 0, failed = 0;
+
+    for (;;) {
+        int r = next_tok(fp, tok, sizeof(tok));
+        if (r < 0) { fclose(fp); return 2; }
+        if (r == 0) break;
+
+        if (strcmp(tok, "HYPERGEOM") == 0) {
+            if (g_nbases >= MAX_BASES) { fprintf(stderr, "Too many bases\n"); fclose(fp); return 2; }
+            HypergeomBase *b = &g_bases[g_nbases++];
+            memset(b, 0, sizeof(*b));
+            mpq_init(b->alpha); mpq_init(b->beta); mpq_init(b->gamma);
+            for (int j = 0; j < 3; j++) poly_init(&b->c[j]);
+            rat_init(&b->A); rat_init(&b->B);
+
+            char s_alpha[256], s_beta[256], s_gamma[256], s_ord[64];
+            long ord = -1;
+            if (!expect_tok(fp, b->name, sizeof(b->name)) ||
+                !expect_tok(fp, s_alpha, sizeof(s_alpha)) ||
+                !expect_tok(fp, s_beta, sizeof(s_beta)) ||
+                !expect_tok(fp, s_gamma, sizeof(s_gamma)) ||
+                !expect_tok(fp, s_ord, sizeof(s_ord)) ||
+                !mpq_parse_exact(b->alpha, s_alpha) ||
+                !mpq_parse_exact(b->beta, s_beta) ||
+                !mpq_parse_exact(b->gamma, s_gamma) ||
+                !parse_int(s_ord, &ord) || ord != 2) {
+                fprintf(stderr, "PARSE ERROR in HYPERGEOM header\n");
+                fclose(fp); return 2;
+            }
+            int seen[3] = {0, 0, 0};
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "COEFF") == 0) {
+                    char sj[64];
+                    long j = -1;
+                    if (!expect_tok(fp, sj, sizeof(sj)) || !parse_int(sj, &j) || j < 0 || j > 2) {
+                        fprintf(stderr, "PARSE ERROR: bad COEFF index in HYPERGEOM\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_poly(fp, &b->c[j])) { fclose(fp); return 2; }
+                    seen[j] = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in HYPERGEOM\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            if (!seen[0] || !seen[1] || !seen[2]) {
+                fprintf(stderr, "PARSE ERROR: missing COEFF in HYPERGEOM %s\n", b->name);
+                fclose(fp); return 2;
+            }
+            total++;
+            if (check_hypergeom(b)) {
+                passed++;
+                record_ode(b->name, 2, b->c);
+                printf("PROVED  HYPERGEOM  %-18s order=2  (all n >= 0 polynomial identity + n=0 boundary)\n", b->name);
+            } else {
+                failed++;
+                printf("FAILED  HYPERGEOM  %-18s order=2\n", b->name);
+            }
+        } else if (strcmp(tok, "MODULE_ODE") == 0) {
+            char name[64], base_name[64], sk[64], sord[64];
+            long k = -1, ord = -1;
+            if (!expect_tok(fp, name, sizeof(name)) ||
+                !expect_tok(fp, base_name, sizeof(base_name)) ||
+                !expect_tok(fp, sk, sizeof(sk)) ||
+                !expect_tok(fp, sord, sizeof(sord)) ||
+                !parse_int(sk, &k) || k < 1 || k > MAX_K ||
+                !parse_int(sord, &ord) || ord < 1 || ord > MAX_ORDER) {
+                fprintf(stderr, "PARSE ERROR in MODULE_ODE header\n");
+                fclose(fp); return 2;
+            }
+            const HypergeomBase *base = find_base(base_name);
+            if (!base) {
+                fprintf(stderr, "PARSE ERROR: unknown base '%s' for %s\n", base_name, name);
+                fclose(fp); return 2;
+            }
+            Rat gauge;
+            rat_init(&gauge);
+            rat_zero(&gauge);
+            Rat init_vec[MAX_K + 1];
+            for (int m = 0; m <= k; m++) { rat_init(&init_vec[m]); rat_zero(&init_vec[m]); }
+            Poly coeffs[MAX_ORDER + 1];
+            int seen[MAX_ORDER + 1];
+            for (int j = 0; j <= ord; j++) { poly_init(&coeffs[j]); seen[j] = 0; }
+            int has_gauge = 0, has_init = 0;
+
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "GAUGE") == 0) {
+                    if (!read_rat(fp, &gauge)) { fclose(fp); return 2; }
+                    has_gauge = 1;
+                } else if (strcmp(tok, "INIT_VEC") == 0) {
+                    char sm[64]; long m = -1;
+                    if (!expect_tok(fp, sm, sizeof(sm)) || !parse_int(sm, &m) || m < 0 || m > k) {
+                        fprintf(stderr, "PARSE ERROR: bad INIT_VEC index\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_rat(fp, &init_vec[m])) { fclose(fp); return 2; }
+                    has_init = 1;
+                } else if (strcmp(tok, "COEFF") == 0) {
+                    char sj[64]; long j = -1;
+                    if (!expect_tok(fp, sj, sizeof(sj)) || !parse_int(sj, &j) || j < 0 || j > ord) {
+                        fprintf(stderr, "PARSE ERROR: bad COEFF index in MODULE_ODE\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_poly(fp, &coeffs[j])) { fclose(fp); return 2; }
+                    seen[j] = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in MODULE_ODE\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            if (!has_gauge || !has_init) {
+                fprintf(stderr, "PARSE ERROR: missing GAUGE or INIT_VEC in %s\n", name);
+                fclose(fp); return 2;
+            }
+            for (int j = 0; j <= ord; j++) {
+                if (!seen[j]) {
+                    fprintf(stderr, "PARSE ERROR: missing COEFF %d in %s\n", j, name);
+                    fclose(fp); return 2;
+                }
+            }
+
+            total++;
+            if (check_module_ode(name, base, (int)k, (int)ord, &gauge, init_vec, coeffs)) {
+                passed++;
+                record_ode(name, (int)ord, coeffs);
+                printf("PROVED  MODULE_ODE %-18s order=%-2ld k=%-2ld base=%s\n", name, ord, k, base->name);
+            } else {
+                failed++;
+                printf("FAILED  MODULE_ODE %-18s order=%-2ld k=%-2ld base=%s\n", name, ord, k, base->name);
+            }
+
+            rat_clear(&gauge);
+            for (int m = 0; m <= k; m++) rat_clear(&init_vec[m]);
+            for (int j = 0; j <= ord; j++) poly_clear(&coeffs[j]);
+        } else if (strcmp(tok, "SIGMA1_FROM_E2") == 0) {
+            char name[64], e2_name[64], s_c1[128], s_c2[128], sord[64];
+            mpq_t c_const, c_e2;
+            mpq_init(c_const); mpq_init(c_e2);
+            long ord = -1;
+            if (!expect_tok(fp, name, sizeof(name)) ||
+                !expect_tok(fp, e2_name, sizeof(e2_name)) ||
+                !expect_tok(fp, s_c1, sizeof(s_c1)) ||
+                !expect_tok(fp, s_c2, sizeof(s_c2)) ||
+                !expect_tok(fp, sord, sizeof(sord)) ||
+                !mpq_parse_exact(c_const, s_c1) ||
+                !mpq_parse_exact(c_e2, s_c2) ||
+                !parse_int(sord, &ord) || ord < 1 || ord > MAX_ORDER) {
+                fprintf(stderr, "PARSE ERROR in SIGMA1_FROM_E2 header\n");
+                fclose(fp); return 2;
+            }
+            const ProvedODE *e2 = find_ode(e2_name);
+            if (!e2 || !e2->proved || ord != e2->order + 1) {
+                fprintf(stderr, "PARSE ERROR: invalid base ODE '%s' for %s\n", e2_name, name);
+                fclose(fp); return 2;
+            }
+            Poly inhom_rhs;
+            poly_init(&inhom_rhs);
+            Poly hom[MAX_ORDER + 1];
+            int seen[MAX_ORDER + 1];
+            for (int j = 0; j <= ord; j++) { poly_init(&hom[j]); seen[j] = 0; }
+            int has_rhs = 0;
+
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "INHOM_RHS") == 0) {
+                    if (!read_poly(fp, &inhom_rhs)) { fclose(fp); return 2; }
+                    has_rhs = 1;
+                } else if (strcmp(tok, "HOM_COEFF") == 0) {
+                    char sj[64]; long j = -1;
+                    if (!expect_tok(fp, sj, sizeof(sj)) || !parse_int(sj, &j) || j < 0 || j > ord) {
+                        fprintf(stderr, "PARSE ERROR: bad HOM_COEFF index\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_poly(fp, &hom[j])) { fclose(fp); return 2; }
+                    seen[j] = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in SIGMA1_FROM_E2\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            if (!has_rhs) { fprintf(stderr, "PARSE ERROR: missing INHOM_RHS\n"); fclose(fp); return 2; }
+            for (int j = 0; j <= ord; j++) {
+                if (!seen[j]) { fprintf(stderr, "PARSE ERROR: missing HOM_COEFF %d\n", j); fclose(fp); return 2; }
+            }
+
+            /* 1) Check inhomogeneous: L_E2(c_const + c_e2 * E2) = c_const * c_0(t) == inhom_rhs */
+            Poly expected_rhs;
+            poly_init(&expected_rhs);
+            poly_scale_q(&expected_rhs, &e2->c[0], c_const);
+            int inhom_ok = poly_equal(&expected_rhs, &inhom_rhs);
+            /* Also require inhom_rhs to be a constant so D(inhom_rhs) == 0 */
+            int const_rhs_ok = (poly_deg(&expected_rhs) <= 0);
+
+            /* 2) Compute D * L_E2: coeff of D^j is c_{j-1} + c_j' */
+            Poly dl[MAX_ORDER + 1], dp;
+            poly_init(&dp);
+            for (int j = 0; j <= ord; j++) {
+                poly_init(&dl[j]);
+                poly_zero(&dl[j]);
+            }
+            for (int j = 0; j <= e2->order; j++) {
+                poly_deriv(&dp, &e2->c[j]);
+                poly_add(&dl[j], &dl[j], &dp);
+                poly_add(&dl[j + 1], &dl[j + 1], &e2->c[j]);
+            }
+            /* Check hom == scalar * dl with nonzero rational scalar */
+            int hom_ok = !poly_is_zero(&hom[ord]) && !poly_is_zero(&dl[ord]);
+            if (hom_ok) {
+                mpq_t ratio;
+                mpq_init(ratio);
+                mpq_div(ratio, hom[ord].c[hom[ord].len - 1], dl[ord].c[dl[ord].len - 1]);
+                if (mpq_sgn(ratio) == 0) {
+                    hom_ok = 0;
+                } else {
+                    Poly scaled;
+                    poly_init(&scaled);
+                    for (int j = 0; j <= ord; j++) {
+                        poly_scale_q(&scaled, &dl[j], ratio);
+                        if (!poly_equal(&scaled, &hom[j])) {
+                            hom_ok = 0;
+                            break;
+                        }
+                    }
+                    poly_clear(&scaled);
+                }
+                mpq_clear(ratio);
+            }
+
+            total++;
+            if (inhom_ok && const_rhs_ok && hom_ok) {
+                passed++;
+                record_ode(name, (int)ord, hom);
+                printf("PROVED  SIGMA1     %-18s inhom_order=%d (RHS=", name, e2->order);
+                poly_fprint(stdout, &expected_rhs, "t");
+                printf(") hom_order=%ld\n", ord);
+            } else {
+                failed++;
+                fprintf(stderr, "FAIL [%s]: inhom_ok=%d const_rhs_ok=%d hom_ok=%d\n",
+                        name, inhom_ok, const_rhs_ok, hom_ok);
+                printf("FAILED  SIGMA1     %-18s\n", name);
+            }
+
+            mpq_clear(c_const); mpq_clear(c_e2);
+            poly_clear(&inhom_rhs); poly_clear(&expected_rhs); poly_clear(&dp);
+            for (int j = 0; j <= ord; j++) { poly_clear(&hom[j]); poly_clear(&dl[j]); }
+        } else {
+            fprintf(stderr, "PARSE ERROR: unknown directive '%s'\n", tok);
+            fclose(fp);
+            return 2;
+        }
+    }
+
+    fclose(fp);
+
+    /* Cleanup */
+    for (int i = 0; i < g_nbases; i++) {
+        mpq_clear(g_bases[i].alpha);
+        mpq_clear(g_bases[i].beta);
+        mpq_clear(g_bases[i].gamma);
+        for (int j = 0; j < 3; j++) poly_clear(&g_bases[i].c[j]);
+        rat_clear(&g_bases[i].A);
+        rat_clear(&g_bases[i].B);
+    }
+    for (int i = 0; i < g_nodes; i++) {
+        for (int j = 0; j <= g_odes[i].order; j++) poly_clear(&g_odes[i].c[j]);
+    }
+
+    printf("SUMMARY: %d/%d PROVED, %d FAILED\n", passed, total, failed);
+    return (failed == 0 && total > 0) ? 0 : 1;
+}

@@ -1,0 +1,1134 @@
+// Exact all-coefficient modular ODE proof checker in C'
+// Ports /workspace/research/cgmp-proofs/check_modular.c (all 9 modular ODEs).
+// Exact rationals only (arbitrary-precision GMP-backed ratio + rbuf arena).
+// Compile with: cprime --legacy-reduced proofs/check_modular.cprime -o proofs/check_modular_cprime
+
+// ---- Arena allocator over 1D rbuf ----
+// cell(0, 0) = heap_top
+ratio halloc(ratio n) {
+    ratio p = cell(0, 0);
+    ratio z = writecell(0, 0, p + n);
+    return p;
+}
+
+// ---- Output helpers ----
+ratio puts_space(ratio n) {
+    ratio i = 0;
+    ratio z = 0;
+    while (i < n) { z = put_byte(32); i = i + 1; }
+    return 0;
+}
+
+ratio print_str_fd(ratio s, ratio to_err) {
+    ratio len = rget(s);
+    ratio i = 0;
+    ratio z = 0;
+    while (i < len) {
+        if (to_err == 1) { z = eput_byte(rget(s + 1 + i)); }
+        else { z = put_byte(rget(s + 1 + i)); }
+        i = i + 1;
+    }
+    return len;
+}
+
+ratio print_str_pad18(ratio s) {
+    ratio len = print_str_fd(s, 0);
+    if (len < 18) { ratio z = puts_space(18 - len); }
+    return 0;
+}
+
+ratio out_c(ratio b, ratio to_err) {
+    if (to_err == 1) { return eput_byte(b); }
+    return put_byte(b);
+}
+
+ratio out_q(ratio q, ratio to_err) {
+    if (to_err == 1) { return eprint_raw(q); }
+    return print_raw(q);
+}
+
+// Print ASCII string encoded in cell or directly via helpers
+ratio out_PROVED() {
+    ratio z = put_byte(80); z = put_byte(82); z = put_byte(79); z = put_byte(86);
+    z = put_byte(69); z = put_byte(68); z = put_byte(32); z = put_byte(32);
+    return 0;
+}
+ratio out_FAILED() {
+    ratio z = put_byte(70); z = put_byte(65); z = put_byte(73); z = put_byte(76);
+    z = put_byte(69); z = put_byte(68); z = put_byte(32); z = put_byte(32);
+    return 0;
+}
+ratio out_HYPERGEOM() {
+    ratio z = put_byte(72); z = put_byte(89); z = put_byte(80); z = put_byte(69);
+    z = put_byte(82); z = put_byte(71); z = put_byte(69); z = put_byte(79);
+    z = put_byte(77); z = put_byte(32); z = put_byte(32);
+    return 0;
+}
+ratio out_MODULE_ODE() {
+    ratio z = put_byte(77); z = put_byte(79); z = put_byte(68); z = put_byte(85);
+    z = put_byte(76); z = put_byte(69); z = put_byte(95); z = put_byte(79);
+    z = put_byte(68); z = put_byte(69); z = put_byte(32);
+    return 0;
+}
+ratio out_SIGMA1() {
+    ratio z = put_byte(83); z = put_byte(73); z = put_byte(71); z = put_byte(77);
+    z = put_byte(65); z = put_byte(49); z = put_byte(32); z = put_byte(32);
+    z = put_byte(32); z = put_byte(32); z = put_byte(32);
+    return 0;
+}
+ratio out_order_eq() {
+    ratio z = put_byte(32); z = put_byte(111); z = put_byte(114); z = put_byte(100);
+    z = put_byte(101); z = put_byte(114); z = put_byte(61);
+    return 0;
+}
+ratio eout_FAIL_prefix(ratio name) {
+    ratio z = eput_byte(70); z = eput_byte(65); z = eput_byte(73); z = eput_byte(76);
+    z = eput_byte(32); z = eput_byte(91);
+    z = print_str_fd(name, 1);
+    z = eput_byte(93); z = eput_byte(58); z = eput_byte(32);
+    return 0;
+}
+
+// ---- String helpers in rbuf: [len, b0, b1, ...] ----
+ratio str_eq(ratio a, ratio b) {
+    ratio la = rget(a);
+    ratio lb = rget(b);
+    if (la != lb) { return 0; }
+    ratio i = 0;
+    while (i < la) {
+        if (rget(a + 1 + i) != rget(b + 1 + i)) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+
+// ---- Tokenizer for modular_odes.txt ----
+ratio is_space(ratio ch) {
+    if (ch == 32) { return 1; }
+    if (ch == 10) { return 1; }
+    if (ch == 13) { return 1; }
+    if (ch == 9) { return 1; }
+    return 0;
+}
+
+// Reads next whitespace-delimited token (skipping # comments) into new rbuf string.
+// Returns 0 on EOF, or pointer > 0.
+ratio next_tok(ratio fd) {
+    ratio ch = read_byte(fd);
+    ratio skipping = 1;
+    while (skipping == 1) {
+        if (ch < 0) { return 0; }
+        if (ch == 35) {
+            // '#' comment to newline
+            while (ch >= 0 && ch != 10) { ch = read_byte(fd); }
+            if (ch >= 0) { ch = read_byte(fd); }
+        } else if (is_space(ch) == 1) {
+            ch = read_byte(fd);
+        } else {
+            skipping = 0;
+        }
+    }
+    // Accumulate bytes in cell rows 10.. (or directly in rbuf at heap_top)
+    ratio start = halloc(1);
+    ratio len = 0;
+    ratio reading = 1;
+    while (reading == 1) {
+        if (ch < 0) {
+            reading = 0;
+        } else if (is_space(ch) == 1) {
+            reading = 0;
+        } else if (ch == 35) {
+            ratio z = unread_byte(fd, ch);
+            reading = 0;
+        } else {
+            ratio slot = halloc(1);
+            ratio z = rset(slot, ch);
+            len = len + 1;
+            ch = read_byte(fd);
+        }
+    }
+    ratio z = rset(start, len);
+    return start;
+}
+
+// Parse exact rational from token string s (integer or num/den). Halts with code 2 on error.
+ratio parse_tok_ratio(ratio s) {
+    ratio len = rget(s);
+    if (len == 0) { ratio z = halt(2); }
+    ratio i = 0;
+    ratio sign = 1;
+    ratio b0 = rget(s + 1);
+    if (b0 == 45) { sign = -1; i = 1; }
+    else if (b0 == 43) { i = 1; }
+    if (i >= len) { ratio z = halt(2); }
+    ratio num = 0;
+    ratio has_num = 0;
+    ratio slash = 0;
+    while (i < len && slash == 0) {
+        ratio b = rget(s + 1 + i);
+        if (b == 47) {
+            slash = 1;
+        } else if (b >= 48 && b <= 57) {
+            num = num * 10 + (b - 48);
+            has_num = 1;
+        } else {
+            ratio z = halt(2);
+        }
+        i = i + 1;
+    }
+    if (has_num == 0) { ratio z = halt(2); }
+    if (slash == 0) { return sign * num; }
+    if (i >= len) { ratio z = halt(2); }
+    ratio dsign = 1;
+    ratio bd = rget(s + 1 + i);
+    if (bd == 45) { dsign = -1; i = i + 1; }
+    else if (bd == 43) { i = i + 1; }
+    if (i >= len) { ratio z = halt(2); }
+    ratio den = 0;
+    ratio has_den = 0;
+    while (i < len) {
+        ratio b = rget(s + 1 + i);
+        if (b >= 48 && b <= 57) {
+            den = den * 10 + (b - 48);
+            has_den = 1;
+        } else {
+            ratio z = halt(2);
+        }
+        i = i + 1;
+    }
+    if (has_den == 0 || den == 0) { ratio z = halt(2); }
+    return (sign * num) / (dsign * den);
+}
+
+// Match token against known keywords by length + characters
+ratio is_kw_END(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (rget(s+1)==69 && rget(s+2)==78 && rget(s+3)==68) { return 1; }
+    return 0;
+}
+ratio is_kw_NUM(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (rget(s+1)==78 && rget(s+2)==85 && rget(s+3)==77) { return 1; }
+    return 0;
+}
+ratio is_kw_DEN(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (rget(s+1)==68 && rget(s+2)==69 && rget(s+3)==78) { return 1; }
+    return 0;
+}
+ratio is_kw_COEFF(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (rget(s+1)==67 && rget(s+2)==79 && rget(s+3)==69 && rget(s+4)==70 && rget(s+5)==70) { return 1; }
+    return 0;
+}
+ratio is_kw_GAUGE(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (rget(s+1)==71 && rget(s+2)==65 && rget(s+3)==85 && rget(s+4)==71 && rget(s+5)==69) { return 1; }
+    return 0;
+}
+ratio is_kw_INIT_VEC(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (rget(s+1)==73 && rget(s+2)==78 && rget(s+3)==73 && rget(s+4)==84 && rget(s+5)==95 && rget(s+6)==86 && rget(s+7)==69 && rget(s+8)==67) { return 1; }
+    return 0;
+}
+ratio is_kw_HYPERGEOM(ratio s) {
+    if (rget(s) != 9) { return 0; }
+    if (rget(s+1)==72 && rget(s+2)==89 && rget(s+3)==80 && rget(s+4)==69 && rget(s+5)==82 && rget(s+6)==71 && rget(s+7)==69 && rget(s+8)==79 && rget(s+9)==77) { return 1; }
+    return 0;
+}
+ratio is_kw_MODULE_ODE(ratio s) {
+    if (rget(s) != 10) { return 0; }
+    if (rget(s+1)==77 && rget(s+2)==79 && rget(s+3)==68 && rget(s+4)==85 && rget(s+5)==76 && rget(s+6)==69 && rget(s+7)==95 && rget(s+8)==79 && rget(s+9)==68 && rget(s+10)==69) { return 1; }
+    return 0;
+}
+ratio is_kw_SIGMA1_FROM_E2(ratio s) {
+    if (rget(s) != 14) { return 0; }
+    if (rget(s+1)==83 && rget(s+2)==73 && rget(s+3)==71 && rget(s+4)==77 && rget(s+5)==65 && rget(s+6)==49 && rget(s+7)==95 && rget(s+8)==70 && rget(s+9)==82 && rget(s+10)==79 && rget(s+11)==77 && rget(s+12)==95 && rget(s+13)==69 && rget(s+14)==50) { return 1; }
+    return 0;
+}
+ratio is_kw_INHOM_RHS(ratio s) {
+    if (rget(s) != 9) { return 0; }
+    if (rget(s+1)==73 && rget(s+2)==78 && rget(s+3)==72 && rget(s+4)==79 && rget(s+5)==77 && rget(s+6)==95 && rget(s+7)==82 && rget(s+8)==72 && rget(s+9)==83) { return 1; }
+    return 0;
+}
+ratio is_kw_HOM_COEFF(ratio s) {
+    if (rget(s) != 9) { return 0; }
+    if (rget(s+1)==72 && rget(s+2)==79 && rget(s+3)==77 && rget(s+4)==95 && rget(s+5)==67 && rget(s+6)==79 && rget(s+7)==69 && rget(s+8)==70 && rget(s+9)==70) { return 1; }
+    return 0;
+}
+
+// ---- Dense univariate Polynomial over Q: [len, c0, ..., c_{len-1}] ----
+ratio poly_zero() {
+    ratio p = halloc(1);
+    ratio z = rset(p, 0);
+    return p;
+}
+
+ratio poly_const(ratio c) {
+    if (c == 0) { return poly_zero(); }
+    ratio p = halloc(2);
+    ratio z = rset(p, 1);
+    z = rset(p + 1, c);
+    return p;
+}
+
+ratio poly_trim_len(ratio p) {
+    ratio len = rget(p);
+    while (len > 0 && rget(p + len) == 0) { len = len - 1; }
+    ratio z = rset(p, len);
+    return p;
+}
+
+ratio poly_is_zero(ratio p) {
+    if (rget(p) == 0) { return 1; }
+    return 0;
+}
+
+ratio poly_deg(ratio p) {
+    return rget(p) - 1;
+}
+
+ratio poly_coeff(ratio p, ratio i) {
+    if (i < 0 || i >= rget(p)) { return 0; }
+    return rget(p + 1 + i);
+}
+
+ratio poly_copy(ratio a) {
+    ratio la = rget(a);
+    ratio p = halloc(1 + la);
+    ratio z = rset(p, la);
+    ratio i = 0;
+    while (i < la) { z = rset(p + 1 + i, rget(a + 1 + i)); i = i + 1; }
+    return p;
+}
+
+ratio poly_equal(ratio a, ratio b) {
+    ratio la = rget(a);
+    if (la != rget(b)) { return 0; }
+    ratio i = 0;
+    while (i < la) {
+        if (rget(a + 1 + i) != rget(b + 1 + i)) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+
+ratio poly_neg(ratio a) {
+    ratio la = rget(a);
+    ratio p = halloc(1 + la);
+    ratio z = rset(p, la);
+    ratio i = 0;
+    while (i < la) { z = rset(p + 1 + i, -rget(a + 1 + i)); i = i + 1; }
+    return p;
+}
+
+ratio poly_scale(ratio a, ratio s) {
+    if (s == 0 || rget(a) == 0) { return poly_zero(); }
+    ratio la = rget(a);
+    ratio p = halloc(1 + la);
+    ratio z = rset(p, la);
+    ratio i = 0;
+    while (i < la) { z = rset(p + 1 + i, rget(a + 1 + i) * s); i = i + 1; }
+    return poly_trim_len(p);
+}
+
+ratio poly_add(ratio a, ratio b) {
+    ratio la = rget(a);
+    ratio lb = rget(b);
+    ratio m = la;
+    if (lb > m) { m = lb; }
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 0;
+    while (i < m) {
+        ratio v = poly_coeff(a, i) + poly_coeff(b, i);
+        z = rset(p + 1 + i, v);
+        i = i + 1;
+    }
+    return poly_trim_len(p);
+}
+
+ratio poly_sub(ratio a, ratio b) {
+    ratio la = rget(a);
+    ratio lb = rget(b);
+    ratio m = la;
+    if (lb > m) { m = lb; }
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 0;
+    while (i < m) {
+        ratio v = poly_coeff(a, i) - poly_coeff(b, i);
+        z = rset(p + 1 + i, v);
+        i = i + 1;
+    }
+    return poly_trim_len(p);
+}
+
+ratio poly_mul(ratio a, ratio b) {
+    ratio la = rget(a);
+    ratio lb = rget(b);
+    if (la == 0 || lb == 0) { return poly_zero(); }
+    ratio m = la + lb - 1;
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio k = 0;
+    while (k < m) { z = rset(p + 1 + k, 0); k = k + 1; }
+    ratio i = 0;
+    while (i < la) {
+        ratio ca = rget(a + 1 + i);
+        if (ca != 0) {
+            ratio j = 0;
+            while (j < lb) {
+                ratio cb = rget(b + 1 + j);
+                if (cb != 0) {
+                    z = rset(p + 1 + i + j, rget(p + 1 + i + j) + ca * cb);
+                }
+                j = j + 1;
+            }
+        }
+        i = i + 1;
+    }
+    return poly_trim_len(p);
+}
+
+ratio poly_deriv(ratio a) {
+    ratio la = rget(a);
+    if (la <= 1) { return poly_zero(); }
+    ratio m = la - 1;
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 1;
+    while (i < la) {
+        z = rset(p + i, rget(a + 1 + i) * i);
+        i = i + 1;
+    }
+    return poly_trim_len(p);
+}
+
+ratio poly_make_monic(ratio a) {
+    ratio la = rget(a);
+    if (la == 0) { return poly_zero(); }
+    ratio lc = rget(a + la);
+    if (lc == 1) { return poly_copy(a); }
+    return poly_scale(a, 1 / lc);
+}
+
+// Euclidean division: returns remainder of a / b; if want_q == 1 returns quotient.
+ratio poly_divrem(ratio a, ratio b, ratio want_q) {
+    ratio lb = rget(b);
+    if (lb == 0) { ratio z = halt(2); }
+    ratio la = rget(a);
+    if (la < lb) {
+        if (want_q == 1) { return poly_zero(); }
+        return poly_copy(a);
+    }
+    ratio rem = poly_copy(a);
+    ratio qlen = la - lb + 1;
+    ratio q = halloc(1 + qlen);
+    ratio z = rset(q, qlen);
+    ratio k = 0;
+    while (k < qlen) { z = rset(q + 1 + k, 0); k = k + 1; }
+    ratio lcb = rget(b + lb);
+    ratio i = qlen - 1;
+    while (i >= 0) {
+        ratio c = rget(rem + 1 + i + lb - 1);
+        if (c != 0) {
+            ratio fac = c / lcb;
+            z = rset(q + 1 + i, fac);
+            ratio j = 0;
+            while (j < lb) {
+                z = rset(rem + 1 + i + j, rget(rem + 1 + i + j) - fac * rget(b + 1 + j));
+                j = j + 1;
+            }
+        }
+        i = i - 1;
+    }
+    if (want_q == 1) { return poly_trim_len(q); }
+    return poly_trim_len(rem);
+}
+
+ratio poly_gcd(ratio a, ratio b) {
+    ratio x = poly_copy(a);
+    ratio y = poly_copy(b);
+    while (rget(y) > 0) {
+        ratio r = poly_divrem(x, y, 0);
+        x = y;
+        y = r;
+    }
+    return poly_make_monic(x);
+}
+
+// Print poly in descending powers matching poly.c poly_fprint
+ratio poly_fprint(ratio p, ratio var_byte, ratio to_err) {
+    ratio len = rget(p);
+    if (len == 0) { ratio z = out_c(48, to_err); return 0; }
+    ratio first = 1;
+    ratio i = len - 1;
+    ratio z = 0;
+    while (i >= 0) {
+        ratio c = rget(p + 1 + i);
+        if (c != 0) {
+            ratio neg = 0;
+            ratio abs_c = c;
+            if (c < 0) { neg = 1; abs_c = -c; }
+            if (first == 1) {
+                if (neg == 1) { z = out_c(45, to_err); }
+            } else {
+                if (neg == 1) { z = out_c(32, to_err); z = out_c(45, to_err); z = out_c(32, to_err); }
+                else { z = out_c(32, to_err); z = out_c(43, to_err); z = out_c(32, to_err); }
+            }
+            if (i == 0) {
+                z = out_q(abs_c, to_err);
+            } else {
+                if (abs_c != 1) {
+                    z = out_q(abs_c, to_err);
+                    z = out_c(42, to_err);
+                }
+                z = out_c(var_byte, to_err);
+                if (i > 1) {
+                    z = out_c(94, to_err);
+                    z = out_q(i, to_err);
+                }
+            }
+            first = 0;
+        }
+        i = i - 1;
+    }
+    return 0;
+}
+
+// ---- Rational function Rat over Q(t): [num_ptr, den_ptr] ----
+ratio rat_make(ratio num, ratio den) {
+    if (rget(den) == 0) { ratio z = halt(2); }
+    ratio r = halloc(2);
+    if (rget(num) == 0) {
+        ratio z = rset(r, poly_zero());
+        z = rset(r + 1, poly_const(1));
+        return r;
+    }
+    ratio g = poly_gcd(num, den);
+    ratio n1 = num;
+    ratio d1 = den;
+    if (rget(g) > 1) {
+        n1 = poly_divrem(num, g, 1);
+        d1 = poly_divrem(den, g, 1);
+    }
+    ratio lc = rget(d1 + rget(d1));
+    if (lc != 1) {
+        n1 = poly_scale(n1, 1 / lc);
+        d1 = poly_scale(d1, 1 / lc);
+    }
+    ratio z = rset(r, n1);
+    z = rset(r + 1, d1);
+    return r;
+}
+
+ratio rat_zero() {
+    ratio r = halloc(2);
+    ratio z = rset(r, poly_zero());
+    z = rset(r + 1, poly_const(1));
+    return r;
+}
+
+ratio rat_from_poly(ratio p) {
+    ratio r = halloc(2);
+    ratio z = rset(r, poly_copy(p));
+    z = rset(r + 1, poly_const(1));
+    return r;
+}
+
+ratio rat_is_zero(ratio r) {
+    return poly_is_zero(rget(r));
+}
+
+ratio rat_add(ratio a, ratio b) {
+    if (rat_is_zero(a) == 1) { return b; }
+    if (rat_is_zero(b) == 1) { return a; }
+    ratio na = rget(a); ratio da = rget(a + 1);
+    ratio nb = rget(b); ratio db = rget(b + 1);
+    if (poly_equal(da, db) == 1) {
+        return rat_make(poly_add(na, nb), da);
+    }
+    ratio num = poly_add(poly_mul(na, db), poly_mul(nb, da));
+    ratio den = poly_mul(da, db);
+    return rat_make(num, den);
+}
+
+ratio rat_mul(ratio a, ratio b) {
+    if (rat_is_zero(a) == 1 || rat_is_zero(b) == 1) { return rat_zero(); }
+    ratio na = rget(a); ratio da = rget(a + 1);
+    ratio nb = rget(b); ratio db = rget(b + 1);
+    return rat_make(poly_mul(na, nb), poly_mul(da, db));
+}
+
+ratio rat_scale(ratio a, ratio s) {
+    if (s == 0 || rat_is_zero(a) == 1) { return rat_zero(); }
+    ratio r = halloc(2);
+    ratio z = rset(r, poly_scale(rget(a), s));
+    z = rset(r + 1, rget(a + 1));
+    return r;
+}
+
+ratio rat_deriv(ratio a) {
+    if (rat_is_zero(a) == 1) { return rat_zero(); }
+    ratio na = rget(a); ratio da = rget(a + 1);
+    if (rget(da) == 1) { return rat_from_poly(poly_deriv(na)); }
+    ratio dn = poly_deriv(na);
+    ratio dd = poly_deriv(da);
+    ratio num = poly_sub(poly_mul(dn, da), poly_mul(na, dd));
+    ratio den = poly_mul(da, da);
+    return rat_make(num, den);
+}
+
+ratio rat_fprint(ratio r, ratio var_byte, ratio to_err) {
+    ratio n = rget(r); ratio d = rget(r + 1);
+    if (rget(d) == 1) {
+        ratio z = poly_fprint(n, var_byte, to_err);
+        return 0;
+    }
+    ratio z = out_c(40, to_err);
+    z = poly_fprint(n, var_byte, to_err);
+    z = out_c(41, to_err); z = out_c(47, to_err); z = out_c(40, to_err);
+    z = poly_fprint(d, var_byte, to_err);
+    z = out_c(41, to_err);
+    return 0;
+}
+
+// ---- Reading Poly / Rat from modular_odes.txt ----
+ratio read_poly(ratio fd) {
+    ratio t = next_tok(fd);
+    if (t == 0) { ratio z = halt(2); }
+    ratio deg = parse_tok_ratio(t);
+    if (rden(deg) != 1 || deg < -1 || deg > 1000) { ratio z = halt(2); }
+    if (deg == -1) { return poly_zero(); }
+    ratio len = deg + 1;
+    ratio p = halloc(1 + len);
+    ratio z = rset(p, len);
+    ratio i = 0;
+    while (i <= deg) {
+        ratio ct = next_tok(fd);
+        if (ct == 0) { z = halt(2); }
+        ratio val = parse_tok_ratio(ct);
+        z = rset(p + 1 + i, val);
+        i = i + 1;
+    }
+    return poly_trim_len(p);
+}
+
+ratio read_rat(ratio fd) {
+    ratio t = next_tok(fd);
+    if (t == 0 || is_kw_NUM(t) == 0) { ratio z = halt(2); }
+    ratio num = read_poly(fd);
+    t = next_tok(fd);
+    if (t == 0 || is_kw_DEN(t) == 0) { ratio z = halt(2); }
+    ratio den = read_poly(fd);
+    if (poly_is_zero(den) == 1) { ratio z = halt(2); }
+    return rat_make(num, den);
+}
+
+// ---- Global tables in cell rows ----
+// Bases: rows 100..115: col 0=name, 1=alpha, 2=beta, 3=gamma, 4=c0, 5=c1, 6=c2, 7=A_rat, 8=B_rat, 9=proved
+// cell(0, 1) = nbases
+// Proved ODEs: rows 200..231: col 0=name, 1=order, 2=coeffs_arr_ptr, 3=proved
+// cell(0, 2) = nodes
+
+ratio find_base(ratio name) {
+    ratio n = cell(0, 1);
+    ratio i = 0;
+    while (i < n) {
+        if (str_eq(cell(100 + i, 0), name) == 1) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+ratio find_ode(ratio name) {
+    ratio n = cell(0, 2);
+    ratio i = 0;
+    while (i < n) {
+        if (str_eq(cell(200 + i, 0), name) == 1) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+ratio record_ode(ratio name, ratio ord, ratio coeffs_arr) {
+    ratio n = cell(0, 2);
+    ratio z = writecell(200 + n, 0, name);
+    z = writecell(200 + n, 1, ord);
+    z = writecell(200 + n, 2, coeffs_arr);
+    z = writecell(200 + n, 3, 1);
+    z = writecell(0, 2, n + 1);
+    return 0;
+}
+
+// ---- Part 1(a): check_hypergeom ----
+ratio check_hypergeom(ratio bi) {
+    ratio name = cell(100 + bi, 0);
+    ratio alpha = cell(100 + bi, 1);
+    ratio beta  = cell(100 + bi, 2);
+    ratio gamma = cell(100 + bi, 3);
+    ratio c0 = cell(100 + bi, 4);
+    ratio c1 = cell(100 + bi, 5);
+    ratio c2 = cell(100 + bi, 6);
+
+    if (poly_is_zero(c2) == 1) { return 0; }
+    if (poly_deg(c2) > 2 || poly_deg(c1) > 1 || poly_deg(c0) > 0) { return 0; }
+    if (poly_coeff(c2, 0) != 0) { return 0; }
+    if (rden(gamma) == 1 && gamma <= 0) { return 0; }
+
+    ratio p21 = poly_coeff(c2, 1);
+    ratio p22 = poly_coeff(c2, 2);
+    ratio p10 = poly_coeff(c1, 0);
+    ratio p11 = poly_coeff(c1, 1);
+    ratio p00 = poly_coeff(c0, 0);
+
+    // U(n) = p10 + (p21 + p10)*n + p21*n^2
+    ratio U = halloc(4);
+    ratio z = rset(U, 3); z = rset(U+1, p10); z = rset(U+2, p21 + p10); z = rset(U+3, p21);
+    U = poly_trim_len(U);
+
+    // V(n) = p00 + (p11 - p22)*n + p22*n^2
+    ratio V = halloc(4);
+    z = rset(V, 3); z = rset(V+1, p00); z = rset(V+2, p11 - p22); z = rset(V+3, p22);
+    V = poly_trim_len(V);
+
+    // n=0 boundary check: U(0)*a_1 + V(0)*a_0 == 0
+    ratio a1 = alpha * beta / gamma;
+    ratio lhs0 = p10 * a1 + p00;
+    ratio n0_ok = 0;
+    if (lhs0 == 0) { n0_ok = 1; }
+
+    // W(n) = U(n)*(alpha+n)*(beta+n) + V(n)*(gamma+n)*(n+1)
+    ratio pa = halloc(3); z = rset(pa, 2); z = rset(pa+1, alpha); z = rset(pa+2, 1);
+    ratio pb = halloc(3); z = rset(pb, 2); z = rset(pb+1, beta);  z = rset(pb+2, 1);
+    ratio pg = halloc(3); z = rset(pg, 2); z = rset(pg+1, gamma); z = rset(pg+2, 1);
+    ratio pn = halloc(3); z = rset(pn, 2); z = rset(pn+1, 1);     z = rset(pn+2, 1);
+
+    ratio W = poly_add(poly_mul(U, poly_mul(pa, pb)), poly_mul(V, poly_mul(pg, pn)));
+    ratio all_n_ok = poly_is_zero(W);
+
+    // A = -c1/c2, B = -c0/c2
+    ratio A = rat_make(poly_neg(c1), c2);
+    ratio B = rat_make(poly_neg(c0), c2);
+    z = writecell(100 + bi, 7, A);
+    z = writecell(100 + bi, 8, B);
+
+    if (n0_ok == 0 || all_n_ok == 0) {
+        z = eout_FAIL_prefix(name);
+        // n0_ok=X all_n_poly_zero=Y
+        z = eput_byte(110); z = eput_byte(48); z = eput_byte(95); z = eput_byte(111); z = eput_byte(107); z = eput_byte(61);
+        z = eprint_raw(n0_ok);
+        z = eput_byte(32); z = eput_byte(97); z = eput_byte(108); z = eput_byte(108); z = eput_byte(95); z = eput_byte(110);
+        z = eput_byte(95); z = eput_byte(112); z = eput_byte(111); z = eput_byte(108); z = eput_byte(121); z = eput_byte(95);
+        z = eput_byte(122); z = eput_byte(101); z = eput_byte(114); z = eput_byte(111); z = eput_byte(61);
+        z = eprint_raw(all_n_ok); z = eput_byte(10);
+        return 0;
+    }
+    z = writecell(100 + bi, 9, 1);
+    return 1;
+}
+
+// ---- Part 1(b): check_module_ode ----
+ratio check_module_ode(ratio name, ratio bi, ratio k, ratio order, ratio gauge, ratio init_vec, ratio coeffs_arr) {
+    if (cell(100 + bi, 9) == 0) { return 0; }
+    if (poly_is_zero(rget(coeffs_arr + order)) == 1) { return 0; }
+
+    ratio A = cell(100 + bi, 7);
+    ratio B = cell(100 + bi, 8);
+    ratio dim = k + 1;
+
+    ratio cur = halloc(dim);
+    ratio nxt = halloc(dim);
+    ratio acc = halloc(dim);
+    ratio m = 0;
+    ratio z = 0;
+    while (m < dim) {
+        z = rset(cur + m, rget(init_vec + m));
+        z = rset(acc + m, rat_zero());
+        m = m + 1;
+    }
+
+    ratio j = 0;
+    while (j <= order) {
+        ratio cj = rget(coeffs_arr + j);
+        if (poly_is_zero(cj) == 0) {
+            ratio c_rat = rat_from_poly(cj);
+            m = 0;
+            while (m < dim) {
+                ratio cm = rget(cur + m);
+                if (rat_is_zero(cm) == 0) {
+                    z = rset(acc + m, rat_add(rget(acc + m), rat_mul(c_rat, cm)));
+                }
+                m = m + 1;
+            }
+        }
+        if (j < order) {
+            m = 0;
+            while (m < dim) {
+                ratio sum = rat_zero();
+                ratio cm = rget(cur + m);
+                if (rat_is_zero(cm) == 0) {
+                    sum = rat_add(sum, rat_deriv(cm));
+                    ratio gma = rat_add(gauge, rat_scale(A, m));
+                    sum = rat_add(sum, rat_mul(gma, cm));
+                }
+                if (m > 0) {
+                    ratio cm1 = rget(cur + m - 1);
+                    if (rat_is_zero(cm1) == 0) {
+                        sum = rat_add(sum, rat_scale(cm1, k - (m - 1)));
+                    }
+                }
+                if (m + 1 < dim) {
+                    ratio cp1 = rget(cur + m + 1);
+                    if (rat_is_zero(cp1) == 0) {
+                        ratio bm = rat_scale(B, m + 1);
+                        sum = rat_add(sum, rat_mul(bm, cp1));
+                    }
+                }
+                z = rset(nxt + m, sum);
+                m = m + 1;
+            }
+            m = 0;
+            while (m < dim) {
+                z = rset(cur + m, rget(nxt + m));
+                m = m + 1;
+            }
+        }
+        j = j + 1;
+    }
+
+    ratio ok = 1;
+    m = 0;
+    while (m < dim) {
+        ratio am = rget(acc + m);
+        if (rat_is_zero(am) == 0) {
+            z = eout_FAIL_prefix(name);
+            // non-zero residual at basis m=X: <rat>
+            z = eput_byte(110); z = eput_byte(111); z = eput_byte(110); z = eput_byte(45);
+            z = eput_byte(122); z = eput_byte(101); z = eput_byte(114); z = eput_byte(111);
+            z = eput_byte(32); z = eput_byte(114); z = eput_byte(101); z = eput_byte(115);
+            z = eput_byte(105); z = eput_byte(100); z = eput_byte(117); z = eput_byte(97);
+            z = eput_byte(108); z = eput_byte(32); z = eput_byte(97); z = eput_byte(116);
+            z = eput_byte(32); z = eput_byte(98); z = eput_byte(97); z = eput_byte(115);
+            z = eput_byte(105); z = eput_byte(115); z = eput_byte(32); z = eput_byte(109);
+            z = eput_byte(61); z = eprint_raw(m); z = eput_byte(58); z = eput_byte(32);
+            z = rat_fprint(am, 116, 1);
+            z = eput_byte(10);
+            ok = 0;
+            m = dim;
+        } else {
+            m = m + 1;
+        }
+    }
+    return ok;
+}
+
+// ---- Main entry ----
+ratio z0 = writecell(0, 0, 1); // heap_top starts at 1 so 0 means NULL
+z0 = writecell(0, 1, 0);       // nbases
+z0 = writecell(0, 2, 0);       // nodes
+
+if (argc() != 2) {
+    ratio z = halt(2);
+}
+ratio fd = open_file(1);
+if (fd < 0) {
+    ratio z = halt(2);
+}
+
+ratio total = 0;
+ratio passed = 0;
+ratio failed = 0;
+
+ratio running = 1;
+while (running == 1) {
+    ratio tok = next_tok(fd);
+    if (tok == 0) {
+        running = 0;
+    } else if (is_kw_HYPERGEOM(tok) == 1) {
+        ratio name = next_tok(fd);
+        ratio t_a = next_tok(fd);
+        ratio t_b = next_tok(fd);
+        ratio t_g = next_tok(fd);
+        ratio t_o = next_tok(fd);
+        if (name == 0 || t_a == 0 || t_b == 0 || t_g == 0 || t_o == 0) { ratio z = halt(2); }
+        ratio alpha = parse_tok_ratio(t_a);
+        ratio beta  = parse_tok_ratio(t_b);
+        ratio gamma = parse_tok_ratio(t_g);
+        ratio ord   = parse_tok_ratio(t_o);
+        if (ord != 2) { ratio z = halt(2); }
+
+        ratio bi = cell(0, 1);
+        ratio z = writecell(100 + bi, 0, name);
+        z = writecell(100 + bi, 1, alpha);
+        z = writecell(100 + bi, 2, beta);
+        z = writecell(100 + bi, 3, gamma);
+        z = writecell(100 + bi, 4, poly_zero());
+        z = writecell(100 + bi, 5, poly_zero());
+        z = writecell(100 + bi, 6, poly_zero());
+        z = writecell(100 + bi, 9, 0);
+
+        ratio seen0 = 0; ratio seen1 = 0; ratio seen2 = 0;
+        ratio in_block = 1;
+        while (in_block == 1) {
+            ratio bt = next_tok(fd);
+            if (bt == 0) { z = halt(2); }
+            if (is_kw_END(bt) == 1) {
+                in_block = 0;
+            } else if (is_kw_COEFF(bt) == 1) {
+                ratio sj = next_tok(fd);
+                if (sj == 0) { z = halt(2); }
+                ratio j = parse_tok_ratio(sj);
+                if (rden(j) != 1 || j < 0 || j > 2) { z = halt(2); }
+                ratio cp = read_poly(fd);
+                z = writecell(100 + bi, 4 + j, cp);
+                if (j == 0) { seen0 = 1; }
+                if (j == 1) { seen1 = 1; }
+                if (j == 2) { seen2 = 1; }
+            } else {
+                z = halt(2);
+            }
+        }
+        if (seen0 == 0 || seen1 == 0 || seen2 == 0) { z = halt(2); }
+        z = writecell(0, 1, bi + 1);
+
+        total = total + 1;
+        ratio ok = check_hypergeom(bi);
+        if (ok == 1) {
+            passed = passed + 1;
+            ratio carr = halloc(3);
+            z = rset(carr, cell(100 + bi, 4));
+            z = rset(carr + 1, cell(100 + bi, 5));
+            z = rset(carr + 2, cell(100 + bi, 6));
+            z = record_ode(name, 2, carr);
+            // PROVED  HYPERGEOM  <name:18> order=2  (all n >= 0 polynomial identity + n=0 boundary)
+            z = out_PROVED(); z = out_HYPERGEOM(); z = print_str_pad18(name);
+            z = out_order_eq(); z = print_raw(2);
+            // "  (all n >= 0 polynomial identity + n=0 boundary)"
+            z = put_byte(32); z = put_byte(32); z = put_byte(40); z = put_byte(97); z = put_byte(108); z = put_byte(108);
+            z = put_byte(32); z = put_byte(110); z = put_byte(32); z = put_byte(62); z = put_byte(61); z = put_byte(32);
+            z = put_byte(48); z = put_byte(32); z = put_byte(112); z = put_byte(111); z = put_byte(108); z = put_byte(121);
+            z = put_byte(110); z = put_byte(111); z = put_byte(109); z = put_byte(105); z = put_byte(97); z = put_byte(108);
+            z = put_byte(32); z = put_byte(105); z = put_byte(100); z = put_byte(101); z = put_byte(110); z = put_byte(116);
+            z = put_byte(105); z = put_byte(116); z = put_byte(121); z = put_byte(32); z = put_byte(43); z = put_byte(32);
+            z = put_byte(110); z = put_byte(61); z = put_byte(48); z = put_byte(32); z = put_byte(98); z = put_byte(111);
+            z = put_byte(117); z = put_byte(110); z = put_byte(100); z = put_byte(97); z = put_byte(114); z = put_byte(121);
+            z = put_byte(41); z = put_byte(10);
+        } else {
+            failed = failed + 1;
+            z = out_FAILED(); z = out_HYPERGEOM(); z = print_str_pad18(name); z = put_byte(10);
+            z = halt(2);
+        }
+    } else if (is_kw_MODULE_ODE(tok) == 1) {
+        ratio name = next_tok(fd);
+        ratio bname = next_tok(fd);
+        ratio tk = next_tok(fd);
+        ratio tord = next_tok(fd);
+        if (name == 0 || bname == 0 || tk == 0 || tord == 0) { ratio z = halt(2); }
+        ratio k = parse_tok_ratio(tk);
+        ratio ord = parse_tok_ratio(tord);
+        if (rden(k) != 1 || k < 1 || k > 32) { ratio z = halt(2); }
+        if (rden(ord) != 1 || ord < 1 || ord > 32) { ratio z = halt(2); }
+        ratio bi = find_base(bname);
+        if (bi < 0) { ratio z = halt(2); }
+
+        ratio gauge = rat_zero();
+        ratio init_vec = halloc(k + 1);
+        ratio i = 0;
+        ratio z = 0;
+        while (i <= k) { z = rset(init_vec + i, rat_zero()); i = i + 1; }
+        ratio coeffs_arr = halloc(ord + 1);
+        ratio seen_arr = halloc(ord + 1);
+        i = 0;
+        while (i <= ord) {
+            z = rset(coeffs_arr + i, poly_zero());
+            z = rset(seen_arr + i, 0);
+            i = i + 1;
+        }
+        ratio has_gauge = 0;
+        ratio in_block = 1;
+        while (in_block == 1) {
+            ratio bt = next_tok(fd);
+            if (bt == 0) { z = halt(2); }
+            if (is_kw_END(bt) == 1) {
+                in_block = 0;
+            } else if (is_kw_GAUGE(bt) == 1) {
+                gauge = read_rat(fd);
+                has_gauge = 1;
+            } else if (is_kw_INIT_VEC(bt) == 1) {
+                ratio sm = next_tok(fd);
+                if (sm == 0) { z = halt(2); }
+                ratio m = parse_tok_ratio(sm);
+                if (rden(m) != 1 || m < 0 || m > k) { z = halt(2); }
+                ratio rv = read_rat(fd);
+                z = rset(init_vec + m, rv);
+            } else if (is_kw_COEFF(bt) == 1) {
+                ratio sj = next_tok(fd);
+                if (sj == 0) { z = halt(2); }
+                ratio j = parse_tok_ratio(sj);
+                if (rden(j) != 1 || j < 0 || j > ord) { z = halt(2); }
+                ratio cp = read_poly(fd);
+                z = rset(coeffs_arr + j, cp);
+                z = rset(seen_arr + j, 1);
+            } else {
+                z = halt(2);
+            }
+        }
+        if (has_gauge == 0) { z = halt(2); }
+        i = 0;
+        while (i <= ord) {
+            if (rget(seen_arr + i) == 0) { z = halt(2); }
+            i = i + 1;
+        }
+
+        total = total + 1;
+        ratio ok = check_module_ode(name, bi, k, ord, gauge, init_vec, coeffs_arr);
+        if (ok == 1) {
+            passed = passed + 1;
+            z = record_ode(name, ord, coeffs_arr);
+            // PROVED  MODULE_ODE <name:18> order=<ord:2> k=<k:2> base=<bname>
+            z = out_PROVED(); z = out_MODULE_ODE(); z = print_str_pad18(name);
+            z = out_order_eq(); z = print_raw(ord);
+            if (ord < 10) { z = put_byte(32); }
+            z = put_byte(32); z = put_byte(107); z = put_byte(61); z = print_raw(k);
+            if (k < 10) { z = put_byte(32); }
+            z = put_byte(32); z = put_byte(98); z = put_byte(97); z = put_byte(115); z = put_byte(101); z = put_byte(61);
+            z = print_str_fd(bname, 0); z = put_byte(10);
+        } else {
+            failed = failed + 1;
+            z = out_FAILED(); z = out_MODULE_ODE(); z = print_str_pad18(name); z = put_byte(10);
+        }
+    } else if (is_kw_SIGMA1_FROM_E2(tok) == 1) {
+        ratio name = next_tok(fd);
+        ratio e2name = next_tok(fd);
+        ratio tc1 = next_tok(fd);
+        ratio tc2 = next_tok(fd);
+        ratio tord = next_tok(fd);
+        if (name == 0 || e2name == 0 || tc1 == 0 || tc2 == 0 || tord == 0) { ratio z = halt(2); }
+        ratio c_const = parse_tok_ratio(tc1);
+        ratio c_e2    = parse_tok_ratio(tc2);
+        ratio ord     = parse_tok_ratio(tord);
+        ratio oi = find_ode(e2name);
+        if (oi < 0) { ratio z = halt(2); }
+        ratio e2_ord = cell(200 + oi, 1);
+        ratio e2_coeffs = cell(200 + oi, 2);
+        if (ord != e2_ord + 1) { ratio z = halt(2); }
+
+        ratio inhom_rhs = poly_zero();
+        ratio has_rhs = 0;
+        ratio hom = halloc(ord + 1);
+        ratio seen = halloc(ord + 1);
+        ratio j = 0;
+        ratio z = 0;
+        while (j <= ord) {
+            z = rset(hom + j, poly_zero());
+            z = rset(seen + j, 0);
+            j = j + 1;
+        }
+        ratio in_block = 1;
+        while (in_block == 1) {
+            ratio bt = next_tok(fd);
+            if (bt == 0) { z = halt(2); }
+            if (is_kw_END(bt) == 1) {
+                in_block = 0;
+            } else if (is_kw_INHOM_RHS(bt) == 1) {
+                inhom_rhs = read_poly(fd);
+                has_rhs = 1;
+            } else if (is_kw_HOM_COEFF(bt) == 1) {
+                ratio sj = next_tok(fd);
+                if (sj == 0) { z = halt(2); }
+                ratio jj = parse_tok_ratio(sj);
+                if (rden(jj) != 1 || jj < 0 || jj > ord) { z = halt(2); }
+                z = rset(hom + jj, read_poly(fd));
+                z = rset(seen + jj, 1);
+            } else {
+                z = halt(2);
+            }
+        }
+        if (has_rhs == 0) { z = halt(2); }
+        j = 0;
+        while (j <= ord) { if (rget(seen + j) == 0) { z = halt(2); } j = j + 1; }
+
+        // 1) Inhomogeneous check: c_const * e2.c[0] == inhom_rhs, and deg <= 0
+        ratio expected_rhs = poly_scale(rget(e2_coeffs), c_const);
+        ratio inhom_ok = poly_equal(expected_rhs, inhom_rhs);
+        ratio const_rhs_ok = 0;
+        if (poly_deg(expected_rhs) <= 0) { const_rhs_ok = 1; }
+
+        // 2) Compute D * L_E2: dl[j] = e2[j-1] + e2[j]'
+        ratio dl = halloc(ord + 1);
+        j = 0;
+        while (j <= ord) {
+            ratio p = poly_zero();
+            if (j > 0) { p = poly_add(p, rget(e2_coeffs + j - 1)); }
+            if (j <= e2_ord) { p = poly_add(p, poly_deriv(rget(e2_coeffs + j))); }
+            z = rset(dl + j, p);
+            j = j + 1;
+        }
+
+        // Check hom == scalar * dl (nonzero scalar)
+        ratio hom_ok = 0;
+        ratio dl_top = rget(dl + ord);
+        ratio hom_top = rget(hom + ord);
+        if (poly_is_zero(dl_top) == 0 && poly_is_zero(hom_top) == 0 && poly_deg(dl_top) == poly_deg(hom_top)) {
+            ratio deg_top = poly_deg(dl_top);
+            ratio sc = poly_coeff(hom_top, deg_top) / poly_coeff(dl_top, deg_top);
+            if (sc != 0) {
+                hom_ok = 1;
+                j = 0;
+                while (j <= ord) {
+                    if (poly_equal(poly_scale(rget(dl + j), sc), rget(hom + j)) == 0) {
+                        hom_ok = 0;
+                    }
+                    j = j + 1;
+                }
+            }
+        }
+
+        total = total + 1;
+        if (inhom_ok == 1 && const_rhs_ok == 1 && hom_ok == 1) {
+            passed = passed + 1;
+            z = record_ode(name, ord, hom);
+            // PROVED  SIGMA1     <name:18> inhom_order=3 (RHS=1/24) hom_order=4
+            z = out_PROVED(); z = out_SIGMA1(); z = print_str_pad18(name);
+            // " inhom_order="
+            z = put_byte(32); z = put_byte(105); z = put_byte(110); z = put_byte(104); z = put_byte(111); z = put_byte(109);
+            z = put_byte(95); z = put_byte(111); z = put_byte(114); z = put_byte(100); z = put_byte(101); z = put_byte(114); z = put_byte(61);
+            z = print_raw(e2_ord);
+            // " (RHS="
+            z = put_byte(32); z = put_byte(40); z = put_byte(82); z = put_byte(72); z = put_byte(83); z = put_byte(61);
+            z = poly_fprint(expected_rhs, 116, 0);
+            // ") hom_order="
+            z = put_byte(41); z = put_byte(32); z = put_byte(104); z = put_byte(111); z = put_byte(109); z = put_byte(95);
+            z = put_byte(111); z = put_byte(114); z = put_byte(100); z = put_byte(101); z = put_byte(114); z = put_byte(61);
+            z = print_raw(ord); z = put_byte(10);
+        } else {
+            failed = failed + 1;
+            z = eout_FAIL_prefix(name);
+            // inhom_ok=X const_rhs_ok=Y hom_ok=Z
+            z = eput_byte(105); z = eput_byte(110); z = eput_byte(104); z = eput_byte(111); z = eput_byte(109); z = eput_byte(95); z = eput_byte(111); z = eput_byte(107); z = eput_byte(61);
+            z = eprint_raw(inhom_ok);
+            z = eput_byte(32); z = eput_byte(99); z = eput_byte(111); z = eput_byte(110); z = eput_byte(115); z = eput_byte(116); z = eput_byte(95); z = eput_byte(114); z = eput_byte(104); z = eput_byte(115); z = eput_byte(95); z = eput_byte(111); z = eput_byte(107); z = eput_byte(61);
+            z = eprint_raw(const_rhs_ok);
+            z = eput_byte(32); z = eput_byte(104); z = eput_byte(111); z = eput_byte(109); z = eput_byte(95); z = eput_byte(111); z = eput_byte(107); z = eput_byte(61);
+            z = eprint_raw(hom_ok); z = eput_byte(10);
+            z = out_FAILED(); z = out_SIGMA1(); z = print_str_pad18(name); z = put_byte(10);
+        }
+    } else {
+        ratio z = halt(2);
+    }
+}
+
+ratio zc = close_file(fd);
+// SUMMARY: <passed>/<total> PROVED, <failed> FAILED
+ratio zs = put_byte(83); zs = put_byte(85); zs = put_byte(77); zs = put_byte(77); zs = put_byte(65); zs = put_byte(82); zs = put_byte(89); zs = put_byte(58); zs = put_byte(32);
+zs = print_raw(passed); zs = put_byte(47); zs = print_raw(total);
+zs = put_byte(32); zs = put_byte(80); zs = put_byte(82); zs = put_byte(79); zs = put_byte(86); zs = put_byte(69); zs = put_byte(68); zs = put_byte(44); zs = put_byte(32);
+zs = print_raw(failed);
+zs = put_byte(32); zs = put_byte(70); zs = put_byte(65); zs = put_byte(73); zs = put_byte(76); zs = put_byte(69); zs = put_byte(68); zs = put_byte(10);
+
+if (failed == 0 && total > 0) {
+    ratio zh = halt(0);
+}
+ratio zh2 = halt(1);

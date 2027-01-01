@@ -1,0 +1,4080 @@
+// Exact Pushforward Operator-Word Certificate Checker in C'
+// Ports /workspace/research/cgmp-proofs/{poly,ore,seeds,steps,check_certs}.c
+// Supports all 1,415 certificates (DILATION + MAHLER(k), 36 trusted seeds,
+// recursive-descent fractal word parser, derived (B,A) step semantics, exact Ore identities,
+// independent claims comparison, --require-claim-match).
+// Exact rationals only (arbitrary-precision GMP-backed ratio + rbuf arena).
+
+// ---- Arena allocator over 1D rbuf ----
+// cell(0, 0) = heap_top
+ratio halloc(ratio n) {
+    ratio p = cell(0, 0);
+    ratio z = writecell(0, 0, p + n);
+    return p;
+}
+
+// ---- Output helpers ----
+ratio puts_space(ratio n) {
+    ratio i = 0;
+    ratio z = 0;
+    while (i < n) { z = put_byte(32); i = i + 1; }
+    return 0;
+}
+
+ratio print_str_fd(ratio s, ratio to_err) {
+    ratio len = rget(s);
+    ratio i = 0;
+    ratio z = 0;
+    while (i < len) {
+        if (to_err == 1) { z = eput_byte(rget(s + 1 + i)); }
+        else { z = put_byte(rget(s + 1 + i)); }
+        i = i + 1;
+    }
+    return len;
+}
+
+ratio print_int_pad(ratio v, ratio width) {
+    ratio z = print_raw(v);
+    ratio digits = 1;
+    ratio t = v;
+    if (t < 0) { digits = digits + 1; t = -t; }
+    while (t >= 10) { t = floor(t / 10); digits = digits + 1; }
+    if (digits < width) { z = puts_space(width - digits); }
+    return 0;
+}
+
+ratio eout_FAIL_id(ratio cert_id) {
+    ratio z = eput_byte(70); z = eput_byte(65); z = eput_byte(73); z = eput_byte(76);
+    z = eput_byte(32); z = eput_byte(91);
+    z = print_str_fd(cert_id, 1);
+    z = eput_byte(93);
+    return 0;
+}
+
+// ---- String helpers: [len, b0, b1, ...] ----
+ratio str_eq(ratio a, ratio b) {
+    ratio la = rget(a);
+    if (la != rget(b)) { return 0; }
+    ratio i = 0;
+    while (i < la) {
+        if (rget(a + 1 + i) != rget(b + 1 + i)) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+
+ratio str_sub(ratio s, ratio off, ratio len) {
+    ratio out = halloc(1 + len);
+    ratio z = rset(out, len);
+    ratio i = 0;
+    while (i < len) {
+        z = rset(out + 1 + i, rget(s + 1 + off + i));
+        i = i + 1;
+    }
+    return out;
+}
+
+ratio str_concat(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    ratio out = halloc(1 + la + lb);
+    ratio z = rset(out, la + lb);
+    ratio i = 0;
+    while (i < la) { z = rset(out + 1 + i, rget(a + 1 + i)); i = i + 1; }
+    i = 0;
+    while (i < lb) { z = rset(out + 1 + la + i, rget(b + 1 + i)); i = i + 1; }
+    return out;
+}
+
+ratio str_from_arg(ratio ai) {
+    ratio len = 0;
+    ratio b = arg_byte(ai, 0);
+    while (b > 0) { len = len + 1; b = arg_byte(ai, len); }
+    ratio out = halloc(1 + len);
+    ratio z = rset(out, len);
+    ratio i = 0;
+    while (i < len) { z = rset(out + 1 + i, arg_byte(ai, i)); i = i + 1; }
+    return out;
+}
+
+ratio str_append_int(ratio s, ratio v) {
+    ratio ls = rget(s);
+    ratio tmp = v;
+    ratio nd = 1;
+    while (tmp >= 10) { tmp = floor(tmp / 10); nd = nd + 1; }
+    ratio out = halloc(1 + ls + nd);
+    ratio z = rset(out, ls + nd);
+    ratio i = 0;
+    while (i < ls) { z = rset(out + 1 + i, rget(s + 1 + i)); i = i + 1; }
+    tmp = v;
+    ratio j = nd - 1;
+    while (j >= 0) {
+        ratio q = floor(tmp / 10);
+        ratio d = tmp - q * 10;
+        z = rset(out + 1 + ls + j, 48 + d);
+        tmp = q;
+        j = j - 1;
+    }
+    return out;
+}
+
+ratio str_find_byte(ratio s, ratio off, ratio ch) {
+    ratio len = rget(s);
+    ratio i = off;
+    while (i < len) {
+        if (rget(s + 1 + i) == ch) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+ratio str_find_uSu(ratio s) {
+    ratio len = rget(s);
+    ratio i = 0;
+    while (i + 2 < len) {
+        if (rget(s + 1 + i) == 95 && rget(s + 2 + i) == 83 && rget(s + 3 + i) == 95) { return i; }
+        i = i + 1;
+    }
+    return -1;
+}
+
+ratio is_space(ratio ch) {
+    if (ch == 32 || ch == 10 || ch == 13 || ch == 9) { return 1; }
+    return 0;
+}
+
+ratio normalize_op_str(ratio src) {
+    ratio len = rget(src);
+    ratio out = halloc(1 + len);
+    ratio j = 0;
+    ratio i = 0;
+    ratio z = 0;
+    while (i < len) {
+        ratio c = rget(src + 1 + i);
+        if (c == 226 && i + 2 < len && rget(src + 2 + i) == 136 && rget(src + 3 + i) == 152) {
+            z = rset(out + 1 + j, 95);
+            j = j + 1;
+            i = i + 3;
+        } else if (is_space(c) == 1) {
+            i = i + 1;
+        } else {
+            z = rset(out + 1 + j, c);
+            j = j + 1;
+            i = i + 1;
+        }
+    }
+    z = rset(out, j);
+    return out;
+}
+
+// ---- Tokenizer ----
+ratio next_tok(ratio fd) {
+    ratio ch = read_byte(fd);
+    ratio skipping = 1;
+    while (skipping == 1) {
+        if (ch < 0) { return 0; }
+        if (ch == 35) {
+            while (ch >= 0 && ch != 10) { ch = read_byte(fd); }
+            if (ch >= 0) { ch = read_byte(fd); }
+        } else if (is_space(ch) == 1) {
+            ch = read_byte(fd);
+        } else {
+            skipping = 0;
+        }
+    }
+    ratio start = halloc(1);
+    ratio len = 0;
+    ratio reading = 1;
+    while (reading == 1) {
+        if (ch < 0 || is_space(ch) == 1) {
+            reading = 0;
+        } else if (ch == 35) {
+            ratio z = unread_byte(fd, ch);
+            reading = 0;
+        } else {
+            ratio slot = halloc(1);
+            ratio z = rset(slot, ch);
+            len = len + 1;
+            ch = read_byte(fd);
+        }
+    }
+    ratio z = rset(start, len);
+    return start;
+}
+
+ratio read_rest_of_line(ratio fd) {
+    ratio ch = read_byte(fd);
+    while (ch == 32 || ch == 9) { ch = read_byte(fd); }
+    if (ch < 0 || ch == 10 || ch == 13) { return 0; }
+    ratio start = halloc(1);
+    ratio len = 0;
+    while (ch >= 0 && ch != 10 && ch != 13) {
+        ratio slot = halloc(1);
+        ratio z = rset(slot, ch);
+        len = len + 1;
+        ch = read_byte(fd);
+    }
+    while (len > 0 && is_space(rget(start + len)) == 1) { len = len - 1; }
+    ratio z = rset(start, len);
+    return start;
+}
+
+ratio try_parse_ratio(ratio s) {
+    ratio len = rget(s);
+    if (len == 0) { return 0; }
+    ratio i = 0;
+    ratio sign = 1;
+    ratio b0 = rget(s + 1);
+    if (b0 == 45) { sign = -1; i = 1; }
+    else if (b0 == 43) { i = 1; }
+    if (i >= len) { return 0; }
+    ratio num = 0;
+    ratio has_num = 0;
+    ratio slash = 0;
+    while (i < len && slash == 0) {
+        ratio b = rget(s + 1 + i);
+        if (b == 47) {
+            slash = 1;
+        } else if (b >= 48 && b <= 57) {
+            num = num * 10 + (b - 48);
+            has_num = 1;
+        } else {
+            return 0;
+        }
+        i = i + 1;
+    }
+    if (has_num == 0) { return 0; }
+    if (slash == 0) {
+        ratio z = writecell(1, 0, sign * num);
+        return 1;
+    }
+    if (i >= len) { return 0; }
+    ratio dsign = 1;
+    ratio bd = rget(s + 1 + i);
+    if (bd == 45) { dsign = -1; i = i + 1; }
+    else if (bd == 43) { i = i + 1; }
+    if (i >= len) { return 0; }
+    ratio den = 0;
+    ratio has_den = 0;
+    while (i < len) {
+        ratio b = rget(s + 1 + i);
+        if (b >= 48 && b <= 57) {
+            den = den * 10 + (b - 48);
+            has_den = 1;
+        } else {
+            return 0;
+        }
+        i = i + 1;
+    }
+    if (has_den == 0 || den == 0) { return 0; }
+    ratio z = writecell(1, 0, (sign * num) / (dsign * den));
+    return 1;
+}
+
+ratio parse_ratio_or_die(ratio s) {
+    if (try_parse_ratio(s) == 0) { ratio z = halt(2); }
+    return cell(1, 0);
+}
+
+ratio parse_int_or_die(ratio s) {
+    ratio v = parse_ratio_or_die(s);
+    if (rden(v) != 1) { ratio z = halt(2); }
+    return v;
+}
+
+ratio pow_q(ratio base, ratio e) {
+    ratio acc = 1;
+    ratio i = 0;
+    while (i < e) { acc = acc * base; i = i + 1; }
+    return acc;
+}
+
+ratio binom_q(ratio n, ratio k) {
+    if (k < 0 || k > n) { return 0; }
+    if (k > n - k) { k = n - k; }
+    ratio res = 1;
+    ratio i = 1;
+    while (i <= k) {
+        res = res * (n - k + i) / i;
+        i = i + 1;
+    }
+    return res;
+}
+
+ratio try_parse_frac_pow(ratio s) {
+    ratio hat = str_find_byte(s, 0, 94);
+    if (hat < 0) { return try_parse_ratio(s); }
+    ratio len = rget(s);
+    if (hat == 0 || hat + 1 >= len) { return 0; }
+    ratio bs = str_sub(s, 0, hat);
+    if (try_parse_ratio(bs) == 0) { return 0; }
+    ratio base = cell(1, 0);
+    ratio es = str_sub(s, hat + 1, len - hat - 1);
+    if (try_parse_ratio(es) == 0) { return 0; }
+    ratio e = cell(1, 0);
+    if (rden(e) != 1 || e < 0 || e > 20) { return 0; }
+    ratio z = writecell(1, 0, pow_q(base, e));
+    return 1;
+}
+
+// ---- Poly over Q: [len, c0, ..., c_{len-1}] ----
+ratio poly_zero() {
+    ratio p = halloc(1);
+    ratio z = rset(p, 0);
+    return p;
+}
+ratio poly_const(ratio c) {
+    if (c == 0) { return poly_zero(); }
+    ratio p = halloc(2);
+    ratio z = rset(p, 1); z = rset(p + 1, c);
+    return p;
+}
+ratio poly_x(ratio c) {
+    if (c == 0) { return poly_zero(); }
+    ratio p = halloc(3);
+    ratio z = rset(p, 2); z = rset(p + 1, 0); z = rset(p + 2, c);
+    return p;
+}
+ratio poly_trim(ratio p) {
+    ratio len = rget(p);
+    while (len > 0 && rget(p + len) == 0) { len = len - 1; }
+    ratio z = rset(p, len);
+    return p;
+}
+ratio poly_is_zero(ratio p) { if (rget(p) == 0) { return 1; } return 0; }
+ratio poly_coeff(ratio p, ratio i) { if (i < 0 || i >= rget(p)) { return 0; } return rget(p + 1 + i); }
+ratio poly_copy(ratio a) {
+    ratio la = rget(a);
+    ratio p = halloc(1 + la);
+    ratio z = rset(p, la);
+    ratio i = 0;
+    while (i < la) { z = rset(p + 1 + i, rget(a + 1 + i)); i = i + 1; }
+    return p;
+}
+ratio poly_equal(ratio a, ratio b) {
+    ratio la = rget(a);
+    if (la != rget(b)) { return 0; }
+    ratio i = 0;
+    while (i < la) { if (rget(a + 1 + i) != rget(b + 1 + i)) { return 0; } i = i + 1; }
+    return 1;
+}
+ratio poly_scale(ratio a, ratio s) {
+    if (s == 0 || rget(a) == 0) { return poly_zero(); }
+    if (s == 1) { return a; }
+    ratio la = rget(a);
+    ratio p = halloc(1 + la);
+    ratio z = rset(p, la);
+    ratio i = 0;
+    while (i < la) { z = rset(p + 1 + i, rget(a + 1 + i) * s); i = i + 1; }
+    return poly_trim(p);
+}
+ratio poly_add(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (la == 0) { return b; }
+    if (lb == 0) { return a; }
+    ratio m = la; if (lb > m) { m = lb; }
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 0;
+    while (i < m) { z = rset(p + 1 + i, poly_coeff(a, i) + poly_coeff(b, i)); i = i + 1; }
+    return poly_trim(p);
+}
+ratio poly_sub(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (lb == 0) { return a; }
+    ratio m = la; if (lb > m) { m = lb; }
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 0;
+    while (i < m) { z = rset(p + 1 + i, poly_coeff(a, i) - poly_coeff(b, i)); i = i + 1; }
+    return poly_trim(p);
+}
+ratio poly_mul(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (la == 0 || lb == 0) { return poly_zero(); }
+    if (la == 1) { return poly_scale(b, rget(a + 1)); }
+    if (lb == 1) { return poly_scale(a, rget(b + 1)); }
+    ratio m = la + lb - 1;
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio k = 0;
+    while (k < m) { z = rset(p + 1 + k, 0); k = k + 1; }
+    ratio i = 0;
+    while (i < la) {
+        ratio ca = rget(a + 1 + i);
+        if (ca != 0) {
+            ratio j = 0;
+            while (j < lb) {
+                ratio cb = rget(b + 1 + j);
+                if (cb != 0) { z = rset(p + 1 + i + j, rget(p + 1 + i + j) + ca * cb); }
+                j = j + 1;
+            }
+        }
+        i = i + 1;
+    }
+    return poly_trim(p);
+}
+ratio poly_deriv(ratio a) {
+    ratio la = rget(a);
+    if (la <= 1) { return poly_zero(); }
+    ratio m = la - 1;
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 1;
+    while (i < la) { z = rset(p + i, rget(a + 1 + i) * i); i = i + 1; }
+    return poly_trim(p);
+}
+ratio poly_subst_ax(ratio a, ratio s) {
+    ratio la = rget(a);
+    if (la == 0) { return poly_zero(); }
+    if (s == 1) { return a; }
+    ratio p = halloc(1 + la);
+    ratio z = rset(p, la);
+    ratio sp = 1;
+    ratio i = 0;
+    while (i < la) {
+        z = rset(p + 1 + i, rget(a + 1 + i) * sp);
+        sp = sp * s;
+        i = i + 1;
+    }
+    return poly_trim(p);
+}
+ratio poly_subst_xk(ratio a, ratio k) {
+    ratio la = rget(a);
+    if (la == 0) { return poly_zero(); }
+    if (k == 1) { return a; }
+    ratio m = (la - 1) * k + 1;
+    ratio p = halloc(1 + m);
+    ratio z = rset(p, m);
+    ratio i = 0;
+    while (i < m) { z = rset(p + 1 + i, 0); i = i + 1; }
+    i = 0;
+    while (i < la) { z = rset(p + 1 + i * k, rget(a + 1 + i)); i = i + 1; }
+    return poly_trim(p);
+}
+ratio poly_divrem(ratio a, ratio b, ratio want_q) {
+    ratio lb = rget(b);
+    if (lb == 0) { ratio z = halt(2); }
+    ratio la = rget(a);
+    if (la < lb) {
+        if (want_q == 1) { return poly_zero(); }
+        return poly_copy(a);
+    }
+    ratio rem = poly_copy(a);
+    ratio qlen = la - lb + 1;
+    ratio q = halloc(1 + qlen);
+    ratio z = rset(q, qlen);
+    ratio k = 0;
+    while (k < qlen) { z = rset(q + 1 + k, 0); k = k + 1; }
+    ratio lcb = rget(b + lb);
+    ratio i = qlen - 1;
+    while (i >= 0) {
+        ratio c = rget(rem + 1 + i + lb - 1);
+        if (c != 0) {
+            ratio fac = c / lcb;
+            z = rset(q + 1 + i, fac);
+            ratio j = 0;
+            while (j < lb) {
+                z = rset(rem + 1 + i + j, rget(rem + 1 + i + j) - fac * rget(b + 1 + j));
+                j = j + 1;
+            }
+        }
+        i = i - 1;
+    }
+    if (want_q == 1) { return poly_trim(q); }
+    return poly_trim(rem);
+}
+ratio poly_gcd(ratio a, ratio b) {
+    if (rget(a) <= 1 || rget(b) <= 1) { return poly_const(1); }
+    ratio x = poly_copy(a);
+    ratio y = poly_copy(b);
+    while (rget(y) > 0) {
+        if (rget(y) == 1) { return poly_const(1); }
+        ratio r = poly_divrem(x, y, 0);
+        x = y;
+        y = r;
+    }
+    ratio lx = rget(x);
+    if (lx == 0) { return poly_zero(); }
+    ratio lc = rget(x + lx);
+    if (lc != 1) { return poly_scale(x, 1 / lc); }
+    return x;
+}
+
+// ---- Rat over Q(x): [num_poly, den_poly] ----
+ratio rat_zero() {
+    ratio r = halloc(2);
+    ratio z = rset(r, poly_zero()); z = rset(r + 1, poly_const(1));
+    return r;
+}
+ratio rat_const(ratio c) {
+    ratio r = halloc(2);
+    ratio z = rset(r, poly_const(c)); z = rset(r + 1, poly_const(1));
+    return r;
+}
+ratio rat_from_poly(ratio p) {
+    ratio r = halloc(2);
+    ratio z = rset(r, p); z = rset(r + 1, poly_const(1));
+    return r;
+}
+ratio rat_make(ratio num, ratio den) {
+    ratio ld = rget(den);
+    if (ld == 0) { ratio z = halt(2); }
+    if (rget(num) == 0) { return rat_zero(); }
+    if (ld == 1) {
+        ratio d0 = rget(den + 1);
+        ratio r = halloc(2);
+        ratio n0 = num;
+        if (d0 != 1) { n0 = poly_scale(num, 1 / d0); }
+        ratio z = rset(r, n0);
+        z = rset(r + 1, poly_const(1));
+        return r;
+    }
+    ratio g = poly_gcd(num, den);
+    ratio n1 = num;
+    ratio d1 = den;
+    if (rget(g) > 1) {
+        n1 = poly_divrem(num, g, 1);
+        d1 = poly_divrem(den, g, 1);
+    }
+    ratio lc = rget(d1 + rget(d1));
+    if (lc != 1) {
+        n1 = poly_scale(n1, 1 / lc);
+        d1 = poly_scale(d1, 1 / lc);
+    }
+    ratio r = halloc(2);
+    ratio z = rset(r, n1); z = rset(r + 1, d1);
+    return r;
+}
+ratio rat_is_zero(ratio r) { return poly_is_zero(rget(r)); }
+ratio rat_equal(ratio a, ratio b) {
+    if (poly_equal(rget(a), rget(b)) == 0) { return 0; }
+    return poly_equal(rget(a + 1), rget(b + 1));
+}
+ratio rat_add(ratio a, ratio b) {
+    if (rat_is_zero(a) == 1) { return b; }
+    if (rat_is_zero(b) == 1) { return a; }
+    ratio na = rget(a); ratio da = rget(a + 1);
+    ratio nb = rget(b); ratio db = rget(b + 1);
+    if (poly_equal(da, db) == 1) { return rat_make(poly_add(na, nb), da); }
+    return rat_make(poly_add(poly_mul(na, db), poly_mul(nb, da)), poly_mul(da, db));
+}
+ratio rat_mul(ratio a, ratio b) {
+    if (rat_is_zero(a) == 1 || rat_is_zero(b) == 1) { return rat_zero(); }
+    return rat_make(poly_mul(rget(a), rget(b)), poly_mul(rget(a + 1), rget(b + 1)));
+}
+ratio rat_scale(ratio a, ratio s) {
+    if (s == 0 || rat_is_zero(a) == 1) { return rat_zero(); }
+    if (s == 1) { return a; }
+    ratio r = halloc(2);
+    ratio z = rset(r, poly_scale(rget(a), s)); z = rset(r + 1, rget(a + 1));
+    return r;
+}
+ratio rat_deriv(ratio a) {
+    if (rat_is_zero(a) == 1) { return rat_zero(); }
+    ratio na = rget(a); ratio da = rget(a + 1);
+    if (rget(da) == 1) { return rat_from_poly(poly_deriv(na)); }
+    ratio num = poly_sub(poly_mul(poly_deriv(na), da), poly_mul(na, poly_deriv(da)));
+    return rat_make(num, poly_mul(da, da));
+}
+ratio rat_subst_ax(ratio a, ratio s) {
+    if (rat_is_zero(a) == 1 || s == 1) { return a; }
+    return rat_make(poly_subst_ax(rget(a), s), poly_subst_ax(rget(a + 1), s));
+}
+ratio rat_subst_xk(ratio a, ratio k) {
+    if (rat_is_zero(a) == 1 || k == 1) { return a; }
+    return rat_make(poly_subst_xk(rget(a), k), poly_subst_xk(rget(a + 1), k));
+}
+
+// ---- ExpRat: [len, rate_0, rat_0, ...] sorted ascending by rate ----
+ratio er_zero() {
+    ratio e = halloc(1);
+    ratio z = rset(e, 0);
+    return e;
+}
+ratio er_single(ratio rate, ratio c) {
+    if (rat_is_zero(c) == 1) { return er_zero(); }
+    ratio e = halloc(3);
+    ratio z = rset(e, 1); z = rset(e + 1, rate); z = rset(e + 2, c);
+    return e;
+}
+ratio er_is_zero(ratio e) { if (rget(e) == 0) { return 1; } return 0; }
+ratio er_equal(ratio a, ratio b) {
+    ratio la = rget(a);
+    if (la != rget(b)) { return 0; }
+    ratio i = 0;
+    while (i < la) {
+        if (rget(a + 1 + 2 * i) != rget(b + 1 + 2 * i)) { return 0; }
+        if (rat_equal(rget(a + 2 + 2 * i), rget(b + 2 + 2 * i)) == 0) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+ratio er_add(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (la == 0) { return b; }
+    if (lb == 0) { return a; }
+    ratio out = halloc(1 + 2 * (la + lb));
+    ratio i = 0; ratio j = 0; ratio k = 0;
+    ratio z = 0;
+    while (i < la && j < lb) {
+        ratio ra = rget(a + 1 + 2 * i);
+        ratio rb = rget(b + 1 + 2 * j);
+        if (ra < rb) {
+            z = rset(out + 1 + 2 * k, ra); z = rset(out + 2 + 2 * k, rget(a + 2 + 2 * i));
+            k = k + 1; i = i + 1;
+        } else if (rb < ra) {
+            z = rset(out + 1 + 2 * k, rb); z = rset(out + 2 + 2 * k, rget(b + 2 + 2 * j));
+            k = k + 1; j = j + 1;
+        } else {
+            ratio s = rat_add(rget(a + 2 + 2 * i), rget(b + 2 + 2 * j));
+            if (rat_is_zero(s) == 0) {
+                z = rset(out + 1 + 2 * k, ra); z = rset(out + 2 + 2 * k, s);
+                k = k + 1;
+            }
+            i = i + 1; j = j + 1;
+        }
+    }
+    while (i < la) {
+        z = rset(out + 1 + 2 * k, rget(a + 1 + 2 * i)); z = rset(out + 2 + 2 * k, rget(a + 2 + 2 * i));
+        k = k + 1; i = i + 1;
+    }
+    while (j < lb) {
+        z = rset(out + 1 + 2 * k, rget(b + 1 + 2 * j)); z = rset(out + 2 + 2 * k, rget(b + 2 + 2 * j));
+        k = k + 1; j = j + 1;
+    }
+    z = rset(out, k);
+    return out;
+}
+ratio er_merge_range(ratio arr, ratio lo, ratio hi) {
+    ratio n = hi - lo;
+    if (n <= 0) { return er_zero(); }
+    if (n == 1) { return rget(arr + lo); }
+    ratio mid = lo + floor(n / 2);
+    return er_add(er_merge_range(arr, lo, mid), er_merge_range(arr, mid, hi));
+}
+ratio er_scale(ratio a, ratio s) {
+    if (s == 0 || rget(a) == 0) { return er_zero(); }
+    if (s == 1) { return a; }
+    ratio la = rget(a);
+    ratio out = halloc(1 + 2 * la);
+    ratio z = rset(out, la);
+    ratio i = 0;
+    while (i < la) {
+        z = rset(out + 1 + 2 * i, rget(a + 1 + 2 * i));
+        z = rset(out + 2 + 2 * i, rat_scale(rget(a + 2 + 2 * i), s));
+        i = i + 1;
+    }
+    return out;
+}
+ratio er_mul(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (la == 0 || lb == 0) { return er_zero(); }
+    if (la == 1 && lb == 1) {
+        return er_single(rget(a + 1) + rget(b + 1), rat_mul(rget(a + 2), rget(b + 2)));
+    }
+    ratio parts = halloc(la);
+    ratio i = 0; ratio z = 0;
+    while (i < la) {
+        ratio ra = rget(a + 1 + 2 * i);
+        ratio ca = rget(a + 2 + 2 * i);
+        ratio row = halloc(1 + 2 * lb);
+        ratio k = 0; ratio j = 0;
+        while (j < lb) {
+            ratio prod = rat_mul(ca, rget(b + 2 + 2 * j));
+            if (rat_is_zero(prod) == 0) {
+                z = rset(row + 1 + 2 * k, ra + rget(b + 1 + 2 * j));
+                z = rset(row + 2 + 2 * k, prod);
+                k = k + 1;
+            }
+            j = j + 1;
+        }
+        z = rset(row, k);
+        z = rset(parts + i, row);
+        i = i + 1;
+    }
+    return er_merge_range(parts, 0, la);
+}
+ratio er_deriv(ratio a) {
+    ratio la = rget(a);
+    if (la == 0) { return er_zero(); }
+    ratio out = halloc(1 + 2 * la);
+    ratio k = 0; ratio i = 0; ratio z = 0;
+    while (i < la) {
+        ratio rt = rget(a + 1 + 2 * i);
+        ratio cf = rget(a + 2 + 2 * i);
+        ratio dc = rat_deriv(cf);
+        if (rt != 0) { dc = rat_add(dc, rat_scale(cf, rt)); }
+        if (rat_is_zero(dc) == 0) {
+            z = rset(out + 1 + 2 * k, rt); z = rset(out + 2 + 2 * k, dc);
+            k = k + 1;
+        }
+        i = i + 1;
+    }
+    z = rset(out, k);
+    return out;
+}
+ratio er_dilate(ratio a, ratio s) {
+    ratio la = rget(a);
+    if (la == 0 || s == 1) { return a; }
+    if (s > 0) {
+        ratio out = halloc(1 + 2 * la);
+        ratio z = rset(out, la);
+        ratio i = 0;
+        while (i < la) {
+            z = rset(out + 1 + 2 * i, rget(a + 1 + 2 * i) * s);
+            z = rset(out + 2 + 2 * i, rat_subst_ax(rget(a + 2 + 2 * i), s));
+            i = i + 1;
+        }
+        return out;
+    }
+    ratio parts = halloc(la);
+    ratio i = 0; ratio z = 0;
+    while (i < la) {
+        z = rset(parts + i, er_single(rget(a + 1 + 2 * i) * s, rat_subst_ax(rget(a + 2 + 2 * i), s)));
+        i = i + 1;
+    }
+    return er_merge_range(parts, 0, la);
+}
+
+// ---- DilOp: [len, d0, s0, er0, ...] sorted ascending by (d, s) ----
+ratio dil_zero() {
+    ratio op = halloc(1);
+    ratio z = rset(op, 0);
+    return op;
+}
+ratio dil_single(ratio d, ratio s, ratio er) {
+    if (er_is_zero(er) == 1) { return dil_zero(); }
+    ratio op = halloc(4);
+    ratio z = rset(op, 1); z = rset(op + 1, d); z = rset(op + 2, s); z = rset(op + 3, er);
+    return op;
+}
+ratio dil_is_zero(ratio op) { if (rget(op) == 0) { return 1; } return 0; }
+ratio dil_key_cmp(ratio d1, ratio s1, ratio d2, ratio s2) {
+    if (d1 < d2) { return -1; }
+    if (d1 > d2) { return 1; }
+    if (s1 < s2) { return -1; }
+    if (s1 > s2) { return 1; }
+    return 0;
+}
+ratio dil_equal(ratio a, ratio b) {
+    ratio la = rget(a);
+    if (la != rget(b)) { return 0; }
+    ratio i = 0;
+    while (i < la) {
+        if (rget(a + 1 + 3 * i) != rget(b + 1 + 3 * i)) { return 0; }
+        if (rget(a + 2 + 3 * i) != rget(b + 2 + 3 * i)) { return 0; }
+        if (er_equal(rget(a + 3 + 3 * i), rget(b + 3 + 3 * i)) == 0) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+ratio dil_add(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (la == 0) { return b; }
+    if (lb == 0) { return a; }
+    ratio out = halloc(1 + 3 * (la + lb));
+    ratio i = 0; ratio j = 0; ratio k = 0; ratio z = 0;
+    while (i < la && j < lb) {
+        ratio da = rget(a + 1 + 3 * i); ratio sa = rget(a + 2 + 3 * i);
+        ratio db = rget(b + 1 + 3 * j); ratio sb = rget(b + 2 + 3 * j);
+        ratio cmp = dil_key_cmp(da, sa, db, sb);
+        if (cmp < 0) {
+            z = rset(out + 1 + 3 * k, da); z = rset(out + 2 + 3 * k, sa); z = rset(out + 3 + 3 * k, rget(a + 3 + 3 * i));
+            k = k + 1; i = i + 1;
+        } else if (cmp > 0) {
+            z = rset(out + 1 + 3 * k, db); z = rset(out + 2 + 3 * k, sb); z = rset(out + 3 + 3 * k, rget(b + 3 + 3 * j));
+            k = k + 1; j = j + 1;
+        } else {
+            ratio s = er_add(rget(a + 3 + 3 * i), rget(b + 3 + 3 * j));
+            if (er_is_zero(s) == 0) {
+                z = rset(out + 1 + 3 * k, da); z = rset(out + 2 + 3 * k, sa); z = rset(out + 3 + 3 * k, s);
+                k = k + 1;
+            }
+            i = i + 1; j = j + 1;
+        }
+    }
+    while (i < la) {
+        z = rset(out + 1 + 3 * k, rget(a + 1 + 3 * i)); z = rset(out + 2 + 3 * k, rget(a + 2 + 3 * i)); z = rset(out + 3 + 3 * k, rget(a + 3 + 3 * i));
+        k = k + 1; i = i + 1;
+    }
+    while (j < lb) {
+        z = rset(out + 1 + 3 * k, rget(b + 1 + 3 * j)); z = rset(out + 2 + 3 * k, rget(b + 2 + 3 * j)); z = rset(out + 3 + 3 * k, rget(b + 3 + 3 * j));
+        k = k + 1; j = j + 1;
+    }
+    z = rset(out, k);
+    return out;
+}
+ratio dil_merge_range(ratio arr, ratio lo, ratio hi) {
+    ratio n = hi - lo;
+    if (n <= 0) { return dil_zero(); }
+    if (n == 1) { return rget(arr + lo); }
+    ratio mid = lo + floor(n / 2);
+    return dil_add(dil_merge_range(arr, lo, mid), dil_merge_range(arr, mid, hi));
+}
+ratio dil_right_mul_er(ratio a, ratio h) {
+    ratio la = rget(a);
+    if (la == 0 || er_is_zero(h) == 1) { return dil_zero(); }
+    ratio max_i = 0; ratio k = 0;
+    while (k < la) { ratio d = rget(a + 1 + 3 * k); if (d > max_i) { max_i = d; } k = k + 1; }
+    ratio hd = halloc(max_i + 1);
+    ratio z = rset(hd, h);
+    ratio m = 1;
+    while (m <= max_i) { z = rset(hd + m, er_deriv(rget(hd + m - 1))); m = m + 1; }
+    ratio parts = halloc(max_i + 1);
+    m = 0;
+    while (m <= max_i) {
+        ratio hm = rget(hd + m);
+        if (er_is_zero(hm) == 1) {
+            z = rset(parts + m, dil_zero());
+        } else {
+            ratio out = halloc(1 + 3 * la);
+            ratio cnt = 0; k = 0;
+            while (k < la) {
+                ratio i = rget(a + 1 + 3 * k);
+                if (i >= m) {
+                    ratio sc = rget(a + 2 + 3 * k);
+                    ratio cf = rget(a + 3 + 3 * k);
+                    ratio prod = er_scale(er_mul(cf, er_dilate(hm, sc)), binom_q(i, m));
+                    if (er_is_zero(prod) == 0) {
+                        z = rset(out + 1 + 3 * cnt, i - m);
+                        z = rset(out + 2 + 3 * cnt, sc);
+                        z = rset(out + 3 + 3 * cnt, prod);
+                        cnt = cnt + 1;
+                    }
+                }
+                k = k + 1;
+            }
+            z = rset(out, cnt);
+            z = rset(parts + m, out);
+        }
+        m = m + 1;
+    }
+    return dil_merge_range(parts, 0, max_i + 1);
+}
+ratio dil_right_mul_S(ratio a, ratio b) {
+    ratio la = rget(a);
+    if (la == 0 || b == 1) { return a; }
+    if (b > 0) {
+        ratio out = halloc(1 + 3 * la);
+        ratio z = rset(out, la);
+        ratio k = 0;
+        while (k < la) {
+            ratio d = rget(a + 1 + 3 * k);
+            z = rset(out + 1 + 3 * k, d);
+            z = rset(out + 2 + 3 * k, rget(a + 2 + 3 * k) * b);
+            z = rset(out + 3 + 3 * k, er_scale(rget(a + 3 + 3 * k), pow_q(b, d)));
+            k = k + 1;
+        }
+        return out;
+    }
+    ratio parts = halloc(la);
+    ratio k = 0; ratio z = 0;
+    while (k < la) {
+        ratio d = rget(a + 1 + 3 * k);
+        z = rset(parts + k, dil_single(d, rget(a + 2 + 3 * k) * b, er_scale(rget(a + 3 + 3 * k), pow_q(b, d))));
+        k = k + 1;
+    }
+    return dil_merge_range(parts, 0, la);
+}
+ratio dil_right_mul_D(ratio a, ratio times) {
+    ratio la = rget(a);
+    if (la == 0 || times == 0) { return a; }
+    ratio out = halloc(1 + 3 * la);
+    ratio z = rset(out, la);
+    ratio k = 0;
+    while (k < la) {
+        z = rset(out + 1 + 3 * k, rget(a + 1 + 3 * k) + times);
+        z = rset(out + 2 + 3 * k, rget(a + 2 + 3 * k));
+        z = rset(out + 3 + 3 * k, rget(a + 3 + 3 * k));
+        k = k + 1;
+    }
+    return out;
+}
+ratio dil_compose(ratio a, ratio b) {
+    ratio la = rget(a); ratio lb = rget(b);
+    if (la == 0 || lb == 0) { return dil_zero(); }
+    ratio parts = halloc(lb);
+    ratio k = 0; ratio z = 0;
+    while (k < lb) {
+        ratio p = dil_right_mul_er(a, rget(b + 3 + 3 * k));
+        p = dil_right_mul_S(p, rget(b + 2 + 3 * k));
+        p = dil_right_mul_D(p, rget(b + 1 + 3 * k));
+        z = rset(parts + k, p);
+        k = k + 1;
+    }
+    return dil_merge_range(parts, 0, lb);
+}
+ratio dil_apply_er(ratio q, ratio r) {
+    ratio lq = rget(q);
+    if (lq == 0 || er_is_zero(r) == 1) { return er_zero(); }
+    ratio max_i = 0; ratio k = 0;
+    while (k < lq) { ratio d = rget(q + 1 + 3 * k); if (d > max_i) { max_i = d; } k = k + 1; }
+    ratio rd = halloc(max_i + 1);
+    ratio z = rset(rd, r);
+    ratio i = 1;
+    while (i <= max_i) { z = rset(rd + i, er_deriv(rget(rd + i - 1))); i = i + 1; }
+    ratio res = er_zero();
+    k = 0;
+    while (k < lq) {
+        ratio di = rget(q + 1 + 3 * k);
+        ratio rdi = rget(rd + di);
+        if (er_is_zero(rdi) == 0) {
+            res = er_add(res, er_mul(rget(q + 3 + 3 * k), er_dilate(rdi, rget(q + 2 + 3 * k))));
+        }
+        k = k + 1;
+    }
+    return res;
+}
+
+// ---- MahOp: [k, len, d0, sp0, rat0, ...] sorted ascending by (d, sp) ----
+ratio mah_zero(ratio k) {
+    ratio op = halloc(2);
+    ratio z = rset(op, k); z = rset(op + 1, 0);
+    return op;
+}
+ratio mah_single(ratio k, ratio d, ratio sp, ratio c) {
+    if (rat_is_zero(c) == 1) { return mah_zero(k); }
+    ratio op = halloc(5);
+    ratio z = rset(op, k); z = rset(op + 1, 1);
+    z = rset(op + 2, d); z = rset(op + 3, sp); z = rset(op + 4, c);
+    return op;
+}
+ratio mah_is_zero(ratio op) { if (rget(op + 1) == 0) { return 1; } return 0; }
+ratio mah_equal(ratio a, ratio b) {
+    if (rget(a) != rget(b)) { return 0; }
+    ratio la = rget(a + 1);
+    if (la != rget(b + 1)) { return 0; }
+    ratio i = 0;
+    while (i < la) {
+        if (rget(a + 2 + 3 * i) != rget(b + 2 + 3 * i)) { return 0; }
+        if (rget(a + 3 + 3 * i) != rget(b + 3 + 3 * i)) { return 0; }
+        if (rat_equal(rget(a + 4 + 3 * i), rget(b + 4 + 3 * i)) == 0) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+ratio mah_add(ratio a, ratio b) {
+    ratio mk = rget(a);
+    ratio la = rget(a + 1); ratio lb = rget(b + 1);
+    if (la == 0) { return b; }
+    if (lb == 0) { return a; }
+    ratio out = halloc(2 + 3 * (la + lb));
+    ratio z = rset(out, mk);
+    ratio i = 0; ratio j = 0; ratio k = 0;
+    while (i < la && j < lb) {
+        ratio da = rget(a + 2 + 3 * i); ratio sa = rget(a + 3 + 3 * i);
+        ratio db = rget(b + 2 + 3 * j); ratio sb = rget(b + 3 + 3 * j);
+        ratio cmp = dil_key_cmp(da, sa, db, sb);
+        if (cmp < 0) {
+            z = rset(out + 2 + 3 * k, da); z = rset(out + 3 + 3 * k, sa); z = rset(out + 4 + 3 * k, rget(a + 4 + 3 * i));
+            k = k + 1; i = i + 1;
+        } else if (cmp > 0) {
+            z = rset(out + 2 + 3 * k, db); z = rset(out + 3 + 3 * k, sb); z = rset(out + 4 + 3 * k, rget(b + 4 + 3 * j));
+            k = k + 1; j = j + 1;
+        } else {
+            ratio s = rat_add(rget(a + 4 + 3 * i), rget(b + 4 + 3 * j));
+            if (rat_is_zero(s) == 0) {
+                z = rset(out + 2 + 3 * k, da); z = rset(out + 3 + 3 * k, sa); z = rset(out + 4 + 3 * k, s);
+                k = k + 1;
+            }
+            i = i + 1; j = j + 1;
+        }
+    }
+    while (i < la) {
+        z = rset(out + 2 + 3 * k, rget(a + 2 + 3 * i)); z = rset(out + 3 + 3 * k, rget(a + 3 + 3 * i)); z = rset(out + 4 + 3 * k, rget(a + 4 + 3 * i));
+        k = k + 1; i = i + 1;
+    }
+    while (j < lb) {
+        z = rset(out + 2 + 3 * k, rget(b + 2 + 3 * j)); z = rset(out + 3 + 3 * k, rget(b + 3 + 3 * j)); z = rset(out + 4 + 3 * k, rget(b + 4 + 3 * j));
+        k = k + 1; j = j + 1;
+    }
+    z = rset(out + 1, k);
+    return out;
+}
+ratio mah_merge_range(ratio mk, ratio arr, ratio lo, ratio hi) {
+    ratio n = hi - lo;
+    if (n <= 0) { return mah_zero(mk); }
+    if (n == 1) { return rget(arr + lo); }
+    ratio mid = lo + floor(n / 2);
+    return mah_add(mah_merge_range(mk, arr, lo, mid), mah_merge_range(mk, arr, mid, hi));
+}
+ratio mah_left_mul_rat(ratio a, ratio c) {
+    ratio mk = rget(a); ratio la = rget(a + 1);
+    if (la == 0 || rat_is_zero(c) == 1) { return mah_zero(mk); }
+    ratio out = halloc(2 + 3 * la);
+    ratio z = rset(out, mk);
+    ratio cnt = 0; ratio i = 0;
+    while (i < la) {
+        ratio p = rat_mul(c, rget(a + 4 + 3 * i));
+        if (rat_is_zero(p) == 0) {
+            z = rset(out + 2 + 3 * cnt, rget(a + 2 + 3 * i));
+            z = rset(out + 3 + 3 * cnt, rget(a + 3 + 3 * i));
+            z = rset(out + 4 + 3 * cnt, p);
+            cnt = cnt + 1;
+        }
+        i = i + 1;
+    }
+    z = rset(out + 1, cnt);
+    return out;
+}
+ratio mah_left_mul_D(ratio a) {
+    ratio mk = rget(a); ratio la = rget(a + 1);
+    if (la == 0) { return mah_zero(mk); }
+    ratio res = mah_zero(mk);
+    ratio idx = 0;
+    while (idx < la) {
+        ratio i = rget(a + 2 + 3 * idx);
+        ratio m = rget(a + 3 + 3 * idx);
+        ratio cf = rget(a + 4 + 3 * idx);
+        res = mah_add(res, mah_single(mk, i, m, rat_deriv(cf)));
+        ratio km = pow_q(mk, m);
+        ratio tp = halloc(1 + km);
+        ratio z = rset(tp, km);
+        ratio t = 0;
+        while (t < km - 1) { z = rset(tp + 1 + t, 0); t = t + 1; }
+        z = rset(tp + km, km);
+        res = mah_add(res, mah_single(mk, i + 1, m, rat_mul(cf, rat_from_poly(tp))));
+        idx = idx + 1;
+    }
+    return res;
+}
+ratio mah_left_mul_sigma(ratio a, ratio r) {
+    ratio mk = rget(a); ratio la = rget(a + 1);
+    if (la == 0 || r == 0) { return a; }
+    ratio kr = pow_q(mk, r);
+    ratio out = halloc(2 + 3 * la);
+    ratio z = rset(out, mk); z = rset(out + 1, la);
+    ratio idx = 0;
+    while (idx < la) {
+        z = rset(out + 2 + 3 * idx, rget(a + 2 + 3 * idx));
+        z = rset(out + 3 + 3 * idx, rget(a + 3 + 3 * idx) + r);
+        z = rset(out + 4 + 3 * idx, rat_subst_xk(rget(a + 4 + 3 * idx), kr));
+        idx = idx + 1;
+    }
+    return out;
+}
+ratio mah_right_mul_rat(ratio a, ratio h) {
+    ratio mk = rget(a); ratio la = rget(a + 1);
+    if (la == 0 || rat_is_zero(h) == 1) { return mah_zero(mk); }
+    ratio max_i = 0; ratio idx = 0;
+    while (idx < la) { ratio d = rget(a + 2 + 3 * idx); if (d > max_i) { max_i = d; } idx = idx + 1; }
+    ratio hd = halloc(max_i + 1);
+    ratio z = rset(hd, h);
+    ratio i = 1;
+    while (i <= max_i) { z = rset(hd + i, rat_deriv(rget(hd + i - 1))); i = i + 1; }
+    ratio res = mah_zero(mk);
+    idx = 0;
+    while (idx < la) {
+        ratio di = rget(a + 2 + 3 * idx);
+        ratio m = rget(a + 3 + 3 * idx);
+        ratio cf = rget(a + 4 + 3 * idx);
+        ratio km = pow_q(mk, m);
+        ratio j = 0;
+        while (j <= di) {
+            ratio hsub = rget(hd + di - j);
+            if (rat_is_zero(hsub) == 0) {
+                ratio prod = rat_scale(rat_mul(cf, rat_subst_xk(hsub, km)), binom_q(di, j));
+                res = mah_add(res, mah_single(mk, j, m, prod));
+            }
+            j = j + 1;
+        }
+        idx = idx + 1;
+    }
+    return res;
+}
+ratio mah_right_mul_sigma(ratio a, ratio r) {
+    ratio mk = rget(a); ratio la = rget(a + 1);
+    if (la == 0 || r == 0) { return a; }
+    ratio res = mah_zero(mk);
+    ratio idx = 0;
+    while (idx < la) {
+        ratio di = rget(a + 2 + 3 * idx);
+        ratio m = rget(a + 3 + 3 * idx);
+        ratio cf = rget(a + 4 + 3 * idx);
+        ratio ds = mah_single(mk, 0, r, rat_const(1));
+        ratio step = 0;
+        while (step < di) { ds = mah_left_mul_D(ds); step = step + 1; }
+        ratio part = mah_left_mul_rat(mah_left_mul_sigma(ds, m), cf);
+        res = mah_add(res, part);
+        idx = idx + 1;
+    }
+    return res;
+}
+ratio mah_right_mul_D(ratio a, ratio times) {
+    ratio mk = rget(a); ratio la = rget(a + 1);
+    if (la == 0 || times == 0) { return a; }
+    ratio out = halloc(2 + 3 * la);
+    ratio z = rset(out, mk); z = rset(out + 1, la);
+    ratio idx = 0;
+    while (idx < la) {
+        z = rset(out + 2 + 3 * idx, rget(a + 2 + 3 * idx) + times);
+        z = rset(out + 3 + 3 * idx, rget(a + 3 + 3 * idx));
+        z = rset(out + 4 + 3 * idx, rget(a + 4 + 3 * idx));
+        idx = idx + 1;
+    }
+    return out;
+}
+ratio mah_compose(ratio a, ratio b) {
+    ratio mk = rget(a); ratio la = rget(a + 1); ratio lb = rget(b + 1);
+    if (la == 0 || lb == 0) { return mah_zero(mk); }
+    ratio parts = halloc(lb);
+    ratio idx = 0; ratio z = 0;
+    while (idx < lb) {
+        ratio p = mah_right_mul_rat(a, rget(b + 4 + 3 * idx));
+        ratio sp = rget(b + 3 + 3 * idx);
+        ratio dp = rget(b + 2 + 3 * idx);
+        if (sp > 0) { p = mah_right_mul_sigma(p, sp); }
+        if (dp > 0) { p = mah_right_mul_D(p, dp); }
+        z = rset(parts + idx, p);
+        idx = idx + 1;
+    }
+    return mah_merge_range(mk, parts, 0, lb);
+}
+ratio mah_apply_rat(ratio q, ratio r) {
+    ratio mk = rget(q); ratio lq = rget(q + 1);
+    if (lq == 0 || rat_is_zero(r) == 1) { return rat_zero(); }
+    ratio max_i = 0; ratio idx = 0;
+    while (idx < lq) { ratio d = rget(q + 2 + 3 * idx); if (d > max_i) { max_i = d; } idx = idx + 1; }
+    ratio rd = halloc(max_i + 1);
+    ratio z = rset(rd, r);
+    ratio i = 1;
+    while (i <= max_i) { z = rset(rd + i, rat_deriv(rget(rd + i - 1))); i = i + 1; }
+    ratio res = rat_zero();
+    idx = 0;
+    while (idx < lq) {
+        ratio di = rget(q + 2 + 3 * idx);
+        ratio m = rget(q + 3 + 3 * idx);
+        ratio rdi = rget(rd + di);
+        if (rat_is_zero(rdi) == 0) {
+            ratio km = pow_q(mk, m);
+            res = rat_add(res, rat_mul(rget(q + 4 + 3 * idx), rat_subst_xk(rdi, km)));
+        }
+        idx = idx + 1;
+    }
+    return res;
+}
+
+ratio dil_eq_up_to_scalar(ratio L1, ratio R1, ratio L2, ratio R2) {
+    ratio n1 = rget(L1); ratio n2 = rget(L2);
+    if (n1 == 0 || n2 == 0 || n1 != n2) { return 0; }
+    ratio i = 0;
+    while (i < n1) {
+        if (rget(L1 + 1 + 3 * i) != rget(L2 + 1 + 3 * i)) { return 0; }
+        if (rget(L1 + 2 + 3 * i) != rget(L2 + 2 + 3 * i)) { return 0; }
+        i = i + 1;
+    }
+    ratio a0 = rget(L1 + 3); ratio b0 = rget(L2 + 3);
+    if (er_is_zero(a0) == 1 || er_is_zero(b0) == 1) { return 0; }
+    i = 1;
+    while (i < n1) {
+        if (er_equal(er_mul(rget(L1 + 3 + 3 * i), b0), er_mul(rget(L2 + 3 + 3 * i), a0)) == 0) { return 0; }
+        i = i + 1;
+    }
+    if (er_equal(er_mul(R1, b0), er_mul(R2, a0)) == 0) { return 0; }
+    return 1;
+}
+
+ratio mah_eq_up_to_scalar(ratio L1, ratio R1, ratio L2, ratio R2) {
+    if (rget(L1) != rget(L2)) { return 0; }
+    ratio n1 = rget(L1 + 1); ratio n2 = rget(L2 + 1);
+    if (n1 == 0 || n2 == 0 || n1 != n2) { return 0; }
+    ratio i = 0;
+    while (i < n1) {
+        if (rget(L1 + 2 + 3 * i) != rget(L2 + 2 + 3 * i)) { return 0; }
+        if (rget(L1 + 3 + 3 * i) != rget(L2 + 3 + 3 * i)) { return 0; }
+        i = i + 1;
+    }
+    ratio a0 = rget(L1 + 4); ratio b0 = rget(L2 + 4);
+    if (rat_is_zero(a0) == 1 || rat_is_zero(b0) == 1) { return 0; }
+    i = 1;
+    while (i < n1) {
+        if (rat_equal(rat_mul(rget(L1 + 4 + 3 * i), b0), rat_mul(rget(L2 + 4 + 3 * i), a0)) == 0) { return 0; }
+        i = i + 1;
+    }
+    if (rat_equal(rat_mul(R1, b0), rat_mul(R2, a0)) == 0) { return 0; }
+    return 1;
+}
+
+
+// ---- Keywords, Seed names, Prefixes, Literals ----
+ratio kw_N(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 78)) { return 0; }
+    return 1;
+}
+
+ratio kw_D(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 68)) { return 0; }
+    return 1;
+}
+
+ratio kw_CERT(ratio s) {
+    if (rget(s) != 4) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 69 && rget(s + 3) == 82 && rget(s + 4) == 84)) { return 0; }
+    return 1;
+}
+
+ratio kw_DILATION(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 73 && rget(s + 3) == 76 && rget(s + 4) == 65 && rget(s + 5) == 84 && rget(s + 6) == 73 && rget(s + 7) == 79 && rget(s + 8) == 78)) { return 0; }
+    return 1;
+}
+
+ratio kw_MAHLER(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 65 && rget(s + 3) == 72 && rget(s + 4) == 76 && rget(s + 5) == 69 && rget(s + 6) == 82)) { return 0; }
+    return 1;
+}
+
+ratio kw_SEED_L(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 83 && rget(s + 2) == 69 && rget(s + 3) == 69 && rget(s + 4) == 68 && rget(s + 5) == 95 && rget(s + 6) == 76)) { return 0; }
+    return 1;
+}
+
+ratio kw_SEED_R(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 83 && rget(s + 2) == 69 && rget(s + 3) == 69 && rget(s + 4) == 68 && rget(s + 5) == 95 && rget(s + 6) == 82)) { return 0; }
+    return 1;
+}
+
+ratio kw_STEP(ratio s) {
+    if (rget(s) != 4) { return 0; }
+    if (!(rget(s + 1) == 83 && rget(s + 2) == 84 && rget(s + 3) == 69 && rget(s + 4) == 80)) { return 0; }
+    return 1;
+}
+
+ratio kw_B(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 66)) { return 0; }
+    return 1;
+}
+
+ratio kw_A(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 65)) { return 0; }
+    return 1;
+}
+
+ratio kw_Q(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 81)) { return 0; }
+    return 1;
+}
+
+ratio kw_L_TILDE(ratio s) {
+    if (rget(s) != 7) { return 0; }
+    if (!(rget(s + 1) == 76 && rget(s + 2) == 95 && rget(s + 3) == 84 && rget(s + 4) == 73 && rget(s + 5) == 76 && rget(s + 6) == 68 && rget(s + 7) == 69)) { return 0; }
+    return 1;
+}
+
+ratio kw_L_NEXT(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 76 && rget(s + 2) == 95 && rget(s + 3) == 78 && rget(s + 4) == 69 && rget(s + 5) == 88 && rget(s + 6) == 84)) { return 0; }
+    return 1;
+}
+
+ratio kw_R_NEXT(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 82 && rget(s + 2) == 95 && rget(s + 3) == 78 && rget(s + 4) == 69 && rget(s + 5) == 88 && rget(s + 6) == 84)) { return 0; }
+    return 1;
+}
+
+ratio kw_END_STEP(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 69 && rget(s + 2) == 78 && rget(s + 3) == 68 && rget(s + 4) == 95 && rget(s + 5) == 83 && rget(s + 6) == 84 && rget(s + 7) == 69 && rget(s + 8) == 80)) { return 0; }
+    return 1;
+}
+
+ratio kw_FINAL_L(ratio s) {
+    if (rget(s) != 7) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 73 && rget(s + 3) == 78 && rget(s + 4) == 65 && rget(s + 5) == 76 && rget(s + 6) == 95 && rget(s + 7) == 76)) { return 0; }
+    return 1;
+}
+
+ratio kw_FINAL_R(ratio s) {
+    if (rget(s) != 7) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 73 && rget(s + 3) == 78 && rget(s + 4) == 65 && rget(s + 5) == 76 && rget(s + 6) == 95 && rget(s + 7) == 82)) { return 0; }
+    return 1;
+}
+
+ratio kw_END_CERT(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 69 && rget(s + 2) == 78 && rget(s + 3) == 68 && rget(s + 4) == 95 && rget(s + 5) == 67 && rget(s + 6) == 69 && rget(s + 7) == 82 && rget(s + 8) == 84)) { return 0; }
+    return 1;
+}
+
+ratio kw_CLAIM(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 76 && rget(s + 3) == 65 && rget(s + 4) == 73 && rget(s + 5) == 77)) { return 0; }
+    return 1;
+}
+
+ratio kw_WORD_RAW(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 87 && rget(s + 2) == 79 && rget(s + 3) == 82 && rget(s + 4) == 68 && rget(s + 5) == 95 && rget(s + 6) == 82 && rget(s + 7) == 65 && rget(s + 8) == 87)) { return 0; }
+    return 1;
+}
+
+ratio kw_WORD_OPS(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 87 && rget(s + 2) == 79 && rget(s + 3) == 82 && rget(s + 4) == 68 && rget(s + 5) == 95 && rget(s + 6) == 79 && rget(s + 7) == 80 && rget(s + 8) == 83)) { return 0; }
+    return 1;
+}
+
+ratio kw_HAS_EQ(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 72 && rget(s + 2) == 65 && rget(s + 3) == 83 && rget(s + 4) == 95 && rget(s + 5) == 69 && rget(s + 6) == 81)) { return 0; }
+    return 1;
+}
+
+ratio kw_CLAIM_L(ratio s) {
+    if (rget(s) != 7) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 76 && rget(s + 3) == 65 && rget(s + 4) == 73 && rget(s + 5) == 77 && rget(s + 6) == 95 && rget(s + 7) == 76)) { return 0; }
+    return 1;
+}
+
+ratio kw_CLAIM_R(ratio s) {
+    if (rget(s) != 7) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 76 && rget(s + 3) == 65 && rget(s + 4) == 73 && rget(s + 5) == 77 && rget(s + 6) == 95 && rget(s + 7) == 82)) { return 0; }
+    return 1;
+}
+
+ratio kw_END_CLAIM(ratio s) {
+    if (rget(s) != 9) { return 0; }
+    if (!(rget(s + 1) == 69 && rget(s + 2) == 78 && rget(s + 3) == 68 && rget(s + 4) == 95 && rget(s + 5) == 67 && rget(s + 6) == 76 && rget(s + 7) == 65 && rget(s + 8) == 73)) { return 0; }
+    if (!(rget(s + 9) == 77)) { return 0; }
+    return 1;
+}
+
+ratio kw_flag_v(ratio s) {
+    if (rget(s) != 2) { return 0; }
+    if (!(rget(s + 1) == 45 && rget(s + 2) == 118)) { return 0; }
+    return 1;
+}
+
+ratio kw_flag_req(ratio s) {
+    if (rget(s) != 21) { return 0; }
+    if (!(rget(s + 1) == 45 && rget(s + 2) == 45 && rget(s + 3) == 114 && rget(s + 4) == 101 && rget(s + 5) == 113 && rget(s + 6) == 117 && rget(s + 7) == 105 && rget(s + 8) == 114)) { return 0; }
+    if (!(rget(s + 9) == 101 && rget(s + 10) == 45 && rget(s + 11) == 99 && rget(s + 12) == 108 && rget(s + 13) == 97 && rget(s + 14) == 105 && rget(s + 15) == 109 && rget(s + 16) == 45)) { return 0; }
+    if (!(rget(s + 17) == 109 && rget(s + 18) == 97 && rget(s + 19) == 116 && rget(s + 20) == 99 && rget(s + 21) == 104)) { return 0; }
+    return 1;
+}
+
+ratio kw_Fix(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120)) { return 0; }
+    return 1;
+}
+
+ratio kw_J12(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 49 && rget(s + 3) == 50)) { return 0; }
+    return 1;
+}
+
+ratio kw_J13(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 49 && rget(s + 3) == 51)) { return 0; }
+    return 1;
+}
+
+ratio kw_J(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 74)) { return 0; }
+    return 1;
+}
+
+ratio kw_J2(ratio s) {
+    if (rget(s) != 2) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 50)) { return 0; }
+    return 1;
+}
+
+ratio kw_H(ratio s) {
+    if (rget(s) != 1) { return 0; }
+    if (!(rget(s + 1) == 72)) { return 0; }
+    return 1;
+}
+
+ratio kw_Mx(ratio s) {
+    if (rget(s) != 2) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 120)) { return 0; }
+    return 1;
+}
+
+ratio kw_sigma(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (!(rget(s + 1) == 115 && rget(s + 2) == 105 && rget(s + 3) == 103 && rget(s + 4) == 109 && rget(s + 5) == 97)) { return 0; }
+    return 1;
+}
+
+ratio kw_Fix_Mx(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120 && rget(s + 4) == 58 && rget(s + 5) == 77 && rget(s + 6) == 120)) { return 0; }
+    return 1;
+}
+
+ratio kw_Fix_J(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120 && rget(s + 4) == 58 && rget(s + 5) == 74)) { return 0; }
+    return 1;
+}
+
+ratio kw_Fix_J2(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120 && rget(s + 4) == 58 && rget(s + 5) == 74 && rget(s + 6) == 50)) { return 0; }
+    return 1;
+}
+
+ratio kw_Fix_Mx_sigma(ratio s) {
+    if (rget(s) != 12) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120 && rget(s + 4) == 58 && rget(s + 5) == 77 && rget(s + 6) == 120 && rget(s + 7) == 95 && rget(s + 8) == 115)) { return 0; }
+    if (!(rget(s + 9) == 105 && rget(s + 10) == 103 && rget(s + 11) == 109 && rget(s + 12) == 97)) { return 0; }
+    return 1;
+}
+
+ratio kw_Fix_J_sigma(ratio s) {
+    if (rget(s) != 11) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120 && rget(s + 4) == 58 && rget(s + 5) == 74 && rget(s + 6) == 95 && rget(s + 7) == 115 && rget(s + 8) == 105)) { return 0; }
+    if (!(rget(s + 9) == 103 && rget(s + 10) == 109 && rget(s + 11) == 97)) { return 0; }
+    return 1;
+}
+
+ratio kw_H_J(ratio s) {
+    if (rget(s) != 3) { return 0; }
+    if (!(rget(s + 1) == 72 && rget(s + 2) == 95 && rget(s + 3) == 74)) { return 0; }
+    return 1;
+}
+
+ratio kw_JpJS12(ratio s) {
+    if (rget(s) != 9) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 43 && rget(s + 3) == 74 && rget(s + 4) == 95 && rget(s + 5) == 83 && rget(s + 6) == 95 && rget(s + 7) == 49 && rget(s + 8) == 47)) { return 0; }
+    if (!(rget(s + 9) == 50)) { return 0; }
+    return 1;
+}
+
+ratio kw_JpJS13(ratio s) {
+    if (rget(s) != 9) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 43 && rget(s + 3) == 74 && rget(s + 4) == 95 && rget(s + 5) == 83 && rget(s + 6) == 95 && rget(s + 7) == 49 && rget(s + 8) == 47)) { return 0; }
+    if (!(rget(s + 9) == 51)) { return 0; }
+    return 1;
+}
+
+ratio kw_JpJq12(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 43 && rget(s + 3) == 74 && rget(s + 4) == 113 && rget(s + 5) == 95 && rget(s + 6) == 49 && rget(s + 7) == 47 && rget(s + 8) == 50)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_cantor_egf(ratio s) {
+    if (rget(s) != 10) { return 0; }
+    if (!(rget(s + 1) == 99 && rget(s + 2) == 97 && rget(s + 3) == 110 && rget(s + 4) == 116 && rget(s + 5) == 111 && rget(s + 6) == 114 && rget(s + 7) == 95 && rget(s + 8) == 101)) { return 0; }
+    if (!(rget(s + 9) == 103 && rget(s + 10) == 102)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_cantor_ogf(ratio s) {
+    if (rget(s) != 10) { return 0; }
+    if (!(rget(s + 1) == 99 && rget(s + 2) == 97 && rget(s + 3) == 110 && rget(s + 4) == 116 && rget(s + 5) == 111 && rget(s + 6) == 114 && rget(s + 7) == 95 && rget(s + 8) == 111)) { return 0; }
+    if (!(rget(s + 9) == 103 && rget(s + 10) == 102)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_takagi_egf(ratio s) {
+    if (rget(s) != 10) { return 0; }
+    if (!(rget(s + 1) == 116 && rget(s + 2) == 97 && rget(s + 3) == 107 && rget(s + 4) == 97 && rget(s + 5) == 103 && rget(s + 6) == 105 && rget(s + 7) == 95 && rget(s + 8) == 101)) { return 0; }
+    if (!(rget(s + 9) == 103 && rget(s + 10) == 102)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_takagi_ogf(ratio s) {
+    if (rget(s) != 10) { return 0; }
+    if (!(rget(s + 1) == 116 && rget(s + 2) == 97 && rget(s + 3) == 107 && rget(s + 4) == 97 && rget(s + 5) == 103 && rget(s + 6) == 105 && rget(s + 7) == 95 && rget(s + 8) == 111)) { return 0; }
+    if (!(rget(s + 9) == 103 && rget(s + 10) == 102)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_A1_unequal_cantor_p1_3(ratio s) {
+    if (rget(s) != 22) { return 0; }
+    if (!(rget(s + 1) == 65 && rget(s + 2) == 49 && rget(s + 3) == 95 && rget(s + 4) == 117 && rget(s + 5) == 110 && rget(s + 6) == 101 && rget(s + 7) == 113 && rget(s + 8) == 117)) { return 0; }
+    if (!(rget(s + 9) == 97 && rget(s + 10) == 108 && rget(s + 11) == 95 && rget(s + 12) == 99 && rget(s + 13) == 97 && rget(s + 14) == 110 && rget(s + 15) == 116 && rget(s + 16) == 111)) { return 0; }
+    if (!(rget(s + 17) == 114 && rget(s + 18) == 95 && rget(s + 19) == 112 && rget(s + 20) == 49 && rget(s + 21) == 95 && rget(s + 22) == 51)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_A2_incommensurate_IFS_1_2_and_1_3(ratio s) {
+    if (rget(s) != 33) { return 0; }
+    if (!(rget(s + 1) == 65 && rget(s + 2) == 50 && rget(s + 3) == 95 && rget(s + 4) == 105 && rget(s + 5) == 110 && rget(s + 6) == 99 && rget(s + 7) == 111 && rget(s + 8) == 109)) { return 0; }
+    if (!(rget(s + 9) == 109 && rget(s + 10) == 101 && rget(s + 11) == 110 && rget(s + 12) == 115 && rget(s + 13) == 117 && rget(s + 14) == 114 && rget(s + 15) == 97 && rget(s + 16) == 116)) { return 0; }
+    if (!(rget(s + 17) == 101 && rget(s + 18) == 95 && rget(s + 19) == 73 && rget(s + 20) == 70 && rget(s + 21) == 83 && rget(s + 22) == 95 && rget(s + 23) == 49 && rget(s + 24) == 95)) { return 0; }
+    if (!(rget(s + 25) == 50 && rget(s + 26) == 95 && rget(s + 27) == 97 && rget(s + 28) == 110 && rget(s + 29) == 100 && rget(s + 30) == 95 && rget(s + 31) == 49 && rget(s + 32) == 95)) { return 0; }
+    if (!(rget(s + 33) == 51)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_A3_weierstrass_ps_analog(ratio s) {
+    if (rget(s) != 24) { return 0; }
+    if (!(rget(s + 1) == 65 && rget(s + 2) == 51 && rget(s + 3) == 95 && rget(s + 4) == 119 && rget(s + 5) == 101 && rget(s + 6) == 105 && rget(s + 7) == 101 && rget(s + 8) == 114)) { return 0; }
+    if (!(rget(s + 9) == 115 && rget(s + 10) == 116 && rget(s + 11) == 114 && rget(s + 12) == 97 && rget(s + 13) == 115 && rget(s + 14) == 115 && rget(s + 15) == 95 && rget(s + 16) == 112)) { return 0; }
+    if (!(rget(s + 17) == 115 && rget(s + 18) == 95 && rget(s + 19) == 97 && rget(s + 20) == 110 && rget(s + 21) == 97 && rget(s + 22) == 108 && rget(s + 23) == 111 && rget(s + 24) == 103)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_A4_derham_lebesgue_p1_3(ratio s) {
+    if (rget(s) != 23) { return 0; }
+    if (!(rget(s + 1) == 65 && rget(s + 2) == 52 && rget(s + 3) == 95 && rget(s + 4) == 100 && rget(s + 5) == 101 && rget(s + 6) == 114 && rget(s + 7) == 104 && rget(s + 8) == 97)) { return 0; }
+    if (!(rget(s + 9) == 109 && rget(s + 10) == 95 && rget(s + 11) == 108 && rget(s + 12) == 101 && rget(s + 13) == 98 && rget(s + 14) == 101 && rget(s + 15) == 115 && rget(s + 16) == 103)) { return 0; }
+    if (!(rget(s + 17) == 117 && rget(s + 18) == 101 && rget(s + 19) == 95 && rget(s + 20) == 112 && rget(s + 21) == 49 && rget(s + 22) == 95 && rget(s + 23) == 51)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_B1_bivariate_partition_P_x_q(ratio s) {
+    if (rget(s) != 28) { return 0; }
+    if (!(rget(s + 1) == 66 && rget(s + 2) == 49 && rget(s + 3) == 95 && rget(s + 4) == 98 && rget(s + 5) == 105 && rget(s + 6) == 118 && rget(s + 7) == 97 && rget(s + 8) == 114)) { return 0; }
+    if (!(rget(s + 9) == 105 && rget(s + 10) == 97 && rget(s + 11) == 116 && rget(s + 12) == 101 && rget(s + 13) == 95 && rget(s + 14) == 112 && rget(s + 15) == 97 && rget(s + 16) == 114)) { return 0; }
+    if (!(rget(s + 17) == 116 && rget(s + 18) == 105 && rget(s + 19) == 116 && rget(s + 20) == 105 && rget(s + 21) == 111 && rget(s + 22) == 110 && rget(s + 23) == 95 && rget(s + 24) == 80)) { return 0; }
+    if (!(rget(s + 25) == 95 && rget(s + 26) == 120 && rget(s + 27) == 95 && rget(s + 28) == 113)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_B2_partial_jacobi_theta(ratio s) {
+    if (rget(s) != 23) { return 0; }
+    if (!(rget(s + 1) == 66 && rget(s + 2) == 50 && rget(s + 3) == 95 && rget(s + 4) == 112 && rget(s + 5) == 97 && rget(s + 6) == 114 && rget(s + 7) == 116 && rget(s + 8) == 105)) { return 0; }
+    if (!(rget(s + 9) == 97 && rget(s + 10) == 108 && rget(s + 11) == 95 && rget(s + 12) == 106 && rget(s + 13) == 97 && rget(s + 14) == 99 && rget(s + 15) == 111 && rget(s + 16) == 98)) { return 0; }
+    if (!(rget(s + 17) == 105 && rget(s + 18) == 95 && rget(s + 19) == 116 && rget(s + 20) == 104 && rget(s + 21) == 101 && rget(s + 22) == 116 && rget(s + 23) == 97)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_B3a_rogers_ramanujan_G(ratio s) {
+    if (rget(s) != 22) { return 0; }
+    if (!(rget(s + 1) == 66 && rget(s + 2) == 51 && rget(s + 3) == 97 && rget(s + 4) == 95 && rget(s + 5) == 114 && rget(s + 6) == 111 && rget(s + 7) == 103 && rget(s + 8) == 101)) { return 0; }
+    if (!(rget(s + 9) == 114 && rget(s + 10) == 115 && rget(s + 11) == 95 && rget(s + 12) == 114 && rget(s + 13) == 97 && rget(s + 14) == 109 && rget(s + 15) == 97 && rget(s + 16) == 110)) { return 0; }
+    if (!(rget(s + 17) == 117 && rget(s + 18) == 106 && rget(s + 19) == 97 && rget(s + 20) == 110 && rget(s + 21) == 95 && rget(s + 22) == 71)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_B3b_rogers_ramanujan_H(ratio s) {
+    if (rget(s) != 22) { return 0; }
+    if (!(rget(s + 1) == 66 && rget(s + 2) == 51 && rget(s + 3) == 98 && rget(s + 4) == 95 && rget(s + 5) == 114 && rget(s + 6) == 111 && rget(s + 7) == 103 && rget(s + 8) == 101)) { return 0; }
+    if (!(rget(s + 9) == 114 && rget(s + 10) == 115 && rget(s + 11) == 95 && rget(s + 12) == 114 && rget(s + 13) == 97 && rget(s + 14) == 109 && rget(s + 15) == 97 && rget(s + 16) == 110)) { return 0; }
+    if (!(rget(s + 17) == 117 && rget(s + 18) == 106 && rget(s + 19) == 97 && rget(s + 20) == 110 && rget(s + 21) == 95 && rget(s + 22) == 72)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_B4a_q_exp_little_eq(ratio s) {
+    if (rget(s) != 19) { return 0; }
+    if (!(rget(s + 1) == 66 && rget(s + 2) == 52 && rget(s + 3) == 97 && rget(s + 4) == 95 && rget(s + 5) == 113 && rget(s + 6) == 95 && rget(s + 7) == 101 && rget(s + 8) == 120)) { return 0; }
+    if (!(rget(s + 9) == 112 && rget(s + 10) == 95 && rget(s + 11) == 108 && rget(s + 12) == 105 && rget(s + 13) == 116 && rget(s + 14) == 116 && rget(s + 15) == 108 && rget(s + 16) == 101)) { return 0; }
+    if (!(rget(s + 17) == 95 && rget(s + 18) == 101 && rget(s + 19) == 113)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_B4b_q_exp_big_Eq(ratio s) {
+    if (rget(s) != 16) { return 0; }
+    if (!(rget(s + 1) == 66 && rget(s + 2) == 52 && rget(s + 3) == 98 && rget(s + 4) == 95 && rget(s + 5) == 113 && rget(s + 6) == 95 && rget(s + 7) == 101 && rget(s + 8) == 120)) { return 0; }
+    if (!(rget(s + 9) == 112 && rget(s + 10) == 95 && rget(s + 11) == 98 && rget(s + 12) == 105 && rget(s + 13) == 103 && rget(s + 14) == 95 && rget(s + 15) == 69 && rget(s + 16) == 113)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D1_exp(ratio s) {
+    if (rget(s) != 6) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 49 && rget(s + 3) == 95 && rget(s + 4) == 101 && rget(s + 5) == 120 && rget(s + 6) == 112)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D2_bessel_J0(ratio s) {
+    if (rget(s) != 12) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 50 && rget(s + 3) == 95 && rget(s + 4) == 98 && rget(s + 5) == 101 && rget(s + 6) == 115 && rget(s + 7) == 115 && rget(s + 8) == 101)) { return 0; }
+    if (!(rget(s + 9) == 108 && rget(s + 10) == 95 && rget(s + 11) == 74 && rget(s + 12) == 48)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D3_airy_Ai1(ratio s) {
+    if (rget(s) != 11) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 51 && rget(s + 3) == 95 && rget(s + 4) == 97 && rget(s + 5) == 105 && rget(s + 6) == 114 && rget(s + 7) == 121 && rget(s + 8) == 95)) { return 0; }
+    if (!(rget(s + 9) == 65 && rget(s + 10) == 105 && rget(s + 11) == 49)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D4_hypergeom_2F1_half(ratio s) {
+    if (rget(s) != 21) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 52 && rget(s + 3) == 95 && rget(s + 4) == 104 && rget(s + 5) == 121 && rget(s + 6) == 112 && rget(s + 7) == 101 && rget(s + 8) == 114)) { return 0; }
+    if (!(rget(s + 9) == 103 && rget(s + 10) == 101 && rget(s + 11) == 111 && rget(s + 12) == 109 && rget(s + 13) == 95 && rget(s + 14) == 50 && rget(s + 15) == 70 && rget(s + 16) == 49)) { return 0; }
+    if (!(rget(s + 17) == 95 && rget(s + 18) == 104 && rget(s + 19) == 97 && rget(s + 20) == 108 && rget(s + 21) == 102)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D5_legendre_nu_1_2(ratio s) {
+    if (rget(s) != 18) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 53 && rget(s + 3) == 95 && rget(s + 4) == 108 && rget(s + 5) == 101 && rget(s + 6) == 103 && rget(s + 7) == 101 && rget(s + 8) == 110)) { return 0; }
+    if (!(rget(s + 9) == 100 && rget(s + 10) == 114 && rget(s + 11) == 101 && rget(s + 12) == 95 && rget(s + 13) == 110 && rget(s + 14) == 117 && rget(s + 15) == 95 && rget(s + 16) == 49)) { return 0; }
+    if (!(rget(s + 17) == 95 && rget(s + 18) == 50)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D6a_central_binomial(ratio s) {
+    if (rget(s) != 20) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 54 && rget(s + 3) == 97 && rget(s + 4) == 95 && rget(s + 5) == 99 && rget(s + 6) == 101 && rget(s + 7) == 110 && rget(s + 8) == 116)) { return 0; }
+    if (!(rget(s + 9) == 114 && rget(s + 10) == 97 && rget(s + 11) == 108 && rget(s + 12) == 95 && rget(s + 13) == 98 && rget(s + 14) == 105 && rget(s + 15) == 110 && rget(s + 16) == 111)) { return 0; }
+    if (!(rget(s + 17) == 109 && rget(s + 18) == 105 && rget(s + 19) == 97 && rget(s + 20) == 108)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_D6b_catalan(ratio s) {
+    if (rget(s) != 11) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 54 && rget(s + 3) == 98 && rget(s + 4) == 95 && rget(s + 5) == 99 && rget(s + 6) == 97 && rget(s + 7) == 116 && rget(s + 8) == 97)) { return 0; }
+    if (!(rget(s + 9) == 108 && rget(s + 10) == 97 && rget(s + 11) == 110)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_E1a_smooth_2_3(ratio s) {
+    if (rget(s) != 14) { return 0; }
+    if (!(rget(s + 1) == 69 && rget(s + 2) == 49 && rget(s + 3) == 97 && rget(s + 4) == 95 && rget(s + 5) == 115 && rget(s + 6) == 109 && rget(s + 7) == 111 && rget(s + 8) == 111)) { return 0; }
+    if (!(rget(s + 9) == 116 && rget(s + 10) == 104 && rget(s + 11) == 95 && rget(s + 12) == 50 && rget(s + 13) == 95 && rget(s + 14) == 51)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_E1b_smooth_2_3_5(ratio s) {
+    if (rget(s) != 16) { return 0; }
+    if (!(rget(s + 1) == 69 && rget(s + 2) == 49 && rget(s + 3) == 98 && rget(s + 4) == 95 && rget(s + 5) == 115 && rget(s + 6) == 109 && rget(s + 7) == 111 && rget(s + 8) == 111)) { return 0; }
+    if (!(rget(s + 9) == 116 && rget(s + 10) == 104 && rget(s + 11) == 95 && rget(s + 12) == 50 && rget(s + 13) == 95 && rget(s + 14) == 51 && rget(s + 15) == 95 && rget(s + 16) == 53)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M1_y_E4_quarter(ratio s) {
+    if (rget(s) != 15) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 49 && rget(s + 3) == 95 && rget(s + 4) == 121 && rget(s + 5) == 95 && rget(s + 6) == 69 && rget(s + 7) == 52 && rget(s + 8) == 95)) { return 0; }
+    if (!(rget(s + 9) == 113 && rget(s + 10) == 117 && rget(s + 11) == 97 && rget(s + 12) == 114 && rget(s + 13) == 116 && rget(s + 14) == 101 && rget(s + 15) == 114)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M2_E4(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 50 && rget(s + 3) == 95 && rget(s + 4) == 69 && rget(s + 5) == 52)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M3_E6(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 51 && rget(s + 3) == 95 && rget(s + 4) == 69 && rget(s + 5) == 54)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M4_E2(ratio s) {
+    if (rget(s) != 5) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 52 && rget(s + 3) == 95 && rget(s + 4) == 69 && rget(s + 5) == 50)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M5_Sigma1_inhom(ratio s) {
+    if (rget(s) != 15) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 53 && rget(s + 3) == 95 && rget(s + 4) == 83 && rget(s + 5) == 105 && rget(s + 6) == 103 && rget(s + 7) == 109 && rget(s + 8) == 97)) { return 0; }
+    if (!(rget(s + 9) == 49 && rget(s + 10) == 95 && rget(s + 11) == 105 && rget(s + 12) == 110 && rget(s + 13) == 104 && rget(s + 14) == 111 && rget(s + 15) == 109)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M6_theta3_sq(ratio s) {
+    if (rget(s) != 12) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 54 && rget(s + 3) == 95 && rget(s + 4) == 116 && rget(s + 5) == 104 && rget(s + 6) == 101 && rget(s + 7) == 116 && rget(s + 8) == 97)) { return 0; }
+    if (!(rget(s + 9) == 51 && rget(s + 10) == 95 && rget(s + 11) == 115 && rget(s + 12) == 113)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M7_eta_sq_ps(ratio s) {
+    if (rget(s) != 12) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 55 && rget(s + 3) == 95 && rget(s + 4) == 101 && rget(s + 5) == 116 && rget(s + 6) == 97 && rget(s + 7) == 95 && rget(s + 8) == 115)) { return 0; }
+    if (!(rget(s + 9) == 113 && rget(s + 10) == 95 && rget(s + 11) == 112 && rget(s + 12) == 115)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_M8_Delta(ratio s) {
+    if (rget(s) != 8) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 56 && rget(s + 3) == 95 && rget(s + 4) == 68 && rget(s + 5) == 101 && rget(s + 6) == 108 && rget(s + 7) == 116 && rget(s + 8) == 97)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_C1_thue_morse(ratio s) {
+    if (rget(s) != 13) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 49 && rget(s + 3) == 95 && rget(s + 4) == 116 && rget(s + 5) == 104 && rget(s + 6) == 117 && rget(s + 7) == 101 && rget(s + 8) == 95)) { return 0; }
+    if (!(rget(s + 9) == 109 && rget(s + 10) == 111 && rget(s + 11) == 114 && rget(s + 12) == 115 && rget(s + 13) == 101)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_C2_lacunary_sum_x_2n(ratio s) {
+    if (rget(s) != 20) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 50 && rget(s + 3) == 95 && rget(s + 4) == 108 && rget(s + 5) == 97 && rget(s + 6) == 99 && rget(s + 7) == 117 && rget(s + 8) == 110)) { return 0; }
+    if (!(rget(s + 9) == 97 && rget(s + 10) == 114 && rget(s + 11) == 121 && rget(s + 12) == 95 && rget(s + 13) == 115 && rget(s + 14) == 117 && rget(s + 15) == 109 && rget(s + 16) == 95)) { return 0; }
+    if (!(rget(s + 17) == 120 && rget(s + 18) == 95 && rget(s + 19) == 50 && rget(s + 20) == 110)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_C3_stern_diatomic(ratio s) {
+    if (rget(s) != 17) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 51 && rget(s + 3) == 95 && rget(s + 4) == 115 && rget(s + 5) == 116 && rget(s + 6) == 101 && rget(s + 7) == 114 && rget(s + 8) == 110)) { return 0; }
+    if (!(rget(s + 9) == 95 && rget(s + 10) == 100 && rget(s + 11) == 105 && rget(s + 12) == 97 && rget(s + 13) == 116 && rget(s + 14) == 111 && rget(s + 15) == 109 && rget(s + 16) == 105)) { return 0; }
+    if (!(rget(s + 17) == 99)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_C4_baum_sweet(ratio s) {
+    if (rget(s) != 13) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 52 && rget(s + 3) == 95 && rget(s + 4) == 98 && rget(s + 5) == 97 && rget(s + 6) == 117 && rget(s + 7) == 109 && rget(s + 8) == 95)) { return 0; }
+    if (!(rget(s + 9) == 115 && rget(s + 10) == 119 && rget(s + 11) == 101 && rget(s + 12) == 101 && rget(s + 13) == 116)) { return 0; }
+    return 1;
+}
+
+ratio is_seed_C5_rudin_shapiro(ratio s) {
+    if (rget(s) != 16) { return 0; }
+    if (!(rget(s + 1) == 67 && rget(s + 2) == 53 && rget(s + 3) == 95 && rget(s + 4) == 114 && rget(s + 5) == 117 && rget(s + 6) == 100 && rget(s + 7) == 105 && rget(s + 8) == 110)) { return 0; }
+    if (!(rget(s + 9) == 95 && rget(s + 10) == 115 && rget(s + 11) == 104 && rget(s + 12) == 97 && rget(s + 13) == 112 && rget(s + 14) == 105 && rget(s + 15) == 114 && rget(s + 16) == 111)) { return 0; }
+    return 1;
+}
+
+ratio pfx_Dq_(ratio s) {
+    if (rget(s) < 3) { return 0; }
+    if (!(rget(s + 1) == 68 && rget(s + 2) == 113 && rget(s + 3) == 95)) { return 0; }
+    return 1;
+}
+
+ratio pfx_S_(ratio s) {
+    if (rget(s) < 2) { return 0; }
+    if (!(rget(s + 1) == 83 && rget(s + 2) == 95)) { return 0; }
+    return 1;
+}
+
+ratio pfx_Jq_(ratio s) {
+    if (rget(s) < 3) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 113 && rget(s + 3) == 95)) { return 0; }
+    return 1;
+}
+
+ratio pfx_Fix_(ratio s) {
+    if (rget(s) < 4) { return 0; }
+    if (!(rget(s + 1) == 70 && rget(s + 2) == 105 && rget(s + 3) == 120 && rget(s + 4) == 58)) { return 0; }
+    return 1;
+}
+
+ratio pfx_Mx_S_(ratio s) {
+    if (rget(s) < 5) { return 0; }
+    if (!(rget(s + 1) == 77 && rget(s + 2) == 120 && rget(s + 3) == 95 && rget(s + 4) == 83 && rget(s + 5) == 95)) { return 0; }
+    return 1;
+}
+
+ratio pfx_J_S_(ratio s) {
+    if (rget(s) < 4) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 95 && rget(s + 3) == 83 && rget(s + 4) == 95)) { return 0; }
+    return 1;
+}
+
+ratio pfx_J2_S_(ratio s) {
+    if (rget(s) < 5) { return 0; }
+    if (!(rget(s + 1) == 74 && rget(s + 2) == 50 && rget(s + 3) == 95 && rget(s + 4) == 83 && rget(s + 5) == 95)) { return 0; }
+    return 1;
+}
+
+ratio lit_Fix_colon() {
+    ratio s = halloc(5);
+    ratio z = rset(s, 4);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    return s;
+}
+
+ratio lit_step() {
+    ratio s = halloc(6);
+    ratio z = rset(s, 5);
+    z = rset(s + 1, 95);
+    z = rset(s + 2, 115);
+    z = rset(s + 3, 116);
+    z = rset(s + 4, 101);
+    z = rset(s + 5, 112);
+    return s;
+}
+
+ratio lit_H() {
+    ratio s = halloc(2);
+    ratio z = rset(s, 1);
+    z = rset(s + 1, 72);
+    return s;
+}
+
+ratio lit_Mx() {
+    ratio s = halloc(3);
+    ratio z = rset(s, 2);
+    z = rset(s + 1, 77);
+    z = rset(s + 2, 120);
+    return s;
+}
+
+ratio lit_Mx_beta() {
+    ratio s = halloc(8);
+    ratio z = rset(s, 7);
+    z = rset(s + 1, 77);
+    z = rset(s + 2, 120);
+    z = rset(s + 3, 95);
+    z = rset(s + 4, 98);
+    z = rset(s + 5, 101);
+    z = rset(s + 6, 116);
+    z = rset(s + 7, 97);
+    return s;
+}
+
+ratio lit_J() {
+    ratio s = halloc(2);
+    ratio z = rset(s, 1);
+    z = rset(s + 1, 74);
+    return s;
+}
+
+ratio lit_J2() {
+    ratio s = halloc(3);
+    ratio z = rset(s, 2);
+    z = rset(s + 1, 74);
+    z = rset(s + 2, 50);
+    return s;
+}
+
+ratio lit_J2_1() {
+    ratio s = halloc(5);
+    ratio z = rset(s, 4);
+    z = rset(s + 1, 74);
+    z = rset(s + 2, 50);
+    z = rset(s + 3, 95);
+    z = rset(s + 4, 49);
+    return s;
+}
+
+ratio lit_J2_2() {
+    ratio s = halloc(5);
+    ratio z = rset(s, 4);
+    z = rset(s + 1, 74);
+    z = rset(s + 2, 50);
+    z = rset(s + 3, 95);
+    z = rset(s + 4, 50);
+    return s;
+}
+
+ratio lit_D() {
+    ratio s = halloc(2);
+    ratio z = rset(s, 1);
+    z = rset(s + 1, 68);
+    return s;
+}
+
+ratio lit_D_ogf_1() {
+    ratio s = halloc(8);
+    ratio z = rset(s, 7);
+    z = rset(s + 1, 68);
+    z = rset(s + 2, 95);
+    z = rset(s + 3, 111);
+    z = rset(s + 4, 103);
+    z = rset(s + 5, 102);
+    z = rset(s + 6, 95);
+    z = rset(s + 7, 49);
+    return s;
+}
+
+ratio lit_D_ogf_2() {
+    ratio s = halloc(8);
+    ratio z = rset(s, 7);
+    z = rset(s + 1, 68);
+    z = rset(s + 2, 95);
+    z = rset(s + 3, 111);
+    z = rset(s + 4, 103);
+    z = rset(s + 5, 102);
+    z = rset(s + 6, 95);
+    z = rset(s + 7, 50);
+    return s;
+}
+
+ratio lit_Fix_J2_D2() {
+    ratio s = halloc(10);
+    ratio z = rset(s, 9);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 74);
+    z = rset(s + 6, 50);
+    z = rset(s + 7, 95);
+    z = rset(s + 8, 68);
+    z = rset(s + 9, 50);
+    return s;
+}
+
+ratio lit_u1() {
+    ratio s = halloc(3);
+    ratio z = rset(s, 2);
+    z = rset(s + 1, 95);
+    z = rset(s + 2, 49);
+    return s;
+}
+
+ratio lit_u2() {
+    ratio s = halloc(3);
+    ratio z = rset(s, 2);
+    z = rset(s + 1, 95);
+    z = rset(s + 2, 50);
+    return s;
+}
+
+ratio lit_u3() {
+    ratio s = halloc(3);
+    ratio z = rset(s, 2);
+    z = rset(s + 1, 95);
+    z = rset(s + 2, 51);
+    return s;
+}
+
+ratio lit_u4() {
+    ratio s = halloc(3);
+    ratio z = rset(s, 2);
+    z = rset(s + 1, 95);
+    z = rset(s + 2, 52);
+    return s;
+}
+
+ratio lit_sigma() {
+    ratio s = halloc(6);
+    ratio z = rset(s, 5);
+    z = rset(s + 1, 115);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 103);
+    z = rset(s + 4, 109);
+    z = rset(s + 5, 97);
+    return s;
+}
+
+ratio lit_Fix_Mx() {
+    ratio s = halloc(7);
+    ratio z = rset(s, 6);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 77);
+    z = rset(s + 6, 120);
+    return s;
+}
+
+ratio lit_Fix_J() {
+    ratio s = halloc(6);
+    ratio z = rset(s, 5);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 74);
+    return s;
+}
+
+ratio lit_Fix_J2_1() {
+    ratio s = halloc(9);
+    ratio z = rset(s, 8);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 74);
+    z = rset(s + 6, 50);
+    z = rset(s + 7, 95);
+    z = rset(s + 8, 49);
+    return s;
+}
+
+ratio lit_Fix_J2_2() {
+    ratio s = halloc(9);
+    ratio z = rset(s, 8);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 74);
+    z = rset(s + 6, 50);
+    z = rset(s + 7, 95);
+    z = rset(s + 8, 50);
+    return s;
+}
+
+ratio lit_Fix_Mx_sigma() {
+    ratio s = halloc(13);
+    ratio z = rset(s, 12);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 77);
+    z = rset(s + 6, 120);
+    z = rset(s + 7, 95);
+    z = rset(s + 8, 115);
+    z = rset(s + 9, 105);
+    z = rset(s + 10, 103);
+    z = rset(s + 11, 109);
+    z = rset(s + 12, 97);
+    return s;
+}
+
+ratio lit_Fix_J_sigma() {
+    ratio s = halloc(12);
+    ratio z = rset(s, 11);
+    z = rset(s + 1, 70);
+    z = rset(s + 2, 105);
+    z = rset(s + 3, 120);
+    z = rset(s + 4, 58);
+    z = rset(s + 5, 74);
+    z = rset(s + 6, 95);
+    z = rset(s + 7, 115);
+    z = rset(s + 8, 105);
+    z = rset(s + 9, 103);
+    z = rset(s + 10, 109);
+    z = rset(s + 11, 97);
+    return s;
+}
+
+// ---- File readers for Poly, Rat, ExpRat, DilOp, MahOp ----
+ratio read_poly(ratio fd) {
+    ratio t = next_tok(fd);
+    if (t == 0) { ratio z = halt(2); }
+    ratio deg = parse_int_or_die(t);
+    if (deg < -1 || deg > 10000) { ratio z = halt(2); }
+    if (deg == -1) { return poly_zero(); }
+    ratio len = deg + 1;
+    ratio p = halloc(1 + len);
+    ratio z = rset(p, len);
+    ratio i = 0;
+    while (i <= deg) {
+        ratio ct = next_tok(fd);
+        if (ct == 0) { z = halt(2); }
+        z = rset(p + 1 + i, parse_ratio_or_die(ct));
+        i = i + 1;
+    }
+    return poly_trim(p);
+}
+
+ratio read_rat(ratio fd) {
+    ratio t = next_tok(fd);
+    if (t == 0 || kw_N(t) == 0) { ratio z = halt(2); }
+    ratio num = read_poly(fd);
+    t = next_tok(fd);
+    if (t == 0 || kw_D(t) == 0) { ratio z = halt(2); }
+    ratio den = read_poly(fd);
+    if (poly_is_zero(den) == 1) { ratio z = halt(2); }
+    return rat_make(num, den);
+}
+
+ratio read_er(ratio fd) {
+    ratio t = next_tok(fd);
+    if (t == 0) { ratio z = halt(2); }
+    ratio n = parse_int_or_die(t);
+    if (n < 0 || n > 100000) { ratio z = halt(2); }
+    if (n == 0) { return er_zero(); }
+    ratio parts = halloc(n);
+    ratio i = 0; ratio z = 0;
+    while (i < n) {
+        ratio rt = next_tok(fd);
+        if (rt == 0) { z = halt(2); }
+        ratio rate = parse_ratio_or_die(rt);
+        ratio cf = read_rat(fd);
+        z = rset(parts + i, er_single(rate, cf));
+        i = i + 1;
+    }
+    return er_merge_range(parts, 0, n);
+}
+
+ratio read_dil_op(ratio fd) {
+    ratio t = next_tok(fd);
+    if (t == 0) { ratio z = halt(2); }
+    ratio n = parse_int_or_die(t);
+    if (n < 0 || n > 100000) { ratio z = halt(2); }
+    if (n == 0) { return dil_zero(); }
+    ratio parts = halloc(n);
+    ratio i = 0; ratio z = 0;
+    while (i < n) {
+        ratio td = next_tok(fd);
+        ratio ts = next_tok(fd);
+        if (td == 0 || ts == 0) { z = halt(2); }
+        ratio d = parse_int_or_die(td);
+        if (d < 0 || d > 1000) { z = halt(2); }
+        ratio sc = parse_ratio_or_die(ts);
+        ratio er = read_er(fd);
+        z = rset(parts + i, dil_single(d, sc, er));
+        i = i + 1;
+    }
+    return dil_merge_range(parts, 0, n);
+}
+
+ratio read_mah_op(ratio fd, ratio k) {
+    ratio t = next_tok(fd);
+    if (t == 0) { ratio z = halt(2); }
+    ratio n = parse_int_or_die(t);
+    if (n < 0 || n > 100000) { ratio z = halt(2); }
+    if (n == 0) { return mah_zero(k); }
+    ratio parts = halloc(n);
+    ratio i = 0; ratio z = 0;
+    while (i < n) {
+        ratio td = next_tok(fd);
+        ratio tsp = next_tok(fd);
+        if (td == 0 || tsp == 0) { z = halt(2); }
+        ratio d = parse_int_or_die(td);
+        ratio sp = parse_int_or_die(tsp);
+        if (d < 0 || d > 1000 || sp < 0 || sp > 64) { z = halt(2); }
+        ratio cf = read_rat(fd);
+        z = rset(parts + i, mah_single(k, d, sp, cf));
+        i = i + 1;
+    }
+    return mah_merge_range(k, parts, 0, n);
+}
+
+// ---- Trusted Seed Table (36 seeds) ----
+// seeds_lookup_dil returns 1 if found, 0 otherwise; writes L to cell(2,0), R to cell(2,1), is_ogf to cell(2,2)
+ratio build_euler_2(ratio p1, ratio p2) {
+    ratio L = dil_single(0, 1, er_single(0, rat_const(1)));
+    ratio f1 = dil_add(dil_single(0, 1, er_single(0, rat_const(1))), dil_single(0, 1 / p1, er_single(0, rat_const(-1 / (p1 * p1)))));
+    ratio f2 = dil_add(dil_single(0, 1, er_single(0, rat_const(1))), dil_single(0, 1 / p2, er_single(0, rat_const(-1 / (p2 * p2)))));
+    L = dil_compose(L, f1);
+    L = dil_compose(L, f2);
+    ratio dm1 = dil_add(dil_single(1, 1, er_single(0, rat_const(1))), dil_single(0, 1, er_single(0, rat_const(-1))));
+    return dil_compose(dm1, L);
+}
+
+ratio build_euler_3(ratio p1, ratio p2, ratio p3) {
+    ratio L = dil_single(0, 1, er_single(0, rat_const(1)));
+    ratio f1 = dil_add(dil_single(0, 1, er_single(0, rat_const(1))), dil_single(0, 1 / p1, er_single(0, rat_const(-1 / (p1 * p1)))));
+    ratio f2 = dil_add(dil_single(0, 1, er_single(0, rat_const(1))), dil_single(0, 1 / p2, er_single(0, rat_const(-1 / (p2 * p2)))));
+    ratio f3 = dil_add(dil_single(0, 1, er_single(0, rat_const(1))), dil_single(0, 1 / p3, er_single(0, rat_const(-1 / (p3 * p3)))));
+    L = dil_compose(L, f1);
+    L = dil_compose(L, f2);
+    L = dil_compose(L, f3);
+    ratio dm1 = dil_add(dil_single(1, 1, er_single(0, rat_const(1))), dil_single(0, 1, er_single(0, rat_const(-1))));
+    return dil_compose(dm1, L);
+}
+
+ratio seed_M3_E6() {
+    ratio L = dil_zero(); ratio z = 0;
+    ratio p_e6_0 = halloc(5);
+    z = rset(p_e6_0, 4);
+    z = rset(p_e6_0 + 1, -1512);
+    z = rset(p_e6_0 + 2, -54327);
+    z = rset(p_e6_0 + 3, -121170);
+    z = rset(p_e6_0 + 4, -27111);
+    p_e6_0 = poly_trim(p_e6_0);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_e6_0))));
+    ratio p_e6_1 = halloc(9);
+    z = rset(p_e6_1, 8);
+    z = rset(p_e6_1 + 1, -5184);
+    z = rset(p_e6_1 + 2, 113616);
+    z = rset(p_e6_1 + 3, -1246887);
+    z = rset(p_e6_1 + 4, 3653445);
+    z = rset(p_e6_1 + 5, -5610093);
+    z = rset(p_e6_1 + 6, 4936383);
+    z = rset(p_e6_1 + 7, -2271360);
+    z = rset(p_e6_1 + 8, 430080);
+    p_e6_1 = poly_trim(p_e6_1);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_e6_1))));
+    ratio p_e6_2 = halloc(10);
+    z = rset(p_e6_2, 9);
+    z = rset(p_e6_2 + 1, 0);
+    z = rset(p_e6_2 + 2, -326592);
+    z = rset(p_e6_2 + 3, 4248720);
+    z = rset(p_e6_2 + 4, -20910120);
+    z = rset(p_e6_2 + 5, 51664620);
+    z = rset(p_e6_2 + 6, -71524320);
+    z = rset(p_e6_2 + 7, 56712012);
+    z = rset(p_e6_2 + 8, -24165120);
+    z = rset(p_e6_2 + 9, 4300800);
+    p_e6_2 = poly_trim(p_e6_2);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_e6_2))));
+    ratio p_e6_3 = halloc(11);
+    z = rset(p_e6_3, 10);
+    z = rset(p_e6_3 + 1, 0);
+    z = rset(p_e6_3 + 2, 0);
+    z = rset(p_e6_3 + 3, -1560384);
+    z = rset(p_e6_3 + 4, 15492960);
+    z = rset(p_e6_3 + 5, -62400100);
+    z = rset(p_e6_3 + 6, 134141420);
+    z = rset(p_e6_3 + 7, -167844460);
+    z = rset(p_e6_3 + 8, 123059524);
+    z = rset(p_e6_3 + 9, -49185920);
+    z = rset(p_e6_3 + 10, 8296960);
+    p_e6_3 = poly_trim(p_e6_3);
+    L = dil_add(L, dil_single(3, 1, er_single(0, rat_from_poly(p_e6_3))));
+    ratio p_e6_4 = halloc(12);
+    z = rset(p_e6_4, 11);
+    z = rset(p_e6_4 + 1, 0);
+    z = rset(p_e6_4 + 2, 0);
+    z = rset(p_e6_4 + 3, 0);
+    z = rset(p_e6_4 + 4, -1814400);
+    z = rset(p_e6_4 + 5, 15548400);
+    z = rset(p_e6_4 + 6, -55848240);
+    z = rset(p_e6_4 + 7, 109519200);
+    z = rset(p_e6_4 + 8, -127058400);
+    z = rset(p_e6_4 + 9, 87418800);
+    z = rset(p_e6_4 + 10, -33087600);
+    z = rset(p_e6_4 + 11, 5322240);
+    p_e6_4 = poly_trim(p_e6_4);
+    L = dil_add(L, dil_single(4, 1, er_single(0, rat_from_poly(p_e6_4))));
+    ratio p_e6_5 = halloc(13);
+    z = rset(p_e6_5, 12);
+    z = rset(p_e6_5 + 1, 0);
+    z = rset(p_e6_5 + 2, 0);
+    z = rset(p_e6_5 + 3, 0);
+    z = rset(p_e6_5 + 4, 0);
+    z = rset(p_e6_5 + 5, -725760);
+    z = rset(p_e6_5 + 6, 5671008);
+    z = rset(p_e6_5 + 7, -18839520);
+    z = rset(p_e6_5 + 8, 34534080);
+    z = rset(p_e6_5 + 9, -37759680);
+    z = rset(p_e6_5 + 10, 24645600);
+    z = rset(p_e6_5 + 11, -8896608);
+    z = rset(p_e6_5 + 12, 1370880);
+    p_e6_5 = poly_trim(p_e6_5);
+    L = dil_add(L, dil_single(5, 1, er_single(0, rat_from_poly(p_e6_5))));
+    ratio p_e6_6 = halloc(14);
+    z = rset(p_e6_6, 13);
+    z = rset(p_e6_6 + 1, 0);
+    z = rset(p_e6_6 + 2, 0);
+    z = rset(p_e6_6 + 3, 0);
+    z = rset(p_e6_6 + 4, 0);
+    z = rset(p_e6_6 + 5, 0);
+    z = rset(p_e6_6 + 6, -108864);
+    z = rset(p_e6_6 + 7, 798336);
+    z = rset(p_e6_6 + 8, -2503872);
+    z = rset(p_e6_6 + 9, 4354560);
+    z = rset(p_e6_6 + 10, -4536000);
+    z = rset(p_e6_6 + 11, 2830464);
+    z = rset(p_e6_6 + 12, -979776);
+    z = rset(p_e6_6 + 13, 145152);
+    p_e6_6 = poly_trim(p_e6_6);
+    L = dil_add(L, dil_single(6, 1, er_single(0, rat_from_poly(p_e6_6))));
+    ratio p_e6_7 = halloc(15);
+    z = rset(p_e6_7, 14);
+    z = rset(p_e6_7 + 1, 0);
+    z = rset(p_e6_7 + 2, 0);
+    z = rset(p_e6_7 + 3, 0);
+    z = rset(p_e6_7 + 4, 0);
+    z = rset(p_e6_7 + 5, 0);
+    z = rset(p_e6_7 + 6, 0);
+    z = rset(p_e6_7 + 7, -5184);
+    z = rset(p_e6_7 + 8, 36288);
+    z = rset(p_e6_7 + 9, -108864);
+    z = rset(p_e6_7 + 10, 181440);
+    z = rset(p_e6_7 + 11, -181440);
+    z = rset(p_e6_7 + 12, 108864);
+    z = rset(p_e6_7 + 13, -36288);
+    z = rset(p_e6_7 + 14, 5184);
+    p_e6_7 = poly_trim(p_e6_7);
+    L = dil_add(L, dil_single(7, 1, er_single(0, rat_from_poly(p_e6_7))));
+    return L;
+}
+
+ratio seed_M8_Delta() {
+    ratio L = dil_zero(); ratio z = 0;
+    ratio p_del_0 = halloc(3);
+    z = rset(p_del_0, 2);
+    z = rset(p_del_0 + 1, -3359232);
+    z = rset(p_del_0 + 2, 1399680);
+    p_del_0 = poly_trim(p_del_0);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_del_0))));
+    ratio p_del_1 = halloc(9);
+    z = rset(p_del_1, 8);
+    z = rset(p_del_1 + 1, 0);
+    z = rset(p_del_1 + 2, 3359232);
+    z = rset(p_del_1 + 3, -2799360);
+    z = rset(p_del_1 + 4, 3124707840);
+    z = rset(p_del_1 + 5, -134318784600);
+    z = rset(p_del_1 + 6, 988597209600);
+    z = rset(p_del_1 + 7, -2152550400000);
+    z = rset(p_del_1 + 8, 1377632256000);
+    p_del_1 = poly_trim(p_del_1);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_del_1))));
+    ratio p_del_2 = halloc(10);
+    z = rset(p_del_2, 9);
+    z = rset(p_del_2 + 1, 0);
+    z = rset(p_del_2 + 2, 0);
+    z = rset(p_del_2 + 3, 0);
+    z = rset(p_del_2 + 4, -11654435520);
+    z = rset(p_del_2 + 5, 1091050112880);
+    z = rset(p_del_2 + 6, -15504881792400);
+    z = rset(p_del_2 + 7, 66494818790400);
+    z = rset(p_del_2 + 8, -105462054297600);
+    z = rset(p_del_2 + 9, 54829763788800);
+    p_del_2 = poly_trim(p_del_2);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_del_2))));
+    ratio p_del_3 = halloc(11);
+    z = rset(p_del_3, 10);
+    z = rset(p_del_3 + 1, 0);
+    z = rset(p_del_3 + 2, 0);
+    z = rset(p_del_3 + 3, 0);
+    z = rset(p_del_3 + 4, 4585351680);
+    z = rset(p_del_3 + 5, -1124897155200);
+    z = rset(p_del_3 + 6, 31110338029680);
+    z = rset(p_del_3 + 7, -240153761647800);
+    z = rset(p_del_3 + 8, 715554662222400);
+    z = rset(p_del_3 + 9, -890703830016000);
+    z = rset(p_del_3 + 10, 389456638771200);
+    p_del_3 = poly_trim(p_del_3);
+    L = dil_add(L, dil_single(3, 1, er_single(0, rat_from_poly(p_del_3))));
+    ratio p_del_4 = halloc(12);
+    z = rset(p_del_4, 11);
+    z = rset(p_del_4 + 1, 0);
+    z = rset(p_del_4 + 2, 0);
+    z = rset(p_del_4 + 3, 0);
+    z = rset(p_del_4 + 4, 0);
+    z = rset(p_del_4 + 5, 218568430080);
+    z = rset(p_del_4 + 6, -14624469699840);
+    z = rset(p_del_4 + 7, 208401767814240);
+    z = rset(p_del_4 + 8, -1078126045881885);
+    z = rset(p_del_4 + 9, 2453864167634880);
+    z = rset(p_del_4 + 10, -2513571130470400);
+    z = rset(p_del_4 + 11, 947489544601600);
+    p_del_4 = poly_trim(p_del_4);
+    L = dil_add(L, dil_single(4, 1, er_single(0, rat_from_poly(p_del_4))));
+    ratio p_del_5 = halloc(13);
+    z = rset(p_del_5, 12);
+    z = rset(p_del_5 + 1, 0);
+    z = rset(p_del_5 + 2, 0);
+    z = rset(p_del_5 + 3, 0);
+    z = rset(p_del_5 + 4, 0);
+    z = rset(p_del_5 + 5, 0);
+    z = rset(p_del_5 + 6, 1657757477376);
+    z = rset(p_del_5 + 7, -54639492171264);
+    z = rset(p_del_5 + 8, 506887053112440);
+    z = rset(p_del_5 + 9, -1961802071511282);
+    z = rset(p_del_5 + 10, 3613845039764960);
+    z = rset(p_del_5 + 11, -3146401698119680);
+    z = rset(p_del_5 + 12, 1041678589952000);
+    p_del_5 = poly_trim(p_del_5);
+    L = dil_add(L, dil_single(5, 1, er_single(0, rat_from_poly(p_del_5))));
+    ratio p_del_6 = halloc(14);
+    z = rset(p_del_6, 13);
+    z = rset(p_del_6 + 1, 0);
+    z = rset(p_del_6 + 2, 0);
+    z = rset(p_del_6 + 3, 0);
+    z = rset(p_del_6 + 4, 0);
+    z = rset(p_del_6 + 5, 0);
+    z = rset(p_del_6 + 6, 0);
+    z = rset(p_del_6 + 7, 3927506558976);
+    z = rset(p_del_6 + 8, -82092060610560);
+    z = rset(p_del_6 + 9, 560103908436072);
+    z = rset(p_del_6 + 10, -1732195296379548);
+    z = rset(p_del_6 + 11, 2683506821355360);
+    z = rset(p_del_6 + 12, -2032800976926720);
+    z = rset(p_del_6 + 13, 599712841728000);
+    p_del_6 = poly_trim(p_del_6);
+    L = dil_add(L, dil_single(6, 1, er_single(0, rat_from_poly(p_del_6))));
+    ratio p_del_7 = halloc(15);
+    z = rset(p_del_7, 14);
+    z = rset(p_del_7 + 1, 0);
+    z = rset(p_del_7 + 2, 0);
+    z = rset(p_del_7 + 3, 0);
+    z = rset(p_del_7 + 4, 0);
+    z = rset(p_del_7 + 5, 0);
+    z = rset(p_del_7 + 6, 0);
+    z = rset(p_del_7 + 7, 0);
+    z = rset(p_del_7 + 8, 3912134713344);
+    z = rset(p_del_7 + 9, -59228361713664);
+    z = rset(p_del_7 + 10, 319617413725896);
+    z = rset(p_del_7 + 11, -824660270638776);
+    z = rset(p_del_7 + 12, 1103898145058280);
+    z = rset(p_del_7 + 13, -740465975208960);
+    z = rset(p_del_7 + 14, 196934007029760);
+    p_del_7 = poly_trim(p_del_7);
+    L = dil_add(L, dil_single(7, 1, er_single(0, rat_from_poly(p_del_7))));
+    ratio p_del_8 = halloc(16);
+    z = rset(p_del_8, 15);
+    z = rset(p_del_8 + 1, 0);
+    z = rset(p_del_8 + 2, 0);
+    z = rset(p_del_8 + 3, 0);
+    z = rset(p_del_8 + 4, 0);
+    z = rset(p_del_8 + 5, 0);
+    z = rset(p_del_8 + 6, 0);
+    z = rset(p_del_8 + 7, 0);
+    z = rset(p_del_8 + 8, 0);
+    z = rset(p_del_8 + 9, 1910912560128);
+    z = rset(p_del_8 + 10, -22687403042304);
+    z = rset(p_del_8 + 11, 101527958024064);
+    z = rset(p_del_8 + 12, -225228552408288);
+    z = rset(p_del_8 + 13, 265776959242080);
+    z = rset(p_del_8 + 14, -160036925368320);
+    z = rset(p_del_8 + 15, 38737050992640);
+    p_del_8 = poly_trim(p_del_8);
+    L = dil_add(L, dil_single(8, 1, er_single(0, rat_from_poly(p_del_8))));
+    ratio p_del_9 = halloc(17);
+    z = rset(p_del_9, 16);
+    z = rset(p_del_9 + 1, 0);
+    z = rset(p_del_9 + 2, 0);
+    z = rset(p_del_9 + 3, 0);
+    z = rset(p_del_9 + 4, 0);
+    z = rset(p_del_9 + 5, 0);
+    z = rset(p_del_9 + 6, 0);
+    z = rset(p_del_9 + 7, 0);
+    z = rset(p_del_9 + 8, 0);
+    z = rset(p_del_9 + 9, 0);
+    z = rset(p_del_9 + 10, 496702761984);
+    z = rset(p_del_9 + 11, -4869832720896);
+    z = rset(p_del_9 + 12, 18676439949024);
+    z = rset(p_del_9 + 13, -36416754069696);
+    z = rset(p_del_9 + 14, 38467780157664);
+    z = rset(p_del_9 + 15, -21022110869760);
+    z = rset(p_del_9 + 16, 4667774791680);
+    p_del_9 = poly_trim(p_del_9);
+    L = dil_add(L, dil_single(9, 1, er_single(0, rat_from_poly(p_del_9))));
+    ratio p_del_10 = halloc(18);
+    z = rset(p_del_10, 17);
+    z = rset(p_del_10 + 1, 0);
+    z = rset(p_del_10 + 2, 0);
+    z = rset(p_del_10 + 3, 0);
+    z = rset(p_del_10 + 4, 0);
+    z = rset(p_del_10 + 5, 0);
+    z = rset(p_del_10 + 6, 0);
+    z = rset(p_del_10 + 7, 0);
+    z = rset(p_del_10 + 8, 0);
+    z = rset(p_del_10 + 9, 0);
+    z = rset(p_del_10 + 10, 0);
+    z = rset(p_del_10 + 11, 71094786048);
+    z = rset(p_del_10 + 12, -596559712320);
+    z = rset(p_del_10 + 13, 2008214208000);
+    z = rset(p_del_10 + 14, -3499963758720);
+    z = rset(p_del_10 + 15, 3349781360640);
+    z = rset(p_del_10 + 16, -1676298431808);
+    z = rset(p_del_10 + 17, 343731548160);
+    p_del_10 = poly_trim(p_del_10);
+    L = dil_add(L, dil_single(10, 1, er_single(0, rat_from_poly(p_del_10))));
+    ratio p_del_11 = halloc(19);
+    z = rset(p_del_11, 18);
+    z = rset(p_del_11 + 1, 0);
+    z = rset(p_del_11 + 2, 0);
+    z = rset(p_del_11 + 3, 0);
+    z = rset(p_del_11 + 4, 0);
+    z = rset(p_del_11 + 5, 0);
+    z = rset(p_del_11 + 6, 0);
+    z = rset(p_del_11 + 7, 0);
+    z = rset(p_del_11 + 8, 0);
+    z = rset(p_del_11 + 9, 0);
+    z = rset(p_del_11 + 10, 0);
+    z = rset(p_del_11 + 11, 0);
+    z = rset(p_del_11 + 12, 5546092032);
+    z = rset(p_del_11 + 13, -40873921920);
+    z = rset(p_del_11 + 14, 122979617280);
+    z = rset(p_del_11 + 15, -194101090560);
+    z = rset(p_del_11 + 16, 169973406720);
+    z = rset(p_del_11 + 17, -78468953472);
+    z = rset(p_del_11 + 18, 14944849920);
+    p_del_11 = poly_trim(p_del_11);
+    L = dil_add(L, dil_single(11, 1, er_single(0, rat_from_poly(p_del_11))));
+    ratio p_del_12 = halloc(20);
+    z = rset(p_del_12, 19);
+    z = rset(p_del_12 + 1, 0);
+    z = rset(p_del_12 + 2, 0);
+    z = rset(p_del_12 + 3, 0);
+    z = rset(p_del_12 + 4, 0);
+    z = rset(p_del_12 + 5, 0);
+    z = rset(p_del_12 + 6, 0);
+    z = rset(p_del_12 + 7, 0);
+    z = rset(p_del_12 + 8, 0);
+    z = rset(p_del_12 + 9, 0);
+    z = rset(p_del_12 + 10, 0);
+    z = rset(p_del_12 + 11, 0);
+    z = rset(p_del_12 + 12, 0);
+    z = rset(p_del_12 + 13, 218350080);
+    z = rset(p_del_12 + 14, -1441110528);
+    z = rset(p_del_12 + 15, 3930301440);
+    z = rset(p_del_12 + 16, -5677102080);
+    z = rset(p_del_12 + 17, 4585351680);
+    z = rset(p_del_12 + 18, -1965150720);
+    z = rset(p_del_12 + 19, 349360128);
+    p_del_12 = poly_trim(p_del_12);
+    L = dil_add(L, dil_single(12, 1, er_single(0, rat_from_poly(p_del_12))));
+    ratio p_del_13 = halloc(21);
+    z = rset(p_del_13, 20);
+    z = rset(p_del_13 + 1, 0);
+    z = rset(p_del_13 + 2, 0);
+    z = rset(p_del_13 + 3, 0);
+    z = rset(p_del_13 + 4, 0);
+    z = rset(p_del_13 + 5, 0);
+    z = rset(p_del_13 + 6, 0);
+    z = rset(p_del_13 + 7, 0);
+    z = rset(p_del_13 + 8, 0);
+    z = rset(p_del_13 + 9, 0);
+    z = rset(p_del_13 + 10, 0);
+    z = rset(p_del_13 + 11, 0);
+    z = rset(p_del_13 + 12, 0);
+    z = rset(p_del_13 + 13, 0);
+    z = rset(p_del_13 + 14, 3359232);
+    z = rset(p_del_13 + 15, -20155392);
+    z = rset(p_del_13 + 16, 50388480);
+    z = rset(p_del_13 + 17, -67184640);
+    z = rset(p_del_13 + 18, 50388480);
+    z = rset(p_del_13 + 19, -20155392);
+    z = rset(p_del_13 + 20, 3359232);
+    p_del_13 = poly_trim(p_del_13);
+    L = dil_add(L, dil_single(13, 1, er_single(0, rat_from_poly(p_del_13))));
+    return L;
+}
+
+ratio seeds_lookup_dil(ratio name) {
+    ratio L = dil_zero();
+    ratio R = er_zero();
+    ratio is_ogf = 0;
+    ratio z = 0;
+    if (is_seed_cantor_egf(name) == 1 || is_seed_cantor_ogf(name) == 1) {
+        if (is_seed_cantor_ogf(name) == 1) { is_ogf = 1; }
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/3, er_single(0, rat_const(-1/2))));
+    L = dil_add(L, dil_single(0, 1/3, er_single(2/3, rat_const(-1/2))));
+    } else if (is_seed_takagi_egf(name) == 1 || is_seed_takagi_ogf(name) == 1) {
+        if (is_seed_takagi_ogf(name) == 1) { is_ogf = 1; }
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1/4))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(1/2, rat_const(-1/4))));
+    ratio rn_tk0 = halloc(2);
+    z = rset(rn_tk0, 1);
+    z = rset(rn_tk0 + 1, 1);
+    rn_tk0 = poly_trim(rn_tk0);
+    ratio rd_tk0 = halloc(4);
+    z = rset(rd_tk0, 3);
+    z = rset(rd_tk0 + 1, 0);
+    z = rset(rd_tk0 + 2, 0);
+    z = rset(rd_tk0 + 3, 1);
+    rd_tk0 = poly_trim(rd_tk0);
+    R = er_add(R, er_single(0, rat_make(rn_tk0, rd_tk0)));
+    ratio rn_tk1 = halloc(2);
+    z = rset(rn_tk1, 1);
+    z = rset(rn_tk1 + 1, -2);
+    rn_tk1 = poly_trim(rn_tk1);
+    ratio rd_tk1 = halloc(4);
+    z = rset(rd_tk1, 3);
+    z = rset(rd_tk1 + 1, 0);
+    z = rset(rd_tk1 + 2, 0);
+    z = rset(rd_tk1 + 3, 1);
+    rd_tk1 = poly_trim(rd_tk1);
+    R = er_add(R, er_single(1/2, rat_make(rn_tk1, rd_tk1)));
+    ratio rn_tk2 = halloc(2);
+    z = rset(rn_tk2, 1);
+    z = rset(rn_tk2 + 1, 1);
+    rn_tk2 = poly_trim(rn_tk2);
+    ratio rd_tk2 = halloc(4);
+    z = rset(rd_tk2, 3);
+    z = rset(rd_tk2 + 1, 0);
+    z = rset(rd_tk2 + 2, 0);
+    z = rset(rd_tk2 + 3, 1);
+    rd_tk2 = poly_trim(rd_tk2);
+    R = er_add(R, er_single(1, rat_make(rn_tk2, rd_tk2)));
+    } else if (is_seed_A1_unequal_cantor_p1_3(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/3, er_single(0, rat_const(-1/3))));
+    L = dil_add(L, dil_single(0, 1/3, er_single(2/3, rat_const(-2/3))));
+    } else if (is_seed_A2_incommensurate_IFS_1_2_and_1_3(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1/2))));
+    L = dil_add(L, dil_single(0, 1/3, er_single(2/3, rat_const(-1/2))));
+    } else if (is_seed_A3_weierstrass_ps_analog(name) == 1) {
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(2, 1/2, er_single(0, rat_const(-1/8))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1/2))));
+    } else if (is_seed_A4_derham_lebesgue_p1_3(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1/3))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(1/2, rat_const(-2/3))));
+    } else if (is_seed_B1_bivariate_partition_P_x_q(name) == 1) {
+    ratio p_b1 = halloc(3);
+    z = rset(p_b1, 2);
+    z = rset(p_b1 + 1, 1);
+    z = rset(p_b1 + 2, -1/2);
+    p_b1 = poly_trim(p_b1);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_b1))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1))));
+    } else if (is_seed_B2_partial_jacobi_theta(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    ratio p_b2 = halloc(3);
+    z = rset(p_b2, 2);
+    z = rset(p_b2 + 1, 0);
+    z = rset(p_b2 + 2, -1);
+    p_b2 = poly_trim(p_b2);
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_from_poly(p_b2))));
+    ratio rn_b2r = halloc(2);
+    z = rset(rn_b2r, 1);
+    z = rset(rn_b2r + 1, 1);
+    rn_b2r = poly_trim(rn_b2r);
+    ratio rd_b2r = halloc(2);
+    z = rset(rd_b2r, 1);
+    z = rset(rd_b2r + 1, 1);
+    rd_b2r = poly_trim(rd_b2r);
+    R = er_add(R, er_single(0, rat_make(rn_b2r, rd_b2r)));
+    } else if (is_seed_B3a_rogers_ramanujan_G(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1))));
+    ratio p_b3a = halloc(3);
+    z = rset(p_b3a, 2);
+    z = rset(p_b3a + 1, 0);
+    z = rset(p_b3a + 2, -1/2);
+    p_b3a = poly_trim(p_b3a);
+    L = dil_add(L, dil_single(0, 1/4, er_single(0, rat_from_poly(p_b3a))));
+    } else if (is_seed_B3b_rogers_ramanujan_H(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1))));
+    ratio p_b3b = halloc(3);
+    z = rset(p_b3b, 2);
+    z = rset(p_b3b + 1, 0);
+    z = rset(p_b3b + 2, -1/4);
+    p_b3b = poly_trim(p_b3b);
+    L = dil_add(L, dil_single(0, 1/4, er_single(0, rat_from_poly(p_b3b))));
+    } else if (is_seed_B4a_q_exp_little_eq(name) == 1) {
+    ratio p_b4a = halloc(3);
+    z = rset(p_b4a, 2);
+    z = rset(p_b4a + 1, 1);
+    z = rset(p_b4a + 2, -1);
+    p_b4a = poly_trim(p_b4a);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_b4a))));
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_const(-1))));
+    } else if (is_seed_B4b_q_exp_big_Eq(name) == 1) {
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(1))));
+    ratio p_b4b = halloc(3);
+    z = rset(p_b4b, 2);
+    z = rset(p_b4b + 1, -1);
+    z = rset(p_b4b + 2, -1);
+    p_b4b = poly_trim(p_b4b);
+    L = dil_add(L, dil_single(0, 1/2, er_single(0, rat_from_poly(p_b4b))));
+    } else if (is_seed_D1_exp(name) == 1) {
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_const(1))));
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(-1))));
+    } else if (is_seed_D2_bessel_J0(name) == 1) {
+    ratio p_d2a = halloc(3);
+    z = rset(p_d2a, 2);
+    z = rset(p_d2a + 1, 0);
+    z = rset(p_d2a + 2, 1);
+    p_d2a = poly_trim(p_d2a);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_d2a))));
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_const(1))));
+    ratio p_d2b = halloc(3);
+    z = rset(p_d2b, 2);
+    z = rset(p_d2b + 1, 0);
+    z = rset(p_d2b + 2, 1);
+    p_d2b = poly_trim(p_d2b);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_d2b))));
+    } else if (is_seed_D3_airy_Ai1(name) == 1) {
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_const(1))));
+    ratio p_d3 = halloc(3);
+    z = rset(p_d3, 2);
+    z = rset(p_d3 + 1, 0);
+    z = rset(p_d3 + 2, -1);
+    p_d3 = poly_trim(p_d3);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_d3))));
+    } else if (is_seed_D4_hypergeom_2F1_half(name) == 1) {
+    ratio p_d4a = halloc(4);
+    z = rset(p_d4a, 3);
+    z = rset(p_d4a + 1, 0);
+    z = rset(p_d4a + 2, 1);
+    z = rset(p_d4a + 3, -1);
+    p_d4a = poly_trim(p_d4a);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_d4a))));
+    ratio p_d4b = halloc(3);
+    z = rset(p_d4b, 2);
+    z = rset(p_d4b + 1, 1);
+    z = rset(p_d4b + 2, -2);
+    p_d4b = poly_trim(p_d4b);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_d4b))));
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(-1/4))));
+    } else if (is_seed_D5_legendre_nu_1_2(name) == 1) {
+    ratio p_d5a = halloc(4);
+    z = rset(p_d5a, 3);
+    z = rset(p_d5a + 1, 1);
+    z = rset(p_d5a + 2, 0);
+    z = rset(p_d5a + 3, -1);
+    p_d5a = poly_trim(p_d5a);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_d5a))));
+    ratio p_d5b = halloc(3);
+    z = rset(p_d5b, 2);
+    z = rset(p_d5b + 1, 0);
+    z = rset(p_d5b + 2, -2);
+    p_d5b = poly_trim(p_d5b);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_d5b))));
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(3/4))));
+    } else if (is_seed_D6a_central_binomial(name) == 1) {
+    ratio p_d6a = halloc(3);
+    z = rset(p_d6a, 2);
+    z = rset(p_d6a + 1, 1);
+    z = rset(p_d6a + 2, -4);
+    p_d6a = poly_trim(p_d6a);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_d6a))));
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_const(-2))));
+    } else if (is_seed_D6b_catalan(name) == 1) {
+    ratio p_d6ba = halloc(4);
+    z = rset(p_d6ba, 3);
+    z = rset(p_d6ba + 1, 0);
+    z = rset(p_d6ba + 2, 1);
+    z = rset(p_d6ba + 3, -4);
+    p_d6ba = poly_trim(p_d6ba);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_d6ba))));
+    ratio p_d6bb = halloc(3);
+    z = rset(p_d6bb, 2);
+    z = rset(p_d6bb + 1, 1);
+    z = rset(p_d6bb + 2, -2);
+    p_d6bb = poly_trim(p_d6bb);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_d6bb))));
+    ratio rn_d6br = halloc(2);
+    z = rset(rn_d6br, 1);
+    z = rset(rn_d6br + 1, 1);
+    rn_d6br = poly_trim(rn_d6br);
+    ratio rd_d6br = halloc(2);
+    z = rset(rd_d6br, 1);
+    z = rset(rd_d6br + 1, 1);
+    rd_d6br = poly_trim(rd_d6br);
+    R = er_add(R, er_single(0, rat_make(rn_d6br, rd_d6br)));
+    } else if (is_seed_E1a_smooth_2_3(name) == 1) {
+        L = build_euler_2(2, 3);
+    } else if (is_seed_E1b_smooth_2_3_5(name) == 1) {
+        L = build_euler_3(2, 3, 5);
+    } else if (is_seed_M1_y_E4_quarter(name) == 1) {
+    ratio p_m10 = halloc(2);
+    z = rset(p_m10, 1);
+    z = rset(p_m10 + 1, 5);
+    p_m10 = poly_trim(p_m10);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_m10))));
+    ratio p_m11 = halloc(3);
+    z = rset(p_m11, 2);
+    z = rset(p_m11 + 1, -144);
+    z = rset(p_m11 + 2, 216);
+    p_m11 = poly_trim(p_m11);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_m11))));
+    ratio p_m12 = halloc(4);
+    z = rset(p_m12, 3);
+    z = rset(p_m12 + 1, 0);
+    z = rset(p_m12 + 2, -144);
+    z = rset(p_m12 + 3, 144);
+    p_m12 = poly_trim(p_m12);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_m12))));
+    } else if (is_seed_M2_E4(name) == 1) {
+    ratio p_m20 = halloc(3);
+    z = rset(p_m20, 2);
+    z = rset(p_m20 + 1, -90);
+    z = rset(p_m20 + 2, 320);
+    p_m20 = poly_trim(p_m20);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_m20))));
+    ratio p_m21 = halloc(4);
+    z = rset(p_m21, 3);
+    z = rset(p_m21 + 1, 648);
+    z = rset(p_m21 + 2, -11250);
+    z = rset(p_m21 + 3, 17600);
+    p_m21 = poly_trim(p_m21);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_m21))));
+    ratio p_m22 = halloc(5);
+    z = rset(p_m22, 4);
+    z = rset(p_m22 + 1, 0);
+    z = rset(p_m22 + 2, 9720);
+    z = rset(p_m22 + 3, -55485);
+    z = rset(p_m22 + 4, 56160);
+    p_m22 = poly_trim(p_m22);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_m22))));
+    ratio p_m23 = halloc(6);
+    z = rset(p_m23, 5);
+    z = rset(p_m23 + 1, 0);
+    z = rset(p_m23 + 2, 0);
+    z = rset(p_m23 + 3, 16200);
+    z = rset(p_m23 + 4, -55530);
+    z = rset(p_m23 + 5, 41760);
+    p_m23 = poly_trim(p_m23);
+    L = dil_add(L, dil_single(3, 1, er_single(0, rat_from_poly(p_m23))));
+    ratio p_m24 = halloc(7);
+    z = rset(p_m24, 6);
+    z = rset(p_m24 + 1, 0);
+    z = rset(p_m24 + 2, 0);
+    z = rset(p_m24 + 3, 0);
+    z = rset(p_m24 + 4, 6480);
+    z = rset(p_m24 + 5, -16200);
+    z = rset(p_m24 + 6, 9720);
+    p_m24 = poly_trim(p_m24);
+    L = dil_add(L, dil_single(4, 1, er_single(0, rat_from_poly(p_m24))));
+    ratio p_m25 = halloc(8);
+    z = rset(p_m25, 7);
+    z = rset(p_m25 + 1, 0);
+    z = rset(p_m25 + 2, 0);
+    z = rset(p_m25 + 3, 0);
+    z = rset(p_m25 + 4, 0);
+    z = rset(p_m25 + 5, 648);
+    z = rset(p_m25 + 6, -1296);
+    z = rset(p_m25 + 7, 648);
+    p_m25 = poly_trim(p_m25);
+    L = dil_add(L, dil_single(5, 1, er_single(0, rat_from_poly(p_m25))));
+    } else if (is_seed_M3_E6(name) == 1) {
+        L = seed_M3_E6();
+    } else if (is_seed_M4_E2(name) == 1 || is_seed_M5_Sigma1_inhom(name) == 1) {
+    ratio p_m40 = halloc(2);
+    z = rset(p_m40, 1);
+    z = rset(p_m40 + 1, 1);
+    p_m40 = poly_trim(p_m40);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_m40))));
+    ratio p_m41 = halloc(4);
+    z = rset(p_m41, 3);
+    z = rset(p_m41 + 1, 72);
+    z = rset(p_m41 + 2, -250);
+    z = rset(p_m41 + 3, 160);
+    p_m41 = poly_trim(p_m41);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_m41))));
+    ratio p_m42 = halloc(5);
+    z = rset(p_m42, 4);
+    z = rset(p_m42 + 1, 0);
+    z = rset(p_m42 + 2, 216);
+    z = rset(p_m42 + 3, -504);
+    z = rset(p_m42 + 4, 288);
+    p_m42 = poly_trim(p_m42);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_m42))));
+    ratio p_m43 = halloc(6);
+    z = rset(p_m43, 5);
+    z = rset(p_m43 + 1, 0);
+    z = rset(p_m43 + 2, 0);
+    z = rset(p_m43 + 3, 72);
+    z = rset(p_m43 + 4, -144);
+    z = rset(p_m43 + 5, 72);
+    p_m43 = poly_trim(p_m43);
+    L = dil_add(L, dil_single(3, 1, er_single(0, rat_from_poly(p_m43))));
+        if (is_seed_M5_Sigma1_inhom(name) == 1) {
+    ratio rn_m5r = halloc(2);
+    z = rset(rn_m5r, 1);
+    z = rset(rn_m5r + 1, 1/24);
+    rn_m5r = poly_trim(rn_m5r);
+    ratio rd_m5r = halloc(2);
+    z = rset(rd_m5r, 1);
+    z = rset(rd_m5r + 1, 1);
+    rd_m5r = poly_trim(rd_m5r);
+    R = er_add(R, er_single(0, rat_make(rn_m5r, rd_m5r)));
+        }
+    } else if (is_seed_M6_theta3_sq(name) == 1) {
+    ratio p_m60 = halloc(2);
+    z = rset(p_m60, 1);
+    z = rset(p_m60 + 1, 1);
+    p_m60 = poly_trim(p_m60);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_m60))));
+    ratio p_m61 = halloc(3);
+    z = rset(p_m61, 2);
+    z = rset(p_m61 + 1, -4);
+    z = rset(p_m61 + 2, 8);
+    p_m61 = poly_trim(p_m61);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_m61))));
+    ratio p_m62 = halloc(4);
+    z = rset(p_m62, 3);
+    z = rset(p_m62 + 1, 0);
+    z = rset(p_m62 + 2, -4);
+    z = rset(p_m62 + 3, 4);
+    p_m62 = poly_trim(p_m62);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_m62))));
+    } else if (is_seed_M7_eta_sq_ps(name) == 1) {
+    ratio p_m70 = halloc(3);
+    z = rset(p_m70, 2);
+    z = rset(p_m70 + 1, -3);
+    z = rset(p_m70 + 2, 4);
+    p_m70 = poly_trim(p_m70);
+    L = dil_add(L, dil_single(0, 1, er_single(0, rat_from_poly(p_m70))));
+    ratio p_m71 = halloc(4);
+    z = rset(p_m71, 3);
+    z = rset(p_m71 + 1, 36);
+    z = rset(p_m71 + 2, -96);
+    z = rset(p_m71 + 3, 60);
+    p_m71 = poly_trim(p_m71);
+    L = dil_add(L, dil_single(1, 1, er_single(0, rat_from_poly(p_m71))));
+    ratio p_m72 = halloc(5);
+    z = rset(p_m72, 4);
+    z = rset(p_m72 + 1, 0);
+    z = rset(p_m72 + 2, 36);
+    z = rset(p_m72 + 3, -72);
+    z = rset(p_m72 + 4, 36);
+    p_m72 = poly_trim(p_m72);
+    L = dil_add(L, dil_single(2, 1, er_single(0, rat_from_poly(p_m72))));
+    } else if (is_seed_M8_Delta(name) == 1) {
+        L = seed_M8_Delta();
+    } else {
+        return 0;
+    }
+    z = writecell(2, 0, L);
+    z = writecell(2, 1, R);
+    z = writecell(2, 2, is_ogf);
+    return 1;
+}
+
+// seeds_lookup_mah returns 1 if found, 0 otherwise; writes L to cell(2,0), R to cell(2,1)
+ratio seeds_lookup_mah(ratio name, ratio k) {
+    if (k != 2) { return 0; }
+    ratio L = mah_zero(2);
+    ratio R = rat_zero();
+    ratio z = 0;
+    if (is_seed_C1_thue_morse(name) == 1) {
+    ratio mp_c10 = halloc(2);
+    z = rset(mp_c10, 1);
+    z = rset(mp_c10 + 1, 1);
+    mp_c10 = poly_trim(mp_c10);
+    L = mah_add(L, mah_single(2, 0, 0, rat_from_poly(mp_c10)));
+    ratio mp_c11 = halloc(3);
+    z = rset(mp_c11, 2);
+    z = rset(mp_c11 + 1, -1);
+    z = rset(mp_c11 + 2, 1);
+    mp_c11 = poly_trim(mp_c11);
+    L = mah_add(L, mah_single(2, 0, 1, rat_from_poly(mp_c11)));
+    } else if (is_seed_C2_lacunary_sum_x_2n(name) == 1) {
+    ratio mp_c20 = halloc(2);
+    z = rset(mp_c20, 1);
+    z = rset(mp_c20 + 1, 1);
+    mp_c20 = poly_trim(mp_c20);
+    L = mah_add(L, mah_single(2, 0, 0, rat_from_poly(mp_c20)));
+    ratio mp_c21 = halloc(2);
+    z = rset(mp_c21, 1);
+    z = rset(mp_c21 + 1, -1);
+    mp_c21 = poly_trim(mp_c21);
+    L = mah_add(L, mah_single(2, 0, 1, rat_from_poly(mp_c21)));
+        R = rat_from_poly(poly_x(1));
+    } else if (is_seed_C3_stern_diatomic(name) == 1) {
+    ratio mp_c30 = halloc(2);
+    z = rset(mp_c30, 1);
+    z = rset(mp_c30 + 1, 1);
+    mp_c30 = poly_trim(mp_c30);
+    L = mah_add(L, mah_single(2, 0, 0, rat_from_poly(mp_c30)));
+    ratio mp_c31 = halloc(4);
+    z = rset(mp_c31, 3);
+    z = rset(mp_c31 + 1, -1);
+    z = rset(mp_c31 + 2, -1);
+    z = rset(mp_c31 + 3, -1);
+    mp_c31 = poly_trim(mp_c31);
+    L = mah_add(L, mah_single(2, 0, 1, rat_from_poly(mp_c31)));
+    } else if (is_seed_C4_baum_sweet(name) == 1) {
+    ratio mp_c40 = halloc(2);
+    z = rset(mp_c40, 1);
+    z = rset(mp_c40 + 1, 1);
+    mp_c40 = poly_trim(mp_c40);
+    L = mah_add(L, mah_single(2, 0, 0, rat_from_poly(mp_c40)));
+    ratio mp_c41 = halloc(3);
+    z = rset(mp_c41, 2);
+    z = rset(mp_c41 + 1, 0);
+    z = rset(mp_c41 + 2, -1);
+    mp_c41 = poly_trim(mp_c41);
+    L = mah_add(L, mah_single(2, 0, 1, rat_from_poly(mp_c41)));
+    ratio mp_c42 = halloc(2);
+    z = rset(mp_c42, 1);
+    z = rset(mp_c42 + 1, -1);
+    mp_c42 = poly_trim(mp_c42);
+    L = mah_add(L, mah_single(2, 0, 2, rat_from_poly(mp_c42)));
+    } else if (is_seed_C5_rudin_shapiro(name) == 1) {
+    ratio mp_c50 = halloc(2);
+    z = rset(mp_c50, 1);
+    z = rset(mp_c50 + 1, 1);
+    mp_c50 = poly_trim(mp_c50);
+    L = mah_add(L, mah_single(2, 0, 0, rat_from_poly(mp_c50)));
+    ratio mp_c51 = halloc(3);
+    z = rset(mp_c51, 2);
+    z = rset(mp_c51 + 1, -1);
+    z = rset(mp_c51 + 2, 1);
+    mp_c51 = poly_trim(mp_c51);
+    L = mah_add(L, mah_single(2, 0, 1, rat_from_poly(mp_c51)));
+    ratio mp_c52 = halloc(3);
+    z = rset(mp_c52, 2);
+    z = rset(mp_c52 + 1, 0);
+    z = rset(mp_c52 + 2, -2);
+    mp_c52 = poly_trim(mp_c52);
+    L = mah_add(L, mah_single(2, 0, 2, rat_from_poly(mp_c52)));
+    } else {
+        return 0;
+    }
+    z = writecell(2, 0, L);
+    z = writecell(2, 1, R);
+    return 1;
+}
+
+
+// ---- Print helpers ----
+ratio p_FILE_() {
+    ratio z = 0;
+    z = put_byte(70); z = put_byte(73); z = put_byte(76); z = put_byte(69); z = put_byte(32);
+    return 0;
+}
+
+ratio p_total_() {
+    ratio z = 0;
+    z = put_byte(32); z = put_byte(116); z = put_byte(111); z = put_byte(116); z = put_byte(97); z = put_byte(108);
+    z = put_byte(61);
+    return 0;
+}
+
+ratio p_bar_MATCH_() {
+    ratio z = 0;
+    z = put_byte(32); z = put_byte(124); z = put_byte(32); z = put_byte(77); z = put_byte(65); z = put_byte(84);
+    z = put_byte(67); z = put_byte(72); z = put_byte(61);
+    return 0;
+}
+
+ratio p_DIFF_() {
+    ratio z = 0;
+    z = put_byte(32); z = put_byte(68); z = put_byte(73); z = put_byte(70); z = put_byte(70); z = put_byte(61);
+    return 0;
+}
+
+ratio p_WORD_ONLY_() {
+    ratio z = 0;
+    z = put_byte(32); z = put_byte(87); z = put_byte(79); z = put_byte(82); z = put_byte(68); z = put_byte(95);
+    z = put_byte(79); z = put_byte(78); z = put_byte(76); z = put_byte(89); z = put_byte(61);
+    return 0;
+}
+
+ratio p_bar_FAILED_() {
+    ratio z = 0;
+    z = put_byte(32); z = put_byte(124); z = put_byte(32); z = put_byte(70); z = put_byte(65); z = put_byte(73);
+    z = put_byte(76); z = put_byte(69); z = put_byte(68); z = put_byte(61);
+    return 0;
+}
+
+ratio p_TOTAL_() {
+    ratio z = 0;
+    z = put_byte(84); z = put_byte(79); z = put_byte(84); z = put_byte(65); z = put_byte(76); z = put_byte(58);
+    z = put_byte(32);
+    return 0;
+}
+
+ratio p_checked_MATCH_() {
+    ratio z = 0;
+    z = put_byte(32); z = put_byte(99); z = put_byte(104); z = put_byte(101); z = put_byte(99); z = put_byte(107);
+    z = put_byte(101); z = put_byte(100); z = put_byte(32); z = put_byte(124); z = put_byte(32); z = put_byte(77);
+    z = put_byte(65); z = put_byte(84); z = put_byte(67); z = put_byte(72); z = put_byte(61);
+    return 0;
+}
+
+ratio ep_seed_mismatch() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(83); z = eput_byte(69); z = eput_byte(69); z = eput_byte(68);
+    z = eput_byte(95); z = eput_byte(76); z = eput_byte(47); z = eput_byte(83); z = eput_byte(69); z = eput_byte(69);
+    z = eput_byte(68); z = eput_byte(95); z = eput_byte(82); z = eput_byte(32); z = eput_byte(100); z = eput_byte(111);
+    z = eput_byte(32); z = eput_byte(110); z = eput_byte(111); z = eput_byte(116); z = eput_byte(32); z = eput_byte(109);
+    z = eput_byte(97); z = eput_byte(116); z = eput_byte(99); z = eput_byte(104); z = eput_byte(32); z = eput_byte(116);
+    z = eput_byte(114); z = eput_byte(117); z = eput_byte(115); z = eput_byte(116); z = eput_byte(101); z = eput_byte(100);
+    z = eput_byte(32); z = eput_byte(115); z = eput_byte(101); z = eput_byte(101); z = eput_byte(100); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_unknown_seed() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(117); z = eput_byte(110); z = eput_byte(107); z = eput_byte(110);
+    z = eput_byte(111); z = eput_byte(119); z = eput_byte(110); z = eput_byte(32); z = eput_byte(115); z = eput_byte(101);
+    z = eput_byte(101); z = eput_byte(100); z = eput_byte(32); z = eput_byte(110); z = eput_byte(111); z = eput_byte(116);
+    z = eput_byte(32); z = eput_byte(105); z = eput_byte(110); z = eput_byte(32); z = eput_byte(116); z = eput_byte(114);
+    z = eput_byte(117); z = eput_byte(115); z = eput_byte(116); z = eput_byte(101); z = eput_byte(100); z = eput_byte(32);
+    z = eput_byte(115); z = eput_byte(101); z = eput_byte(101); z = eput_byte(100); z = eput_byte(32); z = eput_byte(116);
+    z = eput_byte(97); z = eput_byte(98); z = eput_byte(108); z = eput_byte(101); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_missing_claim() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(109); z = eput_byte(105); z = eput_byte(115); z = eput_byte(115);
+    z = eput_byte(105); z = eput_byte(110); z = eput_byte(103); z = eput_byte(32); z = eput_byte(99); z = eput_byte(108);
+    z = eput_byte(97); z = eput_byte(105); z = eput_byte(109); z = eput_byte(32); z = eput_byte(101); z = eput_byte(110);
+    z = eput_byte(116); z = eput_byte(114); z = eput_byte(121); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_claim_mismatch() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(99); z = eput_byte(108); z = eput_byte(97); z = eput_byte(105);
+    z = eput_byte(109); z = eput_byte(32); z = eput_byte(109); z = eput_byte(111); z = eput_byte(100); z = eput_byte(101);
+    z = eput_byte(47); z = eput_byte(115); z = eput_byte(101); z = eput_byte(101); z = eput_byte(100); z = eput_byte(32);
+    z = eput_byte(109); z = eput_byte(105); z = eput_byte(115); z = eput_byte(109); z = eput_byte(97); z = eput_byte(116);
+    z = eput_byte(99); z = eput_byte(104); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_step_derive() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(99); z = eput_byte(111); z = eput_byte(117); z = eput_byte(108);
+    z = eput_byte(100); z = eput_byte(32); z = eput_byte(110); z = eput_byte(111); z = eput_byte(116); z = eput_byte(32);
+    z = eput_byte(100); z = eput_byte(101); z = eput_byte(114); z = eput_byte(105); z = eput_byte(118); z = eput_byte(101);
+    z = eput_byte(32); z = eput_byte(116); z = eput_byte(114); z = eput_byte(117); z = eput_byte(115); z = eput_byte(116);
+    z = eput_byte(101); z = eput_byte(100); z = eput_byte(32); z = eput_byte(115); z = eput_byte(116); z = eput_byte(101);
+    z = eput_byte(112); z = eput_byte(32); z = eput_byte(115); z = eput_byte(101); z = eput_byte(109); z = eput_byte(97);
+    z = eput_byte(110); z = eput_byte(116); z = eput_byte(105); z = eput_byte(99); z = eput_byte(115); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_step_cnt() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(115); z = eput_byte(116); z = eput_byte(101); z = eput_byte(112);
+    z = eput_byte(32); z = eput_byte(99); z = eput_byte(111); z = eput_byte(117); z = eput_byte(110); z = eput_byte(116);
+    z = eput_byte(32); z = eput_byte(109); z = eput_byte(105); z = eput_byte(115); z = eput_byte(109); z = eput_byte(97);
+    z = eput_byte(116); z = eput_byte(99); z = eput_byte(104); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_op_label() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(111); z = eput_byte(112); z = eput_byte(95); z = eput_byte(108);
+    z = eput_byte(97); z = eput_byte(98); z = eput_byte(101); z = eput_byte(108); z = eput_byte(32); z = eput_byte(109);
+    z = eput_byte(105); z = eput_byte(115); z = eput_byte(109); z = eput_byte(97); z = eput_byte(116); z = eput_byte(99);
+    z = eput_byte(104); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_B_mismatch() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(66); z = eput_byte(32); z = eput_byte(100); z = eput_byte(111);
+    z = eput_byte(101); z = eput_byte(115); z = eput_byte(32); z = eput_byte(110); z = eput_byte(111); z = eput_byte(116);
+    z = eput_byte(32); z = eput_byte(109); z = eput_byte(97); z = eput_byte(116); z = eput_byte(99); z = eput_byte(104);
+    z = eput_byte(32); z = eput_byte(67); z = eput_byte(39); z = eput_byte(45); z = eput_byte(100); z = eput_byte(101);
+    z = eput_byte(114); z = eput_byte(105); z = eput_byte(118); z = eput_byte(101); z = eput_byte(100); z = eput_byte(32);
+    z = eput_byte(115); z = eput_byte(116); z = eput_byte(101); z = eput_byte(112); z = eput_byte(32); z = eput_byte(115);
+    z = eput_byte(101); z = eput_byte(109); z = eput_byte(97); z = eput_byte(110); z = eput_byte(116); z = eput_byte(105);
+    z = eput_byte(99); z = eput_byte(115); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_A_mismatch() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(65); z = eput_byte(32); z = eput_byte(100); z = eput_byte(111);
+    z = eput_byte(101); z = eput_byte(115); z = eput_byte(32); z = eput_byte(110); z = eput_byte(111); z = eput_byte(116);
+    z = eput_byte(32); z = eput_byte(109); z = eput_byte(97); z = eput_byte(116); z = eput_byte(99); z = eput_byte(104);
+    z = eput_byte(32); z = eput_byte(67); z = eput_byte(39); z = eput_byte(45); z = eput_byte(100); z = eput_byte(101);
+    z = eput_byte(114); z = eput_byte(105); z = eput_byte(118); z = eput_byte(101); z = eput_byte(100); z = eput_byte(32);
+    z = eput_byte(115); z = eput_byte(116); z = eput_byte(101); z = eput_byte(112); z = eput_byte(32); z = eput_byte(115);
+    z = eput_byte(101); z = eput_byte(109); z = eput_byte(97); z = eput_byte(110); z = eput_byte(116); z = eput_byte(105);
+    z = eput_byte(99); z = eput_byte(115); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_zero_op() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(122); z = eput_byte(101); z = eput_byte(114); z = eput_byte(111);
+    z = eput_byte(32); z = eput_byte(111); z = eput_byte(112); z = eput_byte(101); z = eput_byte(114); z = eput_byte(97);
+    z = eput_byte(116); z = eput_byte(111); z = eput_byte(114); z = eput_byte(32); z = eput_byte(105); z = eput_byte(110);
+    z = eput_byte(32); z = eput_byte(99); z = eput_byte(101); z = eput_byte(114); z = eput_byte(116); z = eput_byte(105);
+    z = eput_byte(102); z = eput_byte(105); z = eput_byte(99); z = eput_byte(97); z = eput_byte(116); z = eput_byte(101);
+    z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_QL_LB() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(81); z = eput_byte(32); z = eput_byte(42); z = eput_byte(32);
+    z = eput_byte(76); z = eput_byte(95); z = eput_byte(99); z = eput_byte(117); z = eput_byte(114); z = eput_byte(32);
+    z = eput_byte(33); z = eput_byte(61); z = eput_byte(32); z = eput_byte(76); z = eput_byte(95); z = eput_byte(116);
+    z = eput_byte(105); z = eput_byte(108); z = eput_byte(100); z = eput_byte(101); z = eput_byte(32); z = eput_byte(42);
+    z = eput_byte(32); z = eput_byte(66); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_Lnext_LA() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(76); z = eput_byte(95); z = eput_byte(110); z = eput_byte(101);
+    z = eput_byte(120); z = eput_byte(116); z = eput_byte(32); z = eput_byte(33); z = eput_byte(61); z = eput_byte(32);
+    z = eput_byte(76); z = eput_byte(95); z = eput_byte(116); z = eput_byte(105); z = eput_byte(108); z = eput_byte(100);
+    z = eput_byte(101); z = eput_byte(32); z = eput_byte(42); z = eput_byte(32); z = eput_byte(65); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_Rnext_QR() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(82); z = eput_byte(95); z = eput_byte(110); z = eput_byte(101);
+    z = eput_byte(120); z = eput_byte(116); z = eput_byte(32); z = eput_byte(33); z = eput_byte(61); z = eput_byte(32);
+    z = eput_byte(81); z = eput_byte(40); z = eput_byte(82); z = eput_byte(95); z = eput_byte(99); z = eput_byte(117);
+    z = eput_byte(114); z = eput_byte(41); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_final_mismatch() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(102); z = eput_byte(105); z = eput_byte(110); z = eput_byte(97);
+    z = eput_byte(108); z = eput_byte(32); z = eput_byte(40); z = eput_byte(76); z = eput_byte(44); z = eput_byte(32);
+    z = eput_byte(82); z = eput_byte(41); z = eput_byte(32); z = eput_byte(109); z = eput_byte(105); z = eput_byte(115);
+    z = eput_byte(109); z = eput_byte(97); z = eput_byte(116); z = eput_byte(99); z = eput_byte(104); z = eput_byte(10);
+    return 0;
+}
+
+ratio ep_claim_diff() {
+    ratio z = 0;
+    z = eput_byte(58); z = eput_byte(32); z = eput_byte(112); z = eput_byte(114); z = eput_byte(111); z = eput_byte(118);
+    z = eput_byte(101); z = eput_byte(100); z = eput_byte(32); z = eput_byte(101); z = eput_byte(113); z = eput_byte(117);
+    z = eput_byte(97); z = eput_byte(116); z = eput_byte(105); z = eput_byte(111); z = eput_byte(110); z = eput_byte(32);
+    z = eput_byte(100); z = eput_byte(105); z = eput_byte(102); z = eput_byte(102); z = eput_byte(101); z = eput_byte(114);
+    z = eput_byte(115); z = eput_byte(32); z = eput_byte(102); z = eput_byte(114); z = eput_byte(111); z = eput_byte(109);
+    z = eput_byte(32); z = eput_byte(115); z = eput_byte(116); z = eput_byte(111); z = eput_byte(114); z = eput_byte(101);
+    z = eput_byte(100); z = eput_byte(32); z = eput_byte(99); z = eput_byte(108); z = eput_byte(97); z = eput_byte(105);
+    z = eput_byte(109); z = eput_byte(32); z = eput_byte(40); z = eput_byte(45); z = eput_byte(45); z = eput_byte(114);
+    z = eput_byte(101); z = eput_byte(113); z = eput_byte(117); z = eput_byte(105); z = eput_byte(114); z = eput_byte(101);
+    z = eput_byte(45); z = eput_byte(99); z = eput_byte(108); z = eput_byte(97); z = eput_byte(105); z = eput_byte(109);
+    z = eput_byte(45); z = eput_byte(109); z = eput_byte(97); z = eput_byte(116); z = eput_byte(99); z = eput_byte(104);
+    z = eput_byte(41); z = eput_byte(10);
+    return 0;
+}
+
+// ---- Recursive-descent fractal word parser ----
+// Parses raw_word into seed (stored at cell(3,0)) and inner-to-outer ops array (ptr cell(3,1), n cell(3,2)).
+// Returns 1 on success, 0 on error.
+ratio steps_parse_fractal_word(ratio raw_word) {
+    ratio cur = raw_word;
+    ratio rev = halloc(64);
+    ratio n = 0;
+    ratio z = 0;
+    ratio done = 0;
+    while (done == 0) {
+        // trim spaces
+        ratio len = rget(cur);
+        ratio st = 0;
+        while (st < len && is_space(rget(cur + 1 + st)) == 1) { st = st + 1; }
+        ratio en = len;
+        while (en > st && is_space(rget(cur + en)) == 1) { en = en - 1; }
+        if (en <= st) { return 0; }
+        ratio s = str_sub(cur, st, en - st);
+        ratio slen = rget(s);
+        ratio lp = str_find_byte(s, 0, 40);
+        if (lp < 0) {
+            z = writecell(3, 0, s);
+            done = 1;
+        } else {
+            if (rget(s + slen) != 41) { return 0; }
+            if (n >= 64 || lp == 0) { return 0; }
+            ratio prefix = str_sub(s, 0, lp);
+            ratio interior = str_sub(s, lp + 1, slen - lp - 2);
+            if (kw_Fix(prefix) == 1) {
+                // Find top-level ';' (59)
+                ratio ilen = rget(interior);
+                ratio depth = 0;
+                ratio semi = -1;
+                ratio i = 0;
+                while (i < ilen && semi < 0) {
+                    ratio ch = rget(interior + 1 + i);
+                    if (ch == 40) { depth = depth + 1; }
+                    else if (ch == 41) { depth = depth - 1; }
+                    else if (ch == 59 && depth == 0) { semi = i; }
+                    i = i + 1;
+                }
+                if (semi < 0) { return 0; }
+                ratio body = normalize_op_str(str_sub(interior, semi + 1, ilen - semi - 1));
+                ratio opstr = str_concat(lit_Fix_colon(), body);
+                z = rset(rev + n, opstr);
+                n = n + 1;
+                cur = str_sub(interior, 0, semi);
+            } else {
+                z = rset(rev + n, normalize_op_str(prefix));
+                n = n + 1;
+                cur = interior;
+            }
+        }
+    }
+    ratio ops = halloc(n + 1);
+    ratio i = 0;
+    while (i < n) {
+        z = rset(ops + i, rget(rev + n - 1 - i));
+        i = i + 1;
+    }
+    z = writecell(3, 1, ops);
+    z = writecell(3, 2, n);
+    return 1;
+}
+
+// ---- Helpers to build DilOp primitives ----
+ratio dil_q_term(ratio d, ratio sc, ratio val) {
+    return dil_single(d, sc, er_single(0, rat_const(val)));
+}
+ratio dil_x_term(ratio d, ratio sc, ratio cx) {
+    return dil_single(d, sc, er_single(0, rat_from_poly(poly_x(cx))));
+}
+ratio dil_invx_term(ratio d, ratio sc, ratio c) {
+    return dil_single(d, sc, er_single(0, rat_make(poly_const(c), poly_x(1))));
+}
+ratio make_dil_id() { return dil_q_term(0, 1, 1); }
+ratio make_dil_D() { return dil_q_term(1, 1, 1); }
+ratio make_dil_DXD() { return dil_add(dil_x_term(2, 1, 1), dil_q_term(1, 1, 1)); }
+ratio make_dil_invx() { return dil_invx_term(0, 1, 1); }
+ratio make_dil_one_minus_Sq(ratio q, ratio wpow) {
+    ratio c = -pow_q(q, wpow);
+    return dil_add(dil_q_term(0, 1, 1), dil_q_term(0, q, c));
+}
+
+// Push step (label, B, A) into out array (3 slots per step) at index cnt
+ratio push_step(ratio out, ratio cnt, ratio lbl, ratio B, ratio A) {
+    if (cnt >= 128) { return -1; }
+    ratio z = rset(out + 3 * cnt, lbl);
+    z = rset(out + 3 * cnt + 1, B);
+    z = rset(out + 3 * cnt + 2, A);
+    return cnt + 1;
+}
+
+// ---- Dilation step semantics ----
+// Returns n_steps >= 0 on success, -1 on error. Stores specs in out (3*128 slots).
+ratio steps_expand_dil(ratio is_ogf, ratio ops, ratio n_ops, ratio oneshot_j2, ratio out) {
+    ratio cnt = 0;
+    ratio beta = 0;
+    ratio ID = make_dil_id();
+    ratio D_op = make_dil_D();
+    ratio DXD = make_dil_DXD();
+    ratio INVX = make_dil_invx();
+    ratio J_A = D_op;
+    if (is_ogf == 1) { J_A = DXD; }
+
+    ratio oi = 0;
+    while (oi < n_ops) {
+        ratio op = normalize_op_str(rget(ops + oi));
+        ratio oplen = rget(op);
+        if (pfx_Dq_(op) == 1) {
+            if (try_parse_ratio(str_sub(op, 3, oplen - 3)) == 0) { return -1; }
+            ratio q = cell(1, 0);
+            ratio B = make_dil_one_minus_Sq(q, 0);
+            ratio A = dil_x_term(0, 1, 1 - q);
+            cnt = push_step(out, cnt, op, B, A);
+            if (cnt < 0) { return -1; }
+        } else if (kw_J12(op) == 1 || kw_J13(op) == 1 || (beta != 0 && (kw_J(op) == 1 || kw_J2(op) == 1))) {
+            ratio alpha = 1;
+            if (kw_J12(op) == 1) { alpha = 1 / 2; }
+            else if (kw_J13(op) == 1) { alpha = 1 / 3; }
+            else if (kw_J2(op) == 1) { alpha = 2; }
+            ratio nb = beta + alpha;
+            ratio m = floor(nb);
+            beta = nb - m;
+            ratio idx = 0;
+            while (idx < m) {
+                ratio lbl = str_append_int(str_concat(op, lit_step()), idx);
+                cnt = push_step(out, cnt, lbl, ID, J_A);
+                if (cnt < 0) { return -1; }
+                idx = idx + 1;
+            }
+        } else if (kw_H(op) == 1) {
+            ratio A = dil_add(dil_x_term(1, 1, 1), dil_q_term(0, 1, beta));
+            cnt = push_step(out, cnt, lit_H(), ID, A);
+            if (cnt < 0) { return -1; }
+        } else if (kw_Mx(op) == 1) {
+            if (beta == 0) {
+                ratio A = INVX;
+                if (is_ogf == 1) { A = D_op; }
+                cnt = push_step(out, cnt, lit_Mx(), ID, A);
+                if (cnt < 0) { return -1; }
+            } else {
+                ratio B = dil_add(dil_x_term(1, 1, 1), dil_q_term(0, 1, beta + 1));
+                cnt = push_step(out, cnt, lit_Mx_beta(), B, J_A);
+                if (cnt < 0) { return -1; }
+            }
+        } else {
+            // Remaining ops require beta == 0
+            if (beta != 0) { return -1; }
+            if (kw_J(op) == 1) {
+                cnt = push_step(out, cnt, lit_J(), ID, J_A);
+                if (cnt < 0) { return -1; }
+            } else if (kw_J2(op) == 1) {
+                if (is_ogf == 1) {
+                    cnt = push_step(out, cnt, lit_J2_1(), ID, DXD);
+                    cnt = push_step(out, cnt, lit_J2_2(), ID, DXD);
+                } else {
+                    cnt = push_step(out, cnt, lit_J2(), ID, dil_q_term(2, 1, 1));
+                }
+                if (cnt < 0) { return -1; }
+            } else if (pfx_S_(op) == 1) {
+                if (try_parse_ratio(str_sub(op, 2, oplen - 2)) == 0) { return -1; }
+                ratio a = cell(1, 0);
+                if (a <= 0) { return -1; }
+                cnt = push_step(out, cnt, op, dil_q_term(0, a, 1), ID);
+                if (cnt < 0) { return -1; }
+            } else if (pfx_Jq_(op) == 1) {
+                if (try_parse_ratio(str_sub(op, 3, oplen - 3)) == 0) { return -1; }
+                ratio q = cell(1, 0);
+                if (q <= 0 || q == 1) { return -1; }
+                ratio inv_omq = 1 / (1 - q);
+                ratio A = dil_zero();
+                if (is_ogf == 1) {
+                    A = dil_add(dil_q_term(1, 1, inv_omq), dil_q_term(1, q, -q * inv_omq));
+                } else {
+                    A = dil_add(dil_invx_term(0, 1, inv_omq), dil_invx_term(0, q, -inv_omq));
+                }
+                cnt = push_step(out, cnt, op, ID, A);
+                if (cnt < 0) { return -1; }
+            } else if (kw_D(op) == 1) {
+                if (is_ogf == 0) {
+                    cnt = push_step(out, cnt, lit_D(), D_op, ID);
+                } else {
+                    cnt = push_step(out, cnt, lit_D_ogf_1(), D_op, INVX);
+                    cnt = push_step(out, cnt, lit_D_ogf_2(), D_op, ID);
+                }
+                if (cnt < 0) { return -1; }
+            } else if (pfx_Fix_(op) == 1) {
+                ratio body = str_sub(op, 4, oplen - 4);
+                ratio blen = rget(body);
+                ratio lbl1 = str_concat(op, lit_u1());
+                ratio lbl2 = str_concat(op, lit_u2());
+                ratio lbl3 = str_concat(op, lit_u3());
+                ratio lbl4 = str_concat(op, lit_u4());
+                if (is_ogf == 0) {
+                    // EGF Fix
+                    if (kw_Mx(body) == 1) {
+                        ratio A = dil_add(dil_q_term(0, 1, 1), dil_x_term(0, 1, -1));
+                        cnt = push_step(out, cnt, op, ID, A);
+                    } else if (pfx_Mx_S_(body) == 1) {
+                        if (try_parse_ratio(str_sub(body, 5, blen - 5)) == 0) { return -1; }
+                        ratio a = cell(1, 0);
+                        ratio A = dil_add(dil_q_term(0, 1, 1), dil_x_term(0, a, -1));
+                        cnt = push_step(out, cnt, op, ID, A);
+                    } else if (kw_J(body) == 1) {
+                        ratio A = dil_add(dil_q_term(1, 1, 1), dil_q_term(0, 1, -1));
+                        cnt = push_step(out, cnt, op, D_op, A);
+                    } else if (pfx_J_S_(body) == 1) {
+                        if (try_parse_ratio(str_sub(body, 4, blen - 4)) == 0) { return -1; }
+                        ratio a = cell(1, 0);
+                        ratio A = dil_add(dil_q_term(1, 1, 1), dil_q_term(0, a, -1));
+                        cnt = push_step(out, cnt, op, D_op, A);
+                    } else if (kw_JpJS12(body) == 1 || kw_JpJS13(body) == 1) {
+                        ratio a = 1 / 3;
+                        if (kw_JpJS12(body) == 1) { a = 1 / 2; }
+                        ratio A = dil_add(dil_q_term(1, 1, 1), dil_add(dil_q_term(0, 1, -1), dil_q_term(0, a, -1)));
+                        cnt = push_step(out, cnt, op, D_op, A);
+                    } else if (kw_J2(body) == 1) {
+                        ratio A = dil_add(dil_q_term(2, 1, 1), dil_q_term(0, 1, -1));
+                        if (oneshot_j2 == 1) {
+                            cnt = push_step(out, cnt, lit_Fix_J2_D2(), dil_q_term(2, 1, 1), A);
+                        } else {
+                            cnt = push_step(out, cnt, lbl1, D_op, ID);
+                            cnt = push_step(out, cnt, lbl2, D_op, A);
+                        }
+                    } else if (pfx_J2_S_(body) == 1) {
+                        if (try_parse_ratio(str_sub(body, 5, blen - 5)) == 0) { return -1; }
+                        ratio a = cell(1, 0);
+                        ratio A = dil_add(dil_q_term(2, 1, 1), dil_q_term(0, a, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, ID);
+                        cnt = push_step(out, cnt, lbl2, D_op, A);
+                    } else if (kw_H_J(body) == 1) {
+                        ratio A = dil_add(DXD, dil_q_term(0, 1, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, A);
+                    } else if (pfx_Jq_(body) == 1) {
+                        ratio sep = str_find_uSu(body);
+                        if (sep < 0) {
+                            if (try_parse_ratio(str_sub(body, 3, blen - 3)) == 0) { return -1; }
+                            ratio q = cell(1, 0);
+                            ratio B = make_dil_one_minus_Sq(q, 0);
+                            ratio A = dil_add(dil_q_term(0, 1, 1), dil_add(dil_x_term(0, 1, q - 1), dil_q_term(0, q, -1)));
+                            cnt = push_step(out, cnt, op, B, A);
+                        } else {
+                            if (sep <= 3) { return -1; }
+                            if (try_parse_ratio(str_sub(body, 3, sep - 3)) == 0) { return -1; }
+                            ratio q = cell(1, 0);
+                            if (try_parse_frac_pow(str_sub(body, sep + 3, blen - sep - 3)) == 0) { return -1; }
+                            ratio a = cell(1, 0);
+                            ratio B = make_dil_one_minus_Sq(q, 0);
+                            ratio A = dil_add(dil_q_term(0, 1, 1), dil_add(dil_q_term(0, q, -1), dil_x_term(0, a, q - 1)));
+                            cnt = push_step(out, cnt, op, B, A);
+                        }
+                    } else if (kw_JpJq12(body) == 1) {
+                        ratio B = make_dil_one_minus_Sq(1 / 2, 1);
+                        ratio dm1 = dil_add(dil_q_term(1, 1, 1), dil_q_term(0, 1, -1));
+                        ratio A = dil_add(dil_compose(B, dm1), dil_add(dil_q_term(0, 1, -1 / 2), dil_x_term(1, 1, -1 / 2)));
+                        cnt = push_step(out, cnt, lbl1, D_op, ID);
+                        cnt = push_step(out, cnt, lbl2, B, A);
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    // OGF Fix
+                    if (kw_Mx(body) == 1) {
+                        ratio A = dil_add(dil_q_term(1, 1, 1), dil_q_term(0, 1, -1));
+                        cnt = push_step(out, cnt, op, D_op, A);
+                    } else if (pfx_Mx_S_(body) == 1) {
+                        if (try_parse_ratio(str_sub(body, 5, blen - 5)) == 0) { return -1; }
+                        ratio a = cell(1, 0);
+                        ratio A = dil_add(dil_q_term(1, 1, 1), dil_q_term(0, a, -1));
+                        cnt = push_step(out, cnt, op, D_op, A);
+                    } else if (kw_J(body) == 1) {
+                        ratio A = dil_add(DXD, dil_q_term(0, 1, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, A);
+                    } else if (pfx_J_S_(body) == 1) {
+                        if (try_parse_ratio(str_sub(body, 4, blen - 4)) == 0) { return -1; }
+                        ratio a = cell(1, 0);
+                        ratio A = dil_add(DXD, dil_q_term(0, a, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, A);
+                    } else if (kw_JpJS12(body) == 1 || kw_JpJS13(body) == 1) {
+                        ratio a = 1 / 3;
+                        if (kw_JpJS12(body) == 1) { a = 1 / 2; }
+                        ratio A = dil_add(DXD, dil_add(dil_q_term(0, 1, -1), dil_q_term(0, a, -1)));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, A);
+                    } else if (kw_J2(body) == 1) {
+                        ratio A = dil_add(dil_compose(DXD, DXD), dil_q_term(0, 1, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, ID);
+                        cnt = push_step(out, cnt, lbl3, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl4, D_op, A);
+                    } else if (pfx_J2_S_(body) == 1) {
+                        if (try_parse_ratio(str_sub(body, 5, blen - 5)) == 0) { return -1; }
+                        ratio a = cell(1, 0);
+                        ratio A = dil_add(dil_compose(DXD, DXD), dil_q_term(0, a, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, ID);
+                        cnt = push_step(out, cnt, lbl3, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl4, D_op, A);
+                    } else if (kw_H_J(body) == 1) {
+                        ratio xd = dil_x_term(1, 1, 1);
+                        ratio A = dil_add(dil_compose(dil_compose(D_op, xd), xd), dil_q_term(0, 1, -1));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl3, D_op, A);
+                    } else if (pfx_Jq_(body) == 1) {
+                        ratio sep = str_find_uSu(body);
+                        if (sep < 0) {
+                            if (try_parse_ratio(str_sub(body, 3, blen - 3)) == 0) { return -1; }
+                            ratio q = cell(1, 0);
+                            ratio B = make_dil_one_minus_Sq(q, 1);
+                            ratio A = dil_add(dil_q_term(1, 1, 1), dil_add(dil_q_term(1, q, -q), dil_q_term(0, 1, q - 1)));
+                            cnt = push_step(out, cnt, lbl1, D_op, ID);
+                            cnt = push_step(out, cnt, lbl2, B, A);
+                        } else {
+                            if (sep <= 3) { return -1; }
+                            if (try_parse_ratio(str_sub(body, 3, sep - 3)) == 0) { return -1; }
+                            ratio q = cell(1, 0);
+                            if (try_parse_frac_pow(str_sub(body, sep + 3, blen - sep - 3)) == 0) { return -1; }
+                            ratio a = cell(1, 0);
+                            ratio B = make_dil_one_minus_Sq(q, 1);
+                            ratio A = dil_add(dil_q_term(1, 1, 1), dil_add(dil_q_term(1, q, -q), dil_q_term(0, a, q - 1)));
+                            cnt = push_step(out, cnt, lbl1, D_op, ID);
+                            cnt = push_step(out, cnt, lbl2, B, A);
+                        }
+                    } else if (kw_JpJq12(body) == 1) {
+                        ratio B = make_dil_one_minus_Sq(1 / 2, 1);
+                        ratio t1 = dil_add(DXD, dil_q_term(0, 1, -1));
+                        ratio A = dil_add(dil_compose(B, t1), dil_add(dil_q_term(0, 1, -1 / 2), dil_x_term(1, 1, -1 / 2)));
+                        cnt = push_step(out, cnt, lbl1, D_op, INVX);
+                        cnt = push_step(out, cnt, lbl2, D_op, ID);
+                        cnt = push_step(out, cnt, lbl3, B, A);
+                    } else {
+                        return -1;
+                    }
+                }
+                if (cnt < 0) { return -1; }
+            } else {
+                return -1;
+            }
+        }
+        oi = oi + 1;
+    }
+    return cnt;
+}
+
+// ---- Mahler step semantics ----
+ratio steps_expand_mah(ratio k, ratio ops, ratio n_ops, ratio out) {
+    ratio cnt = 0;
+    ratio r1 = rat_const(1);
+    ratio rm1 = rat_const(-1);
+    ratio rx = rat_from_poly(poly_x(1));
+    ratio rmx = rat_from_poly(poly_x(-1));
+    ratio rinvx = rat_make(poly_const(1), poly_x(1));
+    ratio p1mx = halloc(3);
+    ratio z = rset(p1mx, 2); z = rset(p1mx + 1, 1); z = rset(p1mx + 2, -1);
+    ratio r1mx = rat_from_poly(p1mx);
+
+    ratio ID = mah_single(k, 0, 0, r1);
+    ratio D_op = mah_single(k, 1, 0, r1);
+    ratio SIG = mah_single(k, 0, 1, r1);
+
+    ratio oi = 0;
+    while (oi < n_ops) {
+        ratio op = normalize_op_str(rget(ops + oi));
+        if (kw_J(op) == 1) {
+            cnt = push_step(out, cnt, lit_J(), ID, D_op);
+        } else if (kw_J2(op) == 1) {
+            cnt = push_step(out, cnt, lit_J2(), ID, mah_single(k, 2, 0, r1));
+        } else if (kw_Mx(op) == 1) {
+            cnt = push_step(out, cnt, lit_Mx(), ID, mah_single(k, 0, 0, rinvx));
+        } else if (kw_H(op) == 1) {
+            cnt = push_step(out, cnt, lit_H(), ID, mah_single(k, 1, 0, rx));
+        } else if (kw_D(op) == 1) {
+            cnt = push_step(out, cnt, lit_D(), D_op, ID);
+        } else if (kw_sigma(op) == 1) {
+            cnt = push_step(out, cnt, lit_sigma(), SIG, ID);
+        } else if (kw_Fix_Mx(op) == 1) {
+            cnt = push_step(out, cnt, lit_Fix_Mx(), ID, mah_single(k, 0, 0, r1mx));
+        } else if (kw_Fix_J(op) == 1) {
+            ratio A = mah_add(mah_single(k, 1, 0, r1), mah_single(k, 0, 0, rm1));
+            cnt = push_step(out, cnt, lit_Fix_J(), D_op, A);
+        } else if (kw_Fix_J2(op) == 1) {
+            ratio A = mah_add(mah_single(k, 2, 0, r1), mah_single(k, 0, 0, rm1));
+            cnt = push_step(out, cnt, lit_Fix_J2_1(), D_op, ID);
+            cnt = push_step(out, cnt, lit_Fix_J2_2(), D_op, A);
+        } else if (kw_Fix_Mx_sigma(op) == 1) {
+            ratio A = mah_add(mah_single(k, 0, 0, r1), mah_single(k, 0, 1, rmx));
+            cnt = push_step(out, cnt, lit_Fix_Mx_sigma(), ID, A);
+        } else if (kw_Fix_J_sigma(op) == 1) {
+            ratio A = mah_add(mah_single(k, 1, 0, r1), mah_single(k, 0, 1, rm1));
+            cnt = push_step(out, cnt, lit_Fix_J_sigma(), D_op, A);
+        } else {
+            return -1;
+        }
+        if (cnt < 0) { return -1; }
+        oi = oi + 1;
+    }
+    return cnt;
+}
+
+// ---- Claims Table ----
+// Stored in rbuf: claims_arr at cell(4, 0) (array of claim ptrs, cap 2048), count at cell(4, 1)
+// Claim record (9 slots): [id, is_mahler, mahler_k, seed_name, n_ops, ops_arr, has_eq, claim_L, claim_R]
+ratio load_claims(ratio fd) {
+    ratio arr = halloc(2048);
+    ratio n = 0;
+    ratio z = 0;
+    ratio running = 1;
+    while (running == 1) {
+        ratio tok = next_tok(fd);
+        if (tok == 0) {
+            running = 0;
+        } else {
+            if (kw_CLAIM(tok) == 0) { z = halt(2); }
+            ratio cid = next_tok(fd);
+            ratio mode = next_tok(fd);
+            if (cid == 0 || mode == 0) { z = halt(2); }
+            ratio is_mah = 0;
+            ratio mk = 0;
+            if (kw_DILATION(mode) == 1) {
+                is_mah = 0;
+            } else if (kw_MAHLER(mode) == 1) {
+                is_mah = 1;
+                ratio tk = next_tok(fd);
+                if (tk == 0) { z = halt(2); }
+                mk = parse_int_or_die(tk);
+                if (mk < 2) { z = halt(2); }
+            } else {
+                z = halt(2);
+            }
+            ratio sname = next_tok(fd);
+            ratio wkw = next_tok(fd);
+            if (sname == 0 || wkw == 0) { z = halt(2); }
+            ratio ops = 0;
+            ratio n_ops = 0;
+            if (kw_WORD_RAW(wkw) == 1) {
+                ratio raw = read_rest_of_line(fd);
+                if (raw == 0) { z = halt(2); }
+                if (steps_parse_fractal_word(raw) == 0) { z = halt(2); }
+                if (str_eq(cell(3, 0), sname) == 0) { z = halt(2); }
+                ops = cell(3, 1);
+                n_ops = cell(3, 2);
+            } else if (kw_WORD_OPS(wkw) == 1) {
+                ratio tno = next_tok(fd);
+                if (tno == 0) { z = halt(2); }
+                n_ops = parse_int_or_die(tno);
+                if (n_ops < 0 || n_ops > 64) { z = halt(2); }
+                ops = halloc(n_ops + 1);
+                ratio i = 0;
+                while (i < n_ops) {
+                    ratio ot = next_tok(fd);
+                    if (ot == 0) { z = halt(2); }
+                    z = rset(ops + i, ot);
+                    i = i + 1;
+                }
+            } else {
+                z = halt(2);
+            }
+            ratio hkw = next_tok(fd);
+            ratio thv = next_tok(fd);
+            if (hkw == 0 || kw_HAS_EQ(hkw) == 0 || thv == 0) { z = halt(2); }
+            ratio has_eq = parse_int_or_die(thv);
+            if (has_eq != 0 && has_eq != 1) { z = halt(2); }
+            ratio cL = 0; ratio cR = 0;
+            if (has_eq == 1) {
+                ratio clkw = next_tok(fd);
+                if (clkw == 0 || kw_CLAIM_L(clkw) == 0) { z = halt(2); }
+                if (is_mah == 0) { cL = read_dil_op(fd); } else { cL = read_mah_op(fd, mk); }
+                ratio crkw = next_tok(fd);
+                if (crkw == 0 || kw_CLAIM_R(crkw) == 0) { z = halt(2); }
+                if (is_mah == 0) { cR = read_er(fd); } else { cR = read_rat(fd); }
+            }
+            ratio ekw = next_tok(fd);
+            if (ekw == 0 || kw_END_CLAIM(ekw) == 0) { z = halt(2); }
+
+            ratio c = halloc(9);
+            z = rset(c, cid); z = rset(c + 1, is_mah); z = rset(c + 2, mk);
+            z = rset(c + 3, sname); z = rset(c + 4, n_ops); z = rset(c + 5, ops);
+            z = rset(c + 6, has_eq); z = rset(c + 7, cL); z = rset(c + 8, cR);
+            z = rset(arr + n, c);
+            n = n + 1;
+        }
+    }
+    z = writecell(4, 0, arr);
+    z = writecell(4, 1, n);
+    return n;
+}
+
+ratio find_claim(ratio cid) {
+    ratio arr = cell(4, 0);
+    ratio n = cell(4, 1);
+    ratio i = 0;
+    while (i < n) {
+        ratio c = rget(arr + i);
+        if (str_eq(rget(c), cid) == 1) { return c; }
+        i = i + 1;
+    }
+    return 0;
+}
+
+// ---- Check single DILATION cert ----
+// Return: 0=FAIL, 1=MATCH, 2=DIFF, 3=WORD_ONLY
+ratio check_dil_cert(ratio fd, ratio cert_id, ratio seed_name, ratio num_steps, ratio claim) {
+    ratio res = 1;
+    ratio z = 0;
+    ratio is_ogf = 0;
+    ratio L_seed_trust = 0;
+    ratio R_seed_trust = 0;
+    if (seeds_lookup_dil(seed_name) == 0) {
+        z = eout_FAIL_id(cert_id); z = ep_unknown_seed();
+        res = 0;
+    } else {
+        L_seed_trust = cell(2, 0);
+        R_seed_trust = cell(2, 1);
+        is_ogf = cell(2, 2);
+    }
+
+    ratio expected = halloc(384);
+    ratio n_exp = -1;
+    if (claim == 0) {
+        z = eout_FAIL_id(cert_id); z = ep_missing_claim();
+        res = 0;
+    } else if (rget(claim + 1) != 0 || str_eq(rget(claim + 3), seed_name) == 0) {
+        z = eout_FAIL_id(cert_id); z = ep_claim_mismatch();
+        res = 0;
+    } else if (res == 1) {
+        n_exp = steps_expand_dil(is_ogf, rget(claim + 5), rget(claim + 4), 0, expected);
+        if (n_exp < 0) {
+            z = eout_FAIL_id(cert_id); z = ep_step_derive();
+            res = 0;
+        } else if (n_exp != num_steps) {
+            ratio n_exp2 = steps_expand_dil(is_ogf, rget(claim + 5), rget(claim + 4), 1, expected);
+            if (n_exp2 != num_steps) {
+                z = eout_FAIL_id(cert_id); z = ep_step_cnt();
+                res = 0;
+            } else {
+                n_exp = n_exp2;
+            }
+        }
+    }
+
+    ratio t = next_tok(fd); if (t == 0 || kw_SEED_L(t) == 0) { z = halt(2); }
+    ratio L_cur = read_dil_op(fd);
+    t = next_tok(fd); if (t == 0 || kw_SEED_R(t) == 0) { z = halt(2); }
+    ratio R_cur = read_er(fd);
+
+    if (res == 1) {
+        if (dil_is_zero(L_cur) == 1 || dil_equal(L_cur, L_seed_trust) == 0 || er_equal(R_cur, R_seed_trust) == 0) {
+            z = eout_FAIL_id(cert_id); z = ep_seed_mismatch();
+            res = 0;
+        }
+    }
+
+    ratio s = 0;
+    while (s < num_steps) {
+        t = next_tok(fd); if (t == 0 || kw_STEP(t) == 0) { z = halt(2); }
+        ratio ts = next_tok(fd); if (ts == 0 || parse_int_or_die(ts) != s) { z = halt(2); }
+        ratio op_label = next_tok(fd); if (op_label == 0) { z = halt(2); }
+        t = next_tok(fd); if (t == 0 || kw_B(t) == 0) { z = halt(2); }
+        ratio B = read_dil_op(fd);
+        t = next_tok(fd); if (t == 0 || kw_A(t) == 0) { z = halt(2); }
+        ratio A = read_dil_op(fd);
+        t = next_tok(fd); if (t == 0 || kw_Q(t) == 0) { z = halt(2); }
+        ratio Q = read_dil_op(fd);
+        t = next_tok(fd); if (t == 0 || kw_L_TILDE(t) == 0) { z = halt(2); }
+        ratio L_tilde = read_dil_op(fd);
+        t = next_tok(fd); if (t == 0 || kw_L_NEXT(t) == 0) { z = halt(2); }
+        ratio L_next = read_dil_op(fd);
+        t = next_tok(fd); if (t == 0 || kw_R_NEXT(t) == 0) { z = halt(2); }
+        ratio R_next = read_er(fd);
+        t = next_tok(fd); if (t == 0 || kw_END_STEP(t) == 0) { z = halt(2); }
+
+        if (res == 1) {
+            if (str_eq(op_label, rget(expected + 3 * s)) == 0) {
+                z = eout_FAIL_id(cert_id); z = ep_op_label();
+                res = 0;
+            } else if (dil_equal(B, rget(expected + 3 * s + 1)) == 0) {
+                z = eout_FAIL_id(cert_id); z = ep_B_mismatch();
+                res = 0;
+            } else if (dil_equal(A, rget(expected + 3 * s + 2)) == 0) {
+                z = eout_FAIL_id(cert_id); z = ep_A_mismatch();
+                res = 0;
+            } else if (dil_is_zero(B)==1 || dil_is_zero(A)==1 || dil_is_zero(Q)==1 || dil_is_zero(L_tilde)==1 || dil_is_zero(L_next)==1) {
+                z = eout_FAIL_id(cert_id); z = ep_zero_op();
+                res = 0;
+            } else {
+                if (dil_equal(dil_compose(Q, L_cur), dil_compose(L_tilde, B)) == 0) {
+                    z = eout_FAIL_id(cert_id); z = ep_QL_LB();
+                    res = 0;
+                }
+                if (res == 1 && dil_equal(L_next, dil_compose(L_tilde, A)) == 0) {
+                    z = eout_FAIL_id(cert_id); z = ep_Lnext_LA();
+                    res = 0;
+                }
+                if (res == 1 && er_equal(R_next, dil_apply_er(Q, R_cur)) == 0) {
+                    z = eout_FAIL_id(cert_id); z = ep_Rnext_QR();
+                    res = 0;
+                }
+            }
+        }
+        L_cur = L_next;
+        R_cur = R_next;
+        s = s + 1;
+    }
+
+    t = next_tok(fd); if (t == 0 || kw_FINAL_L(t) == 0) { z = halt(2); }
+    ratio L_final = read_dil_op(fd);
+    t = next_tok(fd); if (t == 0 || kw_FINAL_R(t) == 0) { z = halt(2); }
+    ratio R_final = read_er(fd);
+    t = next_tok(fd); if (t == 0 || kw_END_CERT(t) == 0) { z = halt(2); }
+
+    if (res == 1) {
+        if (dil_equal(L_final, L_cur) == 0 || er_equal(R_final, R_cur) == 0) {
+            z = eout_FAIL_id(cert_id); z = ep_final_mismatch();
+            res = 0;
+        }
+    }
+    if (res == 1) {
+        if (rget(claim + 6) == 1) {
+            if (dil_eq_up_to_scalar(L_final, R_final, rget(claim + 7), rget(claim + 8)) == 1) {
+                res = 1;
+            } else {
+                res = 2;
+            }
+        } else {
+            res = 3;
+        }
+    }
+    return res;
+}
+
+// ---- Check single MAHLER cert ----
+ratio check_mah_cert(ratio fd, ratio cert_id, ratio k, ratio seed_name, ratio num_steps, ratio claim) {
+    ratio res = 1;
+    ratio z = 0;
+    ratio L_seed_trust = 0;
+    ratio R_seed_trust = 0;
+    if (seeds_lookup_mah(seed_name, k) == 0) {
+        z = eout_FAIL_id(cert_id); z = ep_unknown_seed();
+        res = 0;
+    } else {
+        L_seed_trust = cell(2, 0);
+        R_seed_trust = cell(2, 1);
+    }
+
+    ratio expected = halloc(384);
+    ratio n_exp = -1;
+    if (claim == 0) {
+        z = eout_FAIL_id(cert_id); z = ep_missing_claim();
+        res = 0;
+    } else if (rget(claim + 1) != 1 || rget(claim + 2) != k || str_eq(rget(claim + 3), seed_name) == 0) {
+        z = eout_FAIL_id(cert_id); z = ep_claim_mismatch();
+        res = 0;
+    } else if (res == 1) {
+        n_exp = steps_expand_mah(k, rget(claim + 5), rget(claim + 4), expected);
+        if (n_exp < 0) {
+            z = eout_FAIL_id(cert_id); z = ep_step_derive();
+            res = 0;
+        } else if (n_exp != num_steps) {
+            z = eout_FAIL_id(cert_id); z = ep_step_cnt();
+            res = 0;
+        }
+    }
+
+    ratio t = next_tok(fd); if (t == 0 || kw_SEED_L(t) == 0) { z = halt(2); }
+    ratio L_cur = read_mah_op(fd, k);
+    t = next_tok(fd); if (t == 0 || kw_SEED_R(t) == 0) { z = halt(2); }
+    ratio R_cur = read_rat(fd);
+
+    if (res == 1) {
+        if (mah_is_zero(L_cur) == 1 || mah_equal(L_cur, L_seed_trust) == 0 || rat_equal(R_cur, R_seed_trust) == 0) {
+            z = eout_FAIL_id(cert_id); z = ep_seed_mismatch();
+            res = 0;
+        }
+    }
+
+    ratio s = 0;
+    while (s < num_steps) {
+        t = next_tok(fd); if (t == 0 || kw_STEP(t) == 0) { z = halt(2); }
+        ratio ts = next_tok(fd); if (ts == 0 || parse_int_or_die(ts) != s) { z = halt(2); }
+        ratio op_label = next_tok(fd); if (op_label == 0) { z = halt(2); }
+        t = next_tok(fd); if (t == 0 || kw_B(t) == 0) { z = halt(2); }
+        ratio B = read_mah_op(fd, k);
+        t = next_tok(fd); if (t == 0 || kw_A(t) == 0) { z = halt(2); }
+        ratio A = read_mah_op(fd, k);
+        t = next_tok(fd); if (t == 0 || kw_Q(t) == 0) { z = halt(2); }
+        ratio Q = read_mah_op(fd, k);
+        t = next_tok(fd); if (t == 0 || kw_L_TILDE(t) == 0) { z = halt(2); }
+        ratio L_tilde = read_mah_op(fd, k);
+        t = next_tok(fd); if (t == 0 || kw_L_NEXT(t) == 0) { z = halt(2); }
+        ratio L_next = read_mah_op(fd, k);
+        t = next_tok(fd); if (t == 0 || kw_R_NEXT(t) == 0) { z = halt(2); }
+        ratio R_next = read_rat(fd);
+        t = next_tok(fd); if (t == 0 || kw_END_STEP(t) == 0) { z = halt(2); }
+
+        if (res == 1) {
+            if (str_eq(op_label, rget(expected + 3 * s)) == 0) {
+                z = eout_FAIL_id(cert_id); z = ep_op_label();
+                res = 0;
+            } else if (mah_equal(B, rget(expected + 3 * s + 1)) == 0) {
+                z = eout_FAIL_id(cert_id); z = ep_B_mismatch();
+                res = 0;
+            } else if (mah_equal(A, rget(expected + 3 * s + 2)) == 0) {
+                z = eout_FAIL_id(cert_id); z = ep_A_mismatch();
+                res = 0;
+            } else if (mah_is_zero(B)==1 || mah_is_zero(A)==1 || mah_is_zero(Q)==1 || mah_is_zero(L_tilde)==1 || mah_is_zero(L_next)==1) {
+                z = eout_FAIL_id(cert_id); z = ep_zero_op();
+                res = 0;
+            } else {
+                if (mah_equal(mah_compose(Q, L_cur), mah_compose(L_tilde, B)) == 0) {
+                    z = eout_FAIL_id(cert_id); z = ep_QL_LB();
+                    res = 0;
+                }
+                if (res == 1 && mah_equal(L_next, mah_compose(L_tilde, A)) == 0) {
+                    z = eout_FAIL_id(cert_id); z = ep_Lnext_LA();
+                    res = 0;
+                }
+                if (res == 1 && rat_equal(R_next, mah_apply_rat(Q, R_cur)) == 0) {
+                    z = eout_FAIL_id(cert_id); z = ep_Rnext_QR();
+                    res = 0;
+                }
+            }
+        }
+        L_cur = L_next;
+        R_cur = R_next;
+        s = s + 1;
+    }
+
+    t = next_tok(fd); if (t == 0 || kw_FINAL_L(t) == 0) { z = halt(2); }
+    ratio L_final = read_mah_op(fd, k);
+    t = next_tok(fd); if (t == 0 || kw_FINAL_R(t) == 0) { z = halt(2); }
+    ratio R_final = read_rat(fd);
+    t = next_tok(fd); if (t == 0 || kw_END_CERT(t) == 0) { z = halt(2); }
+
+    if (res == 1) {
+        if (mah_equal(L_final, L_cur) == 0 || rat_equal(R_final, R_cur) == 0) {
+            z = eout_FAIL_id(cert_id); z = ep_final_mismatch();
+            res = 0;
+        }
+    }
+    if (res == 1) {
+        if (rget(claim + 6) == 1) {
+            if (mah_eq_up_to_scalar(L_final, R_final, rget(claim + 7), rget(claim + 8)) == 1) {
+                res = 1;
+            } else {
+                res = 2;
+            }
+        } else {
+            res = 3;
+        }
+    }
+    return res;
+}
+
+// ---- Main entry ----
+ratio z0 = writecell(0, 0, 1); // heap_top starts at 1
+ratio nargc = argc();
+ratio require_match = 0;
+ratio argi = 1;
+ratio parsing_flags = 1;
+while (argi < nargc && parsing_flags == 1) {
+    ratio a = str_from_arg(argi);
+    if (kw_flag_v(a) == 1) {
+        argi = argi + 1;
+    } else if (kw_flag_req(a) == 1) {
+        require_match = 1;
+        argi = argi + 1;
+    } else {
+        parsing_flags = 0;
+    }
+}
+ratio rem = nargc - argi;
+if (rem <= 0 || rem != floor(rem / 2) * 2) {
+    ratio z = halt(2);
+}
+
+ratio tot_total = 0;
+ratio tot_match = 0;
+ratio tot_diff  = 0;
+ratio tot_noeq  = 0;
+ratio tot_fail  = 0;
+
+ratio p = argi;
+while (p < nargc) {
+    ratio z = writecell(0, 0, 1);
+    z = rclear(1);
+
+    ratio cert_path_str = str_from_arg(p);
+    ratio fcl = open_file(p + 1);
+    if (fcl < 0) { z = halt(2); }
+    ratio nclaims = load_claims(fcl);
+    z = close_file(fcl);
+
+    ratio fc = open_file(p);
+    if (fc < 0) { z = halt(2); }
+
+    ratio cert_mark = cell(0, 0);
+    ratio f_total = 0; ratio f_match = 0; ratio f_diff = 0; ratio f_noeq = 0; ratio f_fail = 0;
+
+    ratio reading_certs = 1;
+    while (reading_certs == 1) {
+        z = writecell(0, 0, cert_mark);
+        z = rclear(cert_mark);
+        ratio tok = next_tok(fc);
+        if (tok == 0) {
+            reading_certs = 0;
+        } else {
+            if (kw_CERT(tok) == 0) { z = halt(2); }
+            ratio cert_id = next_tok(fc);
+            ratio mode = next_tok(fc);
+            if (cert_id == 0 || mode == 0) { z = halt(2); }
+            ratio claim = find_claim(cert_id);
+            ratio res = 0;
+            if (kw_DILATION(mode) == 1) {
+                ratio sname = next_tok(fc);
+                ratio tns = next_tok(fc);
+                if (sname == 0 || tns == 0) { z = halt(2); }
+                ratio ns = parse_int_or_die(tns);
+                if (ns < 0) { z = halt(2); }
+                res = check_dil_cert(fc, cert_id, sname, ns, claim);
+            } else if (kw_MAHLER(mode) == 1) {
+                ratio tk = next_tok(fc);
+                ratio sname = next_tok(fc);
+                ratio tns = next_tok(fc);
+                if (tk == 0 || sname == 0 || tns == 0) { z = halt(2); }
+                ratio mk = parse_int_or_die(tk);
+                ratio ns = parse_int_or_die(tns);
+                if (mk < 2 || ns < 0) { z = halt(2); }
+                res = check_mah_cert(fc, cert_id, mk, sname, ns, claim);
+            } else {
+                z = halt(2);
+            }
+
+            f_total = f_total + 1; tot_total = tot_total + 1;
+            if (res == 1) { f_match = f_match + 1; tot_match = tot_match + 1; }
+            else if (res == 2) {
+                f_diff = f_diff + 1; tot_diff = tot_diff + 1;
+                if (require_match == 1) {
+                    z = eout_FAIL_id(cert_id); z = ep_claim_diff();
+                    f_fail = f_fail + 1; tot_fail = tot_fail + 1;
+                }
+            } else if (res == 3) { f_noeq = f_noeq + 1; tot_noeq = tot_noeq + 1; }
+            else { f_fail = f_fail + 1; tot_fail = tot_fail + 1; }
+        }
+    }
+    z = close_file(fc);
+
+    // FILE <path:30> total=<n:4> | MATCH=<m:4> DIFF=<d:4> WORD_ONLY=<w:4> | FAILED=<f>
+    z = p_FILE_();
+    ratio plen = print_str_fd(cert_path_str, 0);
+    if (plen < 30) { z = puts_space(30 - plen); }
+    z = p_total_(); z = print_int_pad(f_total, 4);
+    z = p_bar_MATCH_(); z = print_int_pad(f_match, 4);
+    z = p_DIFF_(); z = print_int_pad(f_diff, 4);
+    z = p_WORD_ONLY_(); z = print_int_pad(f_noeq, 4);
+    z = p_bar_FAILED_(); z = print_raw(f_fail); z = put_byte(10);
+    z = syncout(0);
+
+    p = p + 2;
+}
+
+ratio zf = p_TOTAL_(); zf = print_raw(tot_total);
+zf = p_checked_MATCH_(); zf = print_raw(tot_match);
+zf = p_DIFF_(); zf = print_raw(tot_diff);
+zf = p_WORD_ONLY_(); zf = print_raw(tot_noeq);
+zf = p_bar_FAILED_(); zf = print_raw(tot_fail); zf = put_byte(10);
+
+if (tot_fail == 0 && tot_total > 0) {
+    ratio zh = halt(0);
+}
+ratio zh2 = halt(1);

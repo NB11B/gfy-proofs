@@ -1,0 +1,2944 @@
+CLAIM conf_000__S_2/3(takagi_egf) DILATION takagi_egf
+  WORD_RAW S_2/3(takagi_egf)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_001__S_2/3(takagi_ogf) DILATION takagi_ogf
+  WORD_RAW S_2/3(takagi_ogf)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_002__D(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_003__D(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_004__D(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_005__D(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_006__D(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_007__D(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_008__D(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_009__D(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_010__D(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_011__D(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_012__D(Mx(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(Mx(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_013__D(Mx(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(Mx(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_014__D(Mx(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(Mx(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_015__D(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_016__D(S_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(S_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_017__D(S_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(S_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_018__D(S_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(S_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_019__D(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_020__D(S_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(S_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_021__D(S_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(S_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_022__D(S_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(S_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_023__D(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_024__D(S_2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(S_2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_025__D(S_2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(S_2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_026__D(S_2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(S_2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_027__D(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_028__D(S_2/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(S_2/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_029__D(S_2/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(S_2/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_030__D(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_031__D(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_032__D(S_3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW D(S_3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_033__D(S_3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW D(S_3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_034__D(S_3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW D(S_3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_035__D(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW D(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_036__Fix(cantor_egf_J) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_037__Fix(cantor_egf_J2) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_038__Fix(takagi_egf_J) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_039__Fix(takagi_egf_J2) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_040__Fix(takagi_ogf_J) DILATION takagi_ogf
+  WORD_RAW Fix(takagi_ogf; J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_041__Fix(takagi_ogf_Mx) DILATION takagi_ogf
+  WORD_RAW Fix(takagi_ogf; Mx)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_042__H(J(cantor_egf)) DILATION cantor_egf
+  WORD_RAW H(J(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_043__H(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW H(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_044__H(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW H(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_045__H(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW H(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_046__H(J12(cantor_egf)) DILATION cantor_egf
+  WORD_RAW H(J12(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_047__H(J12(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW H(J12(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_048__H(J12(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW H(J12(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_049__H(J13(cantor_egf)) DILATION cantor_egf
+  WORD_RAW H(J13(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_050__H(J13(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW H(J13(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_051__H(J13(takagi_egf)) DILATION takagi_egf
+  WORD_RAW H(J13(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_052__H(J13(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW H(J13(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_053__H(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW H(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_054__H(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW H(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_055__H(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW H(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_056__H(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW H(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_057__H(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW H(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_058__H(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW H(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_059__H(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW H(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_060__H(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW H(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_061__H(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW H(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_062__H(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW H(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_063__H(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW H(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_064__J(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_065__J(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_066__J(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_067__J(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_068__J(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_069__J(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_070__J(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_071__J(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_072__J(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_073__J(Mx(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J(Mx(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_074__J(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_075__J(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_076__J(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_077__J(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_078__J(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_079__J(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_080__J(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_081__J12(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J12(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_082__J12(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J12(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_083__J12(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_084__J12(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J12(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_085__J12(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J12(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_086__J12(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_087__J12(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J12(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_088__J12(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J12(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_089__J12(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J12(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_090__J12(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_091__J12(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J12(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_092__J12(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J12(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_093__J12(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_094__J12(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J12(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_095__J12(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J12(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_096__J12(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_097__J12(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_098__J12(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_099__J12(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_100__J12(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_101__J12(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J12(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_102__J12(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_103__J12(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J12(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_104__J13(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J13(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_105__J13(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J13(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_106__J13(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_107__J13(J(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J13(J(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_108__J13(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J13(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_109__J13(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J13(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_110__J13(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_111__J13(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J13(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_112__J13(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J13(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_113__J13(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J13(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_114__J13(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_115__J13(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J13(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_116__J13(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J13(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_117__J13(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J13(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_118__J13(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_119__J13(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J13(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_120__J13(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J13(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_121__J13(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J13(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_122__J13(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_123__J13(Mx(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J13(Mx(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_124__J13(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_125__J13(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_126__J13(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_127__J13(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_128__J13(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J13(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_129__J13(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_130__J13(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J13(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_131__J2(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_132__J2(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_133__J2(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_134__J2(J(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(J(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_135__J2(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_136__J2(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_137__J2(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_138__J2(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_139__J2(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_140__J2(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_141__J2(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_142__J2(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_143__J2(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_144__J2(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_145__J2(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_146__J2(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_147__J2(Mx(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(Mx(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_148__J2(Mx(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(Mx(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_149__J2(Mx(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(Mx(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_150__J2(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_151__J2(S_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(S_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_152__J2(S_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(S_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_153__J2(S_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(S_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_154__J2(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_155__J2(S_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(S_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_156__J2(S_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(S_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_157__J2(S_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(S_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_158__J2(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_159__J2(S_2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(S_2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_160__J2(S_2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(S_2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_161__J2(S_2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(S_2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_162__J2(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_163__J2(S_2/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(S_2/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_164__J2(S_2/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(S_2/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_165__J2(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_166__J2(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_167__J2(S_3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW J2(S_3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_168__J2(S_3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW J2(S_3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_169__J2(S_3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW J2(S_3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_170__J2(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW J2(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_171__Jq_1/2(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/2(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_172__Jq_1/2(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_173__Jq_1/2(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/2(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_174__Jq_1/2(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_175__Jq_1/2(J(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/2(J(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_176__Jq_1/2(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_177__Jq_1/2(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/2(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_178__Jq_1/2(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_179__Jq_1/2(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/2(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_180__Jq_1/2(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_181__Jq_1/2(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/2(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_182__Jq_1/2(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_183__Jq_1/2(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_184__Jq_1/2(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_185__Jq_1/2(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_186__Jq_1/2(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_187__Jq_1/2(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_188__Jq_1/2(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_189__Jq_1/2(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_190__Jq_1/2(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_191__Jq_1/2(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_192__Jq_1/2(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_193__Jq_1/2(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_194__Jq_1/2(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_195__Jq_1/2(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_196__Jq_1/2(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_197__Jq_1/2(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_198__Jq_1/3(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/3(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_199__Jq_1/3(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/3(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_200__Jq_1/3(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/3(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_201__Jq_1/3(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_202__Jq_1/3(J(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/3(J(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_203__Jq_1/3(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/3(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_204__Jq_1/3(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/3(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_205__Jq_1/3(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_206__Jq_1/3(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/3(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_207__Jq_1/3(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/3(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_208__Jq_1/3(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/3(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_209__Jq_1/3(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/3(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_210__Jq_1/3(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/3(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_211__Jq_1/3(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/3(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_212__Jq_1/3(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_213__Jq_1/3(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Jq_1/3(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_214__Jq_1/3(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/3(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_215__Jq_1/3(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/3(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_216__Jq_1/3(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_217__Jq_1/3(Mx(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Jq_1/3(Mx(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_218__Jq_1/3(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_219__Jq_1/3(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_220__Jq_1/3(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_221__Jq_1/3(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Jq_1/3(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_222__Jq_1/3(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_223__Jq_1/3(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Jq_1/3(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_224__Mx(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_225__Mx(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_226__Mx(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_227__Mx(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_228__Mx(J(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(J(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_229__Mx(J(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(J(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_230__Mx(J(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(J(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_231__Mx(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_232__Mx(J12(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(J12(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_233__Mx(J12(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(J12(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_234__Mx(J12(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(J12(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_235__Mx(J12(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(J12(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_236__Mx(J13(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(J13(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_237__Mx(J13(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(J13(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_238__Mx(J13(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(J13(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_239__Mx(J13(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(J13(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_240__Mx(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_241__Mx(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_242__Mx(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_243__Mx(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_244__Mx(Jq_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(Jq_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_245__Mx(Jq_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(Jq_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_246__Mx(Jq_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(Jq_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_247__Mx(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_248__Mx(Jq_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW Mx(Jq_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_249__Mx(Jq_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(Jq_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_250__Mx(Jq_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(Jq_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_251__Mx(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_252__Mx(Mx(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW Mx(Mx(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_253__Mx(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_254__Mx(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_255__Mx(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_256__Mx(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_257__Mx(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW Mx(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_258__Mx(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_259__Mx(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW Mx(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_260__S_1/2(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/2(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_261__S_1/2(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/2(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_262__S_1/2(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/2(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_263__S_1/2(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_264__S_1/2(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_265__S_1/2(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/2(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_266__S_1/2(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/2(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_267__S_1/2(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/2(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_268__S_1/2(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_269__S_1/2(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_270__S_1/2(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_271__S_1/2(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_272__S_1/2(S_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/2(S_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_273__S_1/2(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_274__S_1/2(S_3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/2(S_3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_275__S_1/2(S_3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/2(S_3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_276__S_1/2(S_3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/2(S_3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_277__S_1/2(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/2(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_278__S_1/3(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/3(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_279__S_1/3(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/3(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_280__S_1/3(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/3(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_281__S_1/3(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_282__S_1/3(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_283__S_1/3(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/3(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_284__S_1/3(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/3(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_285__S_1/3(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/3(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_286__S_1/3(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_287__S_1/3(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_288__S_1/3(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_289__S_1/3(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_290__S_1/3(S_1/2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/3(S_1/2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_291__S_1/3(S_1/2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/3(S_1/2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_292__S_1/3(S_1/2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/3(S_1/2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_293__S_1/3(S_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(S_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_294__S_1/3(S_1/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/3(S_1/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_295__S_1/3(S_1/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/3(S_1/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_296__S_1/3(S_1/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/3(S_1/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_297__S_1/3(S_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(S_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_298__S_1/3(S_2/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_1/3(S_2/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_299__S_1/3(S_2/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_1/3(S_2/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_300__S_1/3(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_1/3(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_301__S_1/3(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_1/3(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_302__S_2(D(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_2(D(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_303__S_2(D(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_2(D(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_304__S_2(D(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_2(D(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_305__S_2(D(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(D(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_306__S_2(J(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(J(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_307__S_2(J2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_2(J2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_308__S_2(J2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_2(J2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_309__S_2(J2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_2(J2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_310__S_2(J2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(J2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_311__S_2(Jq_1/2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(Jq_1/2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_312__S_2(Jq_1/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(Jq_1/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_313__S_2(Mx(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(Mx(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_314__S_2(S_2(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_2(S_2(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_315__S_2(S_2(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_2(S_2(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_316__S_2(S_2(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_2(S_2(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_317__S_2(S_2(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(S_2(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_318__S_2(S_2/3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_2(S_2/3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_319__S_2(S_2/3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_2(S_2/3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_320__S_2(S_2/3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_2(S_2/3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_321__S_2(S_2/3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(S_2/3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_322__S_2(S_3(cantor_egf)) DILATION cantor_egf
+  WORD_RAW S_2(S_3(cantor_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_323__S_2(S_3(cantor_ogf)) DILATION cantor_ogf
+  WORD_RAW S_2(S_3(cantor_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_324__S_2(S_3(takagi_egf)) DILATION takagi_egf
+  WORD_RAW S_2(S_3(takagi_egf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_325__S_2(S_3(takagi_ogf)) DILATION takagi_ogf
+  WORD_RAW S_2(S_3(takagi_ogf))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_326__Fix(cantor_egf_H_J) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; H∘J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_327__Fix(cantor_egf_J2_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J2∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_328__Fix(cantor_egf_J2_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J2∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_329__Fix(cantor_egf_J_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_330__Fix(cantor_egf_J_S_2) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J∘S_2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_331__Fix(cantor_egf_J_S_2/3) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J∘S_2/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_332__Fix(cantor_egf_Mx_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; Mx∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_333__Fix(cantor_egf_Mx_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; Mx∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_334__Fix(cantor_ogf_Jq_1/2_S_1/2) DILATION cantor_ogf
+  WORD_RAW Fix(cantor_ogf; Jq_1/2∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_335__Fix(cantor_ogf_Mx_S_1/3) DILATION cantor_ogf
+  WORD_RAW Fix(cantor_ogf; Mx∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_336__Fix(takagi_egf_H_J) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; H∘J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_337__Fix(takagi_egf_J_S_1/2) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_338__Fix(takagi_egf_J_S_1/3) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_339__Fix(takagi_egf_J_S_2/3) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J∘S_2/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_340__Fix(takagi_egf_Mx_S_1/2) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; Mx∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_341__H(H(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(H(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_342__H(H(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(H(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_343__H(H(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(H(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_344__H(H(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(H(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_345__H(H(J12(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(H(J12(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_346__H(H(J12(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(H(J12(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_347__H(H(J12(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(H(J12(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_348__H(H(J12(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(H(J12(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_349__H(H(J13(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(H(J13(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_350__H(H(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(H(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_351__H(H(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(H(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_352__H(H(J13(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(H(J13(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_353__H(H(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(H(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_354__H(H(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(H(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_355__H(H(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(H(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_356__H(H(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(H(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_357__H(J(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_358__H(J(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_359__H(J(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_360__H(J12(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J12(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_361__H(J12(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J12(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_362__H(J12(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J12(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_363__H(J12(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J12(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_364__H(J12(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J12(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_365__H(J12(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J12(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_366__H(J12(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J12(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_367__H(J12(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J12(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_368__H(J12(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J12(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_369__H(J12(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J12(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_370__H(J12(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J12(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_371__H(J12(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J12(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_372__H(J13(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J13(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_373__H(J13(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J13(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_374__H(J13(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J13(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_375__H(J13(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J13(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_376__H(J13(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J13(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_377__H(J13(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J13(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_378__H(J13(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J13(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_379__H(J13(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J13(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_380__H(J13(J12(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J13(J12(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_381__H(J13(J12(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J13(J12(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_382__H(J13(J12(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J13(J12(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_383__H(J13(J13(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J13(J13(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_384__H(J13(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J13(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_385__H(J13(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J13(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_386__H(J13(J13(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J13(J13(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_387__H(J13(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J13(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_388__H(J13(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J13(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_389__H(J13(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J13(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_390__H(J13(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J13(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_391__H(J2(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J2(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_392__H(J2(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J2(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_393__H(J2(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J2(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_394__H(J2(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(J2(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_395__H(J2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_396__H(J2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(J2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_397__H(J2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_398__H(J2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(J2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_399__H(J2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(J2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_400__H(Jq_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(Jq_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_401__H(Jq_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(Jq_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_402__H(Jq_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(Jq_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_403__H(Jq_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(Jq_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_404__H(Jq_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(Jq_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_405__H(Jq_1/2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(Jq_1/2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_406__H(Jq_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(Jq_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_407__H(Jq_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(Jq_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_408__H(Jq_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(Jq_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_409__H(Jq_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(Jq_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_410__H(Jq_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(Jq_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_411__H(Jq_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(Jq_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_412__H(Jq_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(Jq_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_413__H(S_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(S_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_414__H(S_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(S_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_415__H(S_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(S_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_416__H(S_1/3(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(S_1/3(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_417__H(S_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(S_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_418__H(S_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(S_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_419__H(S_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(S_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_420__H(S_2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(S_2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_421__H(S_2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(S_2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_422__H(S_2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(S_2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_423__H(S_2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW H(S_2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_424__H(S_2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW H(S_2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_425__H(S_2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW H(S_2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_426__H(S_2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW H(S_2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_427__J(H(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(H(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_428__J(H(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(H(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_429__J(H(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(H(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_430__J(H(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(H(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_431__J(H(J12(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(H(J12(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_432__J(H(J12(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(H(J12(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_433__J(H(J12(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(H(J12(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_434__J(H(J12(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(H(J12(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_435__J(H(J13(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(H(J13(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_436__J(H(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(H(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_437__J(H(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(H(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_438__J(H(J13(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(H(J13(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_439__J(H(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(H(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_440__J(H(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(H(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_441__J(H(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(H(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_442__J(J13(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(J13(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_443__J(J13(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(J13(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_444__J(J13(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(J13(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_445__J(J13(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(J13(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_446__J(J13(J13(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(J13(J13(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_447__J(J13(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(J13(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_448__J(J13(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(J13(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_449__J(J13(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(J13(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_450__J(J13(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(J13(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_451__J(J2(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(J2(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_452__J(J2(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(J2(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_453__J(J2(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(J2(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_454__J(J2(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(J2(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_455__J(J2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(J2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_456__J(J2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(J2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_457__J(Jq_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Jq_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_458__J(Jq_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Jq_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_459__J(Jq_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Jq_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_460__J(Jq_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(Jq_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_461__J(Jq_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Jq_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_462__J(Jq_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Jq_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_463__J(Jq_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Jq_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_464__J(Jq_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Jq_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_465__J(Jq_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Jq_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_466__J(Jq_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Jq_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_467__J(Jq_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Jq_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_468__J(Jq_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Jq_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_469__J(Mx(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Mx(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_470__J(Mx(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Mx(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_471__J(Mx(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Mx(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_472__J(Mx(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(Mx(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_473__J(Mx(J12(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Mx(J12(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_474__J(Mx(J12(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Mx(J12(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_475__J(Mx(J12(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Mx(J12(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_476__J(Mx(J13(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Mx(J13(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_477__J(Mx(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Mx(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_478__J(Mx(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Mx(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_479__J(Mx(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(Mx(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_480__J(Mx(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(Mx(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_481__J(Mx(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(Mx(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_482__J(Mx(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(Mx(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_483__J(S_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(S_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_484__J(S_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(S_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_485__J(S_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(S_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_486__J(S_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(S_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_487__J(S_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(S_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_488__J(S_1/2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(S_1/2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_489__J(S_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(S_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_490__J(S_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(S_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_491__J(S_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(S_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_492__J(S_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(S_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_493__J(S_1/3(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(S_1/3(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_494__J(S_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(S_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_495__J(S_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(S_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_496__J(S_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(S_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_497__J(S_2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(S_2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_498__J(S_2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(S_2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_499__J(S_2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(S_2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_500__J(S_2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J(S_2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_501__J(S_2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J(S_2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_502__J(S_2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J(S_2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_503__J(S_2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J(S_2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_504__J12(H(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(H(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_505__J12(H(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(H(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_506__J12(H(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(H(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_507__J12(H(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(H(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_508__J12(H(J12(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(H(J12(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_509__J12(H(J12(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(H(J12(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_510__J12(H(J12(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(H(J12(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_511__J12(H(J12(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(H(J12(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_512__J12(H(J13(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(H(J13(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_513__J12(H(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(H(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_514__J12(H(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(H(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_515__J12(H(J13(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(H(J13(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_516__J12(H(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(H(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_517__J12(H(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(H(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_518__J12(H(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(H(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_519__J12(H(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(H(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_520__J12(J(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_521__J12(J(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_522__J12(J(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(J(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_523__J12(J13(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(J13(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_524__J12(J13(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J13(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_525__J12(J13(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J13(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_526__J12(J13(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(J13(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_527__J12(J13(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(J13(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_528__J12(J13(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J13(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_529__J12(J13(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J13(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_530__J12(J13(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(J13(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_531__J12(J13(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J13(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_532__J12(J13(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J13(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_533__J12(J13(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(J13(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_534__J12(J13(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J13(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_535__J12(J13(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J13(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_536__J12(J13(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(J13(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_537__J12(J2(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(J2(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_538__J12(J2(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J2(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_539__J12(J2(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J2(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_540__J12(J2(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(J2(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_541__J12(J2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(J2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_542__J12(J2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_543__J12(J2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_544__J12(J2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(J2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_545__J12(J2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(J2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_546__J12(J2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(J2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_547__J12(J2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(J2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_548__J12(Jq_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Jq_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_549__J12(Jq_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Jq_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_550__J12(Jq_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Jq_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_551__J12(Jq_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(Jq_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_552__J12(Jq_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Jq_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_553__J12(Jq_1/2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Jq_1/2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_554__J12(Jq_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Jq_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_555__J12(Jq_1/2(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(Jq_1/2(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_556__J12(Jq_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Jq_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_557__J12(Jq_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Jq_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_558__J12(Jq_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Jq_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_559__J12(Jq_1/3(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(Jq_1/3(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_560__J12(Jq_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Jq_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_561__J12(Jq_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Jq_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_562__J12(Jq_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Jq_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_563__J12(Mx(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Mx(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_564__J12(Mx(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Mx(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_565__J12(Mx(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Mx(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_566__J12(Mx(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(Mx(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_567__J12(Mx(J12(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Mx(J12(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_568__J12(Mx(J12(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Mx(J12(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_569__J12(Mx(J13(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Mx(J13(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_570__J12(Mx(J13(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Mx(J13(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_571__J12(Mx(J13(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Mx(J13(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_572__J12(Mx(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(Mx(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_573__J12(Mx(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(Mx(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_574__J12(Mx(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(Mx(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_575__J12(Mx(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(Mx(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_576__J12(S_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(S_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_577__J12(S_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(S_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_578__J12(S_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(S_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_579__J12(S_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(S_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_580__J12(S_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(S_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_581__J12(S_1/2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(S_1/2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_582__J12(S_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(S_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_583__J12(S_1/2(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(S_1/2(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_584__J12(S_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(S_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_585__J12(S_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(S_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_586__J12(S_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(S_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_587__J12(S_1/3(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(S_1/3(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_588__J12(S_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(S_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_589__J12(S_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(S_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_590__J12(S_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(S_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_591__J12(S_1/3(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(S_1/3(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_592__J12(S_2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(S_2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_593__J12(S_2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(S_2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_594__J12(S_2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(S_2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_595__J12(S_2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(S_2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_596__J12(S_2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW J12(S_2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_597__J12(S_2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW J12(S_2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_598__J12(S_2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW J12(S_2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_599__J12(S_2(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW J12(S_2(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_600__Jq_1/2(H(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(H(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_601__Jq_1/2(H(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(H(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_602__Jq_1/2(H(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(H(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_603__Jq_1/2(H(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(H(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_604__Jq_1/2(H(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(H(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_605__Jq_1/2(H(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(H(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_606__Jq_1/2(H(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(H(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_607__Jq_1/2(J(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(J(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_608__Jq_1/2(J(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(J(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_609__Jq_1/2(J(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(J(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_610__Jq_1/2(J2(D(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(J2(D(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_611__Jq_1/2(J2(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(J2(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_612__Jq_1/2(J2(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(J2(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_613__Jq_1/2(J2(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(J2(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_614__Jq_1/2(J2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(J2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_615__Jq_1/2(J2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(J2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_616__Jq_1/2(J2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(J2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_617__Jq_1/2(J2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(J2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_618__Jq_1/2(Jq_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Jq_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_619__Jq_1/2(Jq_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(Jq_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_620__Jq_1/2(Jq_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Jq_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_621__Jq_1/2(Jq_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(Jq_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_622__Jq_1/2(Jq_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Jq_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_623__Jq_1/2(Jq_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Jq_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_624__Jq_1/2(Jq_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Jq_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_625__Jq_1/2(Jq_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Jq_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_626__Jq_1/2(Jq_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Jq_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_627__Jq_1/2(Jq_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Jq_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_628__Jq_1/2(Mx(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Mx(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_629__Jq_1/2(Mx(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Mx(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_630__Jq_1/2(Mx(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(Mx(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_631__Jq_1/2(Mx(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(Mx(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_632__Jq_1/2(Mx(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(Mx(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_633__Jq_1/2(Mx(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(Mx(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_634__Jq_1/2(Mx(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(Mx(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_635__Jq_1/2(S_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(S_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_636__Jq_1/2(S_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(S_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_637__Jq_1/2(S_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_638__Jq_1/2(S_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_639__Jq_1/2(S_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(S_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_640__Jq_1/2(S_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_641__Jq_1/2(S_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(S_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_642__Jq_1/2(S_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(S_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_643__Jq_1/2(S_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_644__Jq_1/2(S_1/3(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_1/3(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_645__Jq_1/2(S_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(S_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_646__Jq_1/2(S_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_647__Jq_1/2(S_2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(S_2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_648__Jq_1/2(S_2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW Jq_1/2(S_2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_649__Jq_1/2(S_2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_650__Jq_1/2(S_2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW Jq_1/2(S_2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_651__Jq_1/2(S_2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW Jq_1/2(S_2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_652__Jq_1/2(S_2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW Jq_1/2(S_2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_653__S_1/2(H(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(H(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_654__S_1/2(H(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(H(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_655__S_1/2(H(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(H(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_656__S_1/2(H(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(H(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_657__S_1/2(H(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(H(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_658__S_1/2(H(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(H(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_659__S_1/2(H(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(H(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_660__S_1/2(J(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(J(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_661__S_1/2(J(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(J(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_662__S_1/2(J2(D(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(J2(D(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_663__S_1/2(J2(D(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(J2(D(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_664__S_1/2(J2(D(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(J2(D(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_665__S_1/2(J2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(J2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_666__S_1/2(J2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(J2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_667__S_1/2(J2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(J2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_668__S_1/2(J2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(J2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_669__S_1/2(J2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(J2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_670__S_1/2(Jq_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(Jq_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_671__S_1/2(Jq_1/2(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(Jq_1/2(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_672__S_1/2(Jq_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(Jq_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_673__S_1/2(Jq_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(Jq_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_674__S_1/2(Jq_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(Jq_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_675__S_1/2(Jq_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(Jq_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_676__S_1/2(Jq_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(Jq_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_677__S_1/2(Jq_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(Jq_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_678__S_1/2(Jq_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(Jq_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_679__S_1/2(Jq_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(Jq_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_680__S_1/2(Jq_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(Jq_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_681__S_1/2(Jq_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(Jq_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_682__S_1/2(Mx(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(Mx(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_683__S_1/2(Mx(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(Mx(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_684__S_1/2(Mx(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(Mx(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_685__S_1/2(Mx(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(Mx(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_686__S_1/2(Mx(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(Mx(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_687__S_1/2(Mx(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(Mx(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_688__S_1/2(Mx(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(Mx(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_689__S_1/2(S_1/2(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(S_1/2(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_690__S_1/2(S_1/2(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(S_1/2(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_691__S_1/2(S_1/2(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(S_1/2(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_692__S_1/2(S_1/2(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(S_1/2(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_693__S_1/2(S_1/2(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(S_1/2(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_694__S_1/2(S_1/2(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(S_1/2(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_695__S_1/2(S_1/2(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(S_1/2(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_696__S_1/2(S_1/3(J(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(S_1/3(J(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_697__S_1/2(S_1/3(J(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(S_1/3(J(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_698__S_1/2(S_1/3(J(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(S_1/3(J(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_699__S_1/2(S_1/3(J(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(S_1/3(J(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_700__S_1/2(S_1/3(J2(cantor_egf))) DILATION cantor_egf
+  WORD_RAW S_1/2(S_1/3(J2(cantor_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_701__S_1/2(S_1/3(J2(cantor_ogf))) DILATION cantor_ogf
+  WORD_RAW S_1/2(S_1/3(J2(cantor_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_702__S_1/2(S_1/3(J2(takagi_egf))) DILATION takagi_egf
+  WORD_RAW S_1/2(S_1/3(J2(takagi_egf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_703__S_1/2(S_1/3(J2(takagi_ogf))) DILATION takagi_ogf
+  WORD_RAW S_1/2(S_1/3(J2(takagi_ogf)))
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_704__Fix(Fix(cantor_egf_J)_J) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J); J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_705__Fix(Fix(cantor_egf_J)_J2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J); J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_706__Fix(Fix(cantor_egf_J2)_J2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J2); J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_707__Fix(Fix(cantor_egf_J2)_Mx) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J2); Mx)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_708__Fix(Fix(cantor_egf_Mx)_J2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; Mx); J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_709__Fix(Fix(cantor_egf_Mx)_Jq_1/2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; Mx); Jq_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_710__Fix(Fix(takagi_egf_J)_Mx) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J); Mx)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_711__Fix(Fix(takagi_egf_J2)_Mx) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J2); Mx)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_712__Fix(Fix(takagi_egf_Mx)_J) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; Mx); J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_713__Fix(cantor_egf_J+J_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J+J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_714__Fix(cantor_egf_J+J_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(cantor_egf; J+J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_715__Fix(takagi_egf_J+J_S_1/2) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J+J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_716__Fix(takagi_egf_J+J_S_1/3) DILATION takagi_egf
+  WORD_RAW Fix(takagi_egf; J+J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_717__Fix(Fix(cantor_egf_J)_J_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_718__Fix(Fix(cantor_egf_J)_J_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J); J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_719__Fix(Fix(cantor_egf_J2)_J_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J2); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_720__Fix(Fix(cantor_egf_J2)_J_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J2); J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_721__Fix(Fix(cantor_egf_J_S_1/2)_J) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/2); J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_722__Fix(Fix(cantor_egf_J_S_1/2)_J2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/2); J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_723__Fix(Fix(cantor_egf_J_S_1/3)_J) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/3); J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_724__Fix(Fix(cantor_egf_J_S_1/3)_J2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/3); J2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_725__Fix(Fix(cantor_egf_J_S_1/3)_Mx) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/3); Mx)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_726__Fix(Fix(cantor_egf_Mx)_J_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; Mx); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_727__Fix(Fix(cantor_egf_Mx)_J_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; Mx); J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_728__Fix(Fix(takagi_egf_J)_J_S_1/2) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_729__Fix(Fix(takagi_egf_J_S_1/2)_J) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J∘S_1/2); J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_730__Fix(Fix(takagi_egf_J_S_1/2)_Mx) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J∘S_1/2); Mx)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_731__Fix(Fix(takagi_egf_J_S_1/3)_J) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J∘S_1/3); J)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_732__Fix(Fix(takagi_egf_Mx)_J_S_1/2) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; Mx); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_733__Fix(Fix(cantor_egf_J_S_1/2)_J_S_1/2) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/2); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_734__Fix(Fix(cantor_egf_J_S_1/3)_J_S_1/3) DILATION cantor_egf
+  WORD_RAW Fix(Fix(cantor_egf; J∘S_1/3); J∘S_1/3)
+  HAS_EQ 0
+END_CLAIM
+CLAIM conf_735__Fix(Fix(takagi_egf_J_S_1/2)_J_S_1/2) DILATION takagi_egf
+  WORD_RAW Fix(Fix(takagi_egf; J∘S_1/2); J∘S_1/2)
+  HAS_EQ 0
+END_CLAIM

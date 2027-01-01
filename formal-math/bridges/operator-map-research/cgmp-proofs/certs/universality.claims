@@ -1,0 +1,1408 @@
+CLAIM C1_thue_morse__D MAHLER 2 C1_thue_morse
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__J MAHLER 2 C1_thue_morse
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__J2 MAHLER 2 C1_thue_morse
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Mx MAHLER 2 C1_thue_morse
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Mx_H MAHLER 2 C1_thue_morse
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__sigma MAHLER 2 C1_thue_morse
+  WORD_OPS 1 sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__D_sigma MAHLER 2 C1_thue_morse
+  WORD_OPS 2 D sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__sigma_D MAHLER 2 C1_thue_morse
+  WORD_OPS 2 sigma D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Fix:Mx MAHLER 2 C1_thue_morse
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Fix:J MAHLER 2 C1_thue_morse
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Fix:J2 MAHLER 2 C1_thue_morse
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Fix:Mx_sigma MAHLER 2 C1_thue_morse
+  WORD_OPS 1 Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__Fix:J_sigma MAHLER 2 C1_thue_morse
+  WORD_OPS 1 Fix:J_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__D_Fix:J MAHLER 2 C1_thue_morse
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C1_thue_morse__J_Fix:Mx_sigma MAHLER 2 C1_thue_morse
+  WORD_OPS 2 J Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__D MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__J MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__J2 MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Mx MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Mx_H MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__sigma MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__D_sigma MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 2 D sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__sigma_D MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 2 sigma D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Fix:Mx MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Fix:J MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Fix:J2 MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Fix:Mx_sigma MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__Fix:J_sigma MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 1 Fix:J_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__D_Fix:J MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C2_lacunary_sum_x_2n__J_Fix:Mx_sigma MAHLER 2 C2_lacunary_sum_x_2n
+  WORD_OPS 2 J Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__D MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__J MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__J2 MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Mx MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Mx_H MAHLER 2 C3_stern_diatomic
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__sigma MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__D_sigma MAHLER 2 C3_stern_diatomic
+  WORD_OPS 2 D sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__sigma_D MAHLER 2 C3_stern_diatomic
+  WORD_OPS 2 sigma D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Fix:Mx MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Fix:J MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Fix:J2 MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Fix:Mx_sigma MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__Fix:J_sigma MAHLER 2 C3_stern_diatomic
+  WORD_OPS 1 Fix:J_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__D_Fix:J MAHLER 2 C3_stern_diatomic
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C3_stern_diatomic__J_Fix:Mx_sigma MAHLER 2 C3_stern_diatomic
+  WORD_OPS 2 J Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__D MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__J MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__J2 MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Mx MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Mx_H MAHLER 2 C4_baum_sweet
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__sigma MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__D_sigma MAHLER 2 C4_baum_sweet
+  WORD_OPS 2 D sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__sigma_D MAHLER 2 C4_baum_sweet
+  WORD_OPS 2 sigma D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Fix:Mx MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Fix:J MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Fix:J2 MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Fix:Mx_sigma MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__Fix:J_sigma MAHLER 2 C4_baum_sweet
+  WORD_OPS 1 Fix:J_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__D_Fix:J MAHLER 2 C4_baum_sweet
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C4_baum_sweet__J_Fix:Mx_sigma MAHLER 2 C4_baum_sweet
+  WORD_OPS 2 J Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__D MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__J MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__J2 MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Mx MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Mx_H MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__sigma MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__D_sigma MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 2 D sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__sigma_D MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 2 sigma D
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Fix:Mx MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Fix:J MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Fix:J2 MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Fix:Mx_sigma MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__Fix:J_sigma MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 1 Fix:J_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__D_Fix:J MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM C5_rudin_shapiro__J_Fix:Mx_sigma MAHLER 2 C5_rudin_shapiro
+  WORD_OPS 2 J Fix:Mx_sigma
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__D DILATION D1_exp
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__J DILATION D1_exp
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__J2 DILATION D1_exp
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Mx DILATION D1_exp
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Mx_H DILATION D1_exp
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Fix:Mx DILATION D1_exp
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Fix:J DILATION D1_exp
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Fix:J2 DILATION D1_exp
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__D_Fix:J DILATION D1_exp
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__J_Fix:Mx DILATION D1_exp
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Mx_Fix:J DILATION D1_exp
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__D_D DILATION D1_exp
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__S_1/2 DILATION D1_exp
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Jq_1/2 DILATION D1_exp
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D1_exp__Fix:Jq_1/2 DILATION D1_exp
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__D DILATION D2_bessel_J0
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__J DILATION D2_bessel_J0
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__J2 DILATION D2_bessel_J0
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Mx DILATION D2_bessel_J0
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Mx_H DILATION D2_bessel_J0
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Fix:Mx DILATION D2_bessel_J0
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Fix:J DILATION D2_bessel_J0
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Fix:J2 DILATION D2_bessel_J0
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__D_Fix:J DILATION D2_bessel_J0
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__J_Fix:Mx DILATION D2_bessel_J0
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Mx_Fix:J DILATION D2_bessel_J0
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__D_D DILATION D2_bessel_J0
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__S_1/2 DILATION D2_bessel_J0
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Jq_1/2 DILATION D2_bessel_J0
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D2_bessel_J0__Fix:Jq_1/2 DILATION D2_bessel_J0
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__D DILATION D3_airy_Ai1
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__J DILATION D3_airy_Ai1
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__J2 DILATION D3_airy_Ai1
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Mx DILATION D3_airy_Ai1
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Mx_H DILATION D3_airy_Ai1
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Fix:Mx DILATION D3_airy_Ai1
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Fix:J DILATION D3_airy_Ai1
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Fix:J2 DILATION D3_airy_Ai1
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__D_Fix:J DILATION D3_airy_Ai1
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__J_Fix:Mx DILATION D3_airy_Ai1
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Mx_Fix:J DILATION D3_airy_Ai1
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__D_D DILATION D3_airy_Ai1
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__S_1/2 DILATION D3_airy_Ai1
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Jq_1/2 DILATION D3_airy_Ai1
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D3_airy_Ai1__Fix:Jq_1/2 DILATION D3_airy_Ai1
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__D DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__J DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__J2 DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Mx DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Mx_H DILATION D4_hypergeom_2F1_half
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Fix:Mx DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Fix:J DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Fix:J2 DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__D_Fix:J DILATION D4_hypergeom_2F1_half
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__J_Fix:Mx DILATION D4_hypergeom_2F1_half
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Mx_Fix:J DILATION D4_hypergeom_2F1_half
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__D_D DILATION D4_hypergeom_2F1_half
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__S_1/2 DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Jq_1/2 DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D4_hypergeom_2F1_half__Fix:Jq_1/2 DILATION D4_hypergeom_2F1_half
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__D DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__J DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__J2 DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Mx DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Mx_H DILATION D5_legendre_nu_1_2
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Fix:Mx DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Fix:J DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Fix:J2 DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__D_Fix:J DILATION D5_legendre_nu_1_2
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__J_Fix:Mx DILATION D5_legendre_nu_1_2
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Mx_Fix:J DILATION D5_legendre_nu_1_2
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__D_D DILATION D5_legendre_nu_1_2
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__S_1/2 DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Jq_1/2 DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D5_legendre_nu_1_2__Fix:Jq_1/2 DILATION D5_legendre_nu_1_2
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__D DILATION D6a_central_binomial
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__J DILATION D6a_central_binomial
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__J2 DILATION D6a_central_binomial
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Mx DILATION D6a_central_binomial
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Mx_H DILATION D6a_central_binomial
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Fix:Mx DILATION D6a_central_binomial
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Fix:J DILATION D6a_central_binomial
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Fix:J2 DILATION D6a_central_binomial
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__D_Fix:J DILATION D6a_central_binomial
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__J_Fix:Mx DILATION D6a_central_binomial
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Mx_Fix:J DILATION D6a_central_binomial
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__D_D DILATION D6a_central_binomial
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__S_1/2 DILATION D6a_central_binomial
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Jq_1/2 DILATION D6a_central_binomial
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6a_central_binomial__Fix:Jq_1/2 DILATION D6a_central_binomial
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__D DILATION D6b_catalan
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__J DILATION D6b_catalan
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__J2 DILATION D6b_catalan
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Mx DILATION D6b_catalan
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Mx_H DILATION D6b_catalan
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Fix:Mx DILATION D6b_catalan
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Fix:J DILATION D6b_catalan
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Fix:J2 DILATION D6b_catalan
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__D_Fix:J DILATION D6b_catalan
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__J_Fix:Mx DILATION D6b_catalan
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Mx_Fix:J DILATION D6b_catalan
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__D_D DILATION D6b_catalan
+  WORD_OPS 2 D D
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__S_1/2 DILATION D6b_catalan
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Jq_1/2 DILATION D6b_catalan
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM D6b_catalan__Fix:Jq_1/2 DILATION D6b_catalan
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__D DILATION E1a_smooth_2_3
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__J DILATION E1a_smooth_2_3
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__J2 DILATION E1a_smooth_2_3
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__Mx DILATION E1a_smooth_2_3
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__Mx_H DILATION E1a_smooth_2_3
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__S_1/2 DILATION E1a_smooth_2_3
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__Fix:Mx DILATION E1a_smooth_2_3
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__Fix:J DILATION E1a_smooth_2_3
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__D_Fix:J DILATION E1a_smooth_2_3
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1a_smooth_2_3__J_Fix:Mx DILATION E1a_smooth_2_3
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1b_smooth_2_3_5__D DILATION E1b_smooth_2_3_5
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1b_smooth_2_3_5__J DILATION E1b_smooth_2_3_5
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1b_smooth_2_3_5__J2 DILATION E1b_smooth_2_3_5
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1b_smooth_2_3_5__Mx DILATION E1b_smooth_2_3_5
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1b_smooth_2_3_5__Mx_H DILATION E1b_smooth_2_3_5
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM E1b_smooth_2_3_5__S_1/2 DILATION E1b_smooth_2_3_5
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Dq_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Jq_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__S_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Mx DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Fix:Jq_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Dq_1/2_Dq_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 2 Dq_1/2 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Jq_1/2_Mx DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 2 Jq_1/2 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__D DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__J DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__J2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Mx_H DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Fix:Mx DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Fix:J DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__D_Dq_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 2 D Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__Dq_1/2_D DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 2 Dq_1/2 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B1_bivariate_partition_P_x_q__D_Fix:Jq_1/2 DILATION B1_bivariate_partition_P_x_q
+  WORD_OPS 2 D Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Dq_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Jq_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__S_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Mx DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Fix:Jq_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Dq_1/2_Dq_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 2 Dq_1/2 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Jq_1/2_Mx DILATION B2_partial_jacobi_theta
+  WORD_OPS 2 Jq_1/2 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__D DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__J DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__J2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Mx_H DILATION B2_partial_jacobi_theta
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Fix:Mx DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Fix:J DILATION B2_partial_jacobi_theta
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__D_Dq_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 2 D Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__Dq_1/2_D DILATION B2_partial_jacobi_theta
+  WORD_OPS 2 Dq_1/2 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B2_partial_jacobi_theta__D_Fix:Jq_1/2 DILATION B2_partial_jacobi_theta
+  WORD_OPS 2 D Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Dq_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Jq_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__S_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Mx DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Fix:Jq_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Dq_1/2_Dq_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 2 Dq_1/2 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Jq_1/2_Mx DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 2 Jq_1/2 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__D DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__J DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__J2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Mx_H DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Fix:Mx DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Fix:J DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__D_Dq_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 2 D Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__Dq_1/2_D DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 2 Dq_1/2 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3a_rogers_ramanujan_G__D_Fix:Jq_1/2 DILATION B3a_rogers_ramanujan_G
+  WORD_OPS 2 D Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Dq_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Jq_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__S_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Mx DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Fix:Jq_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Dq_1/2_Dq_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 2 Dq_1/2 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Jq_1/2_Mx DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 2 Jq_1/2 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__D DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__J DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__J2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Mx_H DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Fix:Mx DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Fix:J DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__D_Dq_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 2 D Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__Dq_1/2_D DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 2 Dq_1/2 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B3b_rogers_ramanujan_H__D_Fix:Jq_1/2 DILATION B3b_rogers_ramanujan_H
+  WORD_OPS 2 D Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Dq_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Jq_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__S_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Mx DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Fix:Jq_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Dq_1/2_Dq_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 2 Dq_1/2 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Jq_1/2_Mx DILATION B4a_q_exp_little_eq
+  WORD_OPS 2 Jq_1/2 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__D DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__J DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__J2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Mx_H DILATION B4a_q_exp_little_eq
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Fix:Mx DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Fix:J DILATION B4a_q_exp_little_eq
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__D_Dq_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 2 D Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__Dq_1/2_D DILATION B4a_q_exp_little_eq
+  WORD_OPS 2 Dq_1/2 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4a_q_exp_little_eq__D_Fix:Jq_1/2 DILATION B4a_q_exp_little_eq
+  WORD_OPS 2 D Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Dq_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Jq_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__S_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Mx DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Fix:Jq_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Dq_1/2_Dq_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 2 Dq_1/2 Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Jq_1/2_Mx DILATION B4b_q_exp_big_Eq
+  WORD_OPS 2 Jq_1/2 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__D DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__J DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__J2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Mx_H DILATION B4b_q_exp_big_Eq
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Fix:Mx DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Fix:J DILATION B4b_q_exp_big_Eq
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__D_Dq_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 2 D Dq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__Dq_1/2_D DILATION B4b_q_exp_big_Eq
+  WORD_OPS 2 Dq_1/2 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM B4b_q_exp_big_Eq__D_Fix:Jq_1/2 DILATION B4b_q_exp_big_Eq
+  WORD_OPS 2 D Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__D DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__J DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__J2 DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Mx DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Mx_H DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__S_1/2 DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Jq_1/2 DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Fix:Mx DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Fix:J DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Fix:J2 DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Fix:Jq_1/2 DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__D_Fix:J DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__J_Fix:Mx DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Mx_Fix:J DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A1_unequal_cantor_p1_3__Fix:Mx_S_1/2 DILATION A1_unequal_cantor_p1_3
+  WORD_OPS 1 Fix:Mx_S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__D DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__J DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__J2 DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Mx DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Mx_H DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__S_1/2 DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Jq_1/2 DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Fix:Mx DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Fix:J DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Fix:J2 DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Fix:Jq_1/2 DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__D_Fix:J DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__J_Fix:Mx DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Mx_Fix:J DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A2_incommensurate_IFS_1_2_and_1_3__Fix:Mx_S_1/2 DILATION A2_incommensurate_IFS_1_2_and_1_3
+  WORD_OPS 1 Fix:Mx_S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__D DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__J DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__J2 DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Mx DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Mx_H DILATION A3_weierstrass_ps_analog
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__S_1/2 DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Jq_1/2 DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Fix:Mx DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Fix:J DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Fix:J2 DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Fix:Jq_1/2 DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__D_Fix:J DILATION A3_weierstrass_ps_analog
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__J_Fix:Mx DILATION A3_weierstrass_ps_analog
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Mx_Fix:J DILATION A3_weierstrass_ps_analog
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A3_weierstrass_ps_analog__Fix:Mx_S_1/2 DILATION A3_weierstrass_ps_analog
+  WORD_OPS 1 Fix:Mx_S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__D DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 D
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__J DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__J2 DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Mx DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Mx_H DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 2 Mx H
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__S_1/2 DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 S_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Jq_1/2 DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Fix:Mx DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Fix:J DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Fix:J2 DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Fix:J2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Fix:Jq_1/2 DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Fix:Jq_1/2
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__D_Fix:J DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 2 D Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__J_Fix:Mx DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 2 J Fix:Mx
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Mx_Fix:J DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 2 Mx Fix:J
+  HAS_EQ 0
+END_CLAIM
+CLAIM A4_derham_lebesgue_p1_3__Fix:Mx_S_1/2 DILATION A4_derham_lebesgue_p1_3
+  WORD_OPS 1 Fix:Mx_S_1/2
+  HAS_EQ 0
+END_CLAIM
