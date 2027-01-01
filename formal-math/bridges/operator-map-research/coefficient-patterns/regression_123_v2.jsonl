@@ -1,0 +1,123 @@
+{"word": "D(D(takagi_ogf))", "v1_eq_v2": true, "stored_eq_v2": true, "homogenization_warning": false}
+{"word": "Fix(Fix(cantor_egf; J); Jq_1/2)", "v1_eq_v2": true, "stored_eq_v2": true, "homogenization_warning": false}
+{"word": "Fix(Fix(cantor_egf; J); Jq_1/3)", "v1_eq_v2": true, "stored_eq_v2": true, "homogenization_warning": false}
+{"word": "S_1/2(Jq_1/3(J(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(Mx(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/3(J2(takagi_ogf))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(Jq_1/3(J(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J12(Jq_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(S_2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(S_1/3(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(S_1/2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(S_1/2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "H(S_2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(S_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(H(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "H(S_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J2(Jq_1/3(takagi_ogf))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(S_2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(S_2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(Jq_1/2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(Jq_1/2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(S_1/2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(Jq_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(S_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(J2(J(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(H(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(J2(J(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(Jq_1/2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(Jq_1/2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "H(Jq_1/2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(J2(J(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(cantor_egf; Jq_1/2∘S_1/2^2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Jq_1/2(Jq_1/3(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(H(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "H(Jq_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(Jq_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(takagi_egf; Jq_1/3∘S_1/3^2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "H(J2(J(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J2(J2(takagi_ogf))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(Jq_1/2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J12(J2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(J2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "S_1/2(J2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(Jq_1/3(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(Jq_1/3(J(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/3); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.3}
+{"word": "Jq_1/2(J2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(takagi_egf; J2∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(Jq_1/2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(takagi_egf; Jq_1/3∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "H(J2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "H(J2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Jq_1/2(J2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(J2(J2(cantor_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "J(J2(J2(takagi_ogf)))", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/2); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Fix(takagi_egf; Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.1}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/3); J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/3); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.3}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/2); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Fix(Fix(takagi_egf; Jq_1/3); Mx)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.3}
+{"word": "Fix(Fix(takagi_egf; J); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Fix(Fix(takagi_egf; J2); J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Fix(Fix(takagi_egf; J2); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.2}
+{"word": "Fix(takagi_ogf; Jq_1/2∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.4}
+{"word": "Fix(takagi_ogf; Jq_1/2∘S_1/2^2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.4}
+{"word": "Fix(Fix(takagi_egf; J2); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.3}
+{"word": "Fix(takagi_ogf; Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.3}
+{"word": "Fix(Fix(takagi_egf; Mx); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.5}
+{"word": "Fix(Fix(takagi_egf; Jq_1/2); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.5}
+{"word": "Fix(takagi_ogf; J∘S_2/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.8}
+{"word": "Fix(takagi_ogf; J∘S_2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.7}
+{"word": "Fix(takagi_ogf; J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.7}
+{"word": "Fix(takagi_egf; J+Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.7}
+{"word": "Fix(cantor_ogf; Jq_1/2∘S_1/2^2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.8}
+{"word": "Fix(takagi_ogf; J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.8}
+{"word": "Fix(takagi_ogf; J+J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.8}
+{"word": "Fix(takagi_ogf; J+J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 0.8}
+{"word": "Fix(Fix(takagi_egf; Mx); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 1.2}
+{"word": "Fix(Fix(takagi_egf; J); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 2.0}
+{"word": "Fix(Fix(cantor_egf; Jq_1/2); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 2.2}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/2); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 2.3}
+{"word": "Fix(cantor_egf; J+Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 2.5}
+{"word": "Fix(Fix(cantor_egf; Jq_1/3); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 3.4}
+{"word": "Fix(cantor_ogf; H∘J)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 3.4}
+{"word": "Fix(Fix(takagi_egf; Mx); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 3.6}
+{"word": "Fix(Fix(cantor_egf; Jq_1/3); J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 3.5}
+{"word": "Fix(takagi_ogf; H∘J)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 3.7}
+{"word": "Fix(takagi_ogf; Jq_1/3∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 4.5}
+{"word": "Fix(takagi_ogf; Jq_1/3∘S_1/3^2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 4.6}
+{"word": "Fix(takagi_ogf; Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 4.5}
+{"word": "Fix(Fix(takagi_egf; Jq_1/2); J)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 5.0}
+{"word": "Fix(Fix(takagi_egf; Jq_1/2); J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 5.1}
+{"word": "Fix(Fix(takagi_egf; Jq_1/2); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 5.0}
+{"word": "Fix(Fix(cantor_egf; J∘S_1/3); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 5.2}
+{"word": "Fix(Fix(cantor_egf; Jq_1/3); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 6.8}
+{"word": "Fix(Fix(takagi_egf; Jq_1/3); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 8.0}
+{"word": "Fix(takagi_ogf; J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 11.3}
+{"word": "Fix(takagi_ogf; J2∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 9.6}
+{"word": "Fix(cantor_ogf; J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 11.6}
+{"word": "Fix(takagi_ogf; J2∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 11.6}
+{"word": "Fix(cantor_ogf; J2∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 11.6}
+{"word": "Fix(cantor_ogf; J2∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 9.9}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/3); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "default", "seconds": 18.6}
+{"word": "Fix(Fix(cantor_egf; Jq_1/2); J)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 20.1}
+{"word": "Fix(Fix(cantor_egf; J∘S_1/2); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 20.1}
+{"word": "Fix(Fix(cantor_egf; Jq_1/2); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 20.1}
+{"word": "Fix(Fix(cantor_egf; Jq_1/2); J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 20.4}
+{"word": "Fix(Fix(takagi_egf; J2); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 22.1}
+{"word": "Fix(Fix(cantor_egf; J∘S_1/2); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 30.9}
+{"word": "Fix(Fix(cantor_egf; J∘S_1/3); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 33.0}
+{"word": "Fix(Fix(cantor_egf; Jq_1/3); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 39.2}
+{"word": "Fix(Fix(takagi_egf; Jq_1/2); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 39.1}
+{"word": "Fix(takagi_ogf; J+Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 52.6}
+{"word": "Fix(Fix(cantor_egf; Jq_1/2); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 54.2}
+{"word": "Fix(Fix(takagi_egf; Jq_1/3); Jq_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 56.3}
+{"word": "Fix(Fix(takagi_egf; Jq_1/3); J∘S_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 66.2}
+{"word": "Fix(Fix(takagi_egf; Jq_1/3); J)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 65.6}
+{"word": "Fix(Fix(takagi_egf; Jq_1/3); J∘S_1/2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 65.1}
+{"word": "Fix(Fix(takagi_egf; Jq_1/2); J2)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 66.0}
+{"word": "Fix(Fix(takagi_egf; J); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 71.0}
+{"word": "Fix(Fix(takagi_egf; J∘S_1/3); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_remaining_27)", "seconds": 86.0}
+{"word": "Fix(Fix(cantor_egf; J2); Jq_1/3)", "stored_eq_v2": true, "different_fields": [], "homogenization_warning": false, "solver": "DomainMatrix (solve_last_7)", "seconds": 121.7}

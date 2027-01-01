@@ -1,0 +1,2 @@
+Fix(Fix(cantor_egf; J2); Jq_1/2)|600
+Fix(Fix(takagi_egf; J2); Jq_1/3)|600

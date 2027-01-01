@@ -1,0 +1,3 @@
+{"word": "Fix(takagi_egf; Jq_1/2)", "group": "sample", "N": 260, "held_out": 184, "scales": ["1", "1/2", "1/4"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}
+{"word": "Fix(takagi_egf; Jq_1/2)", "group": "sample", "N": 260, "held_out": 184, "scales": ["1", "1/2", "1/4"], "prep_ok": true, "nontrivial": true, "check": "altered_control", "first_nonzero": 2, "ok": false}
+{"word": "Fix(takagi_ogf; J∘S_2)", "group": "sample", "N": 260, "held_out": 245, "scales": [], "prep_ok": true, "nontrivial": false, "check": "trivial_control", "first_nonzero": null, "ok": false}

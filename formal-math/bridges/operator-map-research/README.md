@@ -1,3 +1,5 @@
+> Current status: see [Research status, January 1, 2027](STATUS_2027-01-01.md). The index below records the earlier research stages.
+
 # Operator-map research log (TheEngineer / Grok Bot)
 
 Running index of every stage. Exact fractions only, no decimals. Labels: [symbolic-verified], [numerical], [informal].

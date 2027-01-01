@@ -1,0 +1,26 @@
+[
+  [
+    "Fix(Fix(takagi_egf; J2); Jq_1/3)",
+    "timeout_210s"
+  ],
+  [
+    "Fix(Fix(cantor_egf; Jq_1/2); J2)",
+    "timeout_210s"
+  ],
+  [
+    "Fix(Fix(takagi_egf; Jq_1/3); J2)",
+    "timeout_210s"
+  ],
+  [
+    "Fix(cantor_ogf; J+Jq_1/2)",
+    "timeout_210s"
+  ],
+  [
+    "Fix(Fix(cantor_egf; J2); Jq_1/2)",
+    "timeout_210s"
+  ],
+  [
+    "Fix(Fix(takagi_egf; J∘S_1/2); Jq_1/3)",
+    "timeout_210s"
+  ]
+]

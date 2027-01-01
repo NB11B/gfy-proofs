@@ -1,0 +1,18 @@
+import CantorNotHolonomic
+
+#print axioms CantorNotHolonomic.cantorMoment_recurrence
+#print axioms CantorNotHolonomic.cantorMoment_full_recurrence
+#print axioms CantorNotHolonomic.cantorMoment_mobius_coeff
+#print axioms CantorNotHolonomic.cantorMoment_one
+#print axioms CantorNotHolonomic.cantorMoment_two
+#print axioms CantorNotHolonomic.cantorMoment_three
+#print axioms CantorNotHolonomic.cantorMoment_bounds
+#print axioms CantorNotHolonomic.three_exponent_identity
+#print axioms CantorNotHolonomic.cantorEGF_analyticOnNhd
+#print axioms CantorNotHolonomic.cantorEGF_zero
+#print axioms CantorNotHolonomic.cantorEGF_functional_eq
+#print axioms CantorNotHolonomic.cantorEGF_finite_product
+#print axioms CantorNotHolonomic.cantorFactor_eq_zero
+#print axioms CantorNotHolonomic.cantorEGF_analyticOrderAt_ge
+#print axioms CantorNotHolonomic.cantorEGF_iteratedDeriv_eq_zero
+#print axioms CantorNotHolonomic.cantorEGF_not_D_finite

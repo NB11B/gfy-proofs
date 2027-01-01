@@ -1,0 +1,244 @@
+{
+ "fix1 series_ops.op_H(cantor_egf) is None": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix1 v2 H(cantor_egf) -> undefined": {
+  "pass": true,
+  "detail": "undefined: H at beta=0 requires f(0) = 0 (series_ops.op_H returns None)"
+ },
+ "fix1 v2 H(takagi_egf) -> undefined": {
+  "pass": true,
+  "detail": "undefined: H at beta=0 requires f(0) = 0 (series_ops.op_H returns None)"
+ },
+ "fix1 v2 H(cantor_ogf) -> undefined": {
+  "pass": true,
+  "detail": "undefined: H at beta=0 requires f(0) = 0 (series_ops.op_H returns None)"
+ },
+ "fix1 v2 H(takagi_ogf) -> undefined": {
+  "pass": true,
+  "detail": "undefined: H at beta=0 requires f(0) = 0 (series_ops.op_H returns None)"
+ },
+ "fix1 defined H(J(cantor_egf)) unchanged": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix1 defined H(J12(cantor_egf)) unchanged": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix1 defined H(J13(takagi_ogf)) unchanged": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix1 defined H(Mx(takagi_egf)) unchanged": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix1 H(H(cantor_egf)) -> undefined": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=2/3": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=3/2": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=1/4": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=4": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=4/9": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=9/4": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=1/2": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=1/3": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=8/27": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 orbit key consistent for q=3/5": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 agrees with v1 for q=1/2, 1/3": {
+  "pass": true,
+  "detail": "[]"
+ },
+ "fix2 v1 split the q=1/4 orbit of 6 and 3/2": {
+  "pass": true,
+  "detail": "v1 (Fraction(6, 1), 0) vs (Fraction(3, 2), 0)"
+ },
+ "fix2 v2 joins the q=1/4 orbit of 6 and 3/2": {
+  "pass": true,
+  "detail": "v2 (Fraction(3, 2), -1) vs (Fraction(3, 2), 0)"
+ },
+ "fix2 (4/9, q=1/4) key": {
+  "pass": true,
+  "detail": "(Fraction(1, 9), -1); 4/9 = (1/9)*(1/4)^-1, so v1's value was right for this input"
+ },
+ "fix2 v1 rejects q=2/3": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 v2 (4/9, q=2/3) = (1, 2)": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix2 Fix(cantor_egf; Jq_2/3) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=45"
+ },
+ "fix2 Fix(takagi_egf; Jq_2/3) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=63"
+ },
+ "fix2 S_2/3(Fix(takagi_egf; Jq_2/3)) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=63"
+ },
+ "fix2 Fix(cantor_ogf; Jq_2/3) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=2404"
+ },
+ "fix2 Jq_2/3(cantor_egf) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=6"
+ },
+ "fix2 S_2/3(Jq_2/3(takagi_egf)) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=9"
+ },
+ "fix2 Jq_2/3(S_2/3(cantor_ogf)) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=6"
+ },
+ "fix2 Fix(takagi_ogf; Jq_2/3) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=2970"
+ },
+ "fix2 Fix(cantor_egf; Jq_4/9) exact residual 0 on 64 coefficients": {
+  "pass": true,
+  "detail": "first_bad=None, cols=117"
+ },
+ "fix2 negative control (altered coefficient) fails": {
+  "pass": true,
+  "detail": "first_bad=3"
+ },
+ "fix3 round-trip rates ['-1/2'] base 1/2": {
+  "pass": true,
+  "detail": "to_sympy=1/E, back={'-1/2': '1'}"
+ },
+ "fix3 round-trip rates ['-1/2', '0', '1/2'] base 1/2": {
+  "pass": true,
+  "detail": "to_sympy=(E**2*x**3 + E + x)/(E*x), back={'1/2': 'x**2', '0': '1/x', '-1/2': '1'}"
+ },
+ "fix3 round-trip rates ['-3/4', '1/4'] base 1/4": {
+  "pass": true,
+  "detail": "to_sympy=(2*E**4 + 3*x**2 + 3)/(3*E**3), back={'1/4': '2/3', '-3/4': 'x**2 + 1'}"
+ },
+ "fix3 round-trip rates ['-1/3', '-2/3', '2/3'] base 1/3": {
+  "pass": true,
+  "detail": "to_sympy=(5*E**4*x + 5*E**4 + E*x**2 + E*x + 1)/(E**2*x + E**2), back={'2/3': '5', '-1/3': 'x', '-2/3': '1/(x + 1)'}"
+ },
+ "fix3 round-trip rates ['0', '2/3'] base 1/3": {
+  "pass": true,
+  "detail": "to_sympy=E**2*x + 3, back={'2/3': 'x', '0': '3'}"
+ },
+ "fix3 v1 negative-rate round-trip was corrupted": {
+  "pass": true,
+  "detail": "{Fraction(0, 1): 1/E}"
+ },
+ "fix3 non-Laurent input rejected": {
+  "pass": true,
+  "detail": "from_sympy: denominator is not a monomial in E: E + 1"
+ },
+ "fix3 S_-1 produces negative rates that round-trip": {
+  "pass": true,
+  "detail": "['-1/2']"
+ },
+ "fix4 Fix(J12(cantor_egf); Mx) rejected (Fix at beta=1/2)": {
+  "pass": true,
+  "detail": "undefined: Fix requires beta = 0, got beta=1/2"
+ },
+ "fix4 Fix(J12(takagi_ogf); J) rejected (Fix at beta=1/2)": {
+  "pass": true,
+  "detail": "undefined: Fix requires beta = 0, got beta=1/2"
+ },
+ "fix4 Fix body S_2 does not strictly raise valuation -> undefined": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix4 Fix body Mx strictly raises valuation -> defined": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix4 x^-1 operand of valuation 0 rejected": {
+  "pass": true,
+  "detail": "undefined: test multiplies by x^-1, which needs an operand of valuation >= 1 (beta=0, valuation=0)"
+ },
+ "fix4 x^-1 operand of valuation 1 accepted": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix4 D at beta=1/2 rejected as undefined": {
+  "pass": true,
+  "detail": "undefined: D is not defined on this series (beta=1/2)"
+ },
+ "fix5 elim_right_D flags Q(R)=0 for R=1+e^{x/2}": {
+  "pass": true,
+  "detail": "events=['elim_right_D']"
+ },
+ "fix5 Takagi seed under elim_right_D not flagged": {
+  "pass": true,
+  "detail": ""
+ },
+ "fix5 output carries homogenization_warning=False for D(takagi_egf)": {
+  "pass": true,
+  "detail": "[]"
+ },
+ "fix5 output carries homogenization_warning=False for Cantor word": {
+  "pass": true,
+  "detail": ""
+ },
+ "failures": [],
+ "regression": {
+  "corpus_78": {
+   "words": 78,
+   "identical_v1_v2": 78,
+   "errors": [],
+   "homogenization_warnings": []
+  },
+  "heldout_100": {
+   "words": 100,
+   "identical_v1_v2": 100,
+   "errors": [],
+   "homogenization_warnings": []
+  },
+  "open_closed_123": {
+   "words": 123,
+   "identical_to_stored_v1_equations": 123,
+   "errors": [],
+   "homogenization_warnings": []
+  },
+  "changed": []
+ }
+}

@@ -1,0 +1,100 @@
+{"word": "H(J12(cantor_egf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 6, "grid_cols": 16, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(J12(cantor_ogf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 6, "grid_cols": 16, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(J13(takagi_egf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 9, "grid_cols": 44, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(J12(takagi_ogf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 9, "grid_cols": 44, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "S_2/3(takagi_egf)", "N": 260, "r": 0, "dx": 2, "n_nonzero": 6, "grid_cols": 21, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "S_2/3(takagi_ogf)", "N": 260, "r": 0, "dx": 2, "n_nonzero": 6, "grid_cols": 21, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(Jq_1/3(takagi_egf))", "N": 260, "r": 1, "dx": 2, "n_nonzero": 9, "grid_cols": 57, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(J13(cantor_egf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 6, "grid_cols": 16, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(J13(cantor_ogf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 6, "grid_cols": 16, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(J13(takagi_ogf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 9, "grid_cols": 44, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(Jq_1/2(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 16, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J(Jq_1/2(cantor_ogf))", "N": 260, "r": 3, "dx": 1, "n_nonzero": 12, "grid_cols": 64, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J(Jq_1/3(takagi_egf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 9, "grid_cols": 38, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "H(Jq_1/3(takagi_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 15, "grid_cols": 108, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(D(cantor_egf))", "N": 260, "r": 2, "dx": 0, "n_nonzero": 9, "grid_cols": 12, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(D(takagi_egf))", "N": 260, "r": 1, "dx": 4, "n_nonzero": 13, "grid_cols": 55, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(D(takagi_egf))", "N": 260, "r": 2, "dx": 6, "n_nonzero": 20, "grid_cols": 105, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J2(cantor_egf))", "N": 260, "r": 2, "dx": 0, "n_nonzero": 3, "grid_cols": 12, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/2(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 12, "grid_cols": 16, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/2(cantor_ogf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 12, "grid_cols": 16, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J(takagi_egf))", "N": 260, "r": 1, "dx": 2, "n_nonzero": 6, "grid_cols": 33, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J2(Jq_1/2(cantor_egf))", "N": 260, "r": 2, "dx": 0, "n_nonzero": 6, "grid_cols": 24, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J2(Jq_1/2(cantor_ogf))", "N": 260, "r": 5, "dx": 2, "n_nonzero": 18, "grid_cols": 144, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/2(takagi_ogf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 17, "grid_cols": 60, "scales": ["1", "1/2", "1/4"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J2(Jq_1/3(takagi_egf))", "N": 260, "r": 2, "dx": 1, "n_nonzero": 9, "grid_cols": 54, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/3(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 10, "grid_cols": 12, "scales": ["1", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/3(cantor_ogf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 10, "grid_cols": 12, "scales": ["1", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/3(takagi_ogf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 19, "grid_cols": 76, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J(Jq_1/3(takagi_ogf))", "N": 260, "r": 3, "dx": 3, "n_nonzero": 15, "grid_cols": 140, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Jq_1/2(cantor_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J(cantor_ogf))", "N": 260, "r": 2, "dx": 1, "n_nonzero": 6, "grid_cols": 24, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J2(takagi_egf))", "N": 260, "r": 2, "dx": 2, "n_nonzero": 6, "grid_cols": 45, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J(takagi_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 9, "grid_cols": 60, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(D(cantor_egf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 18, "grid_cols": 32, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Mx(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Mx(cantor_ogf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(Jq_1/3(takagi_ogf))", "N": 260, "r": 2, "dx": 2, "n_nonzero": 13, "grid_cols": 117, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/2(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(Jq_1/3(takagi_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 13, "grid_cols": 15, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Mx(takagi_ogf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 13, "grid_cols": 44, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Jq_1/2(takagi_egf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 17, "grid_cols": 60, "scales": ["1", "1/2", "1/4"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Jq_1/3(cantor_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 5, "grid_cols": 6, "scales": ["1", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J2(cantor_ogf))", "N": 260, "r": 4, "dx": 2, "n_nonzero": 9, "grid_cols": 60, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Jq_1/2(takagi_egf))", "N": 260, "r": 0, "dx": 1, "n_nonzero": 8, "grid_cols": 18, "scales": ["1", "1/2", "1/4"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(Mx(takagi_egf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 13, "grid_cols": 44, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(J2(takagi_ogf))", "N": 260, "r": 4, "dx": 4, "n_nonzero": 12, "grid_cols": 115, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(J(cantor_egf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 12, "grid_cols": 32, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(J(cantor_ogf))", "N": 260, "r": 3, "dx": 1, "n_nonzero": 12, "grid_cols": 64, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(D(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/3(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(D(takagi_egf))", "N": 260, "r": 1, "dx": 3, "n_nonzero": 25, "grid_cols": 76, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/2(takagi_egf))", "N": 260, "r": 1, "dx": 4, "n_nonzero": 13, "grid_cols": 55, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(D(takagi_ogf))", "N": 260, "r": 2, "dx": 7, "n_nonzero": 47, "grid_cols": 120, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(J(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 3, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/2(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Jq_1/3(takagi_egf))", "N": 260, "r": 0, "dx": 1, "n_nonzero": 9, "grid_cols": 22, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Jq_1/2(takagi_ogf))", "N": 260, "r": 1, "dx": 2, "n_nonzero": 8, "grid_cols": 45, "scales": ["1", "1/2", "1/4"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(J2(cantor_egf))", "N": 260, "r": 2, "dx": 2, "n_nonzero": 18, "grid_cols": 72, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(D(cantor_ogf))", "N": 260, "r": 3, "dx": 3, "n_nonzero": 60, "grid_cols": 128, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(J2(cantor_ogf))", "N": 260, "r": 5, "dx": 2, "n_nonzero": 18, "grid_cols": 144, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(J(takagi_ogf))", "N": 260, "r": 3, "dx": 3, "n_nonzero": 15, "grid_cols": 140, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(J(takagi_egf))", "N": 260, "r": 1, "dx": 1, "n_nonzero": 15, "grid_cols": 38, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/3(takagi_egf))", "N": 260, "r": 1, "dx": 4, "n_nonzero": 13, "grid_cols": 55, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/2(takagi_ogf))", "N": 260, "r": 2, "dx": 7, "n_nonzero": 47, "grid_cols": 120, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(J2(cantor_egf))", "N": 260, "r": 2, "dx": 0, "n_nonzero": 3, "grid_cols": 12, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(J(cantor_ogf))", "N": 260, "r": 2, "dx": 1, "n_nonzero": 6, "grid_cols": 24, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(S_2/3(takagi_egf))", "N": 260, "r": 0, "dx": 2, "n_nonzero": 6, "grid_cols": 21, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Jq_1/3(takagi_ogf))", "N": 260, "r": 1, "dx": 2, "n_nonzero": 9, "grid_cols": 57, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(Jq_1/2(cantor_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 9, "grid_cols": 12, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(Jq_1/2(cantor_ogf))", "N": 260, "r": 2, "dx": 0, "n_nonzero": 9, "grid_cols": 36, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/3(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(Jq_1/2(takagi_ogf))", "N": 260, "r": 2, "dx": 2, "n_nonzero": 13, "grid_cols": 117, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2/3(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(J2(takagi_egf))", "N": 260, "r": 2, "dx": 2, "n_nonzero": 21, "grid_cols": 81, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2(takagi_egf))", "N": 260, "r": 1, "dx": 4, "n_nonzero": 13, "grid_cols": 55, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(D(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(D(takagi_ogf))", "N": 260, "r": 3, "dx": 7, "n_nonzero": 77, "grid_cols": 280, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(Jq_1/2(cantor_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(J2(cantor_ogf))", "N": 260, "r": 4, "dx": 2, "n_nonzero": 9, "grid_cols": 60, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(Mx(takagi_ogf))", "N": 260, "r": 1, "dx": 2, "n_nonzero": 6, "grid_cols": 33, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(D(takagi_egf))", "N": 260, "r": 1, "dx": 4, "n_nonzero": 13, "grid_cols": 55, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_1/3(takagi_ogf))", "N": 260, "r": 2, "dx": 7, "n_nonzero": 47, "grid_cols": 120, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(Jq_1/3(cantor_ogf))", "N": 260, "r": 2, "dx": 0, "n_nonzero": 10, "grid_cols": 36, "scales": ["1", "1/18", "1/2", "1/3", "1/6", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/2(Jq_1/3(cantor_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 10, "grid_cols": 12, "scales": ["1", "1/18", "1/2", "1/3", "1/6", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(Jq_1/3(takagi_ogf))", "N": 260, "r": 2, "dx": 2, "n_nonzero": 12, "grid_cols": 117, "scales": ["1", "1/18", "1/2", "1/3", "1/6", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_3(cantor_egf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 8, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "Jq_1/3(Jq_1/2(takagi_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 13, "grid_cols": 15, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2/3(takagi_egf))", "N": 260, "r": 1, "dx": 4, "n_nonzero": 13, "grid_cols": 55, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(Jq_1/3(cantor_egf))", "N": 260, "r": 0, "dx": 0, "n_nonzero": 5, "grid_cols": 6, "scales": ["1", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(Jq_1/2(cantor_ogf))", "N": 260, "r": 1, "dx": 0, "n_nonzero": 6, "grid_cols": 16, "scales": ["1", "1/2", "1/3", "1/6"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J13(J(takagi_egf))", "N": 260, "r": 1, "dx": 2, "n_nonzero": 6, "grid_cols": 33, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "J12(S_1/2(takagi_ogf))", "N": 260, "r": 0, "dx": 2, "n_nonzero": 6, "grid_cols": 21, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2(takagi_ogf))", "N": 260, "r": 2, "dx": 7, "n_nonzero": 47, "grid_cols": 120, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2/3(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_3(cantor_ogf))", "N": 260, "r": 2, "dx": 3, "n_nonzero": 30, "grid_cols": 48, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_2/3(takagi_ogf))", "N": 260, "r": 2, "dx": 7, "n_nonzero": 47, "grid_cols": 120, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(S_3(takagi_ogf))", "N": 260, "r": 2, "dx": 7, "n_nonzero": 47, "grid_cols": 120, "scales": ["1", "1/2"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}
+{"word": "D(D(cantor_ogf))", "N": 260, "r": 4, "dx": 26, "n_nonzero": 360, "grid_cols": 540, "scales": ["1", "1/3"], "prep_ok": true, "nontrivial": true, "first_nonzero": null, "ok": true}

@@ -1,0 +1,1808 @@
+[
+  {
+    "word": "D(D(takagi_ogf))",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      1,
+      9,
+      2
+    ],
+    "op_sig": "D",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J); Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J); Jq_1/3)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      2,
+      1,
+      3
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J2); Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J2); Jq_1/3)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      4,
+      2,
+      2,
+      3
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/2); J)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/2); J2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      3,
+      1
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/2); Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/2); Jq_1/3)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      3,
+      2,
+      3
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/2); J∘S_1/2)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      2,
+      1
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/2); J∘S_1/3)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      2,
+      1
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/3); J2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      4,
+      2,
+      3,
+      3
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/3); Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      3,
+      2,
+      3
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/3); J∘S_1/2)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; Jq_1/3); J∘S_1/3)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J∘S_1/2); Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J∘S_1/2); Jq_1/3)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      1,
+      3
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J∘S_1/3); Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(cantor_egf; J∘S_1/3); Jq_1/3)",
+    "seed": "cantor_egf",
+    "depth": 5,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      3,
+      1,
+      3
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J); J2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J); Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      2,
+      5,
+      4
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J2); J2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      8,
+      1,
+      7,
+      2
+    ],
+    "op_sig": "Fix+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J2); Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      4,
+      2,
+      6,
+      4
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J2); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J2); J∘S_1/2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J2); J∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/2); J)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/2); J2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      4
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/2); Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      0,
+      3,
+      4,
+      8
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/2); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      3,
+      4,
+      4
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/2); J∘S_1/2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/2); J∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); J)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); J2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      3,
+      4,
+      4
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      3,
+      4,
+      2
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); J∘S_1/2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); J∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Jq_1/3); Mx)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+Jq+Mx",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/2); J2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/2); Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      2,
+      3,
+      5,
+      4
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/2); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/2); J∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 6,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      3,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/3); J2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/3); Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      5,
+      4
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/3); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/3); J∘S_1/2)",
+    "seed": "takagi_egf",
+    "depth": 6,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      3,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; J∘S_1/3); J∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 6,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      3,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Mx); J2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "Fix+J+Mx",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Mx); Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+Jq+Mx",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(Fix(takagi_egf; Mx); J∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 5,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J+Mx+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_egf; J+Jq_1/2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_egf; Jq_1/2∘S_1/2^2)",
+    "seed": "cantor_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_ogf; H∘J)",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "op_sig": "Fix+H+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_ogf; J+Jq_1/2)",
+    "seed": "cantor_ogf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_ogf; J2)",
+    "seed": "cantor_ogf",
+    "depth": 2,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      1,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_ogf; J2∘S_1/2)",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_ogf; J2∘S_1/3)",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(cantor_ogf; Jq_1/2∘S_1/2^2)",
+    "seed": "cantor_ogf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      1,
+      1
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_egf; J+Jq_1/2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_egf; J2∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_egf; Jq_1/3)",
+    "seed": "takagi_egf",
+    "depth": 2,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_egf; Jq_1/3∘S_1/3)",
+    "seed": "takagi_egf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_egf; Jq_1/3∘S_1/3^2)",
+    "seed": "takagi_egf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; H∘J)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      3,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "Fix+H+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J+Jq_1/2)",
+    "seed": "takagi_ogf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J+J∘S_1/2)",
+    "seed": "takagi_ogf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J+J∘S_1/3)",
+    "seed": "takagi_ogf",
+    "depth": 4,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J2)",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "Fix+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J2∘S_1/2)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J2∘S_1/3)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; Jq_1/2)",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; Jq_1/2∘S_1/2)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; Jq_1/2∘S_1/2^2)",
+    "seed": "takagi_ogf",
+    "depth": 4,
+    "pred_class": "DD_refined_exp",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; Jq_1/3)",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; Jq_1/3∘S_1/3)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; Jq_1/3∘S_1/3^2)",
+    "seed": "takagi_ogf",
+    "depth": 4,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      0,
+      2,
+      3,
+      2
+    ],
+    "op_sig": "Fix+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J∘S_1/2)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J∘S_1/3)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Fix(takagi_ogf; J∘S_2)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "trivial_reopened"
+  },
+  {
+    "word": "Fix(takagi_ogf; J∘S_2/3)",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "Fix+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(J2(J(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      7,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "H+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(J2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      9,
+      1,
+      5,
+      1
+    ],
+    "op_sig": "H+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(J2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      9,
+      1,
+      7,
+      2
+    ],
+    "op_sig": "H+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(Jq_1/2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      5,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "H+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(Jq_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      5,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "H+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(S_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      5,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "H+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "H(S_2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      5,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "H+J+S_a",
+    "status": "trivial_reopened"
+  },
+  {
+    "word": "J(H(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      7,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "H+J",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(J2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      10,
+      1,
+      5,
+      1
+    ],
+    "op_sig": "J",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(J2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      10,
+      1,
+      7,
+      2
+    ],
+    "op_sig": "J",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(Jq_1/2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      6,
+      2,
+      3,
+      1
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(Jq_1/2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(Jq_1/3(J(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(Jq_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(S_1/2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(S_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "J(S_2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "J+S_a",
+    "status": "trivial_reopened"
+  },
+  {
+    "word": "J12(J2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_gamma_gauge",
+    "pred_shape": [
+      8,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "J+J_frac",
+    "status": "still_capped"
+  },
+  {
+    "word": "J12(Jq_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_gamma_gauge",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+J_frac+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "J2(J2(takagi_ogf))",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      8,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "J",
+    "status": "still_capped"
+  },
+  {
+    "word": "J2(Jq_1/3(takagi_ogf))",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(H(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      5,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "H+J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(J2(J(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      6,
+      2,
+      3,
+      1
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(J2(J(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      2,
+      6,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(J2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      8,
+      2,
+      4,
+      1
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(J2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      8,
+      2,
+      7,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(Jq_1/2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(Jq_1/2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      3,
+      6,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(Jq_1/3(J(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      3,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(Jq_1/3(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(Jq_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      3,
+      6,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(S_1/2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(S_1/2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(S_1/3(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(S_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(S_2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "Jq_1/2(S_2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "trivial_reopened"
+  },
+  {
+    "word": "Jq_1/3(J2(takagi_ogf))",
+    "seed": "takagi_ogf",
+    "depth": 2,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(H(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      5,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "H+J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(J2(J(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      6,
+      1,
+      5,
+      2
+    ],
+    "op_sig": "J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(J2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      8,
+      1,
+      4,
+      1
+    ],
+    "op_sig": "J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(J2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      8,
+      1,
+      6,
+      2
+    ],
+    "op_sig": "J+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(Jq_1/2(J2(cantor_ogf)))",
+    "seed": "cantor_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      2,
+      1
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(Jq_1/2(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(Jq_1/3(J(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      2,
+      2,
+      4,
+      2
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(Jq_1/3(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_multi_base",
+    "pred_shape": [
+      4,
+      2,
+      5,
+      2
+    ],
+    "op_sig": "J+Jq+S_a",
+    "status": "still_capped"
+  },
+  {
+    "word": "S_1/2(Mx(J2(takagi_ogf)))",
+    "seed": "takagi_ogf",
+    "depth": 3,
+    "pred_class": "DD_single_q",
+    "pred_shape": [
+      5,
+      1,
+      4,
+      2
+    ],
+    "op_sig": "J+Mx+S_a",
+    "status": "still_capped"
+  }
+]

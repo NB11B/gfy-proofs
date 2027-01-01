@@ -1,0 +1,6 @@
+{"word": "Fix(cantor_ogf; Jq_1/3∘S_1/3^2)", "group": "phase1", "N": 260, "held_out": 176, "scales": ["1", "1/27", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}
+{"word": "Fix(Fix(cantor_egf; Jq_1/3); Jq_1/3)", "group": "sample", "N": 260, "held_out": 160, "scales": ["1", "1/27", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}
+{"word": "Fix(Fix(cantor_egf; J∘S_1/2); J∘S_1/3)", "group": "phase1", "N": 260, "held_out": 196, "scales": ["1", "1/18", "1/2", "1/3", "1/6", "1/9"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}
+{"word": "Fix(Fix(cantor_egf; Jq_1/3); J)", "group": "sample", "N": 260, "held_out": 46, "scales": ["1", "1/3", "1/9"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}
+{"word": "Fix(cantor_ogf; Jq_1/2)", "group": "sample", "N": 260, "held_out": 46, "scales": ["1", "1/12", "1/2", "1/3", "1/4", "1/6"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}
+{"word": "Fix(Fix(cantor_egf; J∘S_1/3); J∘S_1/2)", "group": "phase1", "N": 260, "held_out": 196, "scales": ["1", "1/18", "1/2", "1/3", "1/6", "1/9"], "prep_ok": true, "nontrivial": true, "check": "saved", "first_nonzero": null, "ok": true}

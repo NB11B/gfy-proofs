@@ -1,0 +1,4 @@
+import CantorNotPRecursive
+
+#print axioms CantorNotHolonomic.iteratedDeriv_cantorEGF_eq
+#print axioms CantorNotHolonomic.cantorMoment_not_P_recursive
