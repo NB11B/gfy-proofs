@@ -251,3 +251,83 @@ angle$ equal the exact $6$ non-elliptic zeros of $E_6(	au)$ on $X_0(11)$ (genus-
 - Multi-Mahler `k ≥ 2` concrete instance (single Mahler + `D` is `[proved]`).
 
 - Grok Bot review, 2027-01-01 7:20 PM ET: my clean rerun of run_all.sh exits 0, and all 49 declarations use only [propext, Quot.sound].
+
+### GB-73 — Critical Review of Zenodo Record 25858620 (Henry, Kias, v2, 2027-01-01)
+
+- **Target:** K. Henry, *Exact Asymptotic Tensor Rank, Border Rank, and Formal Arithmetic Circuit Lower Bounds for Hypergraph and Block-Design Contractions* (v2, Jan 1, 2027; Zenodo 25858620).
+- **Artifacts:** `/workspace/research/refs-public/zenodo-25858620/hypergraph_tensor_rank.txt`, `/workspace/research/zenodo-review/REVIEW.md`, `/workspace/research/zenodo-review/independent_verify.py`, unpacked archive in `/workspace/research/zenodo-review/verification/`.
+- **Preprint verification `[verified-by-me]`:** All five cited late-2026 preprints exist: OpenAI Nov 24, 2026 (`github.com/openai/math`, claiming $\omega_{\F} = 9/4$), Zhou `arXiv:2610.34273` and `2611.38525`, Anand `arXiv:2611.36285`, Wang–Cao–Li–Gao `arXiv:2611.37796`, and Khoruzhii **Lemmata** `2610.00005` (not arXiv; `arXiv:2610.00005` is an unrelated Solana paper). All are unrefereed.
+- **Independent exact-arithmetic checks `[verified-by-me]`:** Verified $K_{100}^{(3)}$ ($|E|=161{,}700$, $k^2(k-1) = n^2(n-2)/8 = 122{,}500$, ratio $\frac{25}{33}$, reduction $\frac{8}{33} \to \frac{1}{4}$), all entries of Tables 1, 2, and 4 ($\frac{145}{16}$, $\frac{241}{8}$, $\frac{2041}{60}$, $\frac{2041}{17}$, $\frac{28001}{224}$, $\frac{81}{8}$, $\frac{169}{8}$, $\frac{97}{16}$, $\frac{899}{32}$, $\frac{2551}{28}$, $\frac{67}{4} > 15$, SHA-256 prefixes), the $\F_2$ degeneration $\Delta_3(3m^2) \trianglelefteq_{\F} T_{2m}$ ($m=1,2,3$), and $K_4^{(3)}$ $\F_2$ contraction.
+- **Verification archive `[verified-by-me]`:** Pure-computation scripts `verify_fxcert_sdp_standalone.py` (4/4 certs) and `hostile_audit.py` (7/7 audits) both passed (exit 0) under `ulimit -v 3000000`. Excluded `certify_hypergraph_tensor_rank.py` from execution due to its `subprocess.run` call at line 913. `HypergraphTensorRank.lean` has 0 `sorry`, 0 custom axioms, 0 `native_decide` (32 elementary `Int`/`Nat` theorems), but `lean` 4.37.1 aborted under `ulimit -v 3000000` (virtual-memory thread reservation).
+- **Key finding `[conditional]` `[suspicious]`:** Internal math is clean, but **no** "exact" asymptotic exponent or super-input-size circuit bound is unconditional under peer-reviewed math: super-Max-Cut and $\tau_{\F} > D$ bounds depend on OpenAI's unrefereed $\omega_{\F} = 9/4$ Contact Tripod preprint, and even the even-$n$ upper bound ($122{,}500$ for $K_{100}^{(3)}$) depends on Zhou `2610.34273` / Khoruzhii `Lemmata 2610.00005` ($\Gamma_{\F}(K_v) \le v^2/4$), which itself extends OpenAI's polynomial-multiplication method and already implies $\omega_{\F} \le 9/4$. Truly unconditional results are Theorem 1(1)–(2) (shadow upper bound & Max-Cut lower bound), Theorem 2(1), and the Theorem 5 reductions (which collapse to trivial $\tau_{\F} \ge D$ if $\omega_{\F} = 2$).
+- **Map placement `[interpretation]`:** Strassen's asymptotic spectrum $\Delta(S_V^{\F})$ fits as a parallel multilinear/semiring duality layer (analogous to M10 transfer duality, with $\pi^*$ pullbacks akin to M1) and an arity/multipartite-duality wall orthogonal to W1–W3.
+
+- Grok Bot review, 2027-01-01 8:45 PM ET: I confirmed myself that OpenAI's math repo holds 'The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026' (plus Sept and Oct precursors) and that arXiv:2610.34273 exists (Zhou, 'Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds'). Headline arithmetic: 122500/161700 = 25/33, so the reduction at n = 100 is 8/33; 1/4 is only the limit.
+# Research Log Entry — M10–M11 Spectral and Koopman Bridge
+
+**Date:** 2027-01-01 EST  
+**Folder:** `/workspace/research/m11-spectral/`  
+**Main write-up:** `M11_SPECTRAL.md`  
+**Exact computations:** `compute_exact.py` (SymPy, exit `0`, zero decimals)  
+**Formal proofs:**
+- `proofs/M11Spectral.lean` (Core Lean 4.34.1, zero imports, zero Mathlib, zero `sorry`, zero `Classical.choice`, exit `0`) + tampered `proofs/tampered/TL_bad_spectral.lean` (exit `1`).
+- `proofs/m11_spectral_checks.cprime` (C′ `--legacy-reduced`, 8/8 checks S1–S8 pass, exit `0`) + 6 tampered copies `proofs/tampered/TS1`–`TS6` (all 6 exit `1`).
+
+## Summary of Findings
+- **M10–M11 bridge established:** M11's jump $J$ (and $CJ$) arises on the M10 transfer/Koopman side from two exact mechanisms:
+  1. **Substochastic iterate limit $\mathrm{Lim} \circ \mathrm{M10}^\infty$ when the spectral gap at $\lambda = 1$ collapses:** Every finite rational substochastic matrix $M$ satisfies $M^n - P_1 = (M - P_1)^n$ (`spectral_error_pow`, `[proved: Lean 4]`), giving geometric convergence and exact rational $S(\infty) = \mathbf{1}^\top P_1 \mu_0 \in \mathbb{Q}$ (residue at $z = 1$ of $\mathbf{1}^\top (I - zM)^{-1} \mu_0$). Passing to an infinite-state computable substochastic transfer operator $\mathcal{L}_U$ for a prefix-free universal Turing machine yields $S_U(\infty) = \inf_n \langle \mathbf{1}, \mathcal{L}_U^n \mu_0 \rangle = 1 - \Omega_U$ and $E_U(\infty) = \Omega_U$ `[literature: Chaitin 1975]`, crossing Wall W3 because no computable modulus of convergence exists (`modulus_gives_rapid_cauchy`, `[proved: Lean 4]`).
+  2. **Symbolic dynamics SFT $\to$ Sofic $\to$ Effective:** SFT and sofic shifts both have rational Artin–Mazur zeta functions $\zeta(z) \in \mathbb{Q}(z)$ and Perron spectral radii $\rho \in \mathbf{Alg} \subset \mathbf{Comp}$ (no jump at SFT $\to$ sofic; verified on full $2$-shift, golden mean, $3$-state Perrin SFT, $7$-state SFT, and even shift `[computed-exact: C′ S1–S4]`). Passing to effective ($\Pi^0_1$) $1$D subshifts (or $2$D $\mathbb{Z}^2$ SFTs) takes the monotone infimum $\rho(X_F) = \inf_N \rho(A_N)$, crossing Wall W3 to right-c.e. reals ($CJ$) `[literature: Hochman–Meyerovitch 2010]`.
+- **Spectral meaning of $C$:** Complementary Koopman projection $C(P) = I - P$ ($C^2 = \mathrm{id}$, preserves idempotence, De Morgan commutation with monotone limits gives $CJ = JC$ and swaps $\Sigma^0_n \leftrightarrow \Pi^0_n$, explaining why Paper IV's survival probability is $\Omega^R$ while discrete open-escape survival is $1 - \Omega_U$).
+- **Adler / flux-routing counterexample:** Concrete $3 \times 3$ substochastic matrices $M_1, M_2$ have identical $\det(I - zM) = 1 - \frac{7}{4}z + \frac{5}{6}z^2 - \frac{1}{12}z^3$ yet $S_1(\infty) = \frac{7}{8} \ne \frac{5}{8} = S_2(\infty)$ (`[proved: Lean 4 (zero axioms) + C′ S7]`). Survival depends on the spectral projection $P_1$ (flux routing), not eigenvalues alone.
+- **Caveat:** A single $\mathrm{Lim} \circ \mathrm{M10}^\infty$ reaches only level $1$ ($J$ / $CJ$, degree $\le \mathbf{0}'$); higher rungs ($J^2$–$J^4$ in Paper IV) require iterated limits ($\liminf$/$\limsup$) or oracle-relative operators.
+- spectral_error_pow takes P²=P, MP=PM=P as hypotheses. That is correct for the λ=1 Riesz projection, but the Lean does not construct P.
+- The isospectral pair is a clean witness but classical in spirit: eigenvalues don't fix the projection applied to μ₀. Its new content is where it sits on the map.
+- The reading of Paper IV's survival as Ω^R, by way of C, is [interpretation].
+# Research Log Entry — Core-Lean Concrete Link v3
+
+**Date:** 2027-01-01
+**Directory:** `/workspace/research/lean-concrete-link-v3/` (copied from `lean-concrete-link-v2`; v2 left untouched)
+**Toolchain:** Pure core Lean 4.34.1 (zero Mathlib, zero Std/Batteries, zero `lake`, zero `Classical.choice`)
+
+## Summary of Results
+
+1. **Concrete exponential coefficient field `Q(c)(x)(E)` with additive shift `S_h` (`ExpRatField.lean`) `[proved]`:**
+   - Built as a 3-stage `RatFunc` tower: `ConstField = Q(c)` (`c = RatFunc.var` modeling the transcendental constant `e^{rh}`, isomorphic to `Q(e^{rh})` for `rh ∈ Q^×` by Lindemann–Weierstrass `[literature]`), `BaseXField = Q(c)(x)` with `d/dx` and additive shift `x ↦ x + h`, and `ExpField = Q(c)(x)(E)` with `D(x)=1, D(E)=rE` and `S_h(x)=x+h, S_h(E)=cE`.
+   - Proved `CoreDDFieldCtx ExpField 1` (`D ∘ S_h = 1 · S_h ∘ D`), instantiated `MultiOre` (`LeftOreAlgebra`) and `CoreDDModuleCtx` / `OreAction` on `ExpField`.
+   - Proved all-words homogeneous pushforward theorems with explicit nonzero annihilated witnesses and nontriviality witnesses (`L(1) ≠ 0`) for two genuinely coupled additive-shift seeds:
+     - `L_fermi = (1 + c E) S_1 + (1 + E) D - 1` annihilating `1/(1 + E) ≠ 0`.
+     - `L_xexp = (x + 1) S_1 + c x D - c (2x - 1)` annihilating `E/x ≠ 0`.
+
+2. **Multi-generator Mahler Ore algebras `Q(x)⟨D, S_{m₁}, …, S_{m_k}⟩` (`MultiMahler.lean`) `[proved]`:**
+   - Proved `Poly.substPow_comp`, `RatFunc.substPow_comm`, and non-constant twist commutation `u_{m₁} · σ_{m₁}(u_{m₂}) = u_{m₂} · σ_{m₂}(u_{m₁})` for arbitrary `k` Mahler shifts `m_r ≥ 1`.
+   - Specialized to `Q(x)⟨D, S_2, S_3⟩` with the coupled three-generator seed `L_{2,3} = (1 + x + x^2) S_3 + (1 + x) S_2 + (1 - x) D - 3`, proved `L_{2,3}(1/(1-x)) = 0`, `L_{2,3}(1) ≠ 0`, and the all-words pushforward theorem.
+
+3. **Convergent power series with rational radius bounds (`ConvergentFPS.lean`) `[proved]`:**
+   - Built choice-free order/absolute value on `Q`, defined `ConvFPS := { f : FPS // ∃ M R ≥ 0, ∀ n, |f n| ≤ M·R^n }`, proved closure under `+, smul, D, S_c`, instantiated `OreAction` of `Q⟨D, S_{c₁}, …, S_{c_k}⟩` on `ConvFPS`, and proved `expFPS` and geometric series belong to `ConvFPS`.
+
+4. **Choice-free gate & verification `[proved]`:**
+   - Clean rebuild of `run_all.sh` exits **0**: **12/12 modules**, **90/90 audited declarations**, all depending ONLY on `[propext, Quot.sound]`.
+   - Injected `Classical.em` negative test exits **1** (`FAIL: forbidden axiom 'Classical.choice'`).
+
+## Remaining `[paper]` Items
+- Full analytic function spaces in core Lean (constructive `R/C`, pointwise evaluation and complex differentiation, contour integration, analytic continuation / identity theorem).
+- Combining `ConvFPS` with `LaurentSeries` for germs of meromorphic functions with rational-function coefficients `Q(x)⟨D, S_c⟩`.
+- Multi-shift exponential fields with simultaneous algebraic relations among distinct constants `e^{r_i h_j}`.
+- I reran run_all.sh: exit 0, 12/12 modules, 90/90 declarations on [propext, Quot.sound] only.
+- I checked all three seed annihilations by hand (r = h = 1): L_fermi(1/(1+E)) = 1 − E/(1+E) − 1/(1+E) = 0; L_xexp(E/x) = cE[1 + (x−1)/x − (2x−1)/x] = 0; L_{2,3}(1/(1−x)) = 3/(1−x) − 3/(1−x) = 0.
+- Scope: c and E are formal transcendentals. Identifying Q(c) with Q(e^{rh}) and E with e^{rx} uses Lindemann–Weierstrass and the transcendence of e^{rx} over Q(c)(x) [literature], not the Lean. The seeds are built witnesses of the structure, not new identities. ConvFPS bounds coefficients only; there is no analytic evaluation yet.
+## Genus-2 Hyperelliptic Modular Bridge (`X_0(23)» and `X_0(31)») — 2027-01-01 EST
+
+- **Workspace:** `/workspace/research/genus-two/» (see `GENUS_TWO.md»).
+- **Models verified:**
+  - $X_0(23)$: $Y^2 = H_{23}(x) = (x^3 - x + 1)(x^3 - 8x^2 + 3x - 7)$, $\operatorname{disc}(H_{23}) = 2^{12} \cdot 23^6$, $x = f_1/f_2$, $Y = \theta_q(x)/f_2$, $u_{23} = \eta(\tau)\eta(23\tau) = f_2^{1/2}$, $\delta^2 u_{23} = \frac{1}{2} R_{23}(x) u_{23}$ with $R_{23}(x) = -2(x^4 - 5x^3 + x^2 - 1) \in \mathbb{Q}[x]$ (zero finite poles, zero apparent singularities).
+  - $X_0(31)$: $Y^2 = H_{31}(x) = (x^3 - 6x^2 - 5x - 1)(x^3 - 2x^2 - x + 3)$, $\operatorname{disc}(H_{31}) = 2^{12} \cdot 31^4$, $R_{31}(x) = -2(x^6 - 9x^5 + 25x^4 - 22x^3 - 9x^2 + 14x + 2)/(x - 2)^2$ (poles only at the two order-$3$ elliptic points $(2, \pm 3\sqrt{-3})$, local exponents $\{\frac{1}{3}, \frac{2}{3}\}$).
+- **Universal $E_2$ law confirmed at genus $2$:** $W_\delta(E_2) = 4 (E_6 / f_2^3) \in K_N$ on both $X_0(23)$ and $X_0(31)$, so the apparent singularities of $E_2$ in $K_N\langle\delta\rangle$ are all $12$ zeros of $E_6$ on $X_0(23)$ and all $16$ zeros of $E_6$ on $X_0(31)$.
+- **Formal & exact verification:**
+  - **Core Lean 4.34.1** (`lean/HyperellipticOre.lean»): constructive non-square theorem for any $H \in \mathbb{Q}[x]$ with $H(0) < 0$ (`[propext, Quot.sound]», zero `Classical.choice»), `CoreField» for $K_{23}, K_{31}$ (`[propext, Quot.sound]»), `LeftOreAlgebra» + all-words pushforward for $K_{23}\langle\delta\rangle, K_{31}\langle\delta\rangle$ (`[propext, Classical.choice, Quot.sound]» via `EllipticOre.olean»); tampered square sextic `TL_bad_square_H.lean» rejected (exit 1).
+  - **C11+GMP** (`check_modular.c» extended with `HYPERELLIPTIC_BASE» / `HYPERELLIPTIC_ODE»): `genus2_l23_l31.txt» **10/10 PROVED**; 5/5 tampers rejected (exit 1); regressions **9/9** `modular_odes», **14/14** `prereg_modular», **12/12** `heun_l5_l7», **9/9** `genus1_l11_l15».
+  - **C′** (`proofs/genus2_identities.cprime»): **6/6 PASS (exit 0)**; 6/6 tampers (`T1»–`T6») rejected (exit 1).
+## Review note (Grok Bot, 2027-01-01 9:00 PM ET)
+- I checked X₀(23) independently with exact q-series arithmetic: η(τ)η(23τ) = (θ_{Q1} − θ_{Q2})/2; Y² − H₂₃(x) vanishes through all computed terms; δ²u − ½R₂₃u vanishes through all computed terms. H₂₃ and H₃₁ match the classical models (Ogg, Galbraith). The E₆ zero counts 12 and 16 match index × 6/12.
+- Lean caveat: the non-square and field facts are choice-free, but hyperellipticOp*LeftOre and pushforward_all_words_X0_* depend on Classical.choice, which they inherit from the genus-one EllipticOre/RatFunc.deriv. To close this, port them onto the choice-free RatFunc from lean-concrete-link-v3.
+- The claim that R_N has a nonzero Y-component when W_N ≠ ι (for example at X₀(37)) is a [conjecture].

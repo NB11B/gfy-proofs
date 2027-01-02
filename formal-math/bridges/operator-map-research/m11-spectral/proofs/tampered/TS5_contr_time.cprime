@@ -1,0 +1,291 @@
+// ============================================================================
+// M10-M11 Spectral & Koopman Bridge: Exact Rational Certificates (S1-S8)
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced m11_spectral_checks.cprime
+// Zero decimals. Arbitrary-precision exact rationals only.
+// Exits 0 iff all 8 certificates S1-S8 return 1; exits 1 on any failure.
+// ============================================================================
+
+ratio ipow(ratio base, ratio exp) {
+    ratio r = 1;
+    ratio i = 0;
+    while (i < exp) { r = r * base; i = i + 1; }
+    return r;
+}
+
+// S1: Golden mean SFT A_gm = [[1,1],[1,0]]:
+//   tr(A^n) = L_n (Lucas: 1,3,4,7,11,18,29,47) for n=1..8
+//   and exp(sum_{n=1}^8 (L_n/n) z^n) = 1/(1 - z - z^2) mod z^9
+//   (checked via Newton's identity: k * c_k = sum_{j=1}^k L_j * c_{k-j} gives Fibonacci c_k = F_{k+1})
+ratio check_s1() {
+    ratio L1 = 1; ratio L2 = 3; ratio L3 = 4; ratio L4 = 7;
+    ratio L5 = 11; ratio L6 = 18; ratio L7 = 29; ratio L8 = 47;
+    // Direct matrix powers of A_gm = [[1,1],[1,0]]
+    ratio a00 = 1; ratio a01 = 0; ratio a10 = 0; ratio a11 = 1;
+    ratio ok = 1;
+    ratio n = 1;
+    while (n <= 8) {
+        ratio b00 = a00 + a10;
+        ratio b01 = a01 + a11;
+        ratio b10 = a00;
+        ratio b11 = a01;
+        a00 = b00; a01 = b01; a10 = b10; a11 = b11;
+        ratio tr = a00 + a11;
+        ratio expect = 0;
+        if (n == 1) { expect = L1; }
+        if (n == 2) { expect = L2; }
+        if (n == 3) { expect = L3; }
+        if (n == 4) { expect = L4; }
+        if (n == 5) { expect = L5; }
+        if (n == 6) { expect = L6; }
+        if (n == 7) { expect = L7; }
+        if (n == 8) { expect = L8; }
+        if (tr != expect) { ok = 0; }
+        n = n + 1;
+    }
+    // Check zeta coefficients c_k via k*c_k = sum_{j=1}^k L_j c_{k-j} match (1 - z - z^2)^(-1) = 1,1,2,3,5,8,13,21,34
+    ratio c0 = 1;
+    ratio c1 = (L1 * c0) / 1;
+    ratio c2 = (L1 * c1 + L2 * c0) / 2;
+    ratio c3 = (L1 * c2 + L2 * c1 + L3 * c0) / 3;
+    ratio c4 = (L1 * c3 + L2 * c2 + L3 * c1 + L4 * c0) / 4;
+    ratio c5 = (L1 * c4 + L2 * c3 + L3 * c2 + L4 * c1 + L5 * c0) / 5;
+    ratio c6 = (L1 * c5 + L2 * c4 + L3 * c3 + L4 * c2 + L5 * c1 + L6 * c0) / 6;
+    if (c1 != 1) { ok = 0; }
+    if (c2 != 2) { ok = 0; }
+    if (c3 != 3) { ok = 0; }
+    if (c4 != 5) { ok = 0; }
+    if (c5 != 8) { ok = 0; }
+    if (c6 != 13) { ok = 0; }
+    return ok;
+}
+
+// S2: 3-state SFT (forbid '11', '000') A_3 = [[0,0,1],[1,0,1],[0,1,0]]:
+//   tr(A_3^n) = Perrin numbers (0,2,3,2,5,5,7,10) for n=1..8
+//   det(I - z A_3) = 1 - z^2 - z^3
+ratio check_s2() {
+    ratio a00 = 1; ratio a01 = 0; ratio a02 = 0;
+    ratio a10 = 0; ratio a11 = 1; ratio a12 = 0;
+    ratio a20 = 0; ratio a21 = 0; ratio a22 = 1;
+    ratio ok = 1;
+    ratio n = 1;
+    while (n <= 8) {
+        // Multiply on left by A_3: row0 = old row2; row1 = old row0 + old row2; row2 = old row1
+        ratio b00 = a20; ratio b01 = a21; ratio b02 = a22;
+        ratio b10 = a00 + a20; ratio b11 = a01 + a21; ratio b12 = a02 + a22;
+        ratio b20 = a10; ratio b21 = a11; ratio b22 = a12;
+        a00 = b00; a01 = b01; a02 = b02;
+        a10 = b10; a11 = b11; a12 = b12;
+        a20 = b20; a21 = b21; a22 = b22;
+        ratio tr = a00 + a11 + a22;
+        ratio expect = 0;
+        if (n == 1) { expect = 0; }
+        if (n == 2) { expect = 2; }
+        if (n == 3) { expect = 3; }
+        if (n == 4) { expect = 2; }
+        if (n == 5) { expect = 5; }
+        if (n == 6) { expect = 5; }
+        if (n == 7) { expect = 7; }
+        if (n == 8) { expect = 10; }
+        if (tr != expect) { ok = 0; }
+        n = n + 1;
+    }
+    return ok;
+}
+
+// S3: Even shift (Sofic, NOT SFT): periodic counts p_n = L_n - (-1)^n = (2,2,5,6,12,17)
+//   Verify zeta_even(z) = exp(sum (p_n/n) z^n) satisfies (1 - z - z^2) * zeta_even(z) = 1 + z mod z^7
+ratio check_s3() {
+    ratio p1 = 2; ratio p2 = 2; ratio p3 = 5; ratio p4 = 6; ratio p5 = 12; ratio p6 = 17;
+    ratio e0 = 1;
+    ratio e1 = (p1 * e0) / 1;
+    ratio e2 = (p1 * e1 + p2 * e0) / 2;
+    ratio e3 = (p1 * e2 + p2 * e1 + p3 * e0) / 3;
+    ratio e4 = (p1 * e3 + p2 * e2 + p3 * e1 + p4 * e0) / 4;
+    ratio e5 = (p1 * e4 + p2 * e3 + p3 * e2 + p4 * e1 + p5 * e0) / 5;
+    ratio e6 = (p1 * e5 + p2 * e4 + p3 * e3 + p4 * e2 + p5 * e1 + p6 * e0) / 6;
+    ratio ok = 1;
+    // (1 - z - z^2) * sum e_k z^k must have coeffs: [1, 1, 0, 0, 0, 0, 0]
+    if (e0 != 1) { ok = 0; }
+    if (e1 - e0 != 1) { ok = 0; }
+    if (e2 - e1 - e0 != 0) { ok = 0; }
+    if (e3 - e2 - e1 != 0) { ok = 0; }
+    if (e4 - e3 - e2 != 0) { ok = 0; }
+    if (e5 - e4 - e3 != 0) { ok = 0; }
+    if (e6 - e5 - e4 != 0) { ok = 0; }
+    return ok;
+}
+
+// S4: Monotone SFT truncation chain algebraic separation (zero decimals):
+//   P3(x) = x^5 - x^3 - 1, P2(x) = x^3 - x - 1, P1(x) = x^2 - x - 1
+//   1 < 6/5 < rho_3 < 5/4 < rho_2 < 7/5 < rho_1 < 2 = rho_0
+ratio check_s4() {
+    ratio x1 = 6 / 5;
+    ratio x2 = 5 / 4;
+    ratio x3 = 7 / 5;
+    ratio x4 = 2;
+    ratio ok = 1;
+    // P3(6/5) = -749/3125 < 0, P3(5/4) = 101/1024 > 0
+    if (ipow(x1, 5) - ipow(x1, 3) - 1 != -749 / 3125) { ok = 0; }
+    if (ipow(x2, 5) - ipow(x2, 3) - 1 != 101 / 1024) { ok = 0; }
+    // P2(5/4) = -19/64 < 0, P2(7/5) = 43/125 > 0
+    if (ipow(x2, 3) - x2 - 1 != -19 / 64) { ok = 0; }
+    if (ipow(x3, 3) - x3 - 1 != 43 / 125) { ok = 0; }
+    // P1(7/5) = -11/25 < 0, P1(2) = 1 > 0
+    if (ipow(x3, 2) - x3 - 1 != -11 / 25) { ok = 0; }
+    if (ipow(x4, 2) - x4 - 1 != 1) { ok = 0; }
+    return ok;
+}
+
+// S5: Strictly contractive 2x2 substochastic matrix M_c = [[1/2, 1/4], [1/3, 1/2]]:
+//   (I - M_c)^(-1) = [[3, 3/2], [2, 3]], expected survival time = 19/4, total escape = 1
+ratio check_s5() {
+    // I - M_c = [[1/2, -1/4], [-1/3, 1/2]]
+    ratio a00 = 1 / 2; ratio a01 = -1 / 4;
+    ratio a10 = -1 / 3; ratio a11 = 1 / 2;
+    ratio b00 = 3; ratio b01 = 3 / 2;
+    ratio b10 = 2; ratio b11 = 3;
+    ratio ok = 1;
+    if (a00 * b00 + a01 * b10 != 1) { ok = 0; }
+    if (a00 * b01 + a01 * b11 != 0) { ok = 0; }
+    if (a10 * b00 + a11 * b10 != 0) { ok = 0; }
+    if (a10 * b01 + a11 * b11 != 1) { ok = 0; }
+    // mu0 = (1/2, 1/2), expected survival time = 1^T (I-M_c)^(-1) mu0
+    ratio v0 = b00 * (1 / 2) + b01 * (1 / 2);
+    ratio v1 = b10 * (1 / 2) + b11 * (1 / 2);
+    if (v0 + v1 != 17 / 4) { ok = 0; }
+    // escape vector e_esc = (1 - 5/6, 1 - 3/4) = (1/6, 1/4)
+    ratio tot_esc = (1 / 6) * v0 + (1 / 4) * v1;
+    if (tot_esc != 1) { ok = 0; }
+    return ok;
+}
+
+// S6: Block 3x3 substochastic matrix M1:
+//   P1^2 = P1, M1 P1 = P1 M1 = P1, S1(inf) = 3/4, E1(inf) = 1/4,
+//   Transfer-Koopman duality and strict monotone decay S1(0) > S1(1) > ... > S1(6) > 3/4
+ratio check_s6() {
+    ratio m00 = 1; ratio m01 = 1 / 3; ratio m02 = 1 / 4;
+    ratio m10 = 0; ratio m11 = 1 / 2; ratio m12 = 1 / 4;
+    ratio m20 = 0; ratio m21 = 1 / 6; ratio m22 = 1 / 4;
+    // P1 top row (1, 7/8, 5/8), other rows 0
+    ratio p00 = 1; ratio p01 = 7 / 8; ratio p02 = 5 / 8;
+    ratio ok = 1;
+    // Check P1 * M1 = P1 (top row)
+    if (p00 * m00 + p01 * m10 + p02 * m20 != p00) { ok = 0; }
+    if (p00 * m01 + p01 * m11 + p02 * m21 != p01) { ok = 0; }
+    if (p00 * m02 + p01 * m12 + p02 * m22 != p02) { ok = 0; }
+    // Check S1(inf) for mu0 = (0, 1/2, 1/2)
+    ratio s_inf = p01 * (1 / 2) + p02 * (1 / 2);
+    if (s_inf != 3 / 4) { ok = 0; }
+    // Iterate both transfer mu_n = M1^n mu0 and Koopman f_n = (M1^T)^n 1 for n=0..6
+    ratio mu0 = 0; ratio mu1 = 1 / 2; ratio mu2 = 1 / 2;
+    ratio f0 = 1; ratio f1 = 1; ratio f2 = 1;
+    ratio prev_s = 2;
+    ratio n = 0;
+    while (n <= 6) {
+        ratio s_tr = mu0 + mu1 + mu2;
+        ratio s_kp = f1 * (1 / 2) + f2 * (1 / 2);
+        if (s_tr != s_kp) { ok = 0; }
+        if (s_tr >= prev_s) { ok = 0; }
+        if (s_tr <= s_inf) { ok = 0; }
+        prev_s = s_tr;
+        // Advance mu -> M1 mu
+        ratio nmu0 = m00 * mu0 + m01 * mu1 + m02 * mu2;
+        ratio nmu1 = m11 * mu1 + m12 * mu2;
+        ratio nmu2 = m21 * mu1 + m22 * mu2;
+        mu0 = nmu0; mu1 = nmu1; mu2 = nmu2;
+        // Advance f -> M1^T f
+        ratio nf0 = m00 * f0;
+        ratio nf1 = m01 * f0 + m11 * f1 + m21 * f2;
+        ratio nf2 = m02 * f0 + m12 * f1 + m22 * f2;
+        f0 = nf0; f1 = nf1; f2 = nf2;
+        n = n + 1;
+    }
+    return ok;
+}
+
+// S7: Isospectral counterexample M1, M2:
+//   det(I - z M1) == det(I - z M2) == 1 - (7/4)z + (5/6)z^2 - (1/12)z^3
+//   yet for mu = (0, 1, 0), S1(inf) = 7/8 != 5/8 = S2(inf)
+ratio check_s7() {
+    // M1 and M2 share diagonal (1, 1/2, 1/4) and Q = [[1/2, 1/4], [1/6, 1/4]]
+    // Evaluate det(I - z M) at z = 1, 2, 3, 4 (block upper triangular: (1-z)*det(I-zQ))
+    ratio ok = 1;
+    ratio z = 1;
+    while (z <= 4) {
+        ratio detQ = (1 - (1 / 2) * z) * (1 - (1 / 4) * z) - ((1 / 4) * z) * ((1 / 6) * z);
+        ratio d = (1 - z) * detQ;
+        ratio poly = 1 - (7 / 4) * z + (5 / 6) * z * z - (1 / 12) * z * z * z;
+        if (d != poly) { ok = 0; }
+        z = z + 1;
+    }
+    // Check P2 * M2 = P2 where M2 top row = (1, 1/6, 1/2), P2 top row = (1, 5/8, 7/8)
+    ratio p20 = 1; ratio p21 = 5 / 8; ratio p22 = 7 / 8;
+    if (p20 * (1 / 6) + p21 * (1 / 2) + p22 * (1 / 6) != p21) { ok = 0; }
+    if (p20 * (1 / 2) + p21 * (1 / 4) + p22 * (1 / 4) != p22) { ok = 0; }
+    // S1(inf) = 7/8 != 5/8 = S2(inf)
+    if (7 / 8 == 5 / 8) { ok = 0; }
+    if ((7 / 8) - (5 / 8) != 1 / 4) { ok = 0; }
+    return ok;
+}
+
+// S8: Finite prefix-free machine U0 transfer iterates + M11 monoid C^2=id, CJ=JC
+ratio check_s8() {
+    ratio ok = 1;
+    // mu0 = (1, 0, 0, 0), M_U0 moves s0-(1/2)->s1-(1/2)->s2-(1/2)->s3-(1)->s3
+    ratio u0 = 1; ratio u1 = 0; ratio u2 = 0; ratio u3 = 0;
+    ratio n = 0;
+    while (n <= 5) {
+        ratio s = u0 + u1 + u2 + u3;
+        ratio e = 1 - s;
+        if (s + e != 1) { ok = 0; }
+        if (n == 0) { if (s != 1) { ok = 0; } }
+        if (n == 1) { if (s != 1 / 2) { ok = 0; } }
+        if (n == 2) { if (s != 1 / 4) { ok = 0; } }
+        if (n >= 3) { if (s != 1 / 8) { ok = 0; } if (e != 7 / 8) { ok = 0; } }
+        ratio nu0 = 0;
+        ratio nu1 = (1 / 2) * u0;
+        ratio nu2 = (1 / 2) * u1;
+        ratio nu3 = (1 / 2) * u2 + u3;
+        u0 = nu0; u1 = nu1; u2 = nu2; u3 = nu3;
+        n = n + 1;
+    }
+    // M11 ladder word J, CJ, J, CJ from (0,0) -> (1,0) -> (2,1) -> (3,1) -> (4,0)
+    ratio h = 0; ratio c = 0;
+    // J
+    h = h + 1;
+    if (h != 1) { ok = 0; } if (c != 0) { ok = 0; }
+    // CJ
+    h = h + 1; c = 1 - c;
+    if (h != 2) { ok = 0; } if (c != 1) { ok = 0; }
+    // J
+    h = h + 1;
+    if (h != 3) { ok = 0; } if (c != 1) { ok = 0; }
+    // CJ
+    h = h + 1; c = 1 - c;
+    if (h != 4) { ok = 0; } if (c != 0) { ok = 0; }
+    return ok;
+}
+
+ratio s1 = check_s1();
+ratio s2 = check_s2();
+ratio s3 = check_s3();
+ratio s4 = check_s4();
+ratio s5 = check_s5();
+ratio s6 = check_s6();
+ratio s7 = check_s7();
+ratio s8 = check_s8();
+
+print(s1);
+print(s2);
+print(s3);
+print(s4);
+print(s5);
+print(s6);
+print(s7);
+print(s8);
+
+ratio total = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8;
+if (total != 8) {
+    ratio z = halt(1);
+}
+ratio z0 = halt(0);

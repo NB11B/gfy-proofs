@@ -636,6 +636,33 @@ static int check_elliptic_base(EllipticBase *eb) {
     return 1;
 }
 
+/* Verify smooth genus-2 hyperelliptic curve Y^2 = H(x) (deg H in {5, 6}, gcd(H, H') == 1).
+ * Squarefreeness with deg H >= 5 proves both smoothness and that H(x) is not a square in Q(x),
+ * so K = Q(x)[Y]/(Y^2 - H(x)) is a field. */
+static int check_hyperelliptic_base(EllipticBase *eb) {
+    long d = poly_deg(&eb->Q);
+    if (d < 5 || d > 6) {
+        fprintf(stderr, "FAIL [%s]: deg(H) = %ld, expected 5 or 6\n", eb->name, d);
+        return 0;
+    }
+    poly_deriv(&eb->Qp, &eb->Q);
+    Poly g;
+    poly_init(&g);
+    poly_gcd(&g, &eb->Q, &eb->Qp);
+    int ok = (poly_deg(&g) == 0);
+    if (!ok) {
+        fprintf(stderr, "FAIL [%s]: singular or non-squarefree curve (deg(gcd(H, H')) = %ld != 0)\n",
+                eb->name, poly_deg(&g));
+    }
+    poly_clear(&g);
+    if (!ok) return 0;
+
+    rat_set_poly(&eb->Q_rat, &eb->Q);
+    rat_set_poly(&eb->Qp_rat, &eb->Qp);
+    eb->proved = 1;
+    return 1;
+}
+
 /* Verify sum_{j=0}^{order} c_j * delta_E^j(v_init) == 0 identically in Sym^k(K u + K delta_E u)
  * under delta_E^2(u) = (1/2) * R * u. Proves the ODE for all n >= 0 identically over K! */
 static int check_elliptic_ode(
@@ -1133,6 +1160,104 @@ int main(int argc, char **argv) {
             } else {
                 failed++;
                 printf("FAILED  ELLIPTIC_ODE  %-15s order=%ld  k=%ld  base=%s\n",
+                       name, ord, k, base_name);
+            }
+            for (int m = 0; m <= k; m++) k2_clear(&init_vec[m]);
+            for (int j = 0; j <= ord; j++) k2_clear(&coeffs[j]);
+        } else if (strcmp(tok, "HYPERELLIPTIC_BASE") == 0) {
+            if (g_nebases >= MAX_BASES) { fprintf(stderr, "Too many elliptic/hyperelliptic bases\n"); fclose(fp); return 2; }
+            EllipticBase *eb = &g_ebases[g_nebases++];
+            memset(eb, 0, sizeof(*eb));
+            poly_init(&eb->Q); poly_init(&eb->Qp);
+            rat_init(&eb->Q_rat); rat_init(&eb->Qp_rat);
+            k2_init(&eb->R);
+            if (!expect_tok(fp, eb->name, sizeof(eb->name))) { fclose(fp); return 2; }
+            int seen_h = 0, seen_r = 0;
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "CURVE_H") == 0 || strcmp(tok, "CURVE_Q") == 0) {
+                    if (!read_poly(fp, &eb->Q)) { fclose(fp); return 2; }
+                    seen_h = 1;
+                } else if (strcmp(tok, "POTENTIAL_R") == 0) {
+                    if (!read_k2(fp, &eb->R)) { fclose(fp); return 2; }
+                    seen_r = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in HYPERELLIPTIC_BASE\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            if (!seen_h || !seen_r) {
+                fprintf(stderr, "PARSE ERROR: missing CURVE_H or POTENTIAL_R in HYPERELLIPTIC_BASE %s\n", eb->name);
+                fclose(fp); return 2;
+            }
+            total++;
+            if (check_hyperelliptic_base(eb)) {
+                passed++;
+                printf("PROVED  HYPERELLIPTIC_BASE %-15s deg(H)=%ld  (smooth genus-2 curve, gcd(H,H')=1, K=Q(x)[Y]/(Y^2-H) field)\n",
+                       eb->name, poly_deg(&eb->Q));
+            } else {
+                failed++;
+                printf("FAILED  HYPERELLIPTIC_BASE %-15s\n", eb->name);
+            }
+        } else if (strcmp(tok, "HYPERELLIPTIC_ODE") == 0) {
+            char name[64], base_name[64], sk[64], sord[64];
+            long k = -1, ord = -1;
+            if (!expect_tok(fp, name, sizeof(name)) ||
+                !expect_tok(fp, base_name, sizeof(base_name)) ||
+                !expect_tok(fp, sk, sizeof(sk)) ||
+                !expect_tok(fp, sord, sizeof(sord)) ||
+                !parse_int(sk, &k) || k < 1 || k > MAX_K ||
+                !parse_int(sord, &ord) || ord < 1 || ord > MAX_ORDER) {
+                fprintf(stderr, "PARSE ERROR in HYPERELLIPTIC_ODE header\n");
+                fclose(fp); return 2;
+            }
+            const EllipticBase *eb = find_ebase(base_name);
+            if (!eb) {
+                fprintf(stderr, "PARSE ERROR: unknown hyperelliptic base '%s' for %s\n", base_name, name);
+                fclose(fp); return 2;
+            }
+            K2 init_vec[MAX_K + 1], coeffs[MAX_ORDER + 1];
+            int seen_c[MAX_ORDER + 1];
+            for (int m = 0; m <= k; m++) { k2_init(&init_vec[m]); k2_zero(&init_vec[m]); }
+            for (int j = 0; j <= ord; j++) { k2_init(&coeffs[j]); k2_zero(&coeffs[j]); seen_c[j] = 0; }
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "INIT") == 0) {
+                    char sm[64]; long m = -1;
+                    if (!expect_tok(fp, sm, sizeof(sm)) || !parse_int(sm, &m) || m < 0 || m > k) {
+                        fprintf(stderr, "PARSE ERROR: bad INIT index in HYPERELLIPTIC_ODE\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_k2(fp, &init_vec[m])) { fclose(fp); return 2; }
+                } else if (strcmp(tok, "KCOEFF") == 0) {
+                    char sj[64]; long j = -1;
+                    if (!expect_tok(fp, sj, sizeof(sj)) || !parse_int(sj, &j) || j < 0 || j > ord) {
+                        fprintf(stderr, "PARSE ERROR: bad KCOEFF index in HYPERELLIPTIC_ODE\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_k2(fp, &coeffs[j])) { fclose(fp); return 2; }
+                    seen_c[j] = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in HYPERELLIPTIC_ODE\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            for (int j = 0; j <= ord; j++) {
+                if (!seen_c[j]) {
+                    fprintf(stderr, "PARSE ERROR: missing KCOEFF %d in HYPERELLIPTIC_ODE %s\n", j, name);
+                    fclose(fp); return 2;
+                }
+            }
+            total++;
+            if (check_elliptic_ode(name, eb, (int)k, (int)ord, init_vec, coeffs)) {
+                passed++;
+                printf("PROVED  HYPERELLIPTIC_ODE  %-15s order=%ld  k=%ld  base=%s  (all n >= 0 in K<delta>)\n",
+                       name, ord, k, base_name);
+            } else {
+                failed++;
+                printf("FAILED  HYPERELLIPTIC_ODE  %-15s order=%ld  k=%ld  base=%s\n",
                        name, ord, k, base_name);
             }
             for (int m = 0; m <= k; m++) k2_clear(&init_vec[m]);

@@ -1,0 +1,544 @@
+// ============================================================================
+// Genus-2 Hyperelliptic Modular Bridge Exact Certificates in C' (X0(23), X0(31))
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced genus2_identities.cprime
+// Exit 0 only if C1-C6 all return 1; exit 1 on any failure. Exact rationals only.
+// ============================================================================
+
+ratio H23(ratio x) { return ((((((1 * x + (-8)) * x + 2) * x + 2) * x + (-11)) * x + 10) * x + (-7)); }
+ratio H23p(ratio x) { return (((((6 * x + (-40)) * x + 8) * x + 6) * x + (-22)) * x + 10); }
+ratio H23_fac(ratio x) { return (x * x * x - x + 1) * (x * x * x - 8 * x * x + 3 * x - 7); }
+ratio A23(ratio x) { return (((((-11549500416) * x + 86116663296) * x + (-50110130176)) * x + (-151900225536)) * x + (-57797338112)); }
+ratio B23(ratio x) { return (((((1924916736 * x + (-16919332864)) * x + 11661631488) * x + 32025880064) * x + (-4142620160)) * x + 20177363456); }
+ratio R23(ratio x) { return (((((-2) * x + 10) * x + (-2)) * x + 0) * x + 2); }
+
+ratio H31(ratio x) { return ((((((1 * x + (-8)) * x + 6) * x + 18) * x + (-11)) * x + (-14)) * x + (-3)); }
+ratio H31p(ratio x) { return (((((6 * x + (-40)) * x + 24) * x + 54) * x + (-22)) * x + (-14)); }
+ratio H31_fac(ratio x) { return (x * x * x - 6 * x * x - 5 * x - 1) * (x * x * x - 2 * x * x - x + 3); }
+ratio A31(ratio x) { return ((((8050627584 * x + (-56673229824)) * x + 53393344512) * x + 52335475712) * x + (-49698184192)); }
+ratio B31(ratio x) { return ((((((-1341771264) * x + 11234566656) * x + (-12249628672)) * x + (-19536622592)) * x + 22172930048) * x + 10379415040); }
+ratio R31(ratio x) { return ((((((((-2) * x + 18) * x + (-50)) * x + 44) * x + 18) * x + (-28)) * x + (-4))) / (((1 * x + (-4)) * x + 4)); }
+
+ratio a6_23(ratio x) { return (((((((-6083) * x + 36246) * x + (-25557)) * x + 4060) * x + 18459) * x + (-17010)) * x + 7749); }
+ratio b6_23(ratio x) { return ((((-6084) * x + 12420) * x + (-3852)) * x + 540); }
+ratio D12_23(ratio x) { return ((((((((((((1 * x + (-516)) * x + (-11550)) * x + (-3076)) * x + (-15105)) * x + 54456) * x + (-151460)) * x + 218520) * x + (-210033)) * x + 132300) * x + (-67230)) * x + 24300) * x + (-5103)); }
+ratio W23_re(ratio x) { return (((((((-24332) * x + 144984) * x + (-102228)) * x + 16240) * x + 73836) * x + (-68040)) * x + 30996); }
+ratio W23_im(ratio x) { return ((((-24336) * x + 49680) * x + (-15408)) * x + 2160); }
+
+ratio a6_31(ratio x) { return ((((((((((-14895) * x + 148698) * x + (-468045)) * x + 460512) * x + 279891) * x + (-626742)) * x + 51381) * x + 156924) * x + 17820)) / (((1 * x + (-4)) * x + 4)); }
+ratio b6_31(ratio x) { return (((((((-14896) * x + 89628) * x + (-171444)) * x + 91308) * x + 35252) * x + (-20328))) / (((1 * x + (-4)) * x + 4)); }
+ratio W31_re(ratio x) { return ((((((((((-59580) * x + 594792) * x + (-1872180)) * x + 1842048) * x + 1119564) * x + (-2506968)) * x + 205524) * x + 627696) * x + 71280)) / (((1 * x + (-4)) * x + 4)); }
+ratio W31_im(ratio x) { return (((((((-59584) * x + 358512) * x + (-685776)) * x + 365232) * x + 141008) * x + (-81312))) / (((1 * x + (-4)) * x + 4)); }
+
+ratio s_x23(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 2; }
+    if (i == 2) { return 4; }
+    if (i == 3) { return 7; }
+    if (i == 4) { return 13; }
+    if (i == 5) { return 19; }
+    if (i == 6) { return 33; }
+    if (i == 7) { return 47; }
+    if (i == 8) { return 74; }
+    if (i == 9) { return 106; }
+    if (i == 10) { return 154; }
+    if (i == 11) { return 214; }
+    if (i == 12) { return 307; }
+    if (i == 13) { return 417; }
+    if (i == 14) { return 575; }
+    if (i == 15) { return 772; }
+    return 0;
+}
+
+ratio s_Y23(ratio i) {
+    if (i == 0) { return -1; }
+    if (i == 1) { return -2; }
+    if (i == 2) { return -1; }
+    if (i == 3) { return 12; }
+    if (i == 4) { return 67; }
+    if (i == 5) { return 228; }
+    if (i == 6) { return 667; }
+    if (i == 7) { return 1696; }
+    if (i == 8) { return 4026; }
+    if (i == 9) { return 8918; }
+    if (i == 10) { return 18862; }
+    if (i == 11) { return 38180; }
+    if (i == 12) { return 74838; }
+    if (i == 13) { return 142138; }
+    if (i == 14) { return 263313; }
+    if (i == 15) { return 476332; }
+    return 0;
+}
+
+ratio s_f2_23(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return -2; }
+    if (i == 2) { return -1; }
+    if (i == 3) { return 2; }
+    if (i == 4) { return 1; }
+    if (i == 5) { return 2; }
+    if (i == 6) { return -2; }
+    if (i == 7) { return 0; }
+    if (i == 8) { return -2; }
+    if (i == 9) { return -2; }
+    if (i == 10) { return 1; }
+    if (i == 11) { return 0; }
+    if (i == 12) { return 0; }
+    if (i == 13) { return 2; }
+    if (i == 14) { return 3; }
+    if (i == 15) { return -2; }
+    return 0;
+}
+
+ratio s_P23(ratio i) {
+    if (i == 0) { return 2; }
+    if (i == 1) { return -2; }
+    if (i == 2) { return -6; }
+    if (i == 3) { return -8; }
+    if (i == 4) { return -14; }
+    if (i == 5) { return -12; }
+    if (i == 6) { return -24; }
+    if (i == 7) { return -16; }
+    if (i == 8) { return -30; }
+    if (i == 9) { return -26; }
+    if (i == 10) { return -36; }
+    if (i == 11) { return -24; }
+    if (i == 12) { return -56; }
+    if (i == 13) { return -28; }
+    if (i == 14) { return -48; }
+    if (i == 15) { return -48; }
+    return 0;
+}
+
+ratio s_E2(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return -24; }
+    if (i == 2) { return -72; }
+    if (i == 3) { return -96; }
+    if (i == 4) { return -168; }
+    if (i == 5) { return -144; }
+    if (i == 6) { return -288; }
+    if (i == 7) { return -192; }
+    if (i == 8) { return -360; }
+    if (i == 9) { return -312; }
+    if (i == 10) { return -432; }
+    if (i == 11) { return -288; }
+    if (i == 12) { return -672; }
+    if (i == 13) { return -336; }
+    if (i == 14) { return -576; }
+    if (i == 15) { return -576; }
+    return 0;
+}
+
+ratio s_x23_2(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 4; }
+    if (i == 2) { return 12; }
+    if (i == 3) { return 30; }
+    if (i == 4) { return 70; }
+    if (i == 5) { return 146; }
+    if (i == 6) { return 295; }
+    if (i == 7) { return 560; }
+    if (i == 8) { return 1035; }
+    if (i == 9) { return 1840; }
+    if (i == 10) { return 3201; }
+    if (i == 11) { return 5404; }
+    if (i == 12) { return 8985; }
+    if (i == 13) { return 14600; }
+    if (i == 14) { return 23395; }
+    if (i == 15) { return 36846; }
+    return 0;
+}
+
+ratio s_x23_3(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 6; }
+    if (i == 2) { return 24; }
+    if (i == 3) { return 77; }
+    if (i == 4) { return 219; }
+    if (i == 5) { return 561; }
+    if (i == 6) { return 1342; }
+    if (i == 7) { return 3021; }
+    if (i == 8) { return 6495; }
+    if (i == 9) { return 13399; }
+    if (i == 10) { return 26736; }
+    if (i == 11) { return 51726; }
+    if (i == 12) { return 97540; }
+    if (i == 13) { return 179580; }
+    if (i == 14) { return 323844; }
+    if (i == 15) { return 572827; }
+    return 0;
+}
+
+ratio s_x23_4(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 8; }
+    if (i == 2) { return 40; }
+    if (i == 3) { return 156; }
+    if (i == 4) { return 524; }
+    if (i == 5) { return 1572; }
+    if (i == 6) { return 4338; }
+    if (i == 7) { return 11184; }
+    if (i == 8) { return 27290; }
+    if (i == 9) { return 63540; }
+    if (i == 10) { return 142178; }
+    if (i == 11) { return 307216; }
+    if (i == 12) { return 643871; }
+    if (i == 13) { return 1313056; }
+    if (i == 14) { return 2613140; }
+    if (i == 15) { return 5086404; }
+    return 0;
+}
+
+ratio s_x23_5(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 10; }
+    if (i == 2) { return 60; }
+    if (i == 3) { return 275; }
+    if (i == 4) { return 1065; }
+    if (i == 5) { return 3647; }
+    if (i == 6) { return 11375; }
+    if (i == 7) { return 32915; }
+    if (i == 8) { return 89560; }
+    if (i == 9) { return 231340; }
+    if (i == 10) { return 571554; }
+    if (i == 11) { return 1358310; }
+    if (i == 12) { return 3119590; }
+    if (i == 13) { return 6949725; }
+    if (i == 14) { return 15064955; }
+    if (i == 15) { return 31858257; }
+    return 0;
+}
+
+ratio s_x23_6(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 12; }
+    if (i == 2) { return 84; }
+    if (i == 3) { return 442; }
+    if (i == 4) { return 1938; }
+    if (i == 5) { return 7446; }
+    if (i == 6) { return 25857; }
+    if (i == 7) { return 82800; }
+    if (i == 8) { return 248013; }
+    if (i == 9) { return 702132; }
+    if (i == 10) { return 1893771; }
+    if (i == 11) { return 4896588; }
+    if (i == 12) { return 12197902; }
+    if (i == 13) { return 29394348; }
+    if (i == 14) { return 68753439; }
+    if (i == 15) { return 156532268; }
+    return 0;
+}
+
+ratio s_x31(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 2; }
+    if (i == 2) { return 3; }
+    if (i == 3) { return 3; }
+    if (i == 4) { return 6; }
+    if (i == 5) { return 9; }
+    if (i == 6) { return 13; }
+    if (i == 7) { return 18; }
+    if (i == 8) { return 27; }
+    if (i == 9) { return 34; }
+    if (i == 10) { return 48; }
+    if (i == 11) { return 63; }
+    if (i == 12) { return 85; }
+    if (i == 13) { return 108; }
+    if (i == 14) { return 144; }
+    if (i == 15) { return 181; }
+    return 0;
+}
+
+ratio s_Y31(ratio i) {
+    if (i == 0) { return -1; }
+    if (i == 1) { return -2; }
+    if (i == 2) { return 0; }
+    if (i == 3) { return 8; }
+    if (i == 4) { return 32; }
+    if (i == 5) { return 90; }
+    if (i == 6) { return 215; }
+    if (i == 7) { return 464; }
+    if (i == 8) { return 959; }
+    if (i == 9) { return 1860; }
+    if (i == 10) { return 3475; }
+    if (i == 11) { return 6260; }
+    if (i == 12) { return 11003; }
+    if (i == 13) { return 18818; }
+    if (i == 14) { return 31591; }
+    if (i == 15) { return 51952; }
+    return 0;
+}
+
+ratio s_x31_2(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 4; }
+    if (i == 2) { return 10; }
+    if (i == 3) { return 18; }
+    if (i == 4) { return 33; }
+    if (i == 5) { return 60; }
+    if (i == 6) { return 107; }
+    if (i == 7) { return 178; }
+    if (i == 8) { return 294; }
+    if (i == 9) { return 470; }
+    if (i == 10) { return 739; }
+    if (i == 11) { return 1134; }
+    if (i == 12) { return 1731; }
+    if (i == 13) { return 2584; }
+    if (i == 14) { return 3822; }
+    if (i == 15) { return 5572; }
+    return 0;
+}
+
+ratio s_x31_3(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 6; }
+    if (i == 2) { return 21; }
+    if (i == 3) { return 53; }
+    if (i == 4) { return 117; }
+    if (i == 5) { return 243; }
+    if (i == 6) { return 489; }
+    if (i == 7) { return 939; }
+    if (i == 8) { return 1740; }
+    if (i == 9) { return 3126; }
+    if (i == 10) { return 5484; }
+    if (i == 11) { return 9390; }
+    if (i == 12) { return 15783; }
+    if (i == 13) { return 26055; }
+    if (i == 14) { return 42348; }
+    if (i == 15) { return 67788; }
+    return 0;
+}
+
+ratio s_x31_4(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 8; }
+    if (i == 2) { return 36; }
+    if (i == 3) { return 116; }
+    if (i == 4) { return 310; }
+    if (i == 5) { return 744; }
+    if (i == 6) { return 1678; }
+    if (i == 7) { return 3600; }
+    if (i == 8) { return 7401; }
+    if (i == 9) { return 14664; }
+    if (i == 10) { return 28188; }
+    if (i == 11) { return 52752; }
+    if (i == 12) { return 96447; }
+    if (i == 13) { return 172692; }
+    if (i == 14) { return 303534; }
+    if (i == 15) { return 524484; }
+    return 0;
+}
+
+ratio s_x31_5(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 10; }
+    if (i == 2) { return 55; }
+    if (i == 3) { return 215; }
+    if (i == 4) { return 680; }
+    if (i == 5) { return 1877; }
+    if (i == 6) { return 4745; }
+    if (i == 7) { return 11260; }
+    if (i == 8) { return 25410; }
+    if (i == 9) { return 54960; }
+    if (i == 10) { return 114693; }
+    if (i == 11) { return 232080; }
+    if (i == 12) { return 457150; }
+    if (i == 13) { return 879255; }
+    if (i == 14) { return 1655490; }
+    if (i == 15) { return 3057598; }
+    return 0;
+}
+
+ratio s_x31_6(ratio i) {
+    if (i == 0) { return 1; }
+    if (i == 1) { return 12; }
+    if (i == 2) { return 78; }
+    if (i == 3) { return 358; }
+    if (i == 4) { return 1311; }
+    if (i == 5) { return 4116; }
+    if (i == 6) { return 11617; }
+    if (i == 7) { return 30354; }
+    if (i == 8) { return 74733; }
+    if (i == 9) { return 175266; }
+    if (i == 10) { return 394569; }
+    if (i == 11) { return 857700; }
+    if (i == 12) { return 1808565; }
+    if (i == 13) { return 3712656; }
+    if (i == 14) { return 7441515; }
+    if (i == 15) { return 14598492; }
+    return 0;
+}
+
+
+// C1: Exact factorization and Bezout smoothness/discriminant identities for H23 and H31
+ratio check_C1() {
+    ratio disc23 = 606355001345;
+    ratio disc31 = 3782742016;
+    ratio k = 0;
+    while (k < 12) {
+        ratio x = k - 5;
+        if (H23(x) != H23_fac(x)) { return 0; }
+        if (A23(x) * H23(x) + B23(x) * H23p(x) != disc23) { return 0; }
+        if (H31(x) != H31_fac(x)) { return 0; }
+        if (A31(x) * H31(x) + B31(x) * H31p(x) != disc31) { return 0; }
+        k = k + 1;
+    }
+    return 1;
+}
+
+// C2: X0(23) exact q-series identities through 16 terms
+ratio check_C2() {
+    ratio i = 0;
+    while (i < 16) {
+        // Verify x23 powers, Y^2, Y*f2, f2*P23, f2^2, P23^2, R23*f2^2, E2 by direct convolution
+        ratio c_x2 = 0; ratio c_x3 = 0; ratio c_x4 = 0; ratio c_x5 = 0; ratio c_x6 = 0;
+        ratio c_Y2 = 0; ratio c_Yf = 0; ratio c_fP = 0; ratio c_P2 = 0; ratio c_ef = 0;
+        ratio j = 0;
+        while (j <= i) {
+            c_x2 = c_x2 + s_x23(j) * s_x23(i - j);
+            c_x3 = c_x3 + s_x23_2(j) * s_x23(i - j);
+            c_x4 = c_x4 + s_x23_3(j) * s_x23(i - j);
+            c_x5 = c_x5 + s_x23_4(j) * s_x23(i - j);
+            c_x6 = c_x6 + s_x23_5(j) * s_x23(i - j);
+            c_Y2 = c_Y2 + s_Y23(j) * s_Y23(i - j);
+            c_Yf = c_Yf + s_Y23(j) * s_f2_23(i - j);
+            c_fP = c_fP + s_f2_23(j) * s_P23(i - j);
+            c_P2 = c_P2 + s_P23(j) * s_P23(i - j);
+            ratio ev = -11 * s_x23_2(j);
+            if (j >= 1) { ev = ev + 10 * s_x23(j - 1); }
+            if (j == 2) { ev = ev - 3; }
+            c_ef = c_ef + ev * s_f2_23(i - j);
+            j = j + 1;
+        }
+        if (c_x2 != s_x23_2(i)) { return 0; }
+        if (c_x3 != s_x23_3(i)) { return 0; }
+        if (c_x4 != s_x23_4(i)) { return 0; }
+        if (c_x5 != s_x23_5(i)) { return 0; }
+        if (c_x6 != s_x23_6(i)) { return 0; }
+
+        ratio rhs = s_x23_6(i);
+        if (i >= 1) { rhs = rhs - 8 * s_x23_5(i - 1); }
+        if (i >= 2) { rhs = rhs + 2 * s_x23_4(i - 2); }
+        if (i >= 3) { rhs = rhs + 2 * s_x23_3(i - 3); }
+        if (i >= 4) { rhs = rhs - 11 * s_x23_2(i - 4); }
+        if (i >= 5) { rhs = rhs + 10 * s_x23(i - 5); }
+        if (i == 6) { rhs = rhs - 7; }
+        if (c_Y2 != rhs) { return 0; }
+        if ((i - 1) * s_x23(i) != c_Yf) { return 0; }
+        if ((i + 2) * s_f2_23(i) != c_fP) { return 0; }
+        if (s_E2(i) != 6 * s_P23(i) + c_ef) { return 0; }
+
+        // Riccati: i * P23[i] == (1/2) P23^2[i] + (R23 * f2^2)[i]
+        ratio c_rf2 = 0;
+        j = 0;
+        while (j <= i) {
+            ratio rv = -2 * s_x23_4(j);
+            if (j >= 1) { rv = rv + 10 * s_x23_3(j - 1); }
+            if (j >= 2) { rv = rv - 2 * s_x23_2(j - 2); }
+            if (j == 4) { rv = rv + 2; }
+            ratio f2sq = 0;
+            ratio m = 0;
+            while (m <= i - j) {
+                f2sq = f2sq + s_f2_23(m) * s_f2_23(i - j - m);
+                m = m + 1;
+            }
+            c_rf2 = c_rf2 + rv * f2sq;
+            j = j + 1;
+        }
+        if (i * s_P23(i) != c_P2 / 2 + c_rf2) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+
+// C3: Exact Wronskian W_delta(E2) = 4*(E6/f2^3) and Norm(E6/f2^3) = -23^3 * D12(x) on X0(23)
+ratio check_C3() {
+    ratio k = 0;
+    while (k < 14) {
+        ratio x = k - 6;
+        if (W23_re(x) != 4 * a6_23(x)) { return 0; }
+        if (W23_im(x) != 4 * b6_23(x)) { return 0; }
+        ratio norm = a6_23(x) * a6_23(x) - H23(x) * b6_23(x) * b6_23(x);
+        if (norm != -12167 * D12_23(x)) { return 0; }
+        k = k + 1;
+    }
+    return 1;
+}
+
+// C4: Local indicial equations of H23(x) u'' + (1/2) H23'(x) u' - (1/2) R23(x) u = 0 on P^1_x
+ratio check_C4() {
+    ratio r_w1 = 0;
+    ratio r_w2 = 1 / 2;
+    if (r_w1 * (r_w1 - 1) + r_w1 / 2 != 0) { return 0; }
+    if (r_w2 * (r_w2 - 1) + r_w2 / 2 != 0) { return 0; }
+    ratio r_inf = 1;
+    if (r_inf * (r_inf - 1) - r_inf + 1 != 0) { return 0; }
+    if (2 * r_inf - 2 != 0) { return 0; }
+    return 1;
+}
+
+// C5: X0(31) exact q-series Y^2 = H31(x) through 16 terms + order-3 elliptic point at x = 2
+ratio check_C5() {
+    ratio i = 0;
+    while (i < 16) {
+        ratio c_x2 = 0; ratio c_x3 = 0; ratio c_x4 = 0; ratio c_x5 = 0; ratio c_x6 = 0; ratio c_Y2 = 0;
+        ratio j = 0;
+        while (j <= i) {
+            c_x2 = c_x2 + s_x31(j) * s_x31(i - j);
+            c_x3 = c_x3 + s_x31_2(j) * s_x31(i - j);
+            c_x4 = c_x4 + s_x31_3(j) * s_x31(i - j);
+            c_x5 = c_x5 + s_x31_4(j) * s_x31(i - j);
+            c_x6 = c_x6 + s_x31_5(j) * s_x31(i - j);
+            c_Y2 = c_Y2 + s_Y31(j) * s_Y31(i - j);
+            j = j + 1;
+        }
+        if (c_x2 != s_x31_2(i)) { return 0; }
+        if (c_x3 != s_x31_3(i)) { return 0; }
+        if (c_x4 != s_x31_4(i)) { return 0; }
+        if (c_x5 != s_x31_5(i)) { return 0; }
+        if (c_x6 != s_x31_6(i)) { return 0; }
+        ratio rhs = s_x31_6(i);
+        if (i >= 1) { rhs = rhs - 8 * s_x31_5(i - 1); }
+        if (i >= 2) { rhs = rhs + 6 * s_x31_4(i - 2); }
+        if (i >= 3) { rhs = rhs + 18 * s_x31_3(i - 3); }
+        if (i >= 4) { rhs = rhs - 11 * s_x31_2(i - 4); }
+        if (i >= 5) { rhs = rhs - 14 * s_x31(i - 5); }
+        if (i == 6) { rhs = rhs - 3; }
+        if (c_Y2 != rhs) { return 0; }
+        i = i + 1;
+    }
+    if (H31(2) != -27) { return 0; }
+    ratio r1 = 1 / 3;
+    ratio r2 = 2 / 3;
+    if (r1 * (r1 - 1) + 2 / 9 != 0) { return 0; }
+    if (r2 * (r2 - 1) + 2 / 9 != 0) { return 0; }
+    return 1;
+}
+
+// C6: Exact Wronskian W_delta(E2) = 4*(E6/f2^3) on X0(31) at 14 points (avoiding pole x = 2)
+ratio check_C6() {
+    ratio k = 0;
+    while (k < 15) {
+        ratio x = k - 6;
+        if (x != 2) {
+            if (W31_re(x) != 4 * a6_31(x)) { return 0; }
+            if (W31_im(x) != 4 * b6_31(x)) { return 0; }
+        }
+        k = k + 1;
+    }
+    return 1;
+}
+
+int main(void) {
+    ratio c1 = check_C1();
+    ratio c2 = check_C2();
+    ratio c3 = check_C3();
+    ratio c4 = check_C4();
+    ratio c5 = check_C5();
+    ratio c6 = check_C6();
+    ratio ok = c1 + c2 + c3 + c4 + c5 + c6;
+    if (ok == 6) {
+        return 0;
+    }
+    return 1;
+}
