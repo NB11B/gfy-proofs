@@ -499,6 +499,221 @@ static void record_ode(const char *name, int order, const Poly *coeffs) {
     o->proved = 1;
 }
 
+
+/* ============================================================================
+ * Genus-1 Elliptic Function Field K = Q(x)[Y] / (Y^2 - Q(x)) Support
+ * ============================================================================ */
+
+typedef struct {
+    Rat r0;
+    Rat r1;
+} K2;
+
+typedef struct {
+    char name[64];
+    Poly Q;
+    Poly Qp;
+    Rat Q_rat;
+    Rat Qp_rat;
+    K2 R;
+    int proved;
+} EllipticBase;
+
+static EllipticBase g_ebases[MAX_BASES];
+static int g_nebases = 0;
+
+static void k2_init(K2 *a) { rat_init(&a->r0); rat_init(&a->r1); }
+static void k2_clear(K2 *a) { rat_clear(&a->r0); rat_clear(&a->r1); }
+static void k2_zero(K2 *a) { rat_zero(&a->r0); rat_zero(&a->r1); }
+static void k2_set(K2 *dst, const K2 *src) { rat_set(&dst->r0, &src->r0); rat_set(&dst->r1, &src->r1); }
+static int  k2_is_zero(const K2 *a) { return rat_is_zero(&a->r0) && rat_is_zero(&a->r1); }
+
+static void k2_add(K2 *out, const K2 *a, const K2 *b) {
+    rat_add(&out->r0, &a->r0, &b->r0);
+    rat_add(&out->r1, &a->r1, &b->r1);
+}
+
+static void k2_scale_q(K2 *out, const K2 *a, const mpq_t s) {
+    rat_scale_q(&out->r0, &a->r0, s);
+    rat_scale_q(&out->r1, &a->r1, s);
+}
+
+static void k2_mul(K2 *out, const K2 *a, const K2 *b, const Rat *Q_rat) {
+    Rat t0, t1, t2, t3, r0, r1;
+    rat_init(&t0); rat_init(&t1); rat_init(&t2); rat_init(&t3);
+    rat_init(&r0); rat_init(&r1);
+    rat_mul(&t0, &a->r0, &b->r0);
+    rat_mul(&t1, &a->r1, &b->r1);
+    rat_mul(&t2, &t1, Q_rat);
+    rat_add(&r0, &t0, &t2);
+    rat_mul(&t0, &a->r0, &b->r1);
+    rat_mul(&t3, &a->r1, &b->r0);
+    rat_add(&r1, &t0, &t3);
+    rat_set(&out->r0, &r0);
+    rat_set(&out->r1, &r1);
+    rat_clear(&t0); rat_clear(&t1); rat_clear(&t2); rat_clear(&t3);
+    rat_clear(&r0); rat_clear(&r1);
+}
+
+/* delta_E(r0 + r1*Y) = (r1' * Q + (1/2) * r1 * Q') + r0' * Y */
+static void k2_delta(K2 *out, const K2 *a, const Rat *Q_rat, const Rat *Qp_rat) {
+    Rat dr0, dr1, t0, t1, t2, half_t;
+    rat_init(&dr0); rat_init(&dr1); rat_init(&t0); rat_init(&t1); rat_init(&t2); rat_init(&half_t);
+    rat_deriv(&dr0, &a->r0);
+    rat_deriv(&dr1, &a->r1);
+    rat_mul(&t0, &dr1, Q_rat);
+    rat_mul(&t1, &a->r1, Qp_rat);
+    mpq_t half; mpq_init(half); mpq_set_si(half, 1, 2);
+    rat_scale_q(&half_t, &t1, half);
+    rat_add(&t2, &t0, &half_t);
+    rat_set(&out->r0, &t2);
+    rat_set(&out->r1, &dr0);
+    mpq_clear(half);
+    rat_clear(&dr0); rat_clear(&dr1); rat_clear(&t0); rat_clear(&t1); rat_clear(&t2); rat_clear(&half_t);
+}
+
+static const EllipticBase *find_ebase(const char *name) {
+    for (int i = 0; i < g_nebases; i++) {
+        if (strcmp(g_ebases[i].name, name) == 0) return &g_ebases[i];
+    }
+    return NULL;
+}
+
+static int read_k2(FILE *fp, K2 *out) {
+    Poly n0, d0, n1, d1;
+    poly_init(&n0); poly_init(&d0); poly_init(&n1); poly_init(&d1);
+    int ok = read_poly(fp, &n0) && read_poly(fp, &d0) && read_poly(fp, &n1) && read_poly(fp, &d1);
+    if (ok && (poly_is_zero(&d0) || poly_is_zero(&d1))) {
+        fprintf(stderr, "PARSE ERROR: zero denominator in K2 element\n");
+        ok = 0;
+    }
+    if (ok) {
+        rat_set_frac(&out->r0, &n0, &d0);
+        rat_set_frac(&out->r1, &n1, &d1);
+    }
+    poly_clear(&n0); poly_clear(&d0); poly_clear(&n1); poly_clear(&d1);
+    return ok;
+}
+
+/* Verify smooth genus-1 curve Y^2 = Q(x) (deg Q = 3, nonzero cubic discriminant) */
+static int check_elliptic_base(EllipticBase *eb) {
+    if (poly_deg(&eb->Q) != 3) {
+        fprintf(stderr, "FAIL [%s]: deg(Q) = %ld, expected 3\n", eb->name, poly_deg(&eb->Q));
+        return 0;
+    }
+    /* Q(x) = d + c*x + b*x^2 + a*x^3; disc = b^2*c^2 - 4*a*c^3 - 4*b^3*d - 27*a^2*d^2 + 18*a*b*c*d */
+    mpq_t a, b, c, d, disc, t1, t2;
+    mpq_init(a); mpq_init(b); mpq_init(c); mpq_init(d);
+    mpq_init(disc); mpq_init(t1); mpq_init(t2);
+    mpq_set(d, eb->Q.c[0]);
+    mpq_set(c, eb->Q.c[1]);
+    mpq_set(b, eb->Q.c[2]);
+    mpq_set(a, eb->Q.c[3]);
+
+    /* t1 = b^2 * c^2 */
+    mpq_mul(t1, b, b); mpq_mul(t2, c, c); mpq_mul(disc, t1, t2);
+    /* - 4*a*c^3 */
+    mpq_mul(t1, t2, c); mpq_mul(t1, t1, a); mpq_set_si(t2, 4, 1); mpq_mul(t1, t1, t2); mpq_sub(disc, disc, t1);
+    /* - 4*b^3*d */
+    mpq_mul(t1, b, b); mpq_mul(t1, t1, b); mpq_mul(t1, t1, d); mpq_set_si(t2, 4, 1); mpq_mul(t1, t1, t2); mpq_sub(disc, disc, t1);
+    /* - 27*a^2*d^2 */
+    mpq_mul(t1, a, a); mpq_mul(t2, d, d); mpq_mul(t1, t1, t2); mpq_set_si(t2, 27, 1); mpq_mul(t1, t1, t2); mpq_sub(disc, disc, t1);
+    /* + 18*a*b*c*d */
+    mpq_mul(t1, a, b); mpq_mul(t1, t1, c); mpq_mul(t1, t1, d); mpq_set_si(t2, 18, 1); mpq_mul(t1, t1, t2); mpq_add(disc, disc, t1);
+
+    int ok = (mpq_sgn(disc) != 0);
+    if (!ok) {
+        fprintf(stderr, "FAIL [%s]: singular curve (cubic discriminant == 0)\n", eb->name);
+    }
+    mpq_clear(a); mpq_clear(b); mpq_clear(c); mpq_clear(d);
+    mpq_clear(disc); mpq_clear(t1); mpq_clear(t2);
+    if (!ok) return 0;
+
+    poly_deriv(&eb->Qp, &eb->Q);
+    rat_set_poly(&eb->Q_rat, &eb->Q);
+    rat_set_poly(&eb->Qp_rat, &eb->Qp);
+    eb->proved = 1;
+    return 1;
+}
+
+/* Verify sum_{j=0}^{order} c_j * delta_E^j(v_init) == 0 identically in Sym^k(K u + K delta_E u)
+ * under delta_E^2(u) = (1/2) * R * u. Proves the ODE for all n >= 0 identically over K! */
+static int check_elliptic_ode(
+    const char *name,
+    const EllipticBase *eb,
+    int k,
+    int order,
+    const K2 init_vec[MAX_K + 1],
+    const K2 coeffs[MAX_ORDER + 1]
+) {
+    if (!eb->proved) {
+        fprintf(stderr, "FAIL [%s]: elliptic base %s not proved\n", name, eb->name);
+        return 0;
+    }
+    if (k2_is_zero(&coeffs[order])) {
+        fprintf(stderr, "FAIL [%s]: leading K-coefficient of order %d is zero\n", name, order);
+        return 0;
+    }
+    int dim = k + 1;
+    K2 cur[MAX_K + 1], nxt[MAX_K + 1], acc[MAX_K + 1];
+    for (int m = 0; m < dim; m++) {
+        k2_init(&cur[m]); k2_init(&nxt[m]); k2_init(&acc[m]);
+        k2_set(&cur[m], &init_vec[m]);
+        k2_zero(&acc[m]);
+    }
+    K2 tmp, tmp2, half_R;
+    k2_init(&tmp); k2_init(&tmp2); k2_init(&half_R);
+    mpq_t mq; mpq_init(mq);
+    mpq_set_si(mq, 1, 2);
+    k2_scale_q(&half_R, &eb->R, mq);
+
+    for (int j = 0; j <= order; j++) {
+        if (!k2_is_zero(&coeffs[j])) {
+            for (int m = 0; m < dim; m++) {
+                if (!k2_is_zero(&cur[m])) {
+                    k2_mul(&tmp, &coeffs[j], &cur[m], &eb->Q_rat);
+                    k2_add(&acc[m], &acc[m], &tmp);
+                }
+            }
+        }
+        if (j == order) break;
+        for (int m = 0; m < dim; m++) k2_zero(&nxt[m]);
+        for (int m = 0; m < dim; m++) {
+            if (k2_is_zero(&cur[m])) continue;
+            /* delta_E(cur[m]) * e_m */
+            k2_delta(&tmp, &cur[m], &eb->Q_rat, &eb->Qp_rat);
+            k2_add(&nxt[m], &nxt[m], &tmp);
+            /* (k - m) * cur[m] * e_{m+1} */
+            if (m + 1 < dim) {
+                mpq_set_si(mq, k - m, 1);
+                k2_scale_q(&tmp, &cur[m], mq);
+                k2_add(&nxt[m + 1], &nxt[m + 1], &tmp);
+            }
+            /* m * (1/2 * R) * cur[m] * e_{m-1} */
+            if (m > 0) {
+                k2_mul(&tmp, &cur[m], &half_R, &eb->Q_rat);
+                mpq_set_si(mq, m, 1);
+                k2_scale_q(&tmp2, &tmp, mq);
+                k2_add(&nxt[m - 1], &nxt[m - 1], &tmp2);
+            }
+        }
+        for (int m = 0; m < dim; m++) k2_set(&cur[m], &nxt[m]);
+    }
+
+    int ok = 1;
+    for (int m = 0; m < dim; m++) {
+        if (!k2_is_zero(&acc[m])) {
+            fprintf(stderr, "FAIL [%s]: Sym^%d K-component m=%d is NONZERO\n", name, k, m);
+            ok = 0;
+        }
+    }
+
+    mpq_clear(mq);
+    k2_clear(&tmp); k2_clear(&tmp2); k2_clear(&half_R);
+    for (int m = 0; m < dim; m++) { k2_clear(&cur[m]); k2_clear(&nxt[m]); k2_clear(&acc[m]); }
+    return ok;
+}
+
 int main(int argc, char **argv) {
     if (argc != 2) {
         fprintf(stderr, "Usage: %s <modular_odes.txt>\n", argv[0]);
@@ -825,6 +1040,103 @@ int main(int argc, char **argv) {
             mpq_clear(c_const); mpq_clear(c_e2);
             poly_clear(&inhom_rhs); poly_clear(&expected_rhs); poly_clear(&dp);
             for (int j = 0; j <= ord; j++) { poly_clear(&hom[j]); poly_clear(&dl[j]); }
+        } else if (strcmp(tok, "ELLIPTIC_BASE") == 0) {
+            if (g_nebases >= MAX_BASES) { fprintf(stderr, "Too many elliptic bases\n"); fclose(fp); return 2; }
+            EllipticBase *eb = &g_ebases[g_nebases++];
+            memset(eb, 0, sizeof(*eb));
+            poly_init(&eb->Q); poly_init(&eb->Qp);
+            rat_init(&eb->Q_rat); rat_init(&eb->Qp_rat);
+            k2_init(&eb->R);
+            if (!expect_tok(fp, eb->name, sizeof(eb->name))) { fclose(fp); return 2; }
+            int seen_q = 0, seen_r = 0;
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "CURVE_Q") == 0) {
+                    if (!read_poly(fp, &eb->Q)) { fclose(fp); return 2; }
+                    seen_q = 1;
+                } else if (strcmp(tok, "POTENTIAL_R") == 0) {
+                    if (!read_k2(fp, &eb->R)) { fclose(fp); return 2; }
+                    seen_r = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in ELLIPTIC_BASE\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            if (!seen_q || !seen_r) {
+                fprintf(stderr, "PARSE ERROR: missing CURVE_Q or POTENTIAL_R in ELLIPTIC_BASE %s\n", eb->name);
+                fclose(fp); return 2;
+            }
+            total++;
+            if (check_elliptic_base(eb)) {
+                passed++;
+                printf("PROVED  ELLIPTIC_BASE %-15s deg(Q)=3  (smooth genus-1 curve, K=Q(x)[Y]/(Y^2-Q) field)\n", eb->name);
+            } else {
+                failed++;
+                printf("FAILED  ELLIPTIC_BASE %-15s\n", eb->name);
+            }
+        } else if (strcmp(tok, "ELLIPTIC_ODE") == 0) {
+            char name[64], base_name[64], sk[64], sord[64];
+            long k = -1, ord = -1;
+            if (!expect_tok(fp, name, sizeof(name)) ||
+                !expect_tok(fp, base_name, sizeof(base_name)) ||
+                !expect_tok(fp, sk, sizeof(sk)) ||
+                !expect_tok(fp, sord, sizeof(sord)) ||
+                !parse_int(sk, &k) || k < 1 || k > MAX_K ||
+                !parse_int(sord, &ord) || ord < 1 || ord > MAX_ORDER) {
+                fprintf(stderr, "PARSE ERROR in ELLIPTIC_ODE header\n");
+                fclose(fp); return 2;
+            }
+            const EllipticBase *eb = find_ebase(base_name);
+            if (!eb) {
+                fprintf(stderr, "PARSE ERROR: unknown elliptic base '%s' for %s\n", base_name, name);
+                fclose(fp); return 2;
+            }
+            K2 init_vec[MAX_K + 1], coeffs[MAX_ORDER + 1];
+            int seen_c[MAX_ORDER + 1];
+            for (int m = 0; m <= k; m++) { k2_init(&init_vec[m]); k2_zero(&init_vec[m]); }
+            for (int j = 0; j <= ord; j++) { k2_init(&coeffs[j]); k2_zero(&coeffs[j]); seen_c[j] = 0; }
+            for (;;) {
+                if (!expect_tok(fp, tok, sizeof(tok))) { fclose(fp); return 2; }
+                if (strcmp(tok, "END") == 0) break;
+                if (strcmp(tok, "INIT") == 0) {
+                    char sm[64]; long m = -1;
+                    if (!expect_tok(fp, sm, sizeof(sm)) || !parse_int(sm, &m) || m < 0 || m > k) {
+                        fprintf(stderr, "PARSE ERROR: bad INIT index in ELLIPTIC_ODE\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_k2(fp, &init_vec[m])) { fclose(fp); return 2; }
+                } else if (strcmp(tok, "KCOEFF") == 0) {
+                    char sj[64]; long j = -1;
+                    if (!expect_tok(fp, sj, sizeof(sj)) || !parse_int(sj, &j) || j < 0 || j > ord) {
+                        fprintf(stderr, "PARSE ERROR: bad KCOEFF index in ELLIPTIC_ODE\n");
+                        fclose(fp); return 2;
+                    }
+                    if (!read_k2(fp, &coeffs[j])) { fclose(fp); return 2; }
+                    seen_c[j] = 1;
+                } else {
+                    fprintf(stderr, "PARSE ERROR: unexpected '%s' in ELLIPTIC_ODE\n", tok);
+                    fclose(fp); return 2;
+                }
+            }
+            for (int j = 0; j <= ord; j++) {
+                if (!seen_c[j]) {
+                    fprintf(stderr, "PARSE ERROR: missing KCOEFF %d in ELLIPTIC_ODE %s\n", j, name);
+                    fclose(fp); return 2;
+                }
+            }
+            total++;
+            if (check_elliptic_ode(name, eb, (int)k, (int)ord, init_vec, coeffs)) {
+                passed++;
+                printf("PROVED  ELLIPTIC_ODE  %-15s order=%ld  k=%ld  base=%s  (all n >= 0 in K<delta_E>)\n",
+                       name, ord, k, base_name);
+            } else {
+                failed++;
+                printf("FAILED  ELLIPTIC_ODE  %-15s order=%ld  k=%ld  base=%s\n",
+                       name, ord, k, base_name);
+            }
+            for (int m = 0; m <= k; m++) k2_clear(&init_vec[m]);
+            for (int j = 0; j <= ord; j++) k2_clear(&coeffs[j]);
         } else {
             fprintf(stderr, "PARSE ERROR: unknown directive '%s'\n", tok);
             fclose(fp);
@@ -847,6 +1159,13 @@ int main(int argc, char **argv) {
         for (int j = 0; j <= g_odes[i].order; j++) poly_clear(&g_odes[i].c[j]);
     }
 
+    for (int i = 0; i < g_nebases; i++) {
+        poly_clear(&g_ebases[i].Q);
+        poly_clear(&g_ebases[i].Qp);
+        rat_clear(&g_ebases[i].Q_rat);
+        rat_clear(&g_ebases[i].Qp_rat);
+        k2_clear(&g_ebases[i].R);
+    }
     printf("SUMMARY: %d/%d PROVED, %d FAILED\n", passed, total, failed);
     return (failed == 0 && total > 0) ? 0 : 1;
 }

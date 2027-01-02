@@ -1,0 +1,445 @@
+// ============================================================================
+// Unified 3-Wall Lattice: Exact Rational Witness & Gap-Filler Certificates
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced wall_witnesses.cprime
+// Zero decimals. Arbitrary-precision exact rationals only.
+// Exit 0 iff all 8 certificates W1-W8 return 1; exit 1 on any failure.
+// ============================================================================
+
+// Helper: n!
+ratio fact(ratio n) {
+    ratio r = 1;
+    ratio i = 2;
+    while (i <= n) { r = r * i; i = i + 1; }
+    return r;
+}
+
+// Helper: binomial(n, k)
+ratio binom(ratio n, ratio k) {
+    if (k < 0) { return 0; }
+    if (k > n) { return 0; }
+    return fact(n) / (fact(k) * fact(n - k));
+}
+
+// Helper: integer power base^exp (exp >= 0)
+ratio ipow(ratio base, ratio exp) {
+    ratio r = 1;
+    ratio i = 0;
+    while (i < exp) { r = r * base; i = i + 1; }
+    return r;
+}
+
+// ============================================================================
+// W1 (Region R1: DFin intersect M10_contr)
+// Gauss measure moments I_n = A_n * ln(2) + B_n satisfy
+//   n I_n + I_{n-1} - (n-1) I_{n-2} = 0  (n = 2..30)
+// Chaikin de Rham R_{1/4} moments M_n = 1/(2n+1) satisfy
+//   (2n+3) M_{n+1} = (2n+1) M_n  (n = 0..30)
+// ============================================================================
+ratio check_w1() {
+    ratio a_prev2 = 1;
+    ratio b_prev2 = 0;
+    ratio a_prev1 = 0 - 1;
+    ratio b_prev1 = 1;
+    ratio n = 2;
+    while (n <= 30) {
+        ratio a_cur = 0 - a_prev1;
+        ratio b_cur = 1 / n - b_prev1;
+        if (n * a_cur + a_prev1 - (n - 1) * a_prev2 != 0) { return 0; }
+        if (n * b_cur + b_prev1 - n * b_prev2 != 0) { return 0; }
+        a_prev2 = a_prev1;
+        b_prev2 = b_prev1;
+        a_prev1 = a_cur;
+        b_prev1 = b_cur;
+        n = n + 1;
+    }
+    ratio k = 0;
+    while (k <= 30) {
+        ratio mk = 1 / (2 * k + 1);
+        ratio mk1 = 1 / (2 * (k + 1) + 1);
+        if ((2 * k + 3) * mk1 != (2 * k + 1) * mk) { return 0; }
+        k = k + 1;
+    }
+    return 1;
+}
+
+// ============================================================================
+// W2 (Region R3: (Ore_ext intersect DAlg)  DFin)
+// Partition function P(q) = sum p(n) q^n: verify Euler pentagonal recurrence
+// AND M9 log-derivative identity n * p(n) = sum_{k=1}^n sigma_1(k) p(n-k)
+// for n = 1..12.
+// ============================================================================
+ratio sigma1(ratio k) {
+    ratio s = 0;
+    ratio d = 1;
+    while (d <= k) {
+        ratio q = floor(k / d);
+        if (q * d == k) { s = s + d; }
+        d = d + 1;
+    }
+    return s;
+}
+
+ratio part_val(ratio n) {
+    if (n < 0) { return 0; }
+    if (n == 0) { return 1; }
+    if (n == 1) { return 1; }
+    if (n == 2) { return 2; }
+    if (n == 3) { return 3; }
+    if (n == 4) { return 5; }
+    if (n == 5) { return 7; }
+    if (n == 6) { return 11; }
+    if (n == 7) { return 15; }
+    if (n == 8) { return 22; }
+    if (n == 9) { return 30; }
+    if (n == 10) { return 42; }
+    if (n == 11) { return 56; }
+    if (n == 12) { return 77; }
+    return 0;
+}
+
+ratio check_w2() {
+    ratio n = 1;
+    while (n <= 12) {
+        // Euler pentagonal recurrence: p(n) = p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)
+        ratio pent = part_val(n - 1) + part_val(n - 2)
+                   - part_val(n - 5) - part_val(n - 7)
+                   + part_val(n - 12);
+        if (pent != part_val(n)) { return 0; }
+        // M9 log-derivative identity: n * p(n) = sum_{k=1}^n sigma_1(k) p(n-k)
+        ratio rhs = 0;
+        ratio k = 1;
+        while (k <= n) {
+            rhs = rhs + sigma1(k) * part_val(n - k);
+            k = k + 1;
+        }
+        if (n * part_val(n) != rhs) { return 0; }
+        n = n + 1;
+    }
+    return 1;
+}
+
+// ============================================================================
+// W3 (Region R4: DAlg  Ore_ext, plus Gap G2 Composition)
+// 1) tan(x) satisfies y' = 1 + y^2 through x^12 (7 odd coefficients).
+// 2) Bell EGF y = exp(exp(x) - 1) satisfies y y'' - (y')^2 - y y' = 0
+//    through x^8 (Bell numbers B_0..B_10).
+// ============================================================================
+ratio tan_odd(ratio m) {
+    // coefficient of x^(2m+1) in tan(x)
+    if (m == 0) { return 1; }
+    if (m == 1) { return 1 / 3; }
+    if (m == 2) { return 2 / 15; }
+    if (m == 3) { return 17 / 315; }
+    if (m == 4) { return 62 / 2835; }
+    if (m == 5) { return 1382 / 155925; }
+    if (m == 6) { return 21844 / 6081075; }
+    return 0;
+}
+
+ratio bell_val(ratio n) {
+    if (n == 0) { return 1; }
+    if (n == 1) { return 1; }
+    if (n == 2) { return 2; }
+    if (n == 3) { return 5; }
+    if (n == 4) { return 15; }
+    if (n == 5) { return 52; }
+    if (n == 6) { return 203; }
+    if (n == 7) { return 877; }
+    if (n == 8) { return 4140; }
+    if (n == 9) { return 21147; }
+    if (n == 10) { return 115975; }
+    return 0;
+}
+
+ratio check_w3() {
+    // tan(x): (2m+1) t_m = delta_{m,0} + sum_{j=0}^{m-1} t_j * t_{m-1-j}
+    ratio m = 0;
+    while (m <= 6) {
+        ratio rhs = 0;
+        if (m == 0) { rhs = 1; }
+        ratio j = 0;
+        while (j < m) {
+            rhs = rhs + tan_odd(j) * tan_odd(m - 1 - j);
+            j = j + 1;
+        }
+        if ((2 * m + 1) * tan_odd(m) != rhs) { return 0; }
+        m = m + 1;
+    }
+    // Bell EGF: [x^n/n!](y y'' - (y')^2 - y y') = 0 for n = 0..8
+    ratio n = 0;
+    while (n <= 8) {
+        ratio s = 0;
+        ratio k = 0;
+        while (k <= n) {
+            ratio bk = bell_val(k);
+            ratio term = bk * bell_val(n - k + 2)
+                       - bell_val(k + 1) * bell_val(n - k + 1)
+                       - bk * bell_val(n - k + 1);
+            s = s + binom(n, k) * term;
+            k = k + 1;
+        }
+        if (s != 0) { return 0; }
+        n = n + 1;
+    }
+    return 1;
+}
+
+// ============================================================================
+// W4 (Regions R5 & R6: Ore_Q  DAlg)
+// 1) Mahler lacunary F_2(x) = sum x^(2^k) satisfies (1 - sigma_2) F_2(x) = x
+//    for all n = 0..32.
+// 2) Cantor moments m_0..m_4 = 1, 1/2, 3/8, 5/16, 87/320 satisfy
+//    (2 * 3^n - 2) m_n = sum_{k=0}^{n-1} binom(n,k) 2^(n-k) m_k.
+// ============================================================================
+ratio is_pow2(ratio n) {
+    if (n == 1) { return 1; }
+    if (n == 2) { return 1; }
+    if (n == 4) { return 1; }
+    if (n == 8) { return 1; }
+    if (n == 16) { return 1; }
+    if (n == 32) { return 1; }
+    return 0;
+}
+
+ratio cantor_m(ratio n) {
+    if (n == 0) { return 1; }
+    if (n == 1) { return 1 / 2; }
+    if (n == 2) { return 3 / 8; }
+    if (n == 3) { return 5 / 16; }
+    if (n == 4) { return 87 / 320; }
+    return 0;
+}
+
+ratio check_w4() {
+    // (1 - sigma_2) F_2(x) = x on n = 0..32
+    ratio n = 0;
+    while (n <= 32) {
+        ratio fn = is_pow2(n);
+        ratio fhalf = 0;
+        ratio half = floor(n / 2);
+        if (2 * half == n) { fhalf = is_pow2(half); }
+        ratio diff = fn - fhalf;
+        ratio expected = 0;
+        if (n == 1) { expected = 1; }
+        if (diff != expected) { return 0; }
+        n = n + 1;
+    }
+    // Cantor moment recursion n = 1..4
+    n = 1;
+    while (n <= 4) {
+        ratio rhs = 0;
+        ratio k = 0;
+        while (k < n) {
+            rhs = rhs + binom(n, k) * ipow(2, n - k) * cantor_m(k);
+            k = k + 1;
+        }
+        ratio lhs = (2 * ipow(3, n) - 2) * cantor_m(n);
+        if (lhs != rhs) { return 0; }
+        n = n + 1;
+    }
+    return 1;
+}
+
+// ============================================================================
+// W5 (Region R7: M10_contr  (Ore union DAlg))
+// 1) Minkowski Ore-commutation obstruction determinant != 0 for a = 1/2
+//    at w in {1/2, -1, 3}.
+// 2) Stern-Brocot Darboux enclosure at depth d = 5, w = 1/2:
+//    exact width G_5^R(1/2) - G_5^L(1/2) = 1/(2^5 * (1 - 1/2)) = 1/16.
+// ============================================================================
+ratio check_ore_det(ratio a, ratio w) {
+    ratio c1 = (0 - a * w) / (1 - w);
+    ratio c2 = ((1 - a) * w) / (2 - w);
+    ratio u1 = w - 1;
+    ratio u2 = 1 / (2 - w);
+    ratio t0 = c1 + c2;
+    ratio t1 = c1 * u1 + c2 * u2;
+    ratio t2 = c1 * u1 * u1 + c2 * u2 * u2;
+    ratio r0 = t1;
+    ratio r1 = t2;
+    ratio r2 = c1 * u1 * u1 * u1 + c2 * u2 * u2 * u2;
+    ratio det = t0 * (w * r2 - w * w * r1)
+              - (t1 * r2 - t2 * r1)
+              + r0 * (t1 * w * w - t2 * w);
+    ratio expected = (0 - c1 * c2) * (u1 - u2) * (u1 - u2) * (w - u1) * (w - u2);
+    if (det != expected) { return 0; }
+    if (det == 0) { return 0; }
+    return 1;
+}
+
+// Stern-Brocot node x_k^(d) for 0 <= k <= 2^d via binary path of depth d
+ratio sb_node(ratio d, ratio k) {
+    ratio pL = 0; ratio qL = 1;
+    ratio pR = 1; ratio qR = 1;
+    ratio step = 0;
+    ratio half = ipow(2, d - 1);
+    ratio rem = k;
+    if (k == 0) { return 0; }
+    if (k == ipow(2, d)) { return 1; }
+    while (step < d) {
+        ratio pM = pL + pR;
+        ratio qM = qL + qR;
+        if (rem == half) { return pM / qM; }
+        if (rem < half) {
+            pR = pM; qR = qM;
+        }
+        if (rem > half) {
+            pL = pM; qL = qM;
+            rem = rem - half;
+        }
+        half = half / 2;
+        step = step + 1;
+    }
+    return (pL + pR) / (qL + qR);
+}
+
+ratio check_w5() {
+    if (check_ore_det(1 / 2, 1 / 2) != 1) { return 0; }
+    if (check_ore_det(1 / 2, 0 - 1) != 1) { return 0; }
+    if (check_ore_det(1 / 2, 3) != 1) { return 0; }
+    // Darboux sums at depth d = 5, w = 1/2
+    ratio d = 5;
+    ratio N = 32;
+    ratio w = 1 / 2;
+    ratio gL = 0;
+    ratio gR = 0;
+    ratio k = 0;
+    while (k < N) {
+        ratio xL = sb_node(d, k);
+        ratio xR = sb_node(d, k + 1);
+        gL = gL + (xL / (1 - w * xL)) / N;
+        gR = gR + (xR / (1 - w * xR)) / N;
+        k = k + 1;
+    }
+    if (gL <= 0) { return 0; }
+    if (gR <= gL) { return 0; }
+    // Exact telescoping width = (f(1) - f(0)) / N = (1/(1-w)) / N = 2/32 = 1/16
+    if (gR - gL != 1 / 16) { return 0; }
+    return 1;
+}
+
+// ============================================================================
+// W6 (Region R8: Comp  (DAlg union Ore union M10_contr))
+// 1) Conway box Q = ?^{-1}: Q(y/2) = Q(y)/(1 + Q(y)) and
+//    Q((1+y)/2) = 1/(2 - Q(y)) on all 17 depth-4 dyadic nodes.
+// 2) Super-Gevrey computable witness a_n = 2^(2^n) exceeds (n!)^2 at n = 5.
+// ============================================================================
+ratio check_w6() {
+    ratio k = 0;
+    while (k <= 16) {
+        ratio qy = sb_node(4, k);
+        ratio q_left = sb_node(5, k);
+        ratio q_right = sb_node(5, 16 + k);
+        if (q_left != qy / (1 + qy)) { return 0; }
+        if (q_right != 1 / (2 - qy)) { return 0; }
+        k = k + 1;
+    }
+    ratio a5 = ipow(2, 32);
+    ratio f5sq = fact(5) * fact(5);
+    if (a5 <= f5sq) { return 0; }
+    return 1;
+}
+
+// ============================================================================
+// W7 (Gap Filler G1: Hadamard Product, Algebraic -> Transcendental DFin)
+// (1-4x)^(-1/2) odot (1-4x)^(-1/2) = sum binom(2n, n)^2 x^n satisfies
+//   (n+1)^2 c_{n+1} = 4 (2n+1)^2 c_n  for n = 0..14.
+// ============================================================================
+ratio check_w7() {
+    ratio n = 0;
+    ratio c_n = 1;
+    while (n <= 14) {
+        ratio c_next = binom(2 * (n + 1), n + 1);
+        c_next = c_next * c_next;
+        if ((n + 1) * (n + 1) * c_next != 4 * (2 * n + 1) * (2 * n + 1) * c_n) {
+            return 0;
+        }
+        c_n = c_next;
+        n = n + 1;
+    }
+    return 1;
+}
+
+// ============================================================================
+// W8 (Gap Fillers: Borel M7 on Bessel J_0 + Sparse Bit-Dilution D_2)
+// 1) Borel M7 on J_0: 4(k+1)^2 c_{k+1} = -c_k for k = 0..15.
+// 2) Bit-dilution D_2 on all 256 8-bit prefixes: every odd bit is 0,
+//    and even bits recover the original 8-bit integer injectively.
+// ============================================================================
+ratio check_w8() {
+    ratio k = 0;
+    ratio ck = 1;
+    while (k <= 15) {
+        ratio cnext = (0 - ck) / (4 * (k + 1) * (k + 1));
+        ratio exact = (0 - 1);
+        if (k + 1 - 2 * floor((k + 1) / 2) == 0) { exact = 1; }
+        ratio denom = fact(k + 1) * fact(k + 1) * ipow(4, k + 1);
+        if (cnext != exact / denom) { return 0; }
+        ck = cnext;
+        k = k + 1;
+    }
+    // Bit-dilution on 0..255
+    ratio x = 0;
+    while (x < 256) {
+        ratio tmp = x;
+        ratio diluted = 0;
+        ratio p4 = 1;
+        ratio bit_i = 0;
+        while (bit_i < 8) {
+            ratio b = tmp - 2 * floor(tmp / 2);
+            diluted = diluted + b * p4;
+            tmp = floor(tmp / 2);
+            p4 = p4 * 4;
+            bit_i = bit_i + 1;
+        }
+        // Check all odd bit positions (1, 3, ..., 15) are 0 and recover x from even bits
+        ratio rec = 0;
+        ratio p2 = 1;
+        ratio dtmp = diluted;
+        bit_i = 0;
+        while (bit_i < 8) {
+            ratio even_b = dtmp - 2 * floor(dtmp / 2);
+            dtmp = floor(dtmp / 2);
+            ratio odd_b = dtmp - 2 * floor(dtmp / 2);
+            dtmp = floor(dtmp / 2);
+            if (odd_b != 0) { return 0; }
+            rec = rec + even_b * p2;
+            p2 = p2 * 2;
+            bit_i = bit_i + 1;
+        }
+        if (rec != x) { return 0; }
+        x = x + 1;
+    }
+    return 1;
+}
+
+ratio r1 = check_w1();
+ratio r2 = check_w2();
+ratio r3 = check_w3();
+ratio r4 = check_w4();
+ratio r5 = check_w5();
+ratio r6 = check_w6();
+ratio r7 = check_w7();
+ratio r8 = check_w8();
+print(r1);
+print(r2);
+print(r3);
+print(r4);
+print(r5);
+print(r6);
+print(r7);
+print(r8);
+
+ratio failures = 0;
+if (r1 != 1) { failures = failures + 1; }
+if (r2 != 1) { failures = failures + 1; }
+if (r3 != 1) { failures = failures + 1; }
+if (r4 != 1) { failures = failures + 1; }
+if (r5 != 1) { failures = failures + 1; }
+if (r6 != 1) { failures = failures + 1; }
+if (r7 != 1) { failures = failures + 1; }
+if (r8 != 1) { failures = failures + 1; }
+if (failures != 0) {
+    ratio hz = halt(1);
+}
+ratio hz0 = halt(0);

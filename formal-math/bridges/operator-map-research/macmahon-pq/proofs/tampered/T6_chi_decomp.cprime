@@ -1,0 +1,245 @@
+// Exact all-variable algebraic identity & finite-order proof checker in C'
+// Certifies 6 core identities for untwisted MacMahon M(q), Sigma_2(x;q), and Euler P(q).
+// Exact rationals only, zero floating point. Exits 0 on full pass, 1 on any failure.
+// Compile: /workspace/cprime-compiler/bin/cprime --legacy-reduced macmahon_pq_proofs.cprime -o /tmp/macmahon_pq_proofs
+
+ratio print_ok(ratio id) {
+    ratio z = put_byte(80); z = put_byte(82); z = put_byte(79); z = put_byte(86);
+    z = put_byte(69); z = put_byte(68); z = put_byte(32); z = put_byte(73);
+    z = put_byte(68); z = put_byte(95); z = print_raw(id); z = put_byte(10);
+    return 0;
+}
+
+ratio print_fail(ratio id) {
+    ratio z = put_byte(70); z = put_byte(65); z = put_byte(73); z = put_byte(76);
+    z = put_byte(69); z = put_byte(68); z = put_byte(32); z = put_byte(73);
+    z = put_byte(68); z = put_byte(95); z = print_raw(id); z = put_byte(10);
+    return 1;
+}
+
+// ID_1: Chazy order-3 ODE for E2 derived from Ramanujan's differential field F_Ram = Q(E2, E4, E6):
+//   theta(E2) = (E2^2 - E4)/12, theta(E4) = (E2*E4 - E6)/3, theta(E6) = (E2*E6 - E4^2)/2
+//   => 2*theta^3(E2) - 2*E2*theta^2(E2) + 3*(theta(E2))^2 == 0 identically.
+// Degrees in (E2, E4, E6): <= (4, 2, 1) -> Alon grid 5 x 3 x 2 = 30 points.
+ratio prove_id1() {
+    ratio e2 = 1;
+    while (e2 <= 5) {
+        ratio e4 = 1;
+        while (e4 <= 3) {
+            ratio e6 = 1;
+            while (e6 <= 2) {
+                ratio d1e2 = (e2 * e2 - e4) / 12;
+                ratio d1e4 = (e2 * e4 - e6) / 3;
+                ratio d1e6 = (e2 * e6 - e4 * e4) / 2;
+                // theta^2(E2) = (2*E2*d1e2 - d1e4) / 12
+                ratio d2e2 = (2 * e2 * d1e2 - d1e4) / 12;
+                // theta^2(E4) = (d1e2*E4 + E2*d1e4 - d1e6) / 3
+                ratio d2e4 = (d1e2 * e4 + e2 * d1e4 - d1e6) / 3;
+                // theta^3(E2) = (2*d1e2*d1e2 + 2*E2*d2e2 - d2e4) / 12
+                ratio d3e2 = (2 * d1e2 * d1e2 + 2 * e2 * d2e2 - d2e4) / 12;
+                ratio chazy = 2 * d3e2 - 2 * e2 * d2e2 + 3 * d1e2 * d1e2;
+                if (chazy != 0) { return print_fail(1); }
+                e6 = e6 + 1;
+            }
+            e4 = e4 + 1;
+        }
+        e2 = e2 + 1;
+    }
+    return print_ok(1);
+}
+
+// ID_2: Order-4 autonomous D-algebraic ODE for P(q) over Q from Chazy + L = theta(P)/P:
+//   P^4 * (L3 - L2 + 24*L*L2 - 36*L1^2) ==
+//     P^3*P4 - P^3*P3 + 20*P^2*P1*P3 - 39*P^2*P2^2 + 3*P^2*P1*P2 + 12*P*P1^2*P2 - 2*P*P1^3 + 6*P1^4
+// Degrees in (P, P1, P2, P3, P4): <= (3, 4, 2, 1, 1) -> Alon grid 4 x 5 x 3 x 2 x 2 = 240 points.
+ratio prove_id2() {
+    ratio p0 = 1;
+    while (p0 <= 4) {
+        ratio p1 = 1;
+        while (p1 <= 5) {
+            ratio p2 = 1;
+            while (p2 <= 3) {
+                ratio p3 = 1;
+                while (p3 <= 2) {
+                    ratio p4 = 1;
+                    while (p4 <= 2) {
+                        ratio L0 = p1 / p0;
+                        ratio L1 = (p2 * p0 - p1 * p1) / (p0 * p0);
+                        ratio L2 = (p3 * p0 * p0 - 3 * p2 * p1 * p0 + 2 * p1 * p1 * p1) / (p0 * p0 * p0);
+                        ratio L3 = (p4 * p0 * p0 * p0 - 4 * p3 * p1 * p0 * p0 - 3 * p2 * p2 * p0 * p0 + 12 * p2 * p1 * p1 * p0 - 6 * p1 * p1 * p1 * p1) / (p0 * p0 * p0 * p0);
+                        ratio lhs = p0 * p0 * p0 * p0 * (L3 - L2 + 24 * L0 * L2 - 36 * L1 * L1);
+                        ratio rhs = p0 * p0 * p0 * p4
+                                  - p0 * p0 * p0 * p3
+                                  + 20 * p0 * p0 * p1 * p3
+                                  - 39 * p0 * p0 * p2 * p2
+                                  + 3 * p0 * p0 * p1 * p2
+                                  + 12 * p0 * p1 * p1 * p2
+                                  - 2 * p0 * p1 * p1 * p1
+                                  + 6 * p1 * p1 * p1 * p1;
+                        if (lhs != rhs) { return print_fail(2); }
+                        p4 = p4 + 1;
+                    }
+                    p3 = p3 + 1;
+                }
+                p2 = p2 + 1;
+            }
+            p1 = p1 + 1;
+        }
+        p0 = p0 + 1;
+    }
+    return print_ok(2);
+}
+
+// ID_3: Order-3 non-autonomous D-algebraic ODE polynomial for P(q) over Q(q):
+//   With E2 = 1 - 24*L, E4 = E2^2 + 288*L1, E6 = E2*E4 - 3*(-48*E2*L1 + 288*L2),
+//   (E4^3 - E6^2) / 1728 == -13824*L^3*L2 + 20736*L^2*L1^2 + 1728*L^2*L2 - 1728*L*L1^2
+//                           - 10368*L*L1*L2 - 72*L*L2 + 13824*L1^3 + 36*L1^2 + 432*L1*L2 - 432*L2^2 + L2
+// Degrees in (L, L1, L2): <= (6, 3, 2) -> Alon grid 7 x 4 x 3 = 84 points.
+ratio prove_id3() {
+    ratio L0 = 1;
+    while (L0 <= 7) {
+        ratio L1 = 1;
+        while (L1 <= 4) {
+            ratio L2 = 1;
+            while (L2 <= 3) {
+                ratio e2 = 1 - 24 * L0;
+                ratio e4 = e2 * e2 + 288 * L1;
+                ratio de4 = (0 - 48) * e2 * L1 + 288 * L2;
+                ratio e6 = e2 * e4 - 3 * de4;
+                ratio lhs = (e4 * e4 * e4 - e6 * e6) / 1728;
+                ratio rhs = (0 - 13824) * L0 * L0 * L0 * L2
+                          + 20736 * L0 * L0 * L1 * L1
+                          + 1728 * L0 * L0 * L2
+                          - 1728 * L0 * L1 * L1
+                          - 10368 * L0 * L1 * L2
+                          - 72 * L0 * L2
+                          + 13824 * L1 * L1 * L1
+                          + 36 * L1 * L1
+                          + 432 * L1 * L2
+                          - 432 * L2 * L2
+                          + L2;
+                if (lhs != rhs) { return print_fail(3); }
+                L2 = L2 + 1;
+            }
+            L1 = L1 + 1;
+        }
+        L0 = L0 + 1;
+    }
+    return print_ok(3);
+}
+
+// ID_4: Exact homogeneous order-4 Ore operator shift factor for MacMahon's Sigma_2(x; q):
+//   R2(x; q) = -xq/(1-xq) - xq^2/(1-xq^2) = -xq(1 + q - 2*x*q^2) / ((1-xq)*(1-xq^2))
+//   and R2(qx; q) / R2(x; q) = q*(1 - qx)*(1 + q - 2*x*q^3) / ((1 - q^3*x)*(1 + q - 2*x*q^2))
+// Avoid poles: evaluate on x in {2..6}, q in {2..11} (Alon grid 5 x 10 = 50 pts; deg_x <= 4, deg_q <= 9).
+ratio prove_id4() {
+    ratio x = 2;
+    while (x <= 6) {
+        ratio q = 2;
+        while (q <= 11) {
+            ratio r2_sum = (0 - x * q) / (1 - x * q) - (x * q * q) / (1 - x * q * q);
+            ratio r2_rat = (0 - x * q) * (1 + q - 2 * x * q * q) / ((1 - x * q) * (1 - x * q * q));
+            if (r2_sum != r2_rat) { return print_fail(4); }
+
+            ratio xq = q * x;
+            ratio r2_shift = (0 - xq * q) / (1 - xq * q) - (xq * q * q) / (1 - xq * q * q);
+            ratio lhs = r2_shift * (1 - q * q * q * x) * (1 + q - 2 * x * q * q);
+            ratio rhs = r2_sum * q * (1 - q * x) * (1 + q - 2 * x * q * q * q);
+            if (lhs != rhs) { return print_fail(4); }
+            q = q + 1;
+        }
+        x = x + 1;
+    }
+    return print_ok(4);
+}
+
+// ID_5: Exact pushforward in F_P<S_{x,q}> for M(x; q) and bilinear q-difference identity:
+//   S(P) = (1-qx)*P, S(M) = M/P =>
+//   S^2(M) = M / ((1-qx)*P^2), S^3(M) = M / ((1-qx)^2*(1-q^2*x)*P^3),
+//   and bilinear equation S(M)^2 == (1-qx)*M*S^2(M).
+// Alon grid x in {2..5}, q in {2..5}, P in {1..4}, M in {1..3}.
+ratio prove_id5() {
+    ratio x = 2;
+    while (x <= 5) {
+        ratio q = 2;
+        while (q <= 5) {
+            ratio P0 = 1;
+            while (P0 <= 4) {
+                ratio M0 = 1;
+                while (M0 <= 3) {
+                    ratio P1 = (1 - q * x) * P0;
+                    ratio P2 = (1 - q * q * x) * P1;
+                    ratio M1 = M0 / P0;
+                    ratio M2 = M1 / P1;
+                    ratio M3 = M2 / P2;
+                    ratio M2_cf = M0 / ((1 - q * x) * P0 * P0);
+                    ratio M3_cf = M0 / ((1 - q * x) * (1 - q * x) * (1 - q * q * x) * P0 * P0 * P0);
+                    if (M2 != M2_cf) { return print_fail(5); }
+                    if (M3 != M3_cf) { return print_fail(5); }
+                    if (M1 * M1 != (1 - q * x) * M0 * M2) { return print_fail(5); }
+                    M0 = M0 + 1;
+                }
+                P0 = P0 + 1;
+            }
+            q = q + 1;
+        }
+        x = x + 1;
+    }
+    return print_ok(5);
+}
+
+// ID_6: Exact finite-order divisor-sum checks (n = 1..30):
+//   (a) chi_{-4} decomposition: sigma_2(n) == 4*sigma_2(n/2) + sigma_2^(chi_-4)(n) + 2*sigma_2^(3 mod 4)(n)
+//   (b) Eichler weight-4 contrast: n^3 * sigma_{-3}(n) == sigma_3(n)
+ratio prove_id6() {
+    ratio n = 1;
+    while (n <= 30) {
+        ratio s2 = 0;
+        ratio s2_even = 0;
+        ratio s2_chi = 0;
+        ratio s2_mod3 = 0;
+        ratio s3 = 0;
+        ratio sm3 = 0;
+        ratio d = 1;
+        while (d <= n) {
+            ratio qd = floor(n / d);
+            if (qd * d == n) {
+                ratio d2 = d * d;
+                ratio d3 = d2 * d;
+                s2 = s2 + d2;
+                s3 = s3 + d3;
+                sm3 = sm3 + 1 / d3;
+                ratio dmod2 = d - 2 * floor(d / 2);
+                ratio dmod4 = d - 4 * floor(d / 4);
+                if (dmod2 == 0) {
+                    s2_even = s2_even + d2;
+                }
+                if (dmod4 == 1) {
+                    s2_chi = s2_chi + d2;
+                }
+                if (dmod4 == 3) {
+                    s2_chi = s2_chi - d2;
+                    s2_mod3 = s2_mod3 + d2;
+                }
+            }
+            d = d + 1;
+        }
+        if (s2 != s2_even + s2_chi + 3 * s2_mod3) { return print_fail(6); }
+        if (n * n * n * sm3 != s3) { return print_fail(6); }
+        n = n + 1;
+    }
+    return print_ok(6);
+}
+
+ratio f1 = prove_id1();
+ratio f2 = prove_id2();
+ratio f3 = prove_id3();
+ratio f4 = prove_id4();
+ratio f5 = prove_id5();
+ratio f6 = prove_id6();
+
+ratio failures = f1 + f2 + f3 + f4 + f5 + f6;
+if (failures != 0) {
+    ratio hz = halt(1);
+}
+ratio hz0 = halt(0);
